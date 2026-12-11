@@ -1,0 +1,14 @@
+{
+  "name": "js-learning-hub",
+  "version": "1.0.0",
+  "description": "Interactive 30 Days Of JavaScript learning platform with step-by-step focus, sandbox, auto-grader, quizzes, and DOM live studio.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
