@@ -127,11 +127,7 @@ export function HubHomePage() {
             {t('hubEyebrow')}
           </div>
           <h1>{t('hubHeroTitle')}</h1>
-          <p>
-            {user
-              ? `${t('cloudSyncLabel')} (${user.email || 'Authenticated'})`
-              : `${t('guestMode')} — ${t('hubHeroSub')}`}
-          </p>
+          <p>{t('hubHeroSub')}</p>
         </div>
 
         <div className="hub-top-grid">

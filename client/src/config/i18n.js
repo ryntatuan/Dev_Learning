@@ -25,8 +25,8 @@ export const STRINGS = {
 
     // Hub Home Page
     hubEyebrow: 'MULTI-COURSE LEARNING PLATFORM',
-    hubHeroTitle: 'Master Programming, Business Analysis & Project Management in one workspace.',
-    hubHeroSub: 'Pick any track to study with step-by-step interactive cards, Web Worker & Pyodide code runners, spaced repetition, and weekly leagues.',
+    hubHeroTitle: 'One workspace to master every tech skill.',
+    hubHeroSub: 'Interactive lessons, hands-on practice, and smart review across all technology domains.',
     hubStatsLessons: 'Lessons done',
     hubStatsStreak: 'Day streak',
     hubStatsXp: 'Total XP',
@@ -230,8 +230,8 @@ export const STRINGS = {
 
     // Hub Home Page
     hubEyebrow: 'NỀN TẢNG HỌC ĐA KHÓA TƯƠNG TÁC',
-    hubHeroTitle: 'Làm chủ Lập trình, Business Analysis & Quản trị Dự án tại một nơi.',
-    hubHeroSub: 'Chọn khóa học để luyện tập từng bước với Web Worker, Pyodide WASM, ôn tập ngắt quãng SM-2 và đua hạng tuần.',
+    hubHeroTitle: 'Một không gian để làm chủ mọi kỹ năng công nghệ.',
+    hubHeroSub: 'Bài học tương tác, thực hành trực tiếp và ôn tập thông minh cho mọi lĩnh vực công nghệ.',
     hubStatsLessons: 'Bài đã xong',
     hubStatsStreak: 'Chuỗi ngày',
     hubStatsXp: 'Tổng XP',
