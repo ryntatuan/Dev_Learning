@@ -126,7 +126,7 @@ export function AutoGradePanel({
 
         <div className="auto-action-bar">
           <button type="button" className="btn btn-success" disabled={testing} onClick={handleRunTests}>
-            <Play size={14} /> {testing ? 'Đang chấm...' : 'Run & Test'}
+            <Play size={14} /> {testing ? 'Running...' : 'Run & Test'}
           </button>
           <button
             type="button"
@@ -134,18 +134,18 @@ export function AutoGradePanel({
             disabled={!ch.hints?.length || revealedHints >= ch.hints.length}
             onClick={() => setRevealedHints((n) => Math.min(ch.hints.length, n + 1))}
           >
-            <Lightbulb size={14} /> Gợi ý ({revealedHints}/{ch.hints?.length || 0})
+            <Lightbulb size={14} /> Hints ({revealedHints}/{ch.hints?.length || 0})
           </button>
           <button
             type="button"
             className="btn btn-ghost btn-sm"
             onClick={() => {
-              if (window.confirm('Nạp đáp án mẫu vào Editor bên phải?')) {
+              if (window.confirm('Load reference solution into the editor?')) {
                 onLoadSolution?.(ch.solution);
               }
             }}
           >
-            <Eye size={14} /> Xem đáp án
+            <Eye size={14} /> Show Solution
           </button>
         </div>
 
@@ -153,7 +153,7 @@ export function AutoGradePanel({
           <div className="hints-box">
             {ch.hints.slice(0, revealedHints).map((h, i) => (
               <div key={i}>
-                <strong>Gợi ý {i + 1}:</strong> {h}
+                <strong>Hint {i + 1}:</strong> {h}
               </div>
             ))}
           </div>
@@ -161,7 +161,7 @@ export function AutoGradePanel({
 
         {runtimeError && (
           <div className="test-error" style={{ marginTop: 14 }}>
-            Lỗi thực thi: {runtimeError}
+            Runtime error: {runtimeError}
           </div>
         )}
 
@@ -169,8 +169,8 @@ export function AutoGradePanel({
           <div className="test-results-box">
             <div className={`test-summary ${allOk ? 'all-pass' : 'has-fail'}`}>
               {allOk
-                ? 'Chính xác tuyệt đối! Đã hoàn thành thử thách.'
-                : `Đạt ${passedCount}/${results.length} test cases`}
+                ? 'All tests passed! Challenge completed.'
+                : `${passedCount}/${results.length} test cases passed`}
             </div>
             <div className="test-list">
               {results.map((r, i) => (
@@ -188,7 +188,7 @@ export function AutoGradePanel({
 
         <div className="step-footer-nav">
           <button type="button" className="btn btn-outline" disabled={idx === 0} onClick={() => switchIdx(idx - 1)}>
-            ← Bài trước
+            ← Previous
           </button>
           <button
             type="button"
@@ -196,7 +196,7 @@ export function AutoGradePanel({
             disabled={idx >= challenges.length - 1}
             onClick={() => switchIdx(idx + 1)}
           >
-            Thử thách tiếp →
+            Next Challenge →
           </button>
         </div>
       </div>

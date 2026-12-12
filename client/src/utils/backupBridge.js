@@ -110,7 +110,7 @@ function normalizeTimestampedEntry(raw, field) {
 export function parseAndConvertBackup(rawJson) {
   const parsed = typeof rawJson === 'string' ? JSON.parse(rawJson) : rawJson;
   if (!parsed || typeof parsed !== 'object') {
-    throw new Error('File backup JSON không hợp lệ.');
+    throw new Error('Invalid backup JSON file.');
   }
 
   // Case 1: Already v2
@@ -176,7 +176,7 @@ export function parseAndConvertBackup(rawJson) {
     };
   }
 
-  throw new Error('Định dạng file backup không được hỗ trợ.');
+  throw new Error('Unsupported backup file format.');
 }
 
 export function exportHubBackup(state) {

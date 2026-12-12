@@ -1,21 +1,20 @@
 import { Link } from 'react-router-dom';
 import { CAPSTONE_STAGES } from '../../config/gamificationRules.js';
+import { useT } from '../../config/i18n.js';
 
 export function CapstoneTracker({ courseId, milestones = {}, onToggleMilestone }) {
+  const { uiLang, t } = useT();
   const allTasks = CAPSTONE_STAGES.flatMap((s) => s.tasks);
-  const doneCount = allTasks.filter((t) => milestones[t.id]).length;
+  const doneCount = allTasks.filter((task) => milestones[task.id]).length;
   const pct = allTasks.length > 0 ? Math.round((doneCount / allTasks.length) * 100) : 0;
 
   return (
     <div className="capstone-container">
       <div className="capstone-hero">
         <div>
-          <span className="step-counter-pill">Capstone Portfolio Project</span>
+          <span className="step-counter-pill">{t('capstoneTitle')}</span>
           <h2 className="step-title">World Explorer &amp; Quiz Hub</h2>
-          <p className="quiz-sub">
-            Tổng hợp toàn bộ kiến thức 30 Days Of JavaScript thành một ứng dụng hoàn chỉnh dùng{' '}
-            <code>countries_data.js</code>.
-          </p>
+          <p className="quiz-sub">{t('capstoneSub')}</p>
         </div>
         <div className="capstone-progress-box">
           <div className="capstone-pct">
@@ -29,7 +28,7 @@ export function CapstoneTracker({ courseId, milestones = {}, onToggleMilestone }
 
       <div className="capstone-grid">
         {CAPSTONE_STAGES.map((stage) => {
-          const stageDone = stage.tasks.filter((t) => milestones[t.id]).length;
+          const stageDone = stage.tasks.filter((task) => milestones[task.id]).length;
           return (
             <div key={stage.id} className="capstone-card">
               <div className="capstone-card-head">
@@ -42,7 +41,9 @@ export function CapstoneTracker({ courseId, milestones = {}, onToggleMilestone }
                 </span>
               </div>
 
-              <p className="capstone-desc">{stage.summary}</p>
+              <p className="capstone-desc">
+                {uiLang === 'vi' && stage.summaryVi ? stage.summaryVi : stage.summary}
+              </p>
 
               <div className="capstone-checklist">
                 {stage.tasks.map((task) => {
@@ -54,7 +55,7 @@ export function CapstoneTracker({ courseId, milestones = {}, onToggleMilestone }
                         checked={checked}
                         onChange={(e) => onToggleMilestone?.(task.id, e.target.checked)}
                       />
-                      <span>{task.label}</span>
+                      <span>{uiLang === 'vi' && task.labelVi ? task.labelVi : task.label}</span>
                     </label>
                   );
                 })}
@@ -65,7 +66,7 @@ export function CapstoneTracker({ courseId, milestones = {}, onToggleMilestone }
                   to={`/courses/${courseId}/lessons/${stage.jumpLessonId}`}
                   className="btn btn-outline btn-sm"
                 >
-                  Mở bài học liên quan →
+                  {t('capstoneJump')}
                 </Link>
               </div>
             </div>

@@ -1,8 +1,10 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useRichContentEnhancer } from './StepReader.jsx';
+import { useT } from '../../config/i18n.js';
 
 export function FullPageReader({ course, lesson, viewModel, onChangeViewMode }) {
+  const { uiLang, t } = useT();
   const articleRef = useRef(null);
   useRichContentEnhancer(articleRef, `full:${course.id}:${lesson.id}`);
 
@@ -14,13 +16,13 @@ export function FullPageReader({ course, lesson, viewModel, onChangeViewMode }) 
   return (
     <div>
       <div className="subview-bar">
-        <span className="group-badge">Chế độ tra cứu toàn bài</span>
-        <div className="view-mode-switch" role="group" aria-label="Chế độ đọc">
+        <span className="group-badge">{t('viewFull')}</span>
+        <div className="view-mode-switch" role="group" aria-label={t('studyModesAria')}>
           <button type="button" className="mode-btn" onClick={() => onChangeViewMode('step')}>
-            Step Mode
+            {t('viewStep')}
           </button>
           <button type="button" className="mode-btn active" onClick={() => onChangeViewMode('full')}>
-            Full Page
+            {t('viewFull')}
           </button>
         </div>
       </div>
@@ -33,8 +35,8 @@ export function FullPageReader({ course, lesson, viewModel, onChangeViewMode }) 
         />
 
         {(viewModel.toc || []).length > 0 && (
-          <aside className="toc-panel" aria-label="Mục lục trang">
-            <div className="toc-header">Trong bài này</div>
+          <aside className="toc-panel" aria-label={t('onThisPage')}>
+            <div className="toc-header">{t('onThisPage')}</div>
             <nav>
               {viewModel.toc.map((item) => (
                 <a
@@ -57,17 +59,17 @@ export function FullPageReader({ course, lesson, viewModel, onChangeViewMode }) 
       <footer className="lesson-pager">
         {prevLesson && (
           <Link to={`/courses/${course.id}/lessons/${prevLesson.id}`} className="pager-btn prev">
-            <span className="pager-dir">← Bài trước</span>
+            <span className="pager-dir">{t('prevStep')}</span>
             <span className="pager-title">
-              {String(prevLesson.order).padStart(2, '0')}. {prevLesson.title}
+              {String(prevLesson.order).padStart(2, '0')}. {uiLang === 'vi' && prevLesson.titleVi ? prevLesson.titleVi : prevLesson.title}
             </span>
           </Link>
         )}
         {nextLesson && (
           <Link to={`/courses/${course.id}/lessons/${nextLesson.id}`} className="pager-btn next">
-            <span className="pager-dir">Bài tiếp →</span>
+            <span className="pager-dir">{t('nextLesson')}</span>
             <span className="pager-title">
-              {String(nextLesson.order).padStart(2, '0')}. {nextLesson.title}
+              {String(nextLesson.order).padStart(2, '0')}. {uiLang === 'vi' && nextLesson.titleVi ? nextLesson.titleVi : nextLesson.title}
             </span>
           </Link>
         )}

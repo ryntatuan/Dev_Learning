@@ -11,7 +11,7 @@ export function XpLevelPill({ stats }) {
   const pct = nextBase > curBase ? Math.min(100, Math.round(((xp - curBase) / (nextBase - curBase)) * 100)) : 0;
 
   return (
-    <div className="gamify-strip" title={`Level ${level}: ${xp} XP (${pct}% tới Level ${level + 1})`}>
+    <div className="gamify-strip" title={`Level ${level}: ${xp} XP (${pct}% to Level ${level + 1})`}>
       <span className="gamify-pill level">
         <Sparkles size={13} /> Lv.{level} ({xp} XP)
       </span>

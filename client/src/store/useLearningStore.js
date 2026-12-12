@@ -67,7 +67,8 @@ export const useLearningStore = create(
       theme: 'dark',
       sidebarCollapsed: false,
       viewMode: 'step',
-      preferredLang: 'vi', // 'en' | 'vi' | 'bilingual'
+      uiLang: 'en', // 'en' | 'vi'
+      preferredLang: 'en', // 'en' | 'vi' | 'bilingual'
       activeCourseId: 'js-30-days',
       courses: {},
       stats: { ...DEFAULT_STATS },
@@ -84,7 +85,16 @@ export const useLearningStore = create(
       toggleTheme: () => set((s) => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
       toggleSidebarCollapsed: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
       setViewMode: (viewMode) => set({ viewMode }),
-      setPreferredLang: (preferredLang) => set({ preferredLang }),
+      setUiLang: (uiLang) =>
+        set((state) => ({
+          uiLang,
+          preferredLang: state.preferredLang === 'bilingual' ? 'bilingual' : uiLang,
+        })),
+      setPreferredLang: (preferredLang) =>
+        set((state) => ({
+          preferredLang,
+          uiLang: preferredLang === 'en' || preferredLang === 'vi' ? preferredLang : state.uiLang,
+        })),
       setActiveCourseId: (activeCourseId) => set({ activeCourseId }),
       setSyncStatus: (syncStatus) => set({ syncStatus }),
       setActiveTitle: (activeTitle) => set({ activeTitle }),

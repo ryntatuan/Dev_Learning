@@ -1467,3 +1467,41 @@
 }
 .backup-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .pill-tiny.up { color: var(--success); font-size: 0.72rem; }
+
+
+/* Language Switcher */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg-elevated, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.lang-switcher-icon {
+  margin: 0 4px 0 6px;
+  color: var(--text-secondary);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:hover {
+  color: var(--text-primary);
+}
+
+.lang-btn.active {
+  background: var(--accent);
+  color: #fff;
+}

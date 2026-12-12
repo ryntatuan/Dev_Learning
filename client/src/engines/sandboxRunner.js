@@ -58,7 +58,7 @@ export class SandboxRunner {
     this.timeoutId = setTimeout(() => {
       if (runId !== this.activeRunId || finished) return;
       this.terminate();
-      finish('error', `Hết thời gian thực thi sau ${timeoutMs / 1000}s (có thể do vòng lặp vô tận).`);
+      finish('error', `Execution timed out after ${timeoutMs / 1000}s (possible infinite loop).`);
     }, timeoutMs);
 
     worker.onmessage = (event) => {

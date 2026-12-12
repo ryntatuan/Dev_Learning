@@ -8,8 +8,11 @@ import { rpcPurchaseShopItem, updateProfileDisplay } from '../services/rpcServic
 import { useAuthStore } from '../store/useAuthStore.js';
 import { useLearningStore } from '../store/useLearningStore.js';
 import { ActivityHeatmap } from '../components/gamification/ActivityHeatmap.jsx';
+import { LanguageSwitcher } from '../components/common/LanguageSwitcher.jsx';
+import { useT } from '../config/i18n.js';
 
 export function ShopProfilePage() {
+  const { uiLang, t } = useT();
   const user = useAuthStore((s) => s.user);
   const stats = useLearningStore((s) => s.stats);
   const inventory = useLearningStore((s) => s.inventory);
@@ -44,13 +47,13 @@ export function ShopProfilePage() {
       try {
         await rpcPurchaseShopItem(item.code);
       } catch (err) {
-        setShopMsg(err.message || 'Không thể mua vật phẩm.');
+        setShopMsg(err.message || 'Purchase failed.');
         return;
       }
     }
     const res = purchaseLocalItem(item.code);
     if (!res.ok) setShopMsg(res.error);
-    else setShopMsg(`Đã mua thành công: ${item.name}!`);
+    else setShopMsg(`Purchased: ${item.name}!`);
   };
 
   const handleEquipTitle = async (code, name) => {
@@ -67,23 +70,26 @@ export function ShopProfilePage() {
       <header className="hub-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <Link to="/" className="btn btn-outline btn-sm">
-            <ArrowLeft size={14} /> Hub
+            <ArrowLeft size={14} /> {t('backToHub')}
           </Link>
-          <strong>Hồ sơ, Huy hiệu &amp; Cửa hàng Credits</strong>
+          <strong>{t('shopTitle')}</strong>
         </div>
-        <span className="gamify-pill credits">
-          <Coins size={14} /> {stats?.credits || 0} Credits
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <LanguageSwitcher />
+          <span className="gamify-pill credits">
+            <Coins size={14} /> {stats?.credits || 0} {t('shopCreditsUnit')}
+          </span>
+        </div>
       </header>
 
       <main className="hub-main">
         <div className="hub-kpis">
           <div className="hub-kpi-card">
-            <div className="hub-kpi-label">Cấp độ</div>
+            <div className="hub-kpi-label">{t('profileStatsTitle')}</div>
             <div className="hub-kpi-value">Lv.{stats?.level || 1} ({stats?.xp || 0} XP)</div>
           </div>
           <div className="hub-kpi-card">
-            <div className="hub-kpi-label">Danh hiệu đang đeo</div>
+            <div className="hub-kpi-label">{t('shopEquipped')}</div>
             <div className="hub-kpi-value" style={{ fontSize: '1.15rem', marginTop: 8 }}>{activeTitle}</div>
           </div>
           <div className="hub-kpi-card">
@@ -96,7 +102,7 @@ export function ShopProfilePage() {
 
         {chartData.length > 0 && (
           <section className="section-card" style={{ marginTop: 20 }}>
-            <h3 style={{ marginTop: 0 }}>Tiến độ theo từng khóa học (%)</h3>
+            <h3 style={{ marginTop: 0 }}>{t('profileChartsTitle')} (%)</h3>
             <div style={{ width: '100%', height: 220 }}>
               <ResponsiveContainer>
                 <BarChart data={chartData}>
@@ -112,20 +118,21 @@ export function ShopProfilePage() {
 
         <section className="section-card" style={{ marginTop: 20 }}>
           <h3 style={{ marginTop: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <ShoppingBag size={18} /> Cửa hàng Credits
+            <ShoppingBag size={18} /> {t('shopTitle')}
           </h3>
           {shopMsg && <p className="badge-muted" style={{ color: 'var(--accent)' }}>{shopMsg}</p>}
           <div className="courses-grid">
             {SHOP_ITEMS.map((item) => {
               const owned = item.kind === 'title' && inventory.includes(item.code);
               const equipped = activeTitle === item.name;
+              const desc = uiLang === 'vi' && item.descriptionVi ? item.descriptionVi : item.description;
               return (
                 <div key={item.code} className="course-card">
                   <div className="course-card-top">
                     <strong>{item.name}</strong>
-                    <span className="track-pill">{item.price} Credits</span>
+                    <span className="track-pill">{item.price} {t('shopCreditsUnit')}</span>
                   </div>
-                  <p className="course-card-desc">{item.description}</p>
+                  <p className="course-card-desc">{desc}</p>
                   <div className="course-card-foot">
                     {owned ? (
                       <button
@@ -134,11 +141,11 @@ export function ShopProfilePage() {
                         disabled={equipped}
                         onClick={() => handleEquipTitle(item.code, item.name)}
                       >
-                        {equipped ? 'Đang sử dụng' : 'Trang bị'}
+                        {equipped ? t('shopEquipped') : t('shopEquip')}
                       </button>
                     ) : (
                       <button type="button" className="btn btn-primary btn-sm" onClick={() => handleBuy(item)}>
-                        Mua ({item.price}c)
+                        {t('shopBuy', { price: item.price })}
                       </button>
                     )}
                   </div>
@@ -150,21 +157,23 @@ export function ShopProfilePage() {
 
         <section className="section-card" style={{ marginTop: 20 }}>
           <h3 style={{ marginTop: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Award size={18} /> Huy hiệu &amp; Cúp ({achievements.length})
+            <Award size={18} /> Badges ({achievements.length})
           </h3>
           {achievements.length === 0 ? (
-            <p className="quiz-sub">Hoàn thành bài học đầu tiên hoặc chuỗi 7 ngày để mở khóa huy hiệu.</p>
+            <p className="quiz-sub">Complete your first lesson or 7-day streak to unlock badges.</p>
           ) : (
             <div className="courses-grid">
               {achievements.map((a) => {
                 const info = BADGE_CATALOG[a.badge_code] || {
                   name: a.badge_code,
-                  description: 'Thành tích đạt được trong Hub.',
+                  description: 'Earned inside Dev Learning Hub.',
                 };
                 return (
                   <div key={a.badge_code} className="course-card">
                     <strong>{info.name}</strong>
-                    <p className="course-card-desc">{info.description}</p>
+                    <p className="course-card-desc">
+                      {uiLang === 'vi' && info.descriptionVi ? info.descriptionVi : info.description}
+                    </p>
                   </div>
                 );
               })}

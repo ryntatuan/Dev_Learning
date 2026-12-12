@@ -24,8 +24,10 @@ import { BookTaskPanel } from '../components/practice/BookTaskPanel.jsx';
 import { DomLiveStudio } from '../components/practice/DomLiveStudio.jsx';
 import { NotesBookmarksBackupModal } from '../components/modals/NotesBookmarksBackupModal.jsx';
 import { NotFoundPage } from './NotFoundPage.jsx';
+import { useT } from '../config/i18n.js';
 
 export function CourseLearnPage() {
+  const { t } = useT();
   const { courseId, lessonId } = useParams();
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
@@ -331,8 +333,8 @@ export function CourseLearnPage() {
         <div className="workspace-container">
           <main className="content-area">
             <div className={`view-panel${isKnowledgeOnly ? ' centered-knowledge' : ''}`}>
-              {loading && <div className="empty-state-card">Đang tải bài học...</div>}
-              {loadError && <div className="empty-state-card">Lỗi: {loadError}</div>}
+              {loading && <div className="empty-state-card">{t('loadingLesson')}</div>}
+              {loadError && <div className="empty-state-card">Error: {loadError}</div>}
 
               {!loading && !loadError && viewModel && activeLesson && (
                 <>
@@ -382,7 +384,7 @@ export function CourseLearnPage() {
                   {activeTab === 'exercises' && (
                     <div>
                       <div className="subview-bar">
-                        <span className="group-badge">Khu vực Thực hành</span>
+                        <span className="group-badge">{t('tabExercises')}</span>
                         <div className="view-mode-switch">
                           {lessonChallenges.length > 0 && (
                             <button
@@ -407,7 +409,7 @@ export function CourseLearnPage() {
                             className={`mode-btn${exerciseSubMode === 'book' ? ' active' : ''}`}
                             onClick={() => setExerciseSubMode('book')}
                           >
-                            Bài tập sách
+                            {t('bookTasksTitle')}
                           </button>
                         </div>
                       </div>

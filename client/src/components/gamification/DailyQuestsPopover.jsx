@@ -1,7 +1,9 @@
 import { CheckCircle2, Gift } from 'lucide-react';
 import { getTodayVnIso } from '../../utils/backupBridge.js';
+import { useT } from '../../config/i18n.js';
 
 export function DailyQuestsCard({ dailyQuests, onClaimChest }) {
+  const { t } = useT();
   const today = getTodayVnIso();
   const q = dailyQuests?.quest_date === today
     ? dailyQuests
@@ -14,9 +16,9 @@ export function DailyQuestsCard({ dailyQuests, onClaimChest }) {
   return (
     <div className="quests-card">
       <div className="quests-head">
-        <strong>Nhiệm vụ hôm nay</strong>
+        <strong>{t('questsTitle')}</strong>
         {q.chest_claimed ? (
-          <span className="pill pill-ok">Đã nhận rương +60 XP</span>
+          <span className="pill pill-ok">{t('questsChestClaimed')}</span>
         ) : (
           <button
             type="button"
@@ -24,7 +26,7 @@ export function DailyQuestsCard({ dailyQuests, onClaimChest }) {
             disabled={!canClaim}
             onClick={onClaimChest}
           >
-            <Gift size={14} /> {canClaim ? 'Mở Rương (+60 XP)' : 'Hoàn thành để mở'}
+            <Gift size={14} /> {canClaim ? t('questsClaimChest') : 'Complete to unlock'}
           </button>
         )}
       </div>
@@ -32,11 +34,11 @@ export function DailyQuestsCard({ dailyQuests, onClaimChest }) {
       <div className="quest-items">
         <div className={`quest-row${q.steps_done >= stepGoal ? ' done' : ''}`}>
           <CheckCircle2 size={14} />
-          <span>Đọc {Math.min(q.steps_done, stepGoal)}/{stepGoal} bước lý thuyết</span>
+          <span>{t('questsSteps')} ({Math.min(q.steps_done, stepGoal)}/{stepGoal})</span>
         </div>
         <div className={`quest-row${practiceDone >= 1 ? ' done' : ''}`}>
           <CheckCircle2 size={14} />
-          <span>Hoàn thành {Math.min(practiceDone, 1)}/1 Quiz hoặc Thử thách code</span>
+          <span>{t('questsQuizzes')} ({Math.min(practiceDone, 1)}/1)</span>
         </div>
       </div>
     </div>

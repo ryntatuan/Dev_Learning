@@ -54,7 +54,7 @@ export function SandboxDrawer({
       },
       onComplete: (ms) => {
         if (!hasOutput) {
-          setLogs((prev) => [...prev, { level: 'info', text: '✓ Thực thi xong (không có console output).' }]);
+          setLogs((prev) => [...prev, { level: 'info', text: '✓ Executed cleanly (no console output).' }]);
         }
         setStatus({ label: 'Done', cls: 'ok' });
         setExecTime(`${ms} ms`);
@@ -98,7 +98,7 @@ export function SandboxDrawer({
       style={drawerWidth ? { width: `${drawerWidth}px` } : undefined}
       aria-label="Live Code Playground"
     >
-      <div className="sandbox-resizer" onMouseDown={startResize} title="Kéo để chỉnh độ rộng" />
+      <div className="sandbox-resizer" onMouseDown={startResize} title="Drag to resize" />
 
       <div className="sandbox-header">
         <div className="sandbox-title-group">
@@ -111,7 +111,7 @@ export function SandboxDrawer({
         <div className="sandbox-controls">
           {runnerType === 'go-external' ? (
             <button type="button" className="btn btn-success btn-sm" onClick={runCode}>
-              <ExternalLink size={14} /> Mở Go Playground
+              <ExternalLink size={14} /> Open Go Playground
             </button>
           ) : (
             <button type="button" className="btn btn-success btn-sm" onClick={runCode} title="Ctrl + Enter">
@@ -134,7 +134,7 @@ export function SandboxDrawer({
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setLogs([])}>
             <Trash2 size={14} />
           </button>
-          <button type="button" className="icon-btn" aria-label="Đóng Playground" onClick={onClose}>
+          <button type="button" className="icon-btn" aria-label="Close Playground" onClick={onClose}>
             <X size={15} />
           </button>
         </div>
@@ -143,7 +143,7 @@ export function SandboxDrawer({
       <div className="sandbox-editor-wrap">
         <div className="editor-label">
           <span>{runnerType === 'pyodide' ? 'Python 3 Editor' : runnerType === 'go-external' ? 'Go Editor' : 'JavaScript Editor'}</span>
-          <span className="shortcut-hint">Ctrl + Enter để chạy • Tab = 2 spaces</span>
+          <span className="shortcut-hint">Ctrl + Enter to run • Tab = 2 spaces</span>
         </div>
         <div className="code-editor-shell">
           <pre ref={lineNumbersRef} className="line-numbers" aria-hidden="true">
@@ -187,7 +187,7 @@ export function SandboxDrawer({
         </div>
         <div className="console-output">
           {logs.length === 0 ? (
-            <div className="console-placeholder">Bấm Run (Ctrl + Enter) để xem kết quả thực thi.</div>
+            <div className="console-placeholder">Press Run (Ctrl + Enter) to see output.</div>
           ) : (
             logs.map((l, i) => (
               <div key={i} className={`console-line ${l.level}`}>

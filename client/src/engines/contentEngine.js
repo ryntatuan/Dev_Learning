@@ -89,7 +89,7 @@ export function processMarkdownLesson(rawMd, { course, lesson }) {
     .trim();
 
   if (!strippedBody && exercisesMd) {
-    theoryMd = `${theoryMd}\n\n> **Mini-Project:** Bài này tập trung thực hành dự án. Chuyển sang tab **Bài tập** để xem đề bài, ảnh minh họa và thực hành trực tiếp.`;
+    theoryMd = `${theoryMd}\n\n> **Mini-Project:** This lesson focuses on hands-on project practice. Switch to the **Exercises** tab to view prompts, previews, and code live.`;
   }
 
   const theoryRendered = renderMarkdownSanitized(theoryMd);
@@ -331,7 +331,7 @@ function accordionizeH4Sections(container) {
 
   const toolbar = document.createElement('div');
   toolbar.className = 'accordion-toolbar';
-  toolbar.innerHTML = `<span class="accordion-count">${h4s.length} mục con — bấm để mở</span><button type="button" class="btn btn-ghost btn-sm accordion-toggle-all">Mở tất cả</button>`;
+  toolbar.innerHTML = `<span class="accordion-count">${h4s.length} subsections — click to expand</span><button type="button" class="btn btn-ghost btn-sm accordion-toggle-all">Expand all</button>`;
   accordionWrap.appendChild(toolbar);
 
   let itemIdx = 0;

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Award, Check, ChevronDown, ChevronRight, Home, X } from 'lucide-react';
+import { useT } from '../../config/i18n.js';
 
 export function Sidebar({
   registry,
@@ -10,6 +11,7 @@ export function Sidebar({
   mobileOpen,
   onCloseMobile,
 }) {
+  const { uiLang, t } = useT();
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [collapsedTracks, setCollapsedTracks] = useState(() => new Set());
@@ -30,16 +32,16 @@ export function Sidebar({
   return (
     <>
       {mobileOpen && <div className="sidebar-backdrop" onClick={onCloseMobile} />}
-      <aside className={`sidebar${mobileOpen ? ' open' : ''}`} aria-label="Điều hướng khóa học">
+      <aside className={`sidebar${mobileOpen ? ' open' : ''}`} aria-label={t('navCatalog')}>
         <div className="sidebar-header">
           <Link to="/" className="brand-link" onClick={onCloseMobile}>
             <span className="brand-badge">DH</span>
             <div>
-              <div className="brand-title">Dev Learning Hub</div>
-              <div className="brand-sub">Multi-Course Platform</div>
+              <div className="brand-title">{t('brandName')}</div>
+              <div className="brand-sub">{t('brandTagline')}</div>
             </div>
           </Link>
-          <button type="button" className="icon-btn mobile-only" aria-label="Đóng menu" onClick={onCloseMobile}>
+          <button type="button" className="icon-btn mobile-only" aria-label={t('toggleSidebarAria')} onClick={onCloseMobile}>
             <X size={16} />
           </button>
         </div>
@@ -47,7 +49,7 @@ export function Sidebar({
         <div className="course-switcher-box">
           <select
             className="course-select"
-            aria-label="Chuyển khóa học"
+            aria-label={t('navCatalog')}
             value={course?.id || ''}
             onChange={(e) => {
               const nextId = e.target.value;
@@ -65,11 +67,11 @@ export function Sidebar({
           </select>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
             <Link to="/" className="hub-home-btn" onClick={onCloseMobile}>
-              <Home size={14} /> <span>Hub Home</span>
+              <Home size={14} /> <span>{t('backToHub')}</span>
             </Link>
             {course?.hasCapstone && (
               <Link to={`/courses/${course.id}/capstone`} className="hub-home-btn" onClick={onCloseMobile}>
-                <Award size={14} /> <span>Capstone</span>
+                <Award size={14} /> <span>{t('capstoneButton')}</span>
               </Link>
             )}
           </div>
@@ -80,8 +82,8 @@ export function Sidebar({
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Tìm bài học hoặc từ khóa..."
-            aria-label="Tìm bài học"
+            placeholder={t('searchLessonsPlaceholder')}
+            aria-label={t('searchLessonsPlaceholder')}
           />
         </div>
 
@@ -90,9 +92,10 @@ export function Sidebar({
             const lessons = (course.lessons || []).filter((l) => {
               if (l.trackId !== track.id) return false;
               if (!query) return true;
-              const kw = Array.isArray(l.keywords) ? l.keywords.join(' ') : String(l.keywords || '');
+              const kw = Array.isArray(l.tags) ? l.tags.join(' ') : Array.isArray(l.keywords) ? l.keywords.join(' ') : String(l.keywords || '');
               return (
                 l.title.toLowerCase().includes(query) ||
+                (l.titleVi || '').toLowerCase().includes(query) ||
                 l.id.toLowerCase().includes(query) ||
                 kw.toLowerCase().includes(query)
               );
@@ -113,6 +116,7 @@ export function Sidebar({
                     {lessons.map((lesson) => {
                       const isDone = completedSet.has(lesson.id);
                       const isActive = lesson.id === activeLessonId;
+                      const displayTitle = uiLang === 'vi' && lesson.titleVi ? lesson.titleVi : lesson.title;
                       return (
                         <Link
                           key={lesson.id}
@@ -124,7 +128,7 @@ export function Sidebar({
                             {isDone ? <Check size={14} /> : isActive ? <span className="status-dot-solid" /> : <span className="status-ring" />}
                           </span>
                           <span className="lesson-order">{String(lesson.order).padStart(2, '0')}</span>
-                          <span className="lesson-name">{lesson.title}</span>
+                          <span className="lesson-name">{displayTitle}</span>
                         </Link>
                       );
                     })}
@@ -136,10 +140,7 @@ export function Sidebar({
         </nav>
 
         <div className="sidebar-footer">
-          <span>Hoàn thành:</span>
-          <strong>
-            {completedSet.size}/{course?.lessons?.length || 0}
-          </strong>
+          <span>{t('completedSummary', { done: completedSet.size, total: course?.lessons?.length || 0 })}</span>
         </div>
       </aside>
     </>

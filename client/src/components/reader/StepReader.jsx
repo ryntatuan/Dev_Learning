@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Bookmark } from 'lucide-react';
 import { highlightCodeHtml } from '../../engines/contentEngine.js';
 import { MermaidBlock } from './MermaidBlock.jsx';
+import { useT } from '../../config/i18n.js';
 
 export function useRichContentEnhancer(containerRef, htmlKey, { runnable = false, onTryIt } = {}) {
   const navigate = useNavigate();
@@ -73,7 +74,7 @@ export function useRichContentEnhancer(containerRef, htmlKey, { runnable = false
       btn.onclick = () => {
         const allOpen = items.every((d) => d.open);
         items.forEach((d) => { d.open = !allOpen; });
-        btn.textContent = allOpen ? 'Mở tất cả' : 'Thu gọn';
+        btn.textContent = allOpen ? 'Expand all' : 'Collapse all';
       };
     });
 
@@ -97,7 +98,7 @@ export function StepReader({
   visitedStepIds,
   bookmarks,
   viewMode,
-  preferredLang = 'vi',
+  preferredLang = 'en',
   onChangePreferredLang,
   onChangeViewMode,
   onSelectStepIdx,
@@ -105,6 +106,7 @@ export function StepReader({
   onTryIt,
   onGoNextLesson,
 }) {
+  const { t } = useT();
   const articleEnRef = useRef(null);
   const articleViRef = useRef(null);
   const steps = viewModel?.theorySteps || [];
@@ -159,17 +161,17 @@ export function StepReader({
             }
           >
             <Bookmark size={14} fill={isBookmarked ? 'currentColor' : 'none'} />
-            <span>{isBookmarked ? 'Đã lưu' : 'Bookmark'}</span>
+            <span>{isBookmarked ? t('bookmarked') : t('bookmark')}</span>
           </button>
         </div>
 
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {course.contentLang === 'bilingual' && (
-            <div className="view-mode-switch" role="group" aria-label="Ngôn ngữ bài học">
+            <div className="view-mode-switch" role="group" aria-label={t('switchLangAria')}>
               {[
-                { id: 'vi', label: 'VI' },
                 { id: 'en', label: 'EN' },
-                { id: 'bilingual', label: 'Song ngữ' },
+                { id: 'vi', label: 'VI' },
+                { id: 'bilingual', label: t('langBilingual') },
               ].map((opt) => (
                 <button
                   key={opt.id}
@@ -183,31 +185,31 @@ export function StepReader({
             </div>
           )}
 
-          <div className="view-mode-switch" role="group" aria-label="Chế độ đọc">
+          <div className="view-mode-switch" role="group" aria-label={t('studyModesAria')}>
             <button
               type="button"
               className={`mode-btn${viewMode === 'step' ? ' active' : ''}`}
               onClick={() => onChangeViewMode('step')}
             >
-              Step Mode
+              {t('viewStep')}
             </button>
             <button
               type="button"
               className={`mode-btn${viewMode === 'full' ? ' active' : ''}`}
               onClick={() => onChangeViewMode('full')}
             >
-              Full Page
+              {t('viewFull')}
             </button>
           </div>
         </div>
       </div>
 
-      <div className="segmented-progress" aria-label="Tiến độ các bước trong bài">
+      <div className="segmented-progress" aria-label="Step progress">
         {steps.map((s, idx) => (
           <button
             key={s.stepId}
             type="button"
-            title={`Bước ${idx + 1}: ${s.title}`}
+            title={`Step ${idx + 1}: ${s.title}`}
             className={`seg-dot${visitedSet.has(s.stepId) ? ' visited' : ''}${idx === currentStepIdx ? ' active' : ''}`}
             onClick={() => onSelectStepIdx(idx)}
           />
@@ -247,7 +249,7 @@ export function StepReader({
             className="markdown-body"
             style={showVi ? { marginTop: 18, paddingTop: 14, borderTop: '1px dashed var(--border-color)' } : undefined}
             dangerouslySetInnerHTML={{
-              __html: step.html || '<p>Chuyển sang bước tiếp theo để tiếp tục.</p>',
+              __html: step.html || '<p>Continue to the next step.</p>',
             }}
           />
         )}
@@ -259,7 +261,7 @@ export function StepReader({
             disabled={currentStepIdx === 0}
             onClick={() => onSelectStepIdx(currentStepIdx - 1)}
           >
-            ← Bước trước
+            {t('prevStep')}
           </button>
 
           {currentStepIdx < steps.length - 1 ? (
@@ -268,11 +270,11 @@ export function StepReader({
               className="btn btn-primary"
               onClick={() => onSelectStepIdx(currentStepIdx + 1)}
             >
-              Tiếp tục →
+              {t('nextStep')}
             </button>
           ) : (
             <button type="button" className="btn btn-success" onClick={onGoNextLesson}>
-              Hoàn thành &amp; Bài tiếp →
+              {t('finishLesson')}
             </button>
           )}
         </div>

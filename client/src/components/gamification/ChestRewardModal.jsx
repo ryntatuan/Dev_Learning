@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { Gift, X } from 'lucide-react';
+import { useT } from '../../config/i18n.js';
 
 export function ChestRewardModal({ open, onClose }) {
+  const { t } = useT();
   useEffect(() => {
     if (!open) return;
     try {
@@ -16,7 +18,7 @@ export function ChestRewardModal({ open, onClose }) {
     <div className="modal-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()} role="dialog" aria-modal="true">
       <div className="modal-card" style={{ maxWidth: 400, textAlign: 'center' }}>
         <div className="modal-header">
-          <strong>Rương Thưởng Ngày!</strong>
+          <strong>{t('chestModalTitle')}</strong>
           <button type="button" className="icon-btn" onClick={onClose}>
             <X size={16} />
           </button>
@@ -26,11 +28,9 @@ export function ChestRewardModal({ open, onClose }) {
             <Gift size={44} />
           </div>
           <h2 style={{ margin: '0 0 8px' }}>+60 XP &amp; +25 Credits</h2>
-          <p className="quiz-sub">
-            Bạn đã hoàn thành mục tiêu học tập hôm nay. Duy trì chuỗi ngày học để thăng hạng giải đấu tuần!
-          </p>
+          <p className="quiz-sub">{t('chestModalSub')}</p>
           <button type="button" className="btn btn-primary" style={{ marginTop: 18 }} onClick={onClose}>
-            Tuyệt vời!
+            {t('chestCollect')}
           </button>
         </div>
       </div>

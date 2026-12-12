@@ -1,6 +1,8 @@
 import { addDaysIso, getTodayVnIso } from '../../utils/backupBridge.js';
+import { useT } from '../../config/i18n.js';
 
 export function ActivityHeatmap({ activityLog = {} }) {
+  const { t } = useT();
   const today = getTodayVnIso();
   const days = [];
   for (let i = 139; i >= 0; i--) {
@@ -20,15 +22,15 @@ export function ActivityHeatmap({ activityLog = {} }) {
   return (
     <div className="heatmap-wrap">
       <div className="heatmap-head">
-        <strong>Nhật ký học tập (20 tuần gần nhất)</strong>
-        <span className="badge-muted">Nguồn: Sổ cái XP</span>
+        <strong>{t('heatmapTitle')}</strong>
+        <span className="badge-muted">XP Ledger</span>
       </div>
-      <div className="heatmap-grid" role="img" aria-label="Biểu đồ hoạt động học tập 20 tuần">
+      <div className="heatmap-grid" role="img" aria-label={t('heatmapTitle')}>
         {days.map((d) => (
           <div
             key={d.iso}
             className={`heat-cell lvl-${levelForXp(d.xp)}`}
-            title={`${d.iso}: ${d.xp} XP (${d.actions} hoạt động)`}
+            title={t('heatmapTooltip', { date: d.iso, xp: d.xp, actions: d.actions })}
           />
         ))}
       </div>

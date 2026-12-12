@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
+import { useT } from '../../config/i18n.js';
 
 export function QuizView({
   course,
   lesson,
   questions,
   savedScore,
-  preferredLang = 'vi',
+  preferredLang = 'en',
   onSubmitQuiz,
 }) {
+  const { uiLang, t } = useT();
   const [selected, setSelected] = useState({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -20,8 +22,8 @@ export function QuizView({
   if (!questions || questions.length === 0) {
     return (
       <div className="empty-state-card">
-        <h3>Chưa có câu hỏi Quiz cho bài này</h3>
-        <p>Hãy tiếp tục đọc lý thuyết hoặc chuyển sang bài tiếp theo.</p>
+        <h3>{t('quizEmptyTitle')}</h3>
+        <p>{t('quizEmptySub')}</p>
       </div>
     );
   }
@@ -64,20 +66,18 @@ export function QuizView({
       <div className="quiz-header-card">
         <div>
           <span className="step-counter-pill">
-            Quick Quiz • {String(lesson.order).padStart(2, '0')}
+            {t('quizQuickLabel')} • {String(lesson.order).padStart(2, '0')}
           </span>
-          <h2 className="step-title">{lesson.title} — Kiểm tra nhanh</h2>
-          <p className="quiz-sub">
-            Trả lời đúng ≥ 80% để nhận thưởng XP. Câu sai sẽ được lưu vào Sổ tay Lỗi sai (Spaced Repetition).
-          </p>
+          <h2 className="step-title">{t('quizHeading', { title: uiLang === 'vi' && lesson.titleVi ? lesson.titleVi : lesson.title })}</h2>
+          <p className="quiz-sub">{t('quizSub')}</p>
         </div>
         <div className="quiz-best-badge">
           {savedScore ? (
             <>
-              Điểm cao nhất: <strong>{savedScore.bestScore}/{savedScore.total}</strong>
+              {t('quizBestScore')} <strong>{savedScore.bestScore}/{savedScore.total}</strong>
             </>
           ) : (
-            'Chưa làm lần nào'
+            t('quizNotAttempted')
           )}
         </div>
       </div>
@@ -127,7 +127,7 @@ export function QuizView({
               <div className={`quiz-explanation ${isRight ? 'ok' : 'err'}`}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                   {isRight ? <CheckCircle2 size={15} /> : <XCircle size={15} />}
-                  <strong>{isRight ? 'Chính xác!' : 'Chưa đúng — đã thêm vào Sổ tay Ôn tập.'}</strong>
+                  <strong>{isRight ? 'Correct!' : 'Incorrect — added to Mistake Notebook.'}</strong>
                 </div>
                 <div>{showVi && q.explanation_vi ? q.explanation_vi : q.explanation}</div>
               </div>
@@ -144,15 +144,17 @@ export function QuizView({
             disabled={answeredCount < questions.length}
             onClick={handleSubmit}
           >
-            {answeredCount === questions.length
-              ? 'Nộp bài Quiz'
-              : `Trả lời đủ câu (${answeredCount}/${questions.length})`}
+            {t('quizSubmit', { answered: answeredCount, total: questions.length })}
           </button>
         ) : (
           <>
             <div className="quiz-result-summary">
-              Kết quả: <strong>{correctCount}/{questions.length}</strong> (
-              {Math.round((correctCount / questions.length) * 100)}%)
+              {t('quizResult', {
+                correct: correctCount,
+                total: questions.length,
+                pct: Math.round((correctCount / questions.length) * 100),
+                status: Math.round((correctCount / questions.length) * 100) >= 80 ? t('quizPassed') : t('quizNeedRetry'),
+              })}
             </div>
             <button
               type="button"
@@ -162,7 +164,7 @@ export function QuizView({
                 setSubmitted(false);
               }}
             >
-              <RotateCcw size={14} /> Làm lại
+              <RotateCcw size={14} /> {t('quizRetry')}
             </button>
           </>
         )}

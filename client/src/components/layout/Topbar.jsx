@@ -11,6 +11,8 @@ import {
   Sun,
 } from 'lucide-react';
 import { XpLevelPill } from '../gamification/XpLevelPill.jsx';
+import { LanguageSwitcher } from '../common/LanguageSwitcher.jsx';
+import { useT } from '../../config/i18n.js';
 
 export function Topbar({
   course,
@@ -29,9 +31,13 @@ export function Topbar({
   onToggleTheme,
   onToggleSidebar,
 }) {
-  const track = course?.tracks?.find((t) => t.id === lesson?.trackId);
+  const { uiLang, t } = useT();
+  const track = course?.tracks?.find((tItem) => tItem.id === lesson?.trackId);
   const pct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
   const showExercisesTab = course?.runnerType !== 'none';
+  const lessonTitle = lesson
+    ? (uiLang === 'vi' && lesson.titleVi ? lesson.titleVi : lesson.title)
+    : course?.title;
 
   return (
     <header className="topbar">
@@ -39,18 +45,18 @@ export function Topbar({
         <button
           type="button"
           className="icon-btn"
-          aria-label="Thu gọn hoặc mở rộng menu"
+          aria-label={t('toggleSidebarAria')}
           onClick={onToggleSidebar}
         >
           <PanelLeft size={16} />
         </button>
         {track && <span className="track-pill">{track.title.split(':')[0]}</span>}
         <h1 className="topbar-title">
-          {lesson ? `${String(lesson.order).padStart(2, '0')}. ${lesson.title}` : course?.title}
+          {lesson ? `${String(lesson.order).padStart(2, '0')}. ${lessonTitle}` : course?.title}
         </h1>
       </div>
 
-      <div className="topbar-tabs" role="tablist" aria-label="Chế độ học">
+      <div className="topbar-tabs" role="tablist" aria-label={t('studyModesAria')}>
         <button
           type="button"
           role="tab"
@@ -59,7 +65,7 @@ export function Topbar({
           onClick={() => onSwitchTab('theory')}
         >
           <BookOpen size={15} />
-          <span>Lý thuyết</span>
+          <span>{t('tabTheory')}</span>
         </button>
 
         {showExercisesTab && (
@@ -71,7 +77,7 @@ export function Topbar({
             onClick={() => onSwitchTab('exercises')}
           >
             <Code2 size={15} />
-            <span>Bài tập</span>
+            <span>{t('tabExercises')}</span>
           </button>
         )}
 
@@ -83,14 +89,14 @@ export function Topbar({
           onClick={() => onSwitchTab('quiz')}
         >
           <HelpCircle size={15} />
-          <span>Quiz</span>
+          <span>{t('tabQuiz')}</span>
         </button>
       </div>
 
       <div className="topbar-actions">
         <XpLevelPill stats={stats} />
 
-        <div className="progress-widget" title={`Tiến độ khóa học: ${pct}%`}>
+        <div className="progress-widget" title={t('courseProgressTitle', { pct })}>
           <div className="progress-bar-track">
             <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
           </div>
@@ -103,25 +109,27 @@ export function Topbar({
           onClick={onToggleComplete}
         >
           {isCompleted ? <CheckCircle2 size={14} /> : <Circle size={14} />}
-          <span>{isCompleted ? 'Đã xong' : 'Hoàn thành'}</span>
+          <span>{isCompleted ? t('completedBadge') : t('markDone')}</span>
         </button>
 
-        <button type="button" className="btn btn-outline btn-sm" onClick={onOpenNotes}>
+        <button type="button" className="btn btn-outline btn-sm" onClick={onOpenNotes} title={t('notesTitle')}>
           <NotebookPen size={14} />
-          <span>Notes</span>
+          <span>{t('notesShort')}</span>
         </button>
 
         {showPlaygroundBtn && (
-          <button type="button" className="btn btn-primary btn-sm" onClick={onTogglePlayground}>
+          <button type="button" className="btn btn-primary btn-sm" onClick={onTogglePlayground} title={t('playgroundTitle')}>
             <Play size={14} />
-            <span>Playground</span>
+            <span>{t('playgroundShort')}</span>
           </button>
         )}
+
+        <LanguageSwitcher allowBilingual={course?.contentLang === 'bilingual'} />
 
         <button
           type="button"
           className="icon-btn"
-          aria-label="Đổi giao diện sáng tối"
+          aria-label={t('toggleThemeAria')}
           onClick={onToggleTheme}
         >
           {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}

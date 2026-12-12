@@ -10,7 +10,7 @@ const textAssetCache = new Map();
 export async function fetchRegistry() {
   if (registryCache) return registryCache;
   const res = await fetch(registryUrl());
-  if (!res.ok) throw new Error(`Không tải được registry.json (HTTP ${res.status})`);
+  if (!res.ok) throw new Error(`Failed to load registry.json (HTTP ${res.status})`);
   const data = await res.json();
   registryCache = data.courses || [];
   return registryCache;
@@ -19,7 +19,7 @@ export async function fetchRegistry() {
 export async function fetchCourse(courseId) {
   if (courseCache.has(courseId)) return courseCache.get(courseId);
   const res = await fetch(courseAssetUrl(courseId, 'course.json'));
-  if (!res.ok) throw new Error(`Không tìm thấy khóa học "${courseId}" (HTTP ${res.status})`);
+  if (!res.ok) throw new Error(`Course "${courseId}" not found (HTTP ${res.status})`);
   const course = await res.json();
   courseCache.set(courseId, course);
   return course;
@@ -30,7 +30,7 @@ export async function fetchLessonViewModel(course, lesson) {
   if (lessonViewModelCache.has(cacheKey)) return lessonViewModelCache.get(cacheKey);
 
   const res = await fetch(courseAssetUrl(course.id, lesson.sourcePath));
-  if (!res.ok) throw new Error(`Không tải được nội dung bài "${lesson.title}" (HTTP ${res.status})`);
+  if (!res.ok) throw new Error(`Failed to load lesson "${lesson.title}" (HTTP ${res.status})`);
 
   let viewModel;
   if (course.format === 'structured-json') {

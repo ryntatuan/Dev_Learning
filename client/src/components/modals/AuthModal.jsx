@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { LogIn, X } from 'lucide-react';
 import { isCloudEnabled } from '../../config/supabase.js';
 import { useAuthStore } from '../../store/useAuthStore.js';
+import { useT } from '../../config/i18n.js';
 
 export function AuthModal({ open, onClose }) {
+  const { t } = useT();
   const [mode, setMode] = useState('login'); // 'login' | 'signup'
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -27,10 +29,10 @@ export function AuthModal({ open, onClose }) {
         onClose();
       } else {
         await signUpWithEmail(email, password, name);
-        setMsg('Đăng ký thành công! Kiểm tra email xác nhận hoặc đăng nhập ngay.');
+        setMsg('Account created! Check your email or sign in now.');
       }
     } catch (err) {
-      setMsg(err.message || 'Lỗi xác thực.');
+      setMsg(err.message || 'Authentication failed.');
     } finally {
       setBusy(false);
     }
@@ -40,8 +42,8 @@ export function AuthModal({ open, onClose }) {
     <div className="modal-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()} role="dialog" aria-modal="true">
       <div className="modal-card" style={{ maxWidth: 440 }}>
         <div className="modal-header">
-          <strong>{mode === 'login' ? 'Đăng nhập Dev Learning Hub' : 'Tạo tài khoản mới'}</strong>
-          <button type="button" className="icon-btn" aria-label="Đóng" onClick={onClose}>
+          <strong>{mode === 'login' ? t('authTitleSignIn') : t('authTitleSignUp')}</strong>
+          <button type="button" className="icon-btn" aria-label="Close" onClick={onClose}>
             <X size={16} />
           </button>
         </div>
@@ -49,10 +51,8 @@ export function AuthModal({ open, onClose }) {
         <div className="modal-body">
           {!isCloudEnabled ? (
             <div className="empty-state-card">
-              <h4>Đang chạy ở chế độ Local Guest</h4>
-              <p>
-                Chưa cấu hình <code>VITE_SUPABASE_URL</code> &amp; <code>VITE_SUPABASE_ANON_KEY</code>. Bạn vẫn học đầy đủ mọi khóa, bài tập và Quiz với dữ liệu lưu trên trình duyệt này.
-              </p>
+              <h4>{t('guestMode')}</h4>
+              <p>{t('authNotConfigured')}</p>
             </div>
           ) : (
             <>
@@ -62,7 +62,7 @@ export function AuthModal({ open, onClose }) {
                 style={{ width: '100%', justifyContent: 'center', marginBottom: 14 }}
                 onClick={signInWithGoogle}
               >
-                <LogIn size={15} /> Tiếp tục với Google
+                <LogIn size={15} /> Continue with Google
               </button>
 
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -70,7 +70,7 @@ export function AuthModal({ open, onClose }) {
                   <input
                     className="auth-input"
                     type="text"
-                    placeholder="Tên hiển thị"
+                    placeholder={t('authDisplayName')}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
@@ -79,7 +79,7 @@ export function AuthModal({ open, onClose }) {
                 <input
                   className="auth-input"
                   type="email"
-                  placeholder="Email"
+                  placeholder={t('authEmail')}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -87,7 +87,7 @@ export function AuthModal({ open, onClose }) {
                 <input
                   className="auth-input"
                   type="password"
-                  placeholder="Mật khẩu (>= 6 ký tự)"
+                  placeholder={`${t('authPassword')} (>= 6 chars)`}
                   minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -95,18 +95,18 @@ export function AuthModal({ open, onClose }) {
                 />
                 {msg && <div className="badge-muted" style={{ color: 'var(--warning)' }}>{msg}</div>}
                 <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center' }} disabled={busy}>
-                  {busy ? 'Đang xử lý...' : mode === 'login' ? 'Đăng nhập' : 'Đăng ký'}
+                  {busy ? '...' : mode === 'login' ? t('signIn') : t('authTitleSignUp')}
                 </button>
               </form>
 
               <div style={{ marginTop: 12, textAlign: 'center', fontSize: '0.84rem' }}>
                 {mode === 'login' ? (
                   <button type="button" className="btn btn-ghost btn-sm" onClick={() => setMode('signup')}>
-                    Chưa có tài khoản? Đăng ký ngay
+                    {t('authSwitchToSignUp')}
                   </button>
                 ) : (
                   <button type="button" className="btn btn-ghost btn-sm" onClick={() => setMode('login')}>
-                    Đã có tài khoản? Đăng nhập
+                    {t('authSwitchToSignIn')}
                   </button>
                 )}
               </div>

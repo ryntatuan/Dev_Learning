@@ -8,7 +8,7 @@ export class ErrorBoundary extends Component {
   }
 
   static getDerivedStateFromError(error) {
-    return { hasError: true, message: error?.message || 'Đã xảy ra lỗi không mong muốn.' };
+    return { hasError: true, message: error?.message || 'An unexpected rendering error occurred.' };
   }
 
   render() {
@@ -16,7 +16,7 @@ export class ErrorBoundary extends Component {
       return (
         <div style={{ maxWidth: 620, margin: '64px auto', padding: '0 20px' }}>
           <div className="empty-state-card">
-            <h2>Đã xảy ra sự cố hiển thị</h2>
+            <h2>Something went wrong</h2>
             <p>{this.state.message}</p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 16 }}>
               <button
@@ -24,10 +24,10 @@ export class ErrorBoundary extends Component {
                 className="btn btn-primary"
                 onClick={() => this.setState({ hasError: false, message: '' })}
               >
-                Thử lại
+                Try Again
               </button>
               <Link to="/" className="btn btn-outline" onClick={() => this.setState({ hasError: false, message: '' })}>
-                Về trang chủ Hub
+                Back to Hub
               </Link>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Circle } from 'lucide-react';
 import { useRichContentEnhancer } from '../reader/StepReader.jsx';
+import { useT } from '../../config/i18n.js';
 
 export function BookTaskPanel({
   course,
@@ -10,6 +11,7 @@ export function BookTaskPanel({
   onToggleSolved,
   onSelectTask,
 }) {
+  const { t } = useT();
   const [idx, setIdx] = useState(0);
   const [showAll, setShowAll] = useState(false);
 
@@ -30,8 +32,8 @@ export function BookTaskPanel({
   if (tasks.length === 0) {
     return (
       <div className="empty-state-card">
-        <h3>Không có bài tập tách riêng trong tài liệu gốc</h3>
-        <p>Hãy ôn lại phần Lý thuyết hoặc làm Quick Quiz cho bài này.</p>
+        <h3>No separate exercises in source material</h3>
+        <p>Review the Theory tab or take the Quick Quiz for this lesson.</p>
       </div>
     );
   }
@@ -53,9 +55,9 @@ export function BookTaskPanel({
             <>
               <span className="group-badge">{task.level}</span>
               <select className="step-select" value={idx} onChange={(e) => goIdx(Number(e.target.value))}>
-                {tasks.map((t, i) => (
-                  <option key={t.id} value={i}>
-                    {solvedSet.has(t.id) ? '✓ ' : ''}{i + 1}. {t.level}
+                {tasks.map((taskItem, i) => (
+                  <option key={taskItem.id} value={i}>
+                    {solvedSet.has(taskItem.id) ? '✓ ' : ''}{i + 1}. {taskItem.level}
                   </option>
                 ))}
               </select>
@@ -65,10 +67,10 @@ export function BookTaskPanel({
 
         <div className="view-mode-switch">
           <button type="button" className={`mode-btn${!showAll ? ' active' : ''}`} onClick={() => setShowAll(false)}>
-            1 Câu / Màn hình
+            1 Task / View
           </button>
           <button type="button" className={`mode-btn${showAll ? ' active' : ''}`} onClick={() => setShowAll(true)}>
-            Tất cả ({tasks.length})
+            All ({tasks.length})
           </button>
         </div>
       </div>
@@ -86,7 +88,7 @@ export function BookTaskPanel({
               onClick={() => onToggleSolved?.(task.id)}
             >
               {isSolved ? <CheckCircle2 size={14} /> : <Circle size={14} />}
-              <span>{isSolved ? 'Đã làm' : 'Đánh dấu xong'}</span>
+              <span>{isSolved ? t('completedBadge') : t('markDone')}</span>
             </button>
           </div>
 
@@ -94,7 +96,7 @@ export function BookTaskPanel({
 
           <div className="step-footer-nav">
             <button type="button" className="btn btn-outline" disabled={idx === 0} onClick={() => goIdx(idx - 1)}>
-              ← Câu trước
+              {t('prevStep')}
             </button>
             <button
               type="button"
@@ -102,7 +104,7 @@ export function BookTaskPanel({
               disabled={idx >= tasks.length - 1}
               onClick={() => goIdx(idx + 1)}
             >
-              Câu tiếp theo →
+              {t('nextStep')}
             </button>
           </div>
         </div>

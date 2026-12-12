@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useAuthStore } from '../../store/useAuthStore.js';
+import { useT } from '../../config/i18n.js';
 
 export function GuestMergeConfirmModal() {
+  const { t } = useT();
   const pending = useAuthStore((s) => s.pendingGuestMerge);
   const confirmMerge = useAuthStore((s) => s.confirmGuestMerge);
   const discardMerge = useAuthStore((s) => s.discardGuestMerge);
@@ -13,19 +15,13 @@ export function GuestMergeConfirmModal() {
     <div className="modal-backdrop" role="dialog" aria-modal="true">
       <div className="modal-card" style={{ maxWidth: 480 }}>
         <div className="modal-header">
-          <strong>Phát hiện tiến độ học thử (Guest)</strong>
+          <strong>{t('mergeTitle')}</strong>
         </div>
         <div className="modal-body">
-          <p style={{ marginTop: 0 }}>
-            Trình duyệt này đang lưu tiến độ học ở chế độ Guest. Bạn có muốn{' '}
-            <strong>gộp tiến độ, ghi chú và bookmark</strong> này vào tài khoản Cloud của bạn không?
-          </p>
-          <p className="badge-muted">
-            (Nếu đang dùng chung máy với người khác, hãy chọn Bỏ qua để tránh gộp nhầm dữ liệu.)
-          </p>
+          <p style={{ marginTop: 0 }}>{t('mergeDesc')}</p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 16 }}>
             <button type="button" className="btn btn-ghost" disabled={busy} onClick={discardMerge}>
-              Bỏ qua &amp; Xóa bản nháp
+              {t('mergeDiscard')}
             </button>
             <button
               type="button"
@@ -40,7 +36,7 @@ export function GuestMergeConfirmModal() {
                 }
               }}
             >
-              {busy ? 'Đang đồng bộ...' : 'Gộp vào tài khoản'}
+              {busy ? t('syncingLabel') : t('mergeConfirm')}
             </button>
           </div>
         </div>

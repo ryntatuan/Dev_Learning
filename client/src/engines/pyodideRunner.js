@@ -40,7 +40,7 @@ export class PyodideRunner {
       let pyodideReady = null;
       async function getPy() {
         if (!pyodideReady) {
-          self.postMessage({ type: 'console', level: 'info', text: 'Đang khởi tạo Python (Pyodide WASM)...' });
+          self.postMessage({ type: 'console', level: 'info', text: 'Initializing Python (Pyodide WASM)...' });
           pyodideReady = loadPyodide({ indexURL: '${PYODIDE_INDEX_URL}' });
         }
         return pyodideReady;
