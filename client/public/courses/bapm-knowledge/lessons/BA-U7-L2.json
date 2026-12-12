@@ -1,0 +1,84 @@
+{
+  "lesson_id": "BA-U7-L2",
+  "unit_id": "BA-UNIT-7",
+  "unit_title": "Solution Evaluation",
+  "unit_title_vi": "Đánh giá giải pháp (BABOK KA-8)",
+  "title": "8.2 Analyze Performance Measures",
+  "title_vi": "Task 8.2: Analyze Performance Measures — Phân tích số liệu đo lường hiệu suất giải pháp",
+  "mermaid_diagram": "flowchart LR\n    T[\"8.2 Analyze Performance Measures\"]\n    subgraph IN[\"Inputs\"]\n        I0[\"Potential Value\"]\n        I1[\"Solution Performance Measures\"]\n    end\n    IN --> T\n    subgraph GT[\"Guidelines & Tools\"]\n        G0[\"Change Strategy\"]\n        G1[\"Future State Description\"]\n        G2[\"Risk Analysis Results\"]\n        G3[\"Solution Scope\"]\n    end\n    GT -.-> T\n    subgraph EL[\"Elements\"]\n        E0[\".1 Solution Performance versus Desired Value\"]\n        E1[\".2 Risks\"]\n        E2[\".3 Trends\"]\n        E3[\".4 Accuracy\"]\n        E4[\".5 Performance Variances\"]\n    end\n    T --- EL\n    subgraph OUT[\"Outputs\"]\n        O0[\"Solution Performance Analysis\"]\n    end\n    T --> OUT",
+  "key_takeaways": [
+    "Raw measures only mean something when compared with the business objective: the gap between them is the finding.",
+    "A solution can be high-performing and low-value at the same time — technical excellence is not a business result.",
+    "Guard against false signals: check the sample size, the observation window and any anomaly before drawing a conclusion.",
+    "Accuracy must be tested: a measure is only reliable if it is reproducible and repeatable.",
+    "A significant variance justifies root cause analysis; a small one is noise, and chasing noise consumes the improvement budget.",
+    "If the measures cannot tell stakeholders what the value is, treat the absence of measures as a risk — not as a reason to stop analysing."
+  ],
+  "real_world_example": "**0,5-second responses, 65 % of users pressing “talk to a human”**\n\n- **Context:** The chatbot measured well on everything the vendor reported. One month of data showed a 0,5 s response time — but 65 % of customers pressed “connect me to an agent” within the first 90 seconds, and the call-centre volume had not moved. Two stakeholders read the same dashboard to opposite conclusions: the vendor claimed success, the contact-centre head called it a failure.\n- **BA role:** Business analyst responsible for Task 8.2, analysing the measures collected in Task 8.1.\n- **What I did:**\n  1. Compared performance against desired value (.1): put the technical measures next to the business objective (reduce agent calls by 50 %) in one table. Technical 100 %, value 12 % — the gap was the finding, not either number alone.\n  2. Looked for risks revealed by the data (.2): 65 % escalation was itself a risk signal — customers were being routed through a step that added time without adding value.\n  3. Checked the trends (.3): escalation was 41 % in week 1 and 68 % in week 4, which meant the problem was worsening as the easy FAQ cases were exhausted.\n  4. Tested accuracy (.4): re-ran the same query twice and audited 250 conversations manually to confirm that “escalated” was counted correctly — the raw dashboard had been under-counting by not including the “end chat” button.\n  5. Isolated the variance (.5): separated the 12 intents that drove 84 % of escalations, and found they were all status questions (“where is my order”) that the chatbot had no data access to answer.\n- **Result:** The analysis converted a vague “the chatbot is not working” into a precise, addressable finding: 84 % of failures came from 12 intents requiring live order data. The variance was quantified at 29 percentage points of containment, and the root cause moved the next step (Task 8.3) from opinion to evidence.\n- **Lesson:** Neither stakeholder was misreading the dashboard — they were reading different halves of it. The analyst's job is to put both halves in one table and name the gap.",
+  "steps": [
+    {
+      "step_id": "BA-U7-L2--s1-1-purpose-of-task-8-2-analyze-performance-measur",
+      "step_type": "THEORY_CARD",
+      "heading": "1. Purpose of Task 8.2 — Analyze Performance Measures",
+      "heading_vi": "1. Mục đích (Purpose) của Task 8.2 Analyze Performance Measures",
+      "content": "The purpose of Analyze Performance Measures is to provide insights into the performance of a solution in relation to the value it brings.",
+      "content_vi": "Mục đích của Analyze Performance Measures là đưa ra hiểu biết sâu về hiệu suất của giải pháp trong tương quan với giá trị mà nó mang lại."
+    },
+    {
+      "step_id": "BA-U7-L2--s2-2-core-inputs-outputs",
+      "step_type": "THEORY_CARD",
+      "heading": "2. Core Inputs & Outputs",
+      "heading_vi": "2. Đầu vào (Inputs) & Đầu ra (Outputs) Cốt lõi",
+      "content": "**Inputs:**\n- **Potential Value**: describes the value that may be realized by implementing the proposed future state. It can be used as a benchmark against which solution performance can be evaluated.\n- **Solution Performance Measures**: measures and provides information on how well the solution is performing or potentially could perform.\n\n**Outputs:**\n- **Solution Performance Analysis**: results of the analysis of measurements collected and recommendations to solve performance gaps and leverage opportunities to improve value.",
+      "content_vi": "**Inputs:**\n- **Potential Value**: mô tả giá trị có thể đạt được khi triển khai trạng thái tương lai đề xuất; có thể dùng làm mốc chuẩn để đánh giá hiệu suất giải pháp.\n- **Solution Performance Measures**: bộ chỉ số cung cấp thông tin về mức độ giải pháp đang vận hành tốt đến đâu, hoặc có thể vận hành tốt đến đâu.\n\n**Outputs:**\n- **Solution Performance Analysis**: kết quả phân tích các phép đo đã thu thập, kèm khuyến nghị xử lý khoảng cách hiệu suất và tận dụng cơ hội nâng cao giá trị."
+    },
+    {
+      "step_id": "BA-U7-L2--s3-3-core-elements",
+      "step_type": "THEORY_CARD",
+      "heading": "3. Core Elements",
+      "heading_vi": "3. Các Thành phần Chính (Core Elements)",
+      "content": "**.1 Solution Performance versus Desired Value**\nBusiness analysts examine the measures previously collected in order to assess their ability to help stakeholders understand the solution's value. A solution might be high performing, such as an efficient online transaction processing system, but contributes lower value than expected (or compared to what it had contributed in the past). On the other hand, a low performing but potentially valuable solution, such as a core process that is inefficient, can be enhanced to increase its performance level. If the measures are not sufficient to help stakeholders determine solution value, business analysts either collect more measurements or treat the lack of measures as a solution risk.\n\n**.2 Risks**\nPerformance measures may uncover new risks to solution performance and to the enterprise. These risks are identified and managed like any other risks.\n\n**.3 Trends**\nWhen analyzing performance data, business analysts consider the time period when the data was collected to guard against anomalies and skewed trends. A large enough sample size over a sufficient time period will provide an accurate depiction of solution performance on which to make decisions and guard against false signals brought about by incomplete data. Any pronounced and repeated trends, such as a noticeable increase in errors at certain times or a change in process speed when volume is increased, are noted.\n\n**.4 Accuracy**\nThe accuracy of performance measures is essential to the validity of their analysis. Business analysts test and analyze the data collected by the performance measures to ensure their accuracy. To be considered accurate and reliable, the results of performance measures should be reproducible and repeatable.\n\n**.5 Performance Variances**\nThe difference between expected and actual performance represents a variance that is considered when analyzing solution performance. Root cause analysis may be necessary to determine the underlying causes of significant variances within a solution. Recommendations of how to improve performance and reduce any variances are made in the task Recommend Actions to Increase Solution Value (p. 182).",
+      "content_vi": "**.1 Solution Performance versus Desired Value**\nBA xem xét các chỉ số đã thu thập để đánh giá khả năng giúp stakeholder hiểu giá trị của giải pháp. Một giải pháp có thể có hiệu suất cao — ví dụ hệ thống xử lý giao dịch trực tuyến hiệu quả — nhưng lại mang lại giá trị thấp hơn kỳ vọng, hoặc thấp hơn so với chính nó trong quá khứ. Ngược lại, một giải pháp hiệu suất thấp nhưng có tiềm năng giá trị — như một quy trình lõi kém hiệu quả — có thể được cải thiện để tăng mức hiệu suất. Nếu bộ chỉ số không đủ giúp stakeholder xác định giá trị giải pháp, BA hoặc thu thập thêm phép đo, hoặc coi việc thiếu chỉ số là một rủi ro của giải pháp.\n\n**.2 Risks**\nChỉ số hiệu suất có thể làm lộ ra rủi ro mới đối với hiệu suất giải pháp và đối với doanh nghiệp. Những rủi ro này được nhận diện và quản lý như mọi rủi ro khác.\n\n**.3 Trends**\nKhi phân tích dữ liệu hiệu suất, BA xem xét khoảng thời gian thu thập dữ liệu để đề phòng bất thường và xu hướng lệch. Cỡ mẫu đủ lớn trong khoảng thời gian đủ dài sẽ mô tả chính xác hiệu suất giải pháp để ra quyết định, và đề phòng tín hiệu giả do dữ liệu chưa đầy đủ. Mọi xu hướng rõ rệt và lặp lại — như lỗi tăng thấy rõ vào một số thời điểm, hoặc tốc độ quy trình thay đổi khi khối lượng tăng — đều được ghi nhận.\n\n**.4 Accuracy**\nĐộ chính xác của chỉ số hiệu suất là thiết yếu cho tính hợp lệ của phân tích. BA kiểm tra và phân tích dữ liệu thu được để bảo đảm độ chính xác. Để được coi là chính xác và đáng tin, kết quả của phép đo phải tái lập được và lặp lại được.\n\n**.5 Performance Variances**\nKhác biệt giữa hiệu suất kỳ vọng và hiệu suất thực tế là sai lệch cần được xem xét khi phân tích hiệu suất giải pháp. Có thể cần phân tích nguyên nhân gốc để xác định nguyên nhân nền của các sai lệch lớn. Khuyến nghị về cách cải thiện hiệu suất và giảm sai lệch được đưa ra trong task Recommend Actions to Increase Solution Value (tr. 182)."
+    },
+    {
+      "step_id": "BA-U7-L2--s4-4-guidelines-tools-related-stakeholders",
+      "step_type": "THEORY_CARD",
+      "heading": "4. Guidelines, Tools & Related Stakeholders",
+      "heading_vi": "4. Guidelines/Tools & Stakeholders Liên quan",
+      "content": "**Guidelines & Tools:** Change Strategy, Future State Description, Risk Analysis Results, Solution Scope\n\n**Stakeholders:**\n- **Domain Subject Matter Expert**: can identify risks and provide insights into data for analyzing solution performance.\n- **Project Manager**: within a project, responsible for overall risk management and may participate in risk analysis for new or changed solutions.\n- **Sponsor**: can identify risks, provide insights into data and the potential value of a solution. They will make decisions about the significance of expected versus actual solution performance.",
+      "content_vi": "**Guidelines & Tools:** Change Strategy, Future State Description, Risk Analysis Results, Solution Scope\n\n**Stakeholders:**\n- **Domain Subject Matter Expert**: có thể nhận diện rủi ro và cung cấp góc nhìn về dữ liệu để phân tích hiệu suất giải pháp.\n- **Project Manager**: trong một dự án, chịu trách nhiệm quản lý rủi ro tổng thể và có thể tham gia phân tích rủi ro cho giải pháp mới hoặc đã thay đổi.\n- **Sponsor**: có thể nhận diện rủi ro, cung cấp góc nhìn về dữ liệu và giá trị tiềm năng của giải pháp; là người quyết định mức quan trọng của khác biệt giữa hiệu suất kỳ vọng và thực tế."
+    },
+    {
+      "step_id": "BA-U7-L2--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U7-L2--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**0,5-second responses, 65 % of users pressing “talk to a human”**\n\n- **Context:** The chatbot measured well on everything the vendor reported. One month of data showed a 0,5 s response time — but 65 % of customers pressed “connect me to an agent” within the first 90 seconds, and the call-centre volume had not moved. Two stakeholders read the same dashboard to opposite conclusions: the vendor claimed success, the contact-centre head called it a failure.\n- **BA role:** Business analyst responsible for Task 8.2, analysing the measures collected in Task 8.1.\n- **What I did:**\n  1. Compared performance against desired value (.1): put the technical measures next to the business objective (reduce agent calls by 50 %) in one table. Technical 100 %, value 12 % — the gap was the finding, not either number alone.\n  2. Looked for risks revealed by the data (.2): 65 % escalation was itself a risk signal — customers were being routed through a step that added time without adding value.\n  3. Checked the trends (.3): escalation was 41 % in week 1 and 68 % in week 4, which meant the problem was worsening as the easy FAQ cases were exhausted.\n  4. Tested accuracy (.4): re-ran the same query twice and audited 250 conversations manually to confirm that “escalated” was counted correctly — the raw dashboard had been under-counting by not including the “end chat” button.\n  5. Isolated the variance (.5): separated the 12 intents that drove 84 % of escalations, and found they were all status questions (“where is my order”) that the chatbot had no data access to answer.\n- **Result:** The analysis converted a vague “the chatbot is not working” into a precise, addressable finding: 84 % of failures came from 12 intents requiring live order data. The variance was quantified at 29 percentage points of containment, and the root cause moved the next step (Task 8.3) from opinion to evidence.\n- **Lesson:** Neither stakeholder was misreading the dashboard — they were reading different halves of it. The analyst's job is to put both halves in one table and name the gap.",
+      "content_vi": "**Phản hồi 0,5 giây, 65 % người dùng bấm “gặp tổng đài viên”**\n\n- **Bối cảnh:** Chatbot có chỉ số rất tốt trên mọi thứ nhà cung cấp báo cáo. Một tháng dữ liệu cho thấy thời gian phản hồi 0,5 giây — nhưng 65 % khách hàng bấm “kết nối tổng đài viên” trong 90 giây đầu, và lượng gọi vào tổng đài không giảm. Hai stakeholder đọc cùng một dashboard ra hai kết luận trái ngược: nhà cung cấp nói thành công, trưởng bộ phận tổng đài nói thất bại.\n- **Vai trò BA:** BA phụ trách Task 8.2, phân tích bộ chỉ số thu được ở Task 8.1.\n- **Cách xử lý:**\n  1. So sánh hiệu suất với giá trị mong muốn (.1): đặt các chỉ số kỹ thuật cạnh mục tiêu kinh doanh (giảm 50 % cuộc gọi lên tổng đài) trong một bảng. Kỹ thuật 100 %, giá trị 12 % — chính khoảng cách là phát hiện, không phải một trong hai con số.\n  2. Tìm rủi ro mà dữ liệu làm lộ ra (.2): tỷ lệ chuyển tổng đài 65 % tự nó là tín hiệu rủi ro — khách hàng bị đẩy qua một bước làm tăng thời gian mà không tăng giá trị.\n  3. Kiểm tra xu hướng (.3): tỷ lệ chuyển tổng đài là 41 % ở tuần 1 và 68 % ở tuần 4, nghĩa là vấn đề nặng dần khi các câu hỏi FAQ dễ đã cạn.\n  4. Kiểm chứng độ chính xác (.4): chạy lại cùng truy vấn hai lần và audit thủ công 250 hội thoại để xác nhận việc đếm “đã chuyển tổng đài” là đúng — dashboard gốc đã đếm thiếu vì không tính nút “kết thúc chat”.\n  5. Cô lập sai lệch (.5): tách ra 12 ý định gây 84 % số lần chuyển tổng đài, và phát hiện tất cả đều là câu hỏi trạng thái (“đơn hàng của tôi đang ở đâu”) mà chatbot không có quyền truy cập dữ liệu để trả lời.\n- **Kết quả:** Phân tích biến “chatbot không hoạt động” thành một phát hiện chính xác và xử lý được: 84 % thất bại đến từ 12 ý định cần dữ liệu đơn hàng trực tiếp. Sai lệch được định lượng là 29 điểm phần trăm tỷ lệ giữ hội thoại, và nguyên nhân gốc đưa bước tiếp theo (Task 8.3) từ ý kiến sang bằng chứng.\n- **Bài học:** Không stakeholder nào đọc sai dashboard — họ đang đọc hai nửa khác nhau của nó. Việc của BA là đặt cả hai nửa vào một bảng và gọi tên khoảng cách."
+    },
+    {
+      "step_id": "BA-U7-L2--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U7-L2--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

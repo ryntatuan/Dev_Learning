@@ -1,0 +1,84 @@
+{
+  "lesson_id": "BA-U3-L4",
+  "unit_id": "BA-UNIT-3",
+  "unit_title": "Elicitation and Collaboration",
+  "unit_title_vi": "Elicitation và Hợp tác với stakeholder (BABOK KA-4)",
+  "title": "4.4 Communicate Business Analysis Information",
+  "title_vi": "Task 4.4: Communicate Business Analysis Information — Truyền thông yêu cầu phù hợp với từng nhóm đối tượng",
+  "mermaid_diagram": "flowchart LR\n    T[\"4.4 Communicate Business Analysis Information\"]\n    subgraph IN[\"Inputs\"]\n        I0[\"Business Analysis Information\"]\n        I1[\"Stakeholder Engagement Approach\"]\n    end\n    IN --> T\n    subgraph GT[\"Guidelines & Tools\"]\n        G0[\"Business Analysis Approach\"]\n        G1[\"Information Management Approach\"]\n    end\n    GT -.-> T\n    subgraph EL[\"Elements\"]\n        E0[\".1 Determine Objectives and Format of Communication\"]\n        E1[\".2 Communicate Business Analysis Package\"]\n    end\n    T --- EL\n    subgraph OUT[\"Outputs\"]\n        O0[\"Business Analysis Information (communicated)\"]\n    end\n    T --> OUT",
+  "key_takeaways": [
+    "“Communicated” is not “sent”: business analysis information is communicated only when the target stakeholders understand its content and its implications.",
+    "One package per audience: an executive needs 2 pages and a decision, an end user needs a prototype, a developer needs the specification and the data mapping.",
+    "Choose the format from the objective of the communication, not from the document that already exists.",
+    "Package preparation has several distinct purposes: approval, awareness, validation, implementation support, testing or compliance reporting — each changes the content.",
+    "The platform matters: a 120-page PDF in an email is not communication, a shared repository with a 20-minute walkthrough is.",
+    "Give stakeholders the chance to review, ask and raise concerns — a package without room for questions produces silent disagreement."
+  ],
+  "real_world_example": "**The 120-page SRS the sponsor refused to sign — repackaged into 3 artefacts**\n\n- **Context:** A core-insurance replacement project sent a 120-page SRS to the General Director (sponsor) for approval. Two weeks later it was still unsigned: he had read 9 pages, and the one decision the project needed — whether claims handling was in or out of phase 1 — was buried on page 74. Meanwhile developers were building against assumptions and QA had no testable criteria.\n- **BA role:** BA lead of the programme, owner of the communication of business analysis information.\n- **What I did:**\n  1. Defined the objective and format per audience (.1): the sponsor needed a decision (2-page summary + one-page scope diagram + a written recommendation), the business users needed a process walkthrough with a prototype, developers needed the detailed specification plus data mapping, QA needed acceptance criteria with examples.\n  2. Built the packages from the same single source of truth, so no version could diverge: the SRS stayed the master, everything else was a derived view generated for a specific audience.\n  3. Chose the platform (.2): a 45-minute decision meeting with the sponsor (no reading in the room), a Confluence space with version history for developers, and a Figma prototype for users.\n  4. Communicated the package and left explicit room for questions: the meeting agenda allocated 15 of the 45 minutes to objections, and every objection was logged with an owner.\n- **Result:** The scope decision was taken in that single meeting (claims handling moved to phase 2 with a documented rationale), the SRS was signed 3 days later, and rework caused by “developer assumption vs business intent” fell from 14 open items to 2 within the month. No additional document was written — only repackaged.\n- **Lesson:** The SRS was never the problem; sending one artefact to five audiences was. Communication design is part of business analysis, not an administrative afterthought.",
+  "steps": [
+    {
+      "step_id": "BA-U3-L4--s1-1-purpose-of-task-4-4-communicate-business-analy",
+      "step_type": "THEORY_CARD",
+      "heading": "1. Purpose of Task 4.4 — Communicate Business Analysis Information",
+      "heading_vi": "1. Mục đích (Purpose) của Task 4.4 Communicate Business Analysis Information",
+      "content": "The purpose of Communicate Business Analysis Information is to ensure stakeholders have a shared understanding of business analysis information.",
+      "content_vi": "Mục đích của Communicate Business Analysis Information là bảo đảm các stakeholder có hiểu biết chung về thông tin phân tích nghiệp vụ."
+    },
+    {
+      "step_id": "BA-U3-L4--s2-2-core-inputs-outputs",
+      "step_type": "THEORY_CARD",
+      "heading": "2. Core Inputs & Outputs",
+      "heading_vi": "2. Đầu vào (Inputs) & Đầu ra (Outputs) Cốt lõi",
+      "content": "**Inputs:**\n- **Business Analysis Information**: any kind of information at any level of detail that is used as an input or output of business analysis work. Business analysis information becomes an input for this task when the need is discovered to communicate the information to additional stakeholders.\n- **Stakeholder Engagement Approach**: describes stakeholder groups, roles, and general needs regarding communication of business analysis information.\n\n**Outputs:**\n- **Business Analysis Information (communicated)**: business analysis information is considered communicated when the target stakeholders have reached an understanding of its content and implications.",
+      "content_vi": "**Inputs:**\n- **Business Analysis Information**: mọi loại thông tin ở mọi mức chi tiết được dùng làm đầu vào hoặc đầu ra của công việc phân tích nghiệp vụ. Thông tin trở thành đầu vào của task này khi xuất hiện nhu cầu truyền đạt nó tới thêm stakeholder.\n- **Stakeholder Engagement Approach**: mô tả các nhóm stakeholder, vai trò và nhu cầu chung về truyền thông thông tin phân tích nghiệp vụ.\n\n**Outputs:**\n- **Business Analysis Information (communicated)**: thông tin phân tích nghiệp vụ được coi là đã truyền đạt khi stakeholder mục tiêu đã hiểu nội dung và các hệ quả của nó."
+    },
+    {
+      "step_id": "BA-U3-L4--s3-3-core-elements",
+      "step_type": "THEORY_CARD",
+      "heading": "3. Core Elements",
+      "heading_vi": "3. Các Thành phần Chính (Core Elements)",
+      "content": "**.1 Determine Objectives and Format of Communication**\nBusiness analysis information packages may be prepared for a number of reasons including—but not limited to—the following:\n- To gain agreement or approval on requirements and designs.\n- To inform stakeholders about a decision, a priority change or a scope change.\n- To validate that elicited information is correct and complete.\n- To support implementation, testing and training.\n- To satisfy regulatory, audit or contractual reporting obligations.\n\nThe format is then selected to serve that objective, for example: a formal document, a presentation, a model or diagram, an interactive prototype, a dashboard, or a verbal briefing with a one-page handout.\n\n**.2 Communicate Business Analysis Package**\nThe purpose of communicating the business analysis package is to provide stakeholders with the appropriate level of detail about the change so they can understand the information it contains. Stakeholders are given the opportunity to review the package, ask questions about the information, and raise any concerns they may have. Selecting the appropriate communication platform is also important. Common communication platforms include:\n- Face-to-face meetings and facilitated workshops.\n- Video conferences for dispersed participants.\n- A shared document repository or wiki with version history.\n- A workflow or backlog tool where requirements live next to their status.\n- Email for formal records and confirmations.\n- Instant messaging channels for short, time-sensitive clarifications.",
+      "content_vi": "**.1 Determine Objectives and Format of Communication**\nGói thông tin phân tích nghiệp vụ có thể được chuẩn bị vì nhiều lý do, bao gồm nhưng không giới hạn ở:\n- Để đạt được đồng thuận hoặc phê duyệt về yêu cầu và thiết kế.\n- Để thông báo cho stakeholder về một quyết định, thay đổi ưu tiên hoặc thay đổi phạm vi.\n- Để xác nhận thông tin đã khai thác là đúng và đầy đủ.\n- Để hỗ trợ triển khai, kiểm thử và đào tạo.\n- Để đáp ứng nghĩa vụ báo cáo pháp lý, kiểm toán hoặc hợp đồng.\n\nĐịnh dạng sau đó được chọn để phục vụ mục tiêu đó, ví dụ: tài liệu chính thức, bài trình bày, mô hình hoặc sơ đồ, prototype tương tác, dashboard, hoặc buổi trao đổi trực tiếp kèm bản tóm tắt một trang.\n\n**.2 Communicate Business Analysis Package**\nMục đích của việc truyền đạt gói thông tin phân tích nghiệp vụ là cung cấp cho stakeholder mức chi tiết phù hợp về thay đổi để họ hiểu được thông tin bên trong. Stakeholder được tạo cơ hội review gói thông tin, đặt câu hỏi và nêu mọi lo ngại. Việc chọn nền tảng truyền thông phù hợp cũng quan trọng. Các nền tảng thường dùng:\n- Họp trực tiếp và workshop có điều phối.\n- Hội nghị truyền hình cho người tham gia phân tán.\n- Kho tài liệu chia sẻ hoặc wiki có lịch sử phiên bản.\n- Công cụ quản lý công việc hoặc backlog, nơi yêu cầu nằm cạnh trạng thái của nó.\n- Email cho hồ sơ chính thức và xác nhận.\n- Kênh nhắn tin tức thời cho các trao đổi làm rõ ngắn, gấp."
+    },
+    {
+      "step_id": "BA-U3-L4--s4-4-guidelines-tools-related-stakeholders",
+      "step_type": "THEORY_CARD",
+      "heading": "4. Guidelines, Tools & Related Stakeholders",
+      "heading_vi": "4. Guidelines/Tools & Stakeholders Liên quan",
+      "content": "**Guidelines & Tools:** Business Analysis Approach, Information Management Approach\n\n**Stakeholders:**\n- **End User**: needs to be communicated with frequently so they are aware of relevant business analysis information.\n- **Customer**: needs to be communicated with frequently so they are aware of relevant business analysis information.\n- **Domain Subject Matter Expert**: needs to understand the business analysis information as part of confirming and validating it throughout the change initiative.\n- **Implementation Subject Matter Expert**: needs to be aware of and understand the business analysis information, particularly requirements and designs, for implementation purposes.\n- **Tester**: needs to be aware of and understand the business analysis information, particularly requirements and designs for testing purposes.\n- **Any stakeholder**: all types of stakeholders will likely need to be communicated with at some point during the change initiative.",
+      "content_vi": "**Guidelines & Tools:** Business Analysis Approach, Information Management Approach\n\n**Stakeholders:**\n- **End User**: cần được truyền thông thường xuyên để nắm thông tin phân tích nghiệp vụ liên quan.\n- **Customer**: cần được truyền thông thường xuyên để nắm thông tin phân tích nghiệp vụ liên quan.\n- **Domain Subject Matter Expert**: cần hiểu thông tin phân tích nghiệp vụ để xác nhận và kiểm chứng trong suốt sáng kiến.\n- **Implementation Subject Matter Expert**: cần biết và hiểu thông tin phân tích nghiệp vụ, đặc biệt là yêu cầu và thiết kế, để triển khai.\n- **Tester**: cần biết và hiểu thông tin phân tích nghiệp vụ, đặc biệt là yêu cầu và thiết kế, để kiểm thử.\n- **Any stakeholder**: mọi loại stakeholder đều sẽ cần được truyền thông ở một thời điểm nào đó trong sáng kiến."
+    },
+    {
+      "step_id": "BA-U3-L4--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U3-L4--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**The 120-page SRS the sponsor refused to sign — repackaged into 3 artefacts**\n\n- **Context:** A core-insurance replacement project sent a 120-page SRS to the General Director (sponsor) for approval. Two weeks later it was still unsigned: he had read 9 pages, and the one decision the project needed — whether claims handling was in or out of phase 1 — was buried on page 74. Meanwhile developers were building against assumptions and QA had no testable criteria.\n- **BA role:** BA lead of the programme, owner of the communication of business analysis information.\n- **What I did:**\n  1. Defined the objective and format per audience (.1): the sponsor needed a decision (2-page summary + one-page scope diagram + a written recommendation), the business users needed a process walkthrough with a prototype, developers needed the detailed specification plus data mapping, QA needed acceptance criteria with examples.\n  2. Built the packages from the same single source of truth, so no version could diverge: the SRS stayed the master, everything else was a derived view generated for a specific audience.\n  3. Chose the platform (.2): a 45-minute decision meeting with the sponsor (no reading in the room), a Confluence space with version history for developers, and a Figma prototype for users.\n  4. Communicated the package and left explicit room for questions: the meeting agenda allocated 15 of the 45 minutes to objections, and every objection was logged with an owner.\n- **Result:** The scope decision was taken in that single meeting (claims handling moved to phase 2 with a documented rationale), the SRS was signed 3 days later, and rework caused by “developer assumption vs business intent” fell from 14 open items to 2 within the month. No additional document was written — only repackaged.\n- **Lesson:** The SRS was never the problem; sending one artefact to five audiences was. Communication design is part of business analysis, not an administrative afterthought.",
+      "content_vi": "**Bộ SRS 120 trang Sponsor từ chối ký — đóng gói lại thành 3 artefact**\n\n- **Bối cảnh:** Một dự án thay thế hệ thống lõi bảo hiểm gửi SRS 120 trang cho Tổng Giám đốc (Sponsor) để phê duyệt. Hai tuần sau vẫn chưa có chữ ký: ông đọc được 9 trang, và quyết định duy nhất mà dự án cần — xử lý bồi thường nằm trong hay ngoài giai đoạn 1 — bị chôn ở trang 74. Trong khi đó dev đang code theo giả định và QA không có tiêu chí nào để kiểm thử.\n- **Vai trò BA:** BA lead của chương trình, chịu trách nhiệm truyền thông thông tin phân tích nghiệp vụ.\n- **Cách xử lý:**\n  1. Xác định mục tiêu và định dạng cho từng đối tượng (.1): Sponsor cần một quyết định (bản tóm tắt 2 trang + sơ đồ phạm vi 1 trang + khuyến nghị bằng văn bản), người dùng nghiệp vụ cần walkthrough quy trình kèm prototype, dev cần đặc tả chi tiết kèm ánh xạ dữ liệu, QA cần acceptance criteria có ví dụ.\n  2. Dựng các gói từ cùng một nguồn duy nhất để không thể lệch phiên bản: SRS vẫn là bản gốc, mọi thứ khác là góc nhìn dẫn xuất cho một đối tượng cụ thể.\n  3. Chọn nền tảng (.2): buổi quyết định 45 phút với Sponsor (không đọc tài liệu trong phòng), không gian Confluence có lịch sử phiên bản cho dev, và prototype Figma cho người dùng.\n  4. Truyền đạt gói thông tin và để chỗ rõ ràng cho câu hỏi: agenda dành 15/45 phút cho phản biện, mọi ý kiến phản đối được ghi nhận kèm người chịu trách nhiệm.\n- **Kết quả:** Quyết định phạm vi được đưa ra ngay trong buổi đó (xử lý bồi thường chuyển sang giai đoạn 2 với lý do được ghi lại), SRS được ký sau 3 ngày, và rework do “giả định của dev khác ý nghiệp vụ” giảm từ 14 hạng mục mở xuống 2 trong vòng một tháng. Không viết thêm tài liệu nào — chỉ đóng gói lại.\n- **Bài học:** SRS chưa bao giờ là vấn đề; vấn đề là gửi một artefact cho năm đối tượng. Thiết kế truyền thông là một phần của phân tích nghiệp vụ, không phải việc hành chính làm sau."
+    },
+    {
+      "step_id": "BA-U3-L4--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U3-L4--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

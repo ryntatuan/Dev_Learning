@@ -1,0 +1,83 @@
+{
+  "lesson_id": "BA-U1-L6",
+  "unit_id": "BA-UNIT-1",
+  "unit_title": "BABOK Foundations & Core Concepts (Ch. 1 & 2)",
+  "unit_title_vi": "Nền tảng BABOK & Các khái niệm cốt lõi (Chương 1 & 2)",
+  "title": "Anatomy of a BABOK task: purpose, inputs, elements, guidelines, stakeholders and outputs",
+  "title_vi": "Giải phẫu một tác vụ BABOK: mục đích, đầu vào, phần tử, hướng dẫn, stakeholder và đầu ra",
+  "mermaid_diagram": "flowchart LR\n    IN[\"Inputs\"] --> EL[\"Elements: the work\"]\n    EL --> OUT[\"Outputs\"]\n    GL[\"Guidelines and tools\"] -.-> EL\n    SH[\"Stakeholders\"] -.-> EL\n    OUT --> NEXT[\"Inputs of the next task\"]",
+  "key_takeaways": [
+    "Purpose defines the boundary of a task: work that does not serve the purpose belongs to a different task.",
+    "Inputs are a readiness checklist — when one is missing, trace back to the task that produces it instead of improvising.",
+    "Elements read like a review checklist; a thin plan is usually one missing element, most often governance or cadence.",
+    "Guidelines and stakeholders answer the practical question of who must be in the room and what to bring.",
+    "Outputs feed later tasks, so the guide is a dependency graph — skipping a task removes an input three tasks downstream."
+  ],
+  "real_world_example": "**Using the anatomy to fix a stalled requirements phase**\n\n- **Situation:** Requirements for a claims system have been \"90% done\" for six weeks. Nobody can say what the last 10% is.\n- **Diagnosis with the guide:** The team is inside *\"Specify and Model Requirements\"* (KA7) but its inputs were never produced. *\"Elicitation results\"* are unconfirmed interview notes; the *stakeholder* element never included the claims assessors who handle exceptions.\n- **Fix, in task terms:** Go back to KA4 and confirm elicitation results (a two-hour review with three assessors), then return to KA7 with a real input. The remaining 10% turned out to be 14 exception rules that only the assessors knew.\n- **Lesson:** A stalled task is usually a missing input or a missing stakeholder, not a missing template.",
+  "steps": [
+    {
+      "step_id": "BA-U1-L6--s1-purpose-and-inputs-the-boundary-of-the-task",
+      "step_type": "THEORY_CARD",
+      "heading": "Purpose and inputs — the boundary of the task",
+      "heading_vi": "Mục đích và đầu vào — ranh giới của tác vụ",
+      "content": "Every BABOK task opens with a **purpose** (why the task exists, in one sentence) and a list of **inputs** (the information the task consumes). The purpose is a boundary: if the work you are doing does not serve it, you are in a different task.\n\nInputs are a checklist for readiness, not a gate. *\"Business need\"*, *\"stakeholder list\"*, *\"current state description\"* tell you what should exist before starting; if it does not exist, the honest move is to trace back to the task that produces it instead of improvising.",
+      "content_vi": "Mỗi tác vụ BABOK mở đầu bằng **purpose** (vì sao tác vụ tồn tại, trong một câu) và danh sách **inputs** (thông tin tác vụ tiêu thụ). Purpose là một ranh giới: nếu việc bạn đang làm không phục vụ nó, bạn đang ở một tác vụ khác.\n\nInputs là checklist để biết đã sẵn sàng chưa, không phải một cổng chặn. *\"Business need\"*, *\"danh sách stakeholder\"*, *\"mô tả hiện trạng\"* cho bạn biết nên có gì trước khi bắt đầu; nếu chưa có, cách trung thực là truy ngược về tác vụ sinh ra nó thay vì tự chế."
+    },
+    {
+      "step_id": "BA-U1-L6--s2-elements-the-work-itself",
+      "step_type": "THEORY_CARD",
+      "heading": "Elements — the work itself",
+      "heading_vi": "Các phần tử — chính là công việc",
+      "content": "**Elements** are the distinct pieces of work inside a task. In *\"Plan Business Analysis Approach\"*, the elements are planning the approach, planning stakeholder engagement, governance, information management and performance improvement.\n\nElements are the most useful part of the guide for practitioners: they read like a review checklist. When a plan feels thin, compare it element by element and the missing piece is usually visible — governance with no decision rights, or a communication plan with no cadence.",
+      "content_vi": "**Elements** là những mảnh công việc riêng biệt bên trong một tác vụ. Trong *\"Plan Business Analysis Approach\"*, các phần tử gồm: lập kế hoạch cách tiếp cận, lập kế hoạch huy động stakeholder, quản trị, quản lý thông tin và cải thiện hiệu quả.\n\nVới người làm nghề, elements là phần hữu ích nhất của cuốn sách: chúng đọc như một checklist review. Khi một bản kế hoạch có cảm giác mỏng, hãy so từng phần tử và chỗ thiếu thường hiện ra — quản trị mà không có quyền quyết định, hoặc kế hoạch truyền thông không có nhịp."
+    },
+    {
+      "step_id": "BA-U1-L6--s3-guidelines-tools-and-stakeholders-how-the-work-g",
+      "step_type": "THEORY_CARD",
+      "heading": "Guidelines, tools and stakeholders — how the work gets done",
+      "heading_vi": "Hướng dẫn, công cụ và stakeholder — công việc được làm thế nào",
+      "content": "**Guidelines and tools** describe *how* to do the elements: techniques that fit, process assets that already exist, and constraints to respect. **Stakeholders** lists the roles that must be involved — sponsor for direction, domain expert for content, architect for feasibility.\n\nReading these two sections together answers a practical question: who do I need in the room, and what do I bring? A task with the right technique and the wrong participants produces a document that is technically correct and organisationally stillborn.",
+      "content_vi": "**Guidelines and tools** mô tả *cách* thực hiện các phần tử: kỹ thuật phù hợp, tài sản quy trình đã có, và các ràng buộc phải tôn trọng. **Stakeholders** liệt kê những vai trò phải tham gia — sponsor cho định hướng, chuyên gia nghiệp vụ cho nội dung, kiến trúc sư cho tính khả thi.\n\nĐọc hai mục này cùng nhau sẽ trả lời một câu hỏi thực dụng: cần ai trong phòng, và tôi mang gì tới? Một tác vụ có kỹ thuật đúng nhưng sai người tham gia sẽ tạo ra tài liệu đúng về kỹ thuật mà chết về tổ chức."
+    },
+    {
+      "step_id": "BA-U1-L6--s4-outputs-and-the-chain-between-tasks",
+      "step_type": "THEORY_CARD",
+      "heading": "Outputs — and the chain between tasks",
+      "heading_vi": "Đầu ra — và chuỗi nối giữa các tác vụ",
+      "content": "**Outputs** are what the task produces and what later tasks consume. This is the real architecture of the guide: the business need produced by KA6 becomes an input to elicitation in KA4; the stakeholder list from KA3 becomes an input to planning engagement; the verified requirements from KA7 become an input to approval in KA5.\n\nOnce you can trace output → input, a project stops looking like a list of documents and starts looking like a dependency graph. It also explains why skipping a task is expensive: you are not skipping a document, you are removing an input three tasks downstream.",
+      "content_vi": "**Outputs** là thứ tác vụ tạo ra và tác vụ sau tiêu thụ. Đây chính là kiến trúc thật của cuốn sách: business need do KA6 tạo ra trở thành đầu vào cho elicitation ở KA4; danh sách stakeholder từ KA3 trở thành đầu vào cho kế hoạch huy động; yêu cầu đã xác minh từ KA7 trở thành đầu vào cho phê duyệt ở KA5.\n\nKhi đã truy vết được output → input, dự án không còn là danh sách tài liệu mà là một đồ thị phụ thuộc. Nó cũng giải thích vì sao bỏ một tác vụ lại đắt: bạn không bỏ một tài liệu, bạn cắt mất đầu vào của ba tác vụ phía sau."
+    },
+    {
+      "step_id": "BA-U1-L6--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L6--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**Using the anatomy to fix a stalled requirements phase**\n\n- **Situation:** Requirements for a claims system have been \"90% done\" for six weeks. Nobody can say what the last 10% is.\n- **Diagnosis with the guide:** The team is inside *\"Specify and Model Requirements\"* (KA7) but its inputs were never produced. *\"Elicitation results\"* are unconfirmed interview notes; the *stakeholder* element never included the claims assessors who handle exceptions.\n- **Fix, in task terms:** Go back to KA4 and confirm elicitation results (a two-hour review with three assessors), then return to KA7 with a real input. The remaining 10% turned out to be 14 exception rules that only the assessors knew.\n- **Lesson:** A stalled task is usually a missing input or a missing stakeholder, not a missing template.",
+      "content_vi": "**Dùng giải phẫu tác vụ để gỡ một pha yêu cầu bị kẹt**\n\n- **Tình huống:** Yêu cầu cho hệ thống bồi thường đã \"xong 90%\" suốt sáu tuần. Không ai nói được 10% còn lại là gì.\n- **Chẩn đoán bằng cuốn sách:** Đội đang ở trong *\"Specify and Model Requirements\"* (KA7) nhưng đầu vào của nó chưa từng được tạo ra. *\"Kết quả elicitation\"* chỉ là ghi chú phỏng vấn chưa xác nhận; phần *stakeholder* thiếu hẳn các chuyên viên giám định — những người xử lý ngoại lệ.\n- **Cách sửa, theo ngôn ngữ tác vụ:** Quay lại KA4 để xác nhận kết quả elicitation (một buổi review hai giờ với ba giám định viên), rồi trở lại KA7 với đầu vào thật. 10% còn lại hoá ra là 14 quy tắc ngoại lệ mà chỉ giám định viên biết.\n- **Bài học:** Một tác vụ bị kẹt thường là thiếu đầu vào hoặc thiếu stakeholder, không phải thiếu template."
+    },
+    {
+      "step_id": "BA-U1-L6--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L6--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

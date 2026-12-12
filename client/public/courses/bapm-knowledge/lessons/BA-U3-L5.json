@@ -1,0 +1,84 @@
+{
+  "lesson_id": "BA-U3-L5",
+  "unit_id": "BA-UNIT-3",
+  "unit_title": "Elicitation and Collaboration",
+  "unit_title_vi": "Elicitation và Hợp tác với stakeholder (BABOK KA-4)",
+  "title": "4.5 Manage Stakeholder Collaboration",
+  "title_vi": "Task 4.5: Manage Stakeholder Collaboration — Duy trì sự hợp tác khi Stakeholder bị quá tải giữa dự án",
+  "mermaid_diagram": "flowchart LR\n    T[\"4.5 Manage Stakeholder Collaboration\"]\n    subgraph IN[\"Inputs\"]\n        I0[\"Stakeholder Engagement Approach\"]\n        I1[\"Business Analysis Performance Assessment\"]\n    end\n    IN --> T\n    subgraph GT[\"Guidelines & Tools\"]\n        G0[\"Business Analysis Approach\"]\n        G1[\"Business Objectives\"]\n        G2[\"Future State Description\"]\n        G3[\"Recommended Actions\"]\n        G4[\"Risk Analysis Results\"]\n    end\n    GT -.-> T\n    subgraph EL[\"Elements\"]\n        E0[\".1 Gain Agreement on Commitments\"]\n        E1[\".2 Monitor Stakeholder Engagement\"]\n        E2[\".3 Collaboration\"]\n    end\n    T --- EL\n    subgraph OUT[\"Outputs\"]\n        O0[\"Stakeholder Engagement\"]\n    end\n    T --> OUT",
+  "key_takeaways": [
+    "Collaboration is a continuous activity across the whole life cycle, not a kick-off event: it needs negotiation, conflict handling and commitments kept in both directions.",
+    "Ask for explicit commitments (time, reviewers, decision dates) as early as possible and write them down — an implicit commitment is not a commitment.",
+    "Monitor participation, not just deliverables: absence, late feedback and silent disagreement are early warnings that cost nothing to detect.",
+    "When a stakeholder goes quiet, the fix is a shorter, better-targeted interaction (15-minute time-box, one question, one decision) — not an escalation email.",
+    "Recognize contributions publicly: engagement survives on the feeling of being heard, and it dies quietly when contributions are absorbed without credit.",
+    "The output is Stakeholder Engagement: willingness to engage. When it disappears, every later task becomes slower, not just harder."
+  ],
+  "real_world_example": "**Keeping a domain expert engaged when month 3 swallowed his calendar**\n\n- **Context:** A payment-switch project depended on one domain expert — the person who knew the settlement rules for 3 card schemes. By month 3 he had missed 4 of the last 6 requirement sessions: his team had lost 2 people and he had taken over an incident backlog. Two requirements were written on assumptions, and one of them was wrong about the cut-off time.\n- **BA role:** Business analyst for the settlement stream, responsible for managing stakeholder collaboration.\n- **What I did:**\n  1. Gained agreement on commitments (.1): instead of “join the weekly session”, we agreed on 20 minutes every Tuesday at 8:15, with exactly one decision per meeting, defined 48 hours in advance.\n  2. Monitored engagement (.2): tracked participation as a metric — attendance, response time to review requests, number of open questions older than 5 days — and reviewed it in the weekly BA stand-up, so the problem was visible before a sprint slipped.\n  3. Re-designed the collaboration (.3): questions went asynchronously with a pre-filled recommendation the expert could accept with one word, and every accepted answer was echoed back with his name in the team channel.\n  4. Escalated only once, with evidence: a one-page summary showing 6 slipped decisions and their schedule impact, which got a delegate assigned for the remaining 8 weeks.\n- **Result:** Decision latency fell from 9 days to 2,1 days; the cut-off requirement was corrected before release (it would have failed 4 % of end-of-day settlements), and the expert stayed engaged — he attended 8 of the 8 remaining sessions once they were 20 minutes instead of 60.\n- **Lesson:** The expert was not disengaged, he was overloaded. Collaboration is managed by changing the shape of the interaction and by making participation cheap, not by asking louder.",
+  "steps": [
+    {
+      "step_id": "BA-U3-L5--s1-1-purpose-of-task-4-5-manage-stakeholder-collabo",
+      "step_type": "THEORY_CARD",
+      "heading": "1. Purpose of Task 4.5 — Manage Stakeholder Collaboration",
+      "heading_vi": "1. Mục đích (Purpose) của Task 4.5 Manage Stakeholder Collaboration",
+      "content": "The purpose of Manage Stakeholder Collaboration is to encourage stakeholders to work towards a common goal.",
+      "content_vi": "Mục đích của Manage Stakeholder Collaboration là khuyến khích stakeholder cùng hướng tới một mục tiêu chung."
+    },
+    {
+      "step_id": "BA-U3-L5--s2-2-core-inputs-outputs",
+      "step_type": "THEORY_CARD",
+      "heading": "2. Core Inputs & Outputs",
+      "heading_vi": "2. Đầu vào (Inputs) & Đầu ra (Outputs) Cốt lõi",
+      "content": "**Inputs:**\n- **Stakeholder Engagement Approach**: describes the types of expected engagement with stakeholders and how they might need to be managed.\n- **Business Analysis Performance Assessment**: provides key information about the effectiveness of business analysis tasks being executed, including those focused on stakeholder engagement.\n\n**Outputs:**\n- **Stakeholder Engagement**: willingness from stakeholders to engage in business analysis activities and interact with the business analyst when necessary.",
+      "content_vi": "**Inputs:**\n- **Stakeholder Engagement Approach**: mô tả các kiểu tương tác dự kiến với stakeholder và cách có thể cần quản lý những tương tác đó.\n- **Business Analysis Performance Assessment**: cung cấp thông tin quan trọng về hiệu quả của các task phân tích nghiệp vụ đang thực hiện, bao gồm những task tập trung vào tương tác stakeholder.\n\n**Outputs:**\n- **Stakeholder Engagement**: sự sẵn lòng của stakeholder trong việc tham gia các hoạt động phân tích nghiệp vụ và tương tác với BA khi cần."
+    },
+    {
+      "step_id": "BA-U3-L5--s3-3-core-elements",
+      "step_type": "THEORY_CARD",
+      "heading": "3. Core Elements",
+      "heading_vi": "3. Các Thành phần Chính (Core Elements)",
+      "content": "**.1 Gain Agreement on Commitments**\nStakeholders participate in business analysis activities that may require time and resource commitments. The business analyst and stakeholders identify and agree upon these commitments as early in the initiative as possible. The specific details of the commitments can be communicated formally or informally, but they must be explicit: who does what, by when, and what happens if it slips.\n\n**.2 Monitor Stakeholder Engagement**\nBusiness analysts monitor the participation and performance of stakeholders to ensure that:\n- The right stakeholders participate at the right moment.\n- Commitments are met, or deviations are raised early enough to react.\n- Warning signs are detected: absence, late feedback, unanswered questions, silent disagreement.\n- The engagement approach still fits each stakeholder's situation.\n- A re-plan or an escalation is decided before the schedule is affected.\n\n**.3 Collaboration**\nStakeholders are more likely to support change if business analysts collaborate with them and encourage the free flow of information, ideas, and innovations. Genuine stakeholder engagement requires that all stakeholders involved feel that they are heard, their opinions matter, and their contributions are recognized. Collaboration involves regular, frequent, and bi-directional communication. Collaborative relationships help maintain the free flow of information when obstacles and setbacks occur, and promote a shared effort to resolve problems and achieve desired outcomes.",
+      "content_vi": "**.1 Gain Agreement on Commitments**\nStakeholder tham gia các hoạt động phân tích nghiệp vụ có thể đòi hỏi cam kết về thời gian và nguồn lực. BA và stakeholder xác định và thống nhất các cam kết này càng sớm càng tốt trong sáng kiến. Chi tiết cam kết có thể được truyền đạt chính thức hoặc không chính thức, nhưng phải rõ ràng: ai làm gì, khi nào xong, và điều gì xảy ra nếu trễ.\n\n**.2 Monitor Stakeholder Engagement**\nBA theo dõi mức tham gia và hiệu quả của stakeholder để bảo đảm:\n- Đúng người tham gia vào đúng thời điểm.\n- Cam kết được giữ, hoặc sai lệch được nêu sớm đủ để phản ứng.\n- Phát hiện dấu hiệu cảnh báo: vắng mặt, phản hồi muộn, câu hỏi không được trả lời, bất đồng thầm lặng.\n- Cách hợp tác vẫn còn phù hợp với hoàn cảnh của từng stakeholder.\n- Quyết định lập kế hoạch lại hoặc escalation được đưa ra trước khi tiến độ bị ảnh hưởng.\n\n**.3 Collaboration**\nStakeholder có xu hướng ủng hộ thay đổi hơn nếu BA hợp tác với họ và khuyến khích dòng chảy tự do của thông tin, ý tưởng và sáng kiến. Sự tham gia thực chất đòi hỏi mọi stakeholder liên quan cảm thấy mình được lắng nghe, ý kiến của mình có giá trị và đóng góp của mình được ghi nhận. Hợp tác bao gồm truyền thông thường xuyên, đều đặn và hai chiều. Quan hệ hợp tác giúp duy trì dòng chảy thông tin khi có trở ngại, sự cố, và thúc đẩy nỗ lực chung để giải quyết vấn đề, đạt kết quả mong muốn."
+    },
+    {
+      "step_id": "BA-U3-L5--s4-4-guidelines-tools-related-stakeholders",
+      "step_type": "THEORY_CARD",
+      "heading": "4. Guidelines, Tools & Related Stakeholders",
+      "heading_vi": "4. Guidelines/Tools & Stakeholders Liên quan",
+      "content": "**Guidelines & Tools:** Business Analysis Approach, Business Objectives, Future State Description, Recommended Actions, Risk Analysis Results\n\n**Stakeholders:**\n- **All stakeholders**: all types of stakeholders who might be involved in collaboration during change.",
+      "content_vi": "**Guidelines & Tools:** Business Analysis Approach, Business Objectives, Future State Description, Recommended Actions, Risk Analysis Results\n\n**Stakeholders:**\n- **All stakeholders**: mọi loại stakeholder có thể tham gia vào hợp tác trong quá trình thay đổi."
+    },
+    {
+      "step_id": "BA-U3-L5--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U3-L5--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**Keeping a domain expert engaged when month 3 swallowed his calendar**\n\n- **Context:** A payment-switch project depended on one domain expert — the person who knew the settlement rules for 3 card schemes. By month 3 he had missed 4 of the last 6 requirement sessions: his team had lost 2 people and he had taken over an incident backlog. Two requirements were written on assumptions, and one of them was wrong about the cut-off time.\n- **BA role:** Business analyst for the settlement stream, responsible for managing stakeholder collaboration.\n- **What I did:**\n  1. Gained agreement on commitments (.1): instead of “join the weekly session”, we agreed on 20 minutes every Tuesday at 8:15, with exactly one decision per meeting, defined 48 hours in advance.\n  2. Monitored engagement (.2): tracked participation as a metric — attendance, response time to review requests, number of open questions older than 5 days — and reviewed it in the weekly BA stand-up, so the problem was visible before a sprint slipped.\n  3. Re-designed the collaboration (.3): questions went asynchronously with a pre-filled recommendation the expert could accept with one word, and every accepted answer was echoed back with his name in the team channel.\n  4. Escalated only once, with evidence: a one-page summary showing 6 slipped decisions and their schedule impact, which got a delegate assigned for the remaining 8 weeks.\n- **Result:** Decision latency fell from 9 days to 2,1 days; the cut-off requirement was corrected before release (it would have failed 4 % of end-of-day settlements), and the expert stayed engaged — he attended 8 of the 8 remaining sessions once they were 20 minutes instead of 60.\n- **Lesson:** The expert was not disengaged, he was overloaded. Collaboration is managed by changing the shape of the interaction and by making participation cheap, not by asking louder.",
+      "content_vi": "**Giữ chân chuyên gia nghiệp vụ khi tháng thứ 3 nuốt mất lịch của anh ấy**\n\n- **Bối cảnh:** Một dự án chuyển mạch thanh toán phụ thuộc vào một chuyên gia duy nhất — người nắm quy tắc quyết toán của 3 tổ chức thẻ. Sang tháng thứ 3, anh ấy vắng 4/6 buổi làm rõ yêu cầu gần nhất: nhóm anh mất 2 người và anh phải gánh thêm danh sách sự cố. Hai yêu cầu được viết theo giả định, và một trong đó sai về mốc thời gian cắt (cut-off).\n- **Vai trò BA:** BA của luồng quyết toán, chịu trách nhiệm quản lý hợp tác với stakeholder.\n- **Cách xử lý:**\n  1. Thống nhất cam kết (.1): thay vì “tham gia buổi họp tuần”, hai bên thống nhất 20 phút mỗi thứ Ba lúc 8:15, mỗi buổi đúng một quyết định, được xác định trước 48 giờ.\n  2. Theo dõi mức tham gia (.2): coi đây là một chỉ số — tỷ lệ tham dự, thời gian phản hồi yêu cầu review, số câu hỏi mở quá 5 ngày — và review trong buổi stand-up BA hằng tuần để vấn đề hiện ra trước khi sprint bị trượt.\n  3. Thiết kế lại cách hợp tác (.3): câu hỏi gửi bất đồng bộ kèm khuyến nghị điền sẵn để chuyên gia chỉ cần xác nhận một từ, và mọi câu trả lời được phản hồi lại kèm tên anh ấy trên kênh của đội.\n  4. Chỉ escalation một lần, có bằng chứng: bản tóm tắt một trang cho thấy 6 quyết định bị trễ và tác động tiến độ, nhờ đó có người được chỉ định thay trong 8 tuần còn lại.\n- **Kết quả:** Độ trễ quyết định giảm từ 9 ngày xuống 2,1 ngày; yêu cầu về mốc cut-off được sửa trước khi phát hành (nếu không sẽ làm hỏng 4 % số lệnh quyết toán cuối ngày), và chuyên gia vẫn gắn bó — anh tham dự 8/8 buổi còn lại khi mỗi buổi là 20 phút thay vì 60 phút.\n- **Bài học:** Chuyên gia không hề rút lui, anh ấy bị quá tải. Quản lý hợp tác là thay đổi hình dạng của tương tác và làm cho việc tham gia trở nên rẻ, không phải hỏi to hơn."
+    },
+    {
+      "step_id": "BA-U3-L5--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U3-L5--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "lesson_id": "BA-U1-L2",
+  "unit_id": "BA-UNIT-1",
+  "unit_title": "BABOK Foundations & Core Concepts (Ch. 1 & 2)",
+  "unit_title_vi": "Nền tảng BABOK & Các khái niệm cốt lõi (Chương 1 & 2)",
+  "title": "The Business Analysis Core Concept Model (BACCM)",
+  "title_vi": "Mô hình 6 Khái niệm Cốt lõi (BACCM™)",
+  "mermaid_diagram": "flowchart TD\n    C[\"Change (Transformation)\"] <--> N[\"Need (Problem / Opportunity)\"]\n    N <--> S[\"Solution (Satisfies Need)\"]\n    S <--> V[\"Value (Worth to Stakeholders)\"]\n    V <--> ST[\"Stakeholder (Group / Individual)\"]\n    ST <--> CTX[\"Context (Circumstances)\"]\n    CTX <--> C\n    C <--> S\n    N <--> V\n    S <--> ST",
+  "key_takeaways": [
+    "BACCM has six core concepts: Change, Need, Solution, Stakeholder, Value, Context — and none outranks another.",
+    "Change is the act of transformation in response to a need; without a need there is no legitimate change.",
+    "Need is a problem to solve or an opportunity to seize; Solution is one specific way to satisfy it in a given context.",
+    "Value is worth to the stakeholder, and only the stakeholder defines it — not the delivery team, not the sponsor alone.",
+    "The six concepts are interlinked: change one and you must re-check the other five; that is the fastest way to find blind spots.",
+    "When analysis stalls, run the six questions in order: what changes, why, for whom, how, how do we know it is worth it, under what constraints."
+  ],
+  "real_world_example": "**Applying the six BACCM lenses to a QR-transfer feature**\n\n- **Context:** Analysis of a “transfer money by QR code” feature in an e-wallet, where the initial ticket only said “build QR payments”.\n- **BA role:** Product BA responsible for the transfer domain, coordinating with risk, the payment gateway team and merchant operations.\n- **What I did:** Filled the six lenses one by one — *Need*: customers lose too much time typing a long account number. *Context*: high smartphone penetration plus the central bank's QR standard. *Stakeholders*: individual customers, merchants, the bank, the national switch. *Change*: move from manual number entry to a scan. *Solution*: a QR payment screen in the mobile app. *Value*: transfer time from 45s to 3s, 99% fewer wrong-recipient errors.\n- **Outcome:** The six-lens write-up became the one-page concept brief that risk and compliance approved without a second workshop; the feature shipped and transfer time dropped as estimated.\n- **Lesson:** When analysis stalls, ask the six questions in BACCM order — gaps appear immediately because each concept forces you to check the others.",
+  "steps": [
+    {
+      "step_id": "BA-U1-L2--s1-the-six-core-concepts-of-baccm-no-concept-outran",
+      "step_type": "THEORY_CARD",
+      "heading": "The six core concepts of BACCM (no concept outranks another)",
+      "heading_vi": "6 Khái niệm Cốt lõi của BACCM (Không khái niệm nào quan trọng hơn khái niệm nào)",
+      "content": "1. Change: the act of transformation in response to a need.\n2. Need: a problem to be solved or an opportunity to be seized.\n3. Solution: a specific way of satisfying one or more needs in a context.\n4. Stakeholder: a group or individual with a relationship to the change, the need or the solution.\n5. Value: the worth, importance or usefulness of something to a stakeholder.\n6. Context: the circumstances that influence and are influenced by the change.",
+      "content_vi": "1. Change (Sự thay đổi): Hành động chuyển đổi để đáp ứng một nhu cầu.\n2. Need (Nhu cầu): Vấn đề cần giải quyết hoặc cơ hội cần nắm bắt.\n3. Solution (Giải pháp): Cách thức cụ thể để thỏa mãn một hoặc nhiều nhu cầu trong một bối cảnh.\n4. Stakeholder (Bên liên quan): Cá nhân/tổ chức có mối quan hệ với Change, Need hoặc Solution.\n5. Value (Giá trị): Sự đáng giá, tầm quan trọng hoặc tính hữu ích đối với Stakeholder.\n6. Context (Bối cảnh): Các hoàn cảnh, môi trường tác động qua lại với sự thay đổi."
+    },
+    {
+      "step_id": "BA-U1-L2--s2-step-2",
+      "step_type": "DIAGRAM",
+      "heading": "Section 2",
+      "heading_vi": "Phần 2",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L2--s3-step-3",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 3",
+      "heading_vi": "Phần 3",
+      "content": "**Applying the six BACCM lenses to a QR-transfer feature**\n\n- **Context:** Analysis of a “transfer money by QR code” feature in an e-wallet, where the initial ticket only said “build QR payments”.\n- **BA role:** Product BA responsible for the transfer domain, coordinating with risk, the payment gateway team and merchant operations.\n- **What I did:** Filled the six lenses one by one — *Need*: customers lose too much time typing a long account number. *Context*: high smartphone penetration plus the central bank's QR standard. *Stakeholders*: individual customers, merchants, the bank, the national switch. *Change*: move from manual number entry to a scan. *Solution*: a QR payment screen in the mobile app. *Value*: transfer time from 45s to 3s, 99% fewer wrong-recipient errors.\n- **Outcome:** The six-lens write-up became the one-page concept brief that risk and compliance approved without a second workshop; the feature shipped and transfer time dropped as estimated.\n- **Lesson:** When analysis stalls, ask the six questions in BACCM order — gaps appear immediately because each concept forces you to check the others.",
+      "content_vi": "**Áp dụng lăng kính 6 chiều BACCM vào dự án ví điện tử**\n\n- **Bối cảnh:** Phân tích tính năng “chuyển tiền bằng mã QR” cho ví điện tử; ticket ban đầu chỉ ghi “làm thanh toán QR”.\n- **Vai trò BA:** Product BA phụ trách miền chuyển tiền, phối hợp với Quản trị rủi ro, đội cổng thanh toán và vận hành merchant.\n- **Cách xử lý:** Điền lần lượt 6 lăng kính — *Need*: khách hàng mất quá nhiều thời gian nhập số tài khoản dài. *Context*: Việt Nam phổ cập smartphone và có quy định chuẩn QR của Ngân hàng Nhà nước. *Stakeholder*: khách hàng cá nhân, chủ cửa hàng, ngân hàng, tổ chức chuyển mạch NAPAS. *Change*: chuyển từ nhập số thủ công sang quét mã. *Solution*: màn hình VietQR trên Mobile App. *Value*: giao dịch rút từ 45 giây xuống 3 giây, giảm 99% lỗi chuyển nhầm.\n- **Kết quả:** Bản tóm tắt 6 lăng kính trở thành concept brief 1 trang mà Rủi ro và Tuân thủ duyệt luôn, không cần workshop thứ hai; tính năng go-live và thời gian chuyển tiền giảm đúng như ước tính.\n- **Bài học:** Khi bí ý tưởng phân tích, hãy đặt 6 câu hỏi theo đúng thứ tự BACCM — lỗ hổng lộ ra ngay vì mỗi khái niệm buộc bạn kiểm tra năm khái niệm còn lại."
+    },
+    {
+      "step_id": "BA-U1-L2--s4-change-the-thing-under-analysis",
+      "step_type": "THEORY_CARD",
+      "heading": "Change — the thing under analysis",
+      "heading_vi": "Change — thứ đang được phân tích",
+      "content": "**Change** is an intentional act of transformation in response to a need. It is not the project, the release or the reorganisation — it is the difference between how the enterprise works now and how it must work to create value.\n\nDescribing the change forces three questions: what exactly improves, for whom, and how will we know it improved? A change nobody can describe in those terms is a wish, and wishes do not survive a steering committee.",
+      "content_vi": "**Change** là hành động chuyển đổi có chủ đích để đáp ứng một nhu cầu. Nó không phải dự án, không phải bản release, không phải đợt tái cấu trúc — nó là khoảng khác biệt giữa cách doanh nghiệp đang vận hành và cách doanh nghiệp phải vận hành để tạo ra giá trị.\n\nMô tả Change buộc phải trả lời ba câu: chính xác cái gì tốt lên, cho ai, và lấy gì để biết nó đã tốt lên? Một thay đổi không mô tả được theo ba câu đó chỉ là điều ước — và điều ước không sống nổi qua một buổi họp steering committee."
+    },
+    {
+      "step_id": "BA-U1-L2--s5-need-the-problem-not-the-request",
+      "step_type": "THEORY_CARD",
+      "heading": "Need — the problem, not the request",
+      "heading_vi": "Need — vấn đề, không phải yêu cầu đề xuất",
+      "content": "A **need** is a problem or opportunity important enough to justify a change. A request (\"add an export button\") is a *proposed solution*; the need underneath may be \"the sales manager must see yesterday's revenue before the 8am review\".\n\nBABOK treats needs as things to be discovered and validated, never assumed. That is why elicitation always asks *why* before *what*: the same request can hide a reporting need, a data-quality need, or an authority problem that no button will fix.",
+      "content_vi": "**Need** là một vấn đề hoặc cơ hội đủ quan trọng để đáng phải thay đổi. Câu đề nghị (\"thêm nút xuất Excel\") là một *giải pháp được đề xuất*; nhu cầu bên dưới có thể là \"trưởng phòng kinh doanh cần thấy doanh thu hôm qua trước buổi họp 8 giờ\".\n\nBABOK xem nhu cầu là thứ phải khám phá và kiểm chứng, không được mặc định. Vì vậy elicitation luôn hỏi *vì sao* trước khi hỏi *cái gì*: cùng một câu đề nghị có thể che một nhu cầu báo cáo, một nhu cầu chất lượng dữ liệu, hoặc một vấn đề về thẩm quyền mà không nút bấm nào sửa được."
+    },
+    {
+      "step_id": "BA-U1-L2--s6-solution-one-answer-among-several",
+      "step_type": "THEORY_CARD",
+      "heading": "Solution — one answer among several",
+      "heading_vi": "Solution — một đáp án trong nhiều đáp án",
+      "content": "A **solution** is a specific way of satisfying one or more needs in a context. There is never only one: a process change, a configuration, a new report, a training programme or a system build can all answer the same need.\n\nA BA compares candidates on value, cost, risk and feasibility **before** anyone writes code. Skipping that comparison is the difference between analysis and order-taking: the team optimises the first idea it heard, and the cheaper option discovered later becomes a \"phase 2\" that never gets funded.",
+      "content_vi": "**Solution** là một cách cụ thể để thoả mãn một hoặc nhiều nhu cầu trong một bối cảnh. Không bao giờ chỉ có một cách: thay đổi quy trình, cấu hình lại hệ thống, một báo cáo mới, một chương trình đào tạo hay việc xây dựng phần mềm đều có thể trả lời cùng một nhu cầu.\n\nBA so sánh các phương án theo giá trị, chi phí, rủi ro và tính khả thi **trước khi** ai đó viết dòng code đầu tiên. Bỏ qua bước so sánh này chính là ranh giới giữa phân tích và ghi đơn hàng: đội dự án tối ưu ý tưởng đầu tiên nghe được, còn phương án rẻ hơn phát hiện sau đó trở thành \"phase 2\" không bao giờ được cấp vốn."
+    },
+    {
+      "step_id": "BA-U1-L2--s7-stakeholder-anyone-affected-not-only-anyone-payi",
+      "step_type": "THEORY_CARD",
+      "heading": "Stakeholder — anyone affected, not only anyone paying",
+      "heading_vi": "Stakeholder — mọi người bị ảnh hưởng, không chỉ người trả tiền",
+      "content": "**Stakeholders** are the people and groups with a relationship to the change, the need or the solution: sponsor, end users, operations, regulators, suppliers, architects, testers, trainers.\n\nInfluence and interest rarely coincide. A sponsor signs the budget but never touches the screen; a single compliance officer with no budget can stop the launch. That is why BABOK separates stakeholder *identification*, *analysis* and *engagement* into distinct activities — a name on a slide is not an engaged stakeholder.",
+      "content_vi": "**Stakeholder** là các cá nhân, nhóm có quan hệ với thay đổi, nhu cầu hoặc giải pháp: sponsor, người dùng cuối, vận hành, cơ quan quản lý, nhà cung cấp, kiến trúc sư, kiểm thử, đào tạo.\n\nMức ảnh hưởng và mức quan tâm hiếm khi trùng nhau. Sponsor ký ngân sách nhưng không bao giờ chạm vào màn hình; một cán bộ tuân thủ không có ngân sách vẫn có thể chặn ngày go-live. Vì thế BABOK tách hẳn ba hoạt động: *nhận diện*, *phân tích* và *duy trì tương tác* với stakeholder — một cái tên trên slide không phải là stakeholder đã được huy động."
+    },
+    {
+      "step_id": "BA-U1-L2--s8-value-the-only-reason-a-change-is-funded",
+      "step_type": "THEORY_CARD",
+      "heading": "Value — the only reason a change is funded",
+      "heading_vi": "Value — lý do duy nhất để một thay đổi được cấp vốn",
+      "content": "**Value** is the worth, importance or usefulness of something to a stakeholder in a context. It can be financial (revenue, cost, risk avoided) or non-financial (compliance, customer satisfaction, brand, staff retention).\n\nValue is always relative to a baseline and to a named stakeholder. If nobody can state the metric that must move, the item is not yet a requirement — it is an opinion. This is why a good requirements review asks \"how will we measure success?\" before it asks \"is this screen right?\".",
+      "content_vi": "**Value** là mức đáng giá, tầm quan trọng hoặc tính hữu ích của một thứ đối với một stakeholder trong một bối cảnh. Giá trị có thể là tài chính (doanh thu, chi phí, rủi ro tránh được) hoặc phi tài chính (tuân thủ, hài lòng khách hàng, thương hiệu, giữ chân nhân sự).\n\nGiá trị luôn gắn với một đường cơ sở (baseline) và một stakeholder cụ thể. Nếu không ai nói được chỉ số nào phải thay đổi thì mục đó chưa phải yêu cầu — nó chỉ là ý kiến. Vì vậy một buổi review yêu cầu tốt luôn hỏi \"đo thành công bằng gì?\" trước khi hỏi \"màn hình này đã đúng chưa?\"."
+    },
+    {
+      "step_id": "BA-U1-L2--s9-context-the-forces-the-solution-must-survive",
+      "step_type": "THEORY_CARD",
+      "heading": "Context — the forces the solution must survive",
+      "heading_vi": "Context — những lực mà giải pháp phải sống chung",
+      "content": "**Context** is the set of circumstances under which the change happens: regulation, market conditions, culture, technology landscape, existing processes, organisational politics.\n\nTwo identical requirements in two different contexts may need completely different solutions. Context is not a section in a template that you fill once at kick-off — it is the test that a solution is feasible *here and now*, and it changes while the project runs.",
+      "content_vi": "**Context** là tập hợp hoàn cảnh mà thay đổi diễn ra: quy định pháp lý, điều kiện thị trường, văn hoá, bối cảnh công nghệ, quy trình hiện hữu, chính trị nội bộ.\n\nHai yêu cầu giống hệt nhau trong hai bối cảnh khác nhau có thể cần hai giải pháp hoàn toàn khác. Context không phải một mục trong template điền một lần lúc khởi động — nó là phép thử xem giải pháp có khả thi *ở đây, lúc này* hay không, và nó thay đổi trong khi dự án đang chạy."
+    },
+    {
+      "step_id": "BA-U1-L2--s10-step-10",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L2--s11-step-11",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

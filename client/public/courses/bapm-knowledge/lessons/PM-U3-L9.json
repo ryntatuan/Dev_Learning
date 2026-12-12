@@ -1,0 +1,99 @@
+{
+  "lesson_id": "PM-U3-L9",
+  "unit_id": "PM-UNIT-3",
+  "unit_title": "The 8 Project Performance Domains & Tailoring (PMBOK 7)",
+  "unit_title_vi": "8 Miền Hiệu suất Dự án & Nghệ thuật Tùy biến (PMBOK 7)",
+  "title": "3.0 Tailoring Process (4 Steps)",
+  "title_vi": "Quy trình 4 Bước Tùy biến Dự án (Tailoring trong PMBOK 7)",
+  "mermaid_diagram": "flowchart LR\n    S1[\"1. Select Initial Development Approach\"] --> S2[\"2. Tailor for the Organization\"]\n    S2 --> S3[\"3. Tailor for the Project\"]\n    S3 --> S4[\"4. Implement Ongoing Improvement\"]\n    S4 -.->|\"Inspect & Adapt\"| S3",
+  "key_takeaways": [
+    "Tailoring is the deliberate adaptation of approach, governance, and processes so they fit the given environment and the work at hand.",
+    "PMBOK 7 describes four steps: select the initial development approach, tailor for the organization, tailor for the project, then implement ongoing improvement.",
+    "Step 2 covers governance, compliance, PMO standards, and culture; step 3 covers team size, criticality, uncertainty, and complexity.",
+    "Step 4 is a loop, not a phase: inspect and adapt continuously through retrospectives and lessons learned.",
+    "Exam note: tailoring is not skipping process — each deviation should name the clause you are deviating from and the risk you accept."
+  ],
+  "real_world_example": "**Four steps in one afternoon of tailoring**\n\n- **Context:** A 12-person project must adopt the enterprise delivery framework, but the team is convinced the framework will bury them in documents.\n- **PM role:** Project manager facilitating the tailoring decision with the PMO and the sponsor.\n- **What I did:** Ran the four steps explicitly. Step 1 — chose a hybrid approach (predictive for the regulatory module, adaptive for the portal). Step 2 — kept every PMO standard that touches audit and security, dropped the ones about internal status format. Step 3 — because the team is small and co-located, merged two gate reviews and replaced four documents with one living specification. Step 4 — scheduled a monthly retrospective with a standing agenda item on which tailoring decisions should change.\n- **Outcome:** The framework was satisfied with fewer artefacts, the first retrospective reversed one decision that had proved too light for the audit trail, and the PMO cited the project as a tailoring example.\n- **Lesson:** Tailoring is a decision trail, not a one-off meeting — write the four steps down so the next review can change them deliberately.",
+  "steps": [
+    {
+      "step_id": "PM-U3-L9--s1-3-0-the-four-step-tailoring-process",
+      "step_type": "THEORY_CARD",
+      "heading": "3.0 The Four-Step Tailoring Process",
+      "heading_vi": "3.0 Quy trình điều chỉnh bốn bước",
+      "content": "Tailoring is the deliberate adaptation of the approach, governance and processes to make them more suitable for the given environment and the work at hand. PMBOK 7 describes it as four steps:\n\n- **Step 1:** Select Initial Development Approach (Predictive, Hybrid, or Adaptive)\n\n- **Step 2:** Tailor for the Organization (Governance, compliance, PMO standards, culture)\n\n- **Step 3:** Tailor for the Project (Team size, criticality, uncertainty, complexity)\n\n- **Step 4:** Implement Ongoing Improvement (Inspect and adapt continuously via Retrospectives & Lessons Learned)",
+      "content_vi": "Điều chỉnh là việc chủ đích thích ứng cách tiếp cận, cơ chế quản trị và các quy trình để chúng phù hợp hơn với môi trường cho trước và công việc cụ thể. PMBOK 7 mô tả việc này qua bốn bước:\n\n- **Bước 1:** Lựa chọn Cách tiếp cận Phát triển Ban đầu (Dự báo, Kết hợp hoặc Thích ứng)\n\n- **Bước 2:** Điều chỉnh cho Tổ chức (Cơ chế quản trị, tuân thủ, chuẩn của PMO, văn hóa)\n\n- **Bước 3:** Điều chỉnh cho Dự án (Quy mô đội, mức trọng yếu, mức bất định, tính phức tạp)\n\n- **Bước 4:** Triển khai Cải tiến Liên tục (Soát xét và thích ứng liên tục qua các buổi soát xét lại và bài học kinh nghiệm)"
+    },
+    {
+      "step_id": "PM-U3-L9--s2-the-tailoring-variables-eight-inputs-behind-ever",
+      "step_type": "THEORY_CARD",
+      "heading": "The Tailoring Variables: Eight Inputs Behind Every Decision",
+      "heading_vi": "Các biến số điều chỉnh: tám đầu vào sau mỗi quyết định",
+      "content": "Tailoring is not taste; it is a decision with inputs you can name.\n\n1. **Team size and distribution** - five people in one room versus forty across four time zones.\n2. **Criticality** - a mistake costs a retweet or costs a life; rigour follows the consequence.\n3. **Uncertainty** - how much of the requirement is unknown at the start.\n4. **Complexity** - number of integrations, stakeholders and regulatory interfaces.\n5. **Organizational culture** - whether bad news travels upward quickly.\n6. **Compliance and audit** - which artefacts are legally required, independent of method.\n7. **Delivery cadence expected by the customer** - monthly release or annual contract.\n8. **Stakeholder availability** - a product owner who can decide daily changes the whole plan.\n\nName the variables in the tailoring note. A decision without its inputs looks arbitrary at audit and gets re-litigated at review.",
+      "content_vi": "Điều chỉnh không phải sở thích; đó là một quyết định có đầu vào gọi tên được.\n\n1. **Quy mô và phân tán đội** - năm người một phòng hay bốn mươi người qua bốn múi giờ.\n2. **Mức trọng yếu** - một lỗi tốn một bài đăng hay tốn một sinh mạng; mức nghiêm ngặt đi theo hậu quả.\n3. **Bất định** - bao nhiêu phần yêu cầu còn chưa biết ngay từ đầu.\n4. **Phức tạp** - số tích hợp, số stakeholder và số giao diện với cơ quan quản lý.\n5. **Văn hoá tổ chức** - tin xấu có lan lên trên nhanh hay không.\n6. **Tuân thủ và kiểm toán** - tài sản nào bắt buộc theo luật, độc lập với phương pháp.\n7. **Nhịp bàn giao khách mong đợi** - phát hành hàng tháng hay hợp đồng theo năm.\n8. **Khả năng sẵn sàng của stakeholder** - một product owner quyết được hàng ngày làm thay đổi toàn bộ kế hoạch.\n\nHãy nêu tên các biến số này trong ghi chú điều chỉnh. Một quyết định thiếu đầu vào trông tuỳ tiện ở lần kiểm toán sau, và sẽ bị mổ xẻ lại ở buổi review kế tiếp."
+    },
+    {
+      "step_id": "PM-U3-L9--s3-tailoring-by-development-approach-what-changes-w",
+      "step_type": "THEORY_CARD",
+      "heading": "Tailoring by Development Approach: What Changes, What Never Does",
+      "heading_vi": "Điều chỉnh theo cách tiếp cận phát triển: cái gì đổi, cái gì không bao giờ đổi",
+      "content": "| Aspect | Predictive | Hybrid | Adaptive |\n| --- | --- | --- | --- |\n| Scope | baselined up front, change via control board | baselined by module | backlog, reordered each cycle |\n| Planning | stage plan, WBS, milestones | rolling wave over stages | iteration and release plans |\n| Reporting | earned value, stage gates | gate at contract boundaries | burn-up, demo outcomes |\n| Documentation | specification as contract | specification for fixed modules | lightweight, just enough |\n\nWhat never changes regardless of approach: value delivery, quality standards, risk response, stakeholder engagement, and traceability from a decision back to a requirement. Those are the outcomes PMBOK 7 keeps in view; a tailored project still has to demonstrate them, it just chooses a lighter way to do so.\n\nThe dangerous tailoring is the one that drops a principle while claiming to drop a document.",
+      "content_vi": "| Khía cạnh | Dự báo (predictive) | Kết hợp (hybrid) | Thích ứng (adaptive) |\n| --- | --- | --- | --- |\n| Phạm vi | chốt nền từ đầu, thay đổi qua hội đồng | chốt nền theo từng mô-đun | backlog, sắp lại mỗi chu kỳ |\n| Kế hoạch | kế hoạch giai đoạn, WBS, mốc | cuốn chiếu trong từng giai đoạn | kế hoạch lặp và kế hoạch phát hành |\n| Báo cáo | earned value, cổng giai đoạn | cổng ở ranh giới hợp đồng | burn-up, kết quả demo |\n| Tài liệu | đặc tả là hợp đồng | đặc tả cho phần cố định | nhẹ, vừa đủ |\n\nNhững thứ không bao giờ đổi dù chọn cách nào: bàn giao giá trị, chuẩn chất lượng, xử lý rủi ro, gắn kết stakeholder, và khả năng truy vết từ một quyết định về lại yêu cầu. Đó là những kết quả mà PMBOK 7 luôn nhìn tới; một dự án đã điều chỉnh vẫn phải chứng minh được chúng, chỉ là chọn cách nhẹ hơn để làm.\n\nKiểu điều chỉnh nguy hiểm nhất là kiểu bỏ một nguyên tắc nhưng nói rằng mình chỉ bỏ một tài liệu."
+    },
+    {
+      "step_id": "PM-U3-L9--s4-over-tailoring-the-signals-you-see-before-it-hur",
+      "step_type": "THEORY_CARD",
+      "heading": "Over-Tailoring: The Signals You See Before It Hurts",
+      "heading_vi": "Điều chỉnh quá đà: những dấu hiệu xuất hiện trước khi thiệt hại",
+      "content": "Tailoring becomes over-tailoring when the adaptation costs more than the process it replaced.\n\nWatch for these signals: every project invents its own lifecycle, so no two projects can be compared; documents exist but nobody reads them, and the ones people need do not exist; checklists are filled after the fact to satisfy a checklist; the team cannot explain why a practice was dropped, only that it was; a gate meeting has been replaced by a chat thread nobody can audit; and estimates drift because there is no baseline to compare against.\n\nThe remedy is not to reimpose the framework. It is to make tailoring visible: one page listing each deviation with its rationale, reviewed at every stage boundary, with agreed evidence that would put the practice back.\n\nTest question: if a new sponsor asked \"why is this run this way?\", would two team members answer the same way?",
+      "content_vi": "Điều chỉnh trở thành quá đà khi việc thích ứng tốn hơn quy trình mà nó thay thế.\n\nHãy để ý các dấu hiệu: dự án nào cũng tự phát minh vòng đời riêng, đến mức không so sánh được hai dự án; tài liệu có tồn tại nhưng không ai đọc, còn thứ người ta cần thì không có; checklist được điền sau khi việc đã xong để thoả một cái checklist; đội không giải thích được vì sao một thực hành bị bỏ, chỉ biết là nó đã bị bỏ; một buổi cổng giai đoạn bị thay bằng một luồng chat không ai kiểm toán được; và ước lượng trôi dần vì không có đường nền để so.\n\nCách chữa không phải là áp lại khung. Mà là làm cho việc điều chỉnh hiển thị: giữ một trang liệt kê từng sai lệch kèm lý do, soát lại ở mỗi ranh giới giai đoạn, và thoả thuận trước bằng chứng nào sẽ khiến bạn đưa thực hành đó trở lại.\n\nMột câu hỏi thử hữu ích: nếu nhà tài trợ mới hỏi \"vì sao dự án này chạy theo cách này?\", hai thành viên đội có trả lời giống nhau không?"
+    },
+    {
+      "step_id": "PM-U3-L9--s5-two-worked-cases-a-five-person-internal-tool-vs-",
+      "step_type": "THEORY_CARD",
+      "heading": "Two Worked Cases: A Five-Person Internal Tool vs. a Regulated Rollout",
+      "heading_vi": "Hai tình huống: công cụ nội bộ cho năm người và triển khai trong ngành bị quản chặt",
+      "content": "**Case A - internal tool, five people, low criticality.** Tailoring: two-week cycles, a shared board as the only plan, a one-page decision log instead of a charter, weekly demo, releases on Friday behind a feature flag, no separate test phase because automated checks run on every merge. Kept: a named owner, acceptance criteria, a risk list.\n\n**Case B - loan origination, forty people, regulatory audit.** Tailoring: predictive lifecycle with three stage gates, a requirements specification signed by compliance, mandatory change control with impact assessment, evidence retention for seven years, separate UAT. Kept: the same owner, acceptance criteria and risk list, with more ceremony and evidence around them.\n\nSame profession, opposite choices, both correct. The difference lies in the tailoring variables - criticality, compliance, team size - not in how much the team likes documentation.",
+      "content_vi": "**Tình huống A - công cụ nội bộ, năm người, một phòng ban, mức trọng yếu thấp.** Điều chỉnh: chu kỳ hai tuần, bảng công việc chung là kế hoạch duy nhất, một trang ghi quyết định thay cho charter, demo hàng tuần cho trưởng phòng, phát hành thứ Sáu sau feature flag, không có giai đoạn kiểm thử riêng vì kiểm tra tự động chạy mỗi lần merge. Giữ lại: người chịu trách nhiệm được ghi tên, tiêu chí nghiệm thu, danh sách năm rủi ro.\n\n**Tình huống B - khởi tạo khoản vay ở ngân hàng, bốn mươi người, bị kiểm toán.** Điều chỉnh: vòng đời dự báo với ba cổng giai đoạn, đặc tả yêu cầu được bộ phận tuân thủ ký, kiểm soát thay đổi bắt buộc kèm đánh giá tác động, lưu bằng chứng bảy năm, UAT và xác minh trên production tách riêng. Giữ lại: vẫn người chịu trách nhiệm đó, tiêu chí nghiệm thu đó, danh sách rủi ro đó, chỉ là nhiều nghi thức và bằng chứng hơn xung quanh.\n\nCùng một nghề, hai lựa chọn ngược nhau, và cả hai đều đúng. Khác biệt nằm hoàn toàn ở các biến số điều chỉnh - mức trọng yếu, tuân thủ và quy mô đội - chứ không nằm ở chỗ đội thích tài liệu nhiều hay ít."
+    },
+    {
+      "step_id": "PM-U3-L9--s6-recording-a-tailoring-decision-so-it-survives-an",
+      "step_type": "THEORY_CARD",
+      "heading": "Recording a Tailoring Decision So It Survives an Audit",
+      "heading_vi": "Ghi lại quyết định điều chỉnh để nó sống sót qua kiểm toán",
+      "content": "Write one line per deviation, with eight fields: the process or clause being tailored, what you do instead, why (the tailoring variable), the risk you accept, who owns that risk, the review date, and the evidence that will be produced.\n\nExample: *Stage gate 3 replaced by a demo plus a written readiness note; team of six co-located, low criticality; risk - reduced independent review; owner - project manager; review at sprint 6; evidence - readiness note and demo recording.*\n\nWhy the log matters. It converts \"we skipped it\" into \"we made a decision\", which is the difference between a finding and a defence. It also gives the next project manager something to reuse instead of re-deriving. And it makes over-tailoring visible, because thirty deviations on a small project is a pattern nobody can miss once it is on one page.\n\nKeep the log with the project plan, not in someone's inbox.",
+      "content_vi": "Ghi một dòng cho mỗi sai lệch, với tám trường: quy trình hoặc điều khoản đang được điều chỉnh, bạn làm gì thay thế, vì sao (biến số điều chỉnh), rủi ro bạn chấp nhận, ai sở hữu rủi ro đó, ngày soát lại, và bằng chứng sẽ được tạo ra.\n\nVí dụ: *Cổng giai đoạn 3 thay bằng demo cộng một bản ghi chú sẵn sàng; đội sáu người cùng địa điểm, mức trọng yếu thấp; rủi ro - giảm bớt review độc lập; người sở hữu - quản lý dự án; soát lại ở sprint 6; bằng chứng - ghi chú sẵn sàng và bản ghi demo.*\n\nVì sao sổ này quan trọng. Nó biến \"chúng tôi đã bỏ qua\" thành \"chúng tôi đã ra quyết định\", và đó là khác biệt giữa một phát hiện và một lời biện hộ. Nó cũng cho người quản lý dự án kế tiếp thứ để tái sử dụng thay vì suy diễn lại từ đầu. Và nó làm việc điều chỉnh quá đà hiện ra, vì ba mươi sai lệch trên một dự án nhỏ là một quy luật không ai bỏ qua được khi đã nằm trên một trang.\n\nHãy giữ sổ này cùng kế hoạch dự án, đừng để trong hộp thư của ai đó."
+    },
+    {
+      "step_id": "PM-U3-L9--s7-step-7",
+      "step_type": "DIAGRAM",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U3-L9--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U3-L9--s9-step-9",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "**Four steps in one afternoon of tailoring**\n\n- **Context:** A 12-person project must adopt the enterprise delivery framework, but the team is convinced the framework will bury them in documents.\n- **PM role:** Project manager facilitating the tailoring decision with the PMO and the sponsor.\n- **What I did:** Ran the four steps explicitly. Step 1 — chose a hybrid approach (predictive for the regulatory module, adaptive for the portal). Step 2 — kept every PMO standard that touches audit and security, dropped the ones about internal status format. Step 3 — because the team is small and co-located, merged two gate reviews and replaced four documents with one living specification. Step 4 — scheduled a monthly retrospective with a standing agenda item on which tailoring decisions should change.\n- **Outcome:** The framework was satisfied with fewer artefacts, the first retrospective reversed one decision that had proved too light for the audit trail, and the PMO cited the project as a tailoring example.\n- **Lesson:** Tailoring is a decision trail, not a one-off meeting — write the four steps down so the next review can change them deliberately.",
+      "content_vi": "**Bốn bước điều chỉnh trong một buổi chiều**\n\n- **Bối cảnh:** Một dự án 12 người phải áp dụng khung bàn giao của doanh nghiệp, nhưng cả đội tin rằng khung này sẽ nhấn chìm họ trong tài liệu.\n- **Vai trò PM:** Quản lý dự án điều phối quyết định điều chỉnh với PMO và nhà tài trợ.\n- **Tôi đã làm gì:** Thực hiện tường minh bốn bước. Bước 1 — chọn cách tiếp cận kết hợp (dự báo cho mô-đun tuân thủ, thích ứng cho cổng thông tin). Bước 2 — giữ mọi chuẩn của PMO liên quan tới kiểm toán và bảo mật, bỏ các chuẩn về định dạng báo cáo trạng thái nội bộ. Bước 3 — vì đội nhỏ và làm cùng địa điểm, gộp hai lần soát xét cổng và thay bốn tài liệu bằng một đặc tả sống. Bước 4 — đặt lịch soát xét lại hằng tháng với một mục cố định về việc quyết định điều chỉnh nào nên thay đổi.\n- **Kết quả:** Khung được đáp ứng với ít tài sản hơn, buổi soát xét lại đầu tiên đảo ngược một quyết định hóa ra quá nhẹ cho dấu vết kiểm toán, và PMO lấy dự án này làm ví dụ về điều chỉnh.\n- **Bài học:** Điều chỉnh là một chuỗi quyết định có dấu vết, không phải một cuộc họp một lần — hãy ghi lại bốn bước để lần soát xét sau có thể thay đổi chúng một cách có chủ đích."
+    },
+    {
+      "step_id": "PM-U3-L9--s10-step-10",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "lesson_id": "INT-U4-L1",
+  "unit_id": "INTERVIEW-UNIT-4",
+  "unit_title": "Real-World Take-Home Case Studies & Written Tests Lab (6 Full Industry Cases)",
+  "unit_title_vi": "Phòng Lab Giải 6 Đề Thi Tuyển dụng & Case Study Thực tế (Banking, Fintech, B2B E-Commerce, Loyalty)",
+  "title": "6 Real Company BA/PM Take-Home Assignments with Step-by-Step Model Solutions",
+  "title_vi": "Thực hành Giải 6 Bài Test Tuyển dụng Thực tế kèm Đáp án Mẫu, Sơ đồ & Rubric Chấm điểm",
+  "mermaid_diagram": "flowchart LR\n    STEP1[\"1. Read the brief & list assumptions\\n(Clarification & Assumptions)\"] --> STEP2[\"2. Identify stakeholders\\n& pain points\"]\n    STEP2 --> STEP3[\"3. Draw the overview diagram\\n(Context / BPMN / Sequence / ERD)\"]\n    STEP3 --> STEP4[\"4. Specify functional & non-functional requirements\\n(Use Cases / User Stories + AC)\"]\n    STEP4 --> STEP5[\"5. Propose the release roadmap (MVP)\\n& success metrics (KPIs)\"]",
+  "key_takeaways": [
+    "Take-home assignments are graded on structure as much as on solution — start by listing your assumptions explicitly.",
+    "The first two steps decide the grade: clarify the brief and assumptions, then identify stakeholders and their pain points.",
+    "Draw before you write: a context diagram, a process or BPMN diagram and a sequence diagram carry more than paragraphs.",
+    "State the trade-offs you rejected and why; a single-option answer reads as inexperience.",
+    "Finish with success metrics and open questions, because the rubric rewards what you would validate next."
+  ],
+  "real_world_example": "**Context:** A candidate for a senior BA role at a bank receives a take-home assignment on merchant lending with a 40-hour budget and no explicit format.\n**Candidate/BA role:** I structure the six-assignment playbook he uses.\n**What I did:** Imposed the fixed sequence: read the brief and list assumptions, identify stakeholders and pain points, draw the context and process diagrams, define the solution with acceptance criteria, list rejected options with reasons, then close with success metrics and open questions. Kept the deliverable to 8 pages and added a one-page executive summary because graders read the first page first.\n**Outcome:** He was told the submission was the strongest of 40; the assumption list and the rejected options were singled out; he received an offer with the exact level he applied for.\n**Lesson:** A take-home is a requirements exercise under time pressure — visible assumptions and rejected trade-offs convince a grader faster than an elegant but unqualified solution.",
+  "steps": [
+    {
+      "step_id": "INT-U4-L1--s1-the-six-assignment-formats-and-what-each-one-is-",
+      "step_type": "THEORY_CARD",
+      "heading": "The six assignment formats and what each one is testing",
+      "heading_vi": "Sáu dạng bài tập và điều mỗi dạng thực sự kiểm tra",
+      "content": "Take-homes are not one genre. Recognise the format before you start writing, because the rubric differs.\n\n- **Requirements document** — a brief and a business context; you must produce scope, stakeholders, user stories, rules and acceptance criteria. Tests structure and completeness.\n- **Process or system analysis** — a broken flow to redesign; tests whether you can model as-is and to-be and justify the delta.\n- **Product/case design** — an open customer problem; tests prioritisation, hypothesis and metrics.\n- **Data or SQL exercise** — a dataset and questions; tests analytical fluency and the ability to explain a number.\n- **Timed written test** — 60–120 minutes under observation; tests speed and the ability to think in a structure under pressure.\n- **Presentation or defence** — you present your own work to a panel; tests clarity and whether you can survive questions.\n\nIdentify the format from the instructions, then optimise for what that format rewards rather than for what you find interesting.",
+      "content_vi": "Bài tập về nhà không phải một thể loại duy nhất. Hãy nhận dạng dạng bài trước khi viết, vì rubric khác nhau.\n\n- **Tài liệu yêu cầu** — đề bài kèm bối cảnh kinh doanh; bạn phải tạo phạm vi, bên liên quan, câu chuyện người dùng, quy tắc và tiêu chí chấp nhận. Kiểm tra cấu trúc và độ đầy đủ.\n- **Phân tích quy trình hoặc hệ thống** — một luồng đang hỏng cần thiết kế lại; kiểm tra khả năng mô hình hoá hiện trạng và tương lai rồi biện luận cho phần thay đổi.\n- **Thiết kế sản phẩm / case** — một vấn đề khách hàng mở; kiểm tra ưu tiên hoá, giả thuyết và chỉ số.\n- **Bài dữ liệu hoặc SQL** — một tập dữ liệu kèm câu hỏi; kiểm tra độ vững phân tích và khả năng giải thích một con số.\n- **Bài viết có thời hạn** — 60–120 phút có giám sát; kiểm tra tốc độ và khả năng tư duy theo cấu trúc dưới áp lực.\n- **Thuyết trình hoặc bảo vệ** — bạn trình bày sản phẩm của mình trước hội đồng; kiểm tra độ rõ ràng và khả năng trụ được trước câu hỏi.\n\nHãy xác định dạng bài từ đề, rồi tối ưu cho thứ dạng bài đó thưởng, thay vì cho thứ bạn thấy hứng thú."
+    },
+    {
+      "step_id": "INT-U4-L1--s2-the-four-step-working-frame-clarify-structure-de",
+      "step_type": "THEORY_CARD",
+      "heading": "The four-step working frame: clarify, structure, deliver, defend",
+      "heading_vi": "Khung làm bài bốn bước: làm rõ, cấu trúc, bàn giao, bảo vệ",
+      "content": "Four steps, and the first one is worth more marks than candidates expect.\n\n1. **Clarify** — write a short assumptions and questions section before any analysis: what is in scope, who the users are, which numbers are given, what you would ask the business owner if you had 15 minutes. Do not wait for answers; state your assumption and proceed. Panels score this section because it shows you know what you do not know.\n2. **Structure** — produce the skeleton first: context diagram, stakeholder list, then the section headings of the deliverable. Fill the skeleton; never start from prose.\n3. **Deliver** — complete the required artifacts to a consistent depth, then add one optional artifact only if it is genuinely useful. Depth beats breadth.\n4. **Defend** — reserve 20 % of your time to write \"decisions, trade-offs and open questions\". This is the section the panel reads first, because it shows judgement rather than effort.\n\nCandidates who skip step 1 write a confident answer to the wrong question, which is the single most common reason a polished take-home is rejected.",
+      "content_vi": "Bốn bước, và bước đầu tiên đáng điểm hơn ứng viên tưởng.\n\n1. **Làm rõ** — viết một mục giả định và câu hỏi ngắn trước mọi phân tích: phạm vi gồm gì, người dùng là ai, số liệu nào được cho, bạn sẽ hỏi chủ nghiệp vụ điều gì nếu có 15 phút. Đừng chờ câu trả lời; nêu giả định rồi đi tiếp. Hội đồng chấm mục này vì nó cho thấy bạn biết mình chưa biết gì.\n2. **Cấu trúc** — dựng khung trước: sơ đồ ngữ cảnh, danh sách bên liên quan, rồi các tiêu đề mục của sản phẩm. Điền vào khung; tuyệt đối không bắt đầu bằng văn xuôi.\n3. **Bàn giao** — hoàn thành các sản phẩm bắt buộc ở cùng một độ sâu, sau đó chỉ thêm một sản phẩm tuỳ chọn nếu nó thật sự hữu ích. Chiều sâu thắng bề rộng.\n4. **Bảo vệ** — để dành 20 % thời gian viết mục \"quyết định, đánh đổi và câu hỏi mở\". Đây là mục hội đồng đọc đầu tiên, vì nó cho thấy phán đoán chứ không phải công sức.\n\nỨng viên bỏ qua bước 1 sẽ viết một câu trả lời tự tin cho sai đề — lý do phổ biến nhất khiến một bài chỉn chu vẫn bị loại."
+    },
+    {
+      "step_id": "INT-U4-L1--s3-time-boxing-how-many-hours-to-spend-and-what-to-",
+      "step_type": "THEORY_CARD",
+      "heading": "Time-boxing: how many hours to spend and what to cut",
+      "heading_vi": "Phân bổ thời gian: nên dùng bao nhiêu giờ và cắt gì",
+      "content": "Most briefs say \"about 4–6 hours\". Take that literally; a 20-hour submission signals poor prioritisation, not commitment.\n\nA workable allocation for a 4-hour budget:\n\n- **30 min** — read twice, write assumptions, questions and scope boundary.\n- **45 min** — research: the domain, the competitor, the regulatory constraint. Stop when you know enough to be specific.\n- **2 h** — the core artifact: process model, requirements, or data analysis. One artifact, done properly.\n- **45 min** — the supporting page: metrics, risks, trade-offs, and what you would validate next.\n- **20 min** — edit: cut 20 % of the words, fix formatting, add page numbers and a contents page.\n\nWhat to cut when time runs out: extra personas, decorative diagrams, a technology recommendation nobody asked for, and length. What never to cut: assumptions, the core artifact, the trade-offs section, and legibility.\n\nIf the brief asks for something you cannot finish, say so explicitly in the document and show the approach. A visible plan for the unfinished part scores better than silence.",
+      "content_vi": "Phần lớn đề bài ghi \"khoảng 4–6 giờ\". Hãy hiểu theo nghĩa đen; một bài nộp 20 giờ cho thấy ưu tiên kém, không phải sự tận tâm.\n\nPhân bổ dùng được cho ngân sách 4 giờ:\n\n- **30 phút** — đọc hai lần, viết giả định, câu hỏi và ranh giới phạm vi.\n- **45 phút** — nghiên cứu: lĩnh vực, đối thủ, ràng buộc quy định. Dừng khi đã đủ cụ thể.\n- **2 giờ** — sản phẩm cốt lõi: mô hình quy trình, yêu cầu, hoặc phân tích dữ liệu. Một sản phẩm, làm cho tử tế.\n- **45 phút** — trang bổ trợ: chỉ số, rủi ro, đánh đổi và điều bạn sẽ kiểm chứng tiếp.\n- **20 phút** — biên tập: cắt 20 % số chữ, sửa định dạng, thêm số trang và mục lục.\n\nCắt gì khi hết thời gian: persona thừa, sơ đồ trang trí, khuyến nghị công nghệ không ai hỏi, và độ dài. Không bao giờ cắt: giả định, sản phẩm cốt lõi, mục đánh đổi và tính dễ đọc.\n\nNếu đề yêu cầu thứ bạn không kịp làm, hãy nói rõ trong tài liệu và trình bày cách tiếp cận. Một kế hoạch hiển thị cho phần chưa xong được điểm cao hơn sự im lặng."
+    },
+    {
+      "step_id": "INT-U4-L1--s4-what-the-panel-scores-the-take-home-rubric",
+      "step_type": "THEORY_CARD",
+      "heading": "What the panel scores: the take-home rubric",
+      "heading_vi": "Hội đồng chấm gì: rubric của bài tập về nhà",
+      "content": "Panels rarely score how much you produced. They score how you thought.\n\n- **Problem framing** — did you restate the problem in your own words, name the users and the constraint, and separate must-have from nice-to-have?\n- **Structure and clarity** — can a reader who was not in your head follow the document? Contents page, headings, one idea per paragraph, diagrams that carry information.\n- **Depth where it matters** — three well-specified requirements with edge cases beat fifteen generic ones.\n- **Judgement and trade-offs** — options considered, decision criteria, the cost of the choice.\n- **Domain awareness** — correct vocabulary, relevant regulation, realistic numbers. Getting a term wrong is cheap to avoid and expensive to forgive.\n- **Communication** — language, tone, and whether the executive summary is genuinely readable in two minutes.\n\nTwo extra signals interviewers admit to: whether the candidate asked questions before submitting, and whether the document looks like it would survive contact with a real stakeholder.",
+      "content_vi": "Hội đồng hiếm khi chấm bạn làm được bao nhiêu. Họ chấm bạn đã nghĩ thế nào.\n\n- **Đặt vấn đề** — bạn có phát biểu lại vấn đề bằng lời của mình, gọi tên người dùng và ràng buộc, tách phần bắt buộc khỏi phần mong muốn?\n- **Cấu trúc và độ rõ** — người đọc không ở trong đầu bạn có theo được tài liệu? Mục lục, tiêu đề, mỗi đoạn một ý, sơ đồ mang thông tin thật.\n- **Chiều sâu đúng chỗ** — ba yêu cầu được đặc tả kỹ kèm các trường hợp biên tốt hơn mười lăm yêu cầu chung chung.\n- **Phán đoán và đánh đổi** — phương án đã cân nhắc, tiêu chí quyết định, cái giá của lựa chọn.\n- **Hiểu lĩnh vực** — từ vựng đúng, quy định liên quan, con số thực tế. Dùng sai một thuật ngữ thì dễ tránh và khó được bỏ qua.\n- **Giao tiếp** — ngôn ngữ, giọng điệu, và liệu phần tóm tắt điều hành có thật sự đọc được trong hai phút.\n\nHai tín hiệu phụ mà người phỏng vấn thừa nhận có tính đến: ứng viên có đặt câu hỏi trước khi nộp không, và tài liệu trông có trụ được khi gặp bên liên quan thật không."
+    },
+    {
+      "step_id": "INT-U4-L1--s5-seven-ways-candidates-fail-a-take-home",
+      "step_type": "THEORY_CARD",
+      "heading": "Seven ways candidates fail a take-home",
+      "heading_vi": "Bảy cách ứng viên làm hỏng bài tập về nhà",
+      "content": "The failures repeat, and each has an obvious remedy.\n\n1. **Scope inflation** — answering more questions than asked. *Fix:* answer exactly the brief, then add one page of \"additional considerations\".\n2. **No assumptions section** — the reader cannot tell what you invented. *Fix:* list assumptions with the impact if wrong.\n3. **Solution before problem** — a technology or a screen design with no problem statement. *Fix:* write the problem, users and success metric first.\n4. **One option** — a single recommendation presented as inevitable. *Fix:* two or three options with a criterion.\n5. **Unreadable document** — walls of text, inconsistent fonts, no page numbers. *Fix:* edit for one hour with a checklist.\n6. **Ignoring constraints** — proposing things the brief excluded (budget, regulation, timeline). *Fix:* re-read the constraints and reference them explicitly.\n7. **Late or broken submission** — wrong file format, missing file, deadline slip. *Fix:* submit two hours early and open your own file on another device.\n\nA take-home is a sample of how you work when nobody watches. The panel is buying the process, not the answer.",
+      "content_vi": "Những lỗi này lặp lại, và mỗi lỗi đều có cách sửa rõ ràng.\n\n1. **Phình phạm vi** — trả lời nhiều hơn đề hỏi. *Sửa:* trả lời đúng đề, rồi thêm một trang \"cân nhắc bổ sung\".\n2. **Không có mục giả định** — người đọc không biết bạn tự nghĩ ra gì. *Sửa:* liệt kê giả định kèm tác động nếu sai.\n3. **Giải pháp trước vấn đề** — một công nghệ hoặc một màn hình mà không có phát biểu vấn đề. *Sửa:* viết vấn đề, người dùng và chỉ số thành công trước.\n4. **Chỉ một phương án** — một khuyến nghị duy nhất được trình bày như hiển nhiên. *Sửa:* hai hoặc ba phương án kèm tiêu chí.\n5. **Tài liệu khó đọc** — những khối chữ dày, phông chữ không thống nhất, không có số trang. *Sửa:* dành một giờ biên tập theo checklist.\n6. **Bỏ qua ràng buộc** — đề xuất thứ mà đề đã loại trừ (ngân sách, quy định, tiến độ). *Sửa:* đọc lại ràng buộc và trích dẫn rõ.\n7. **Nộp muộn hoặc file hỏng** — sai định dạng, thiếu file, trễ hạn. *Sửa:* nộp sớm hai giờ và mở lại file của mình trên thiết bị khác.\n\nBài tập về nhà là mẫu cách bạn làm việc khi không ai giám sát. Hội đồng mua quy trình, không mua đáp án."
+    },
+    {
+      "step_id": "INT-U4-L1--s6-deliverable-hygiene-structure-assumptions-log-an",
+      "step_type": "THEORY_CARD",
+      "heading": "Deliverable hygiene: structure, assumptions log and appendices",
+      "heading_vi": "Vệ sinh sản phẩm bàn giao: cấu trúc, sổ giả định và phụ lục",
+      "content": "A competent take-home is also a demonstration of document craft, because that is the BA's daily output.\n\nStructure that reads well in eight pages:\n\n1. **Cover page** — assignment name, your name, date, and a one-line summary of your answer.\n2. **Executive summary (half a page)** — the problem, your recommendation, the expected impact, the main risk.\n3. **Scope and assumptions** — in/out of scope, assumptions with impact, open questions.\n4. **Stakeholders** — who cares, what they want, what they can block.\n5. **Core artifact** — process model, requirements, or analysis, with a legend.\n6. **Trade-offs and decisions** — options, criteria, choice, cost.\n7. **Metrics and validation** — what you would measure and how you would test the idea.\n8. **Appendix** — raw data, detailed rules, references.\n\nKeep an **assumptions log** with an ID per assumption so you can reference A-3 in three places instead of repeating prose. Number every page, give every diagram a caption, and use one font family.\n\nThe document should survive a reader who only looks at pages 1, 2 and 6.",
+      "content_vi": "Một bài tập về nhà tốt cũng là minh chứng cho tay nghề làm tài liệu, vì đó là sản phẩm hằng ngày của BA.\n\nCấu trúc đọc tốt trong tám trang:\n\n1. **Trang bìa** — tên bài, tên bạn, ngày, và một dòng tóm tắt câu trả lời.\n2. **Tóm tắt điều hành (nửa trang)** — vấn đề, khuyến nghị, tác động kỳ vọng, rủi ro chính.\n3. **Phạm vi và giả định** — trong/ngoài phạm vi, giả định kèm tác động, câu hỏi mở.\n4. **Bên liên quan** — ai quan tâm, họ muốn gì, họ có thể chặn gì.\n5. **Sản phẩm cốt lõi** — mô hình quy trình, yêu cầu hoặc phân tích, kèm chú giải.\n6. **Đánh đổi và quyết định** — phương án, tiêu chí, lựa chọn, cái giá.\n7. **Chỉ số và kiểm chứng** — bạn sẽ đo gì và thử ý tưởng thế nào.\n8. **Phụ lục** — dữ liệu gốc, quy tắc chi tiết, tài liệu tham khảo.\n\nHãy giữ một **sổ giả định** với mã cho từng giả định để có thể tham chiếu A-3 ở ba chỗ thay vì lặp lại văn xuôi. Đánh số mọi trang, đặt chú thích cho mọi sơ đồ, và chỉ dùng một họ phông chữ.\n\nTài liệu phải trụ được với người chỉ đọc trang 1, 2 và 6."
+    },
+    {
+      "step_id": "INT-U4-L1--s7-step-7",
+      "step_type": "CASE_STUDY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U4-L1--s8-step-8",
+      "step_type": "CASE_STUDY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U4-L1--s9-step-9",
+      "step_type": "CASE_STUDY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U4-L1--s10-step-10",
+      "step_type": "CASE_STUDY",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U4-L1--s11-step-11",
+      "step_type": "CASE_STUDY",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U4-L1--s12-step-12",
+      "step_type": "CASE_STUDY",
+      "heading": "Section 12",
+      "heading_vi": "Phần 12",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U4-L1--s13-step-13",
+      "step_type": "DIAGRAM",
+      "heading": "Section 13",
+      "heading_vi": "Phần 13",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U4-L1--s14-step-14",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 14",
+      "heading_vi": "Phần 14",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U4-L1--s15-step-15",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 15",
+      "heading_vi": "Phần 15",
+      "content": "**Context:** A candidate for a senior BA role at a bank receives a take-home assignment on merchant lending with a 40-hour budget and no explicit format.\n**Candidate/BA role:** I structure the six-assignment playbook he uses.\n**What I did:** Imposed the fixed sequence: read the brief and list assumptions, identify stakeholders and pain points, draw the context and process diagrams, define the solution with acceptance criteria, list rejected options with reasons, then close with success metrics and open questions. Kept the deliverable to 8 pages and added a one-page executive summary because graders read the first page first.\n**Outcome:** He was told the submission was the strongest of 40; the assumption list and the rejected options were singled out; he received an offer with the exact level he applied for.\n**Lesson:** A take-home is a requirements exercise under time pressure — visible assumptions and rejected trade-offs convince a grader faster than an elegant but unqualified solution.",
+      "content_vi": "**Bối cảnh:** Một ứng viên vị trí BA senior tại ngân hàng nhận bài test về cho vay doanh nghiệp với ngân sách 40 giờ và không có định dạng bắt buộc.\n**Vai trò ứng viên/BA:** Tôi cấu trúc bộ quy trình sáu bài test mà anh ấy dùng.\n**Tôi đã làm gì:** Áp một trình tự cố định: đọc đề và liệt kê giả định, xác định bên liên quan và nỗi đau, vẽ sơ đồ ngữ cảnh và quy trình, định nghĩa giải pháp kèm tiêu chí nghiệm thu, liệt kê phương án bị loại kèm lý do, rồi kết bằng chỉ số thành công và câu hỏi mở. Giữ bài trong 8 trang và thêm bản tóm tắt một trang vì người chấm đọc trang đầu trước.\n**Kết quả:** Anh được báo bài nộp mạnh nhất trong 40 hồ sơ; danh sách giả định và các phương án bị loại được khen riêng; anh nhận đề nghị đúng cấp bậc đã ứng tuyển.\n**Bài học:** Bài test về nhà là một bài tập yêu cầu dưới áp lực thời gian — giả định hiển ngôn và đánh đổi bị loại thuyết phục người chấm nhanh hơn một giải pháp đẹp nhưng thiếu điều kiện."
+    },
+    {
+      "step_id": "INT-U4-L1--s16-step-16",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 16",
+      "heading_vi": "Phần 16",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

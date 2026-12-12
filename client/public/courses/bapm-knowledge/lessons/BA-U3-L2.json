@@ -1,0 +1,84 @@
+{
+  "lesson_id": "BA-U3-L2",
+  "unit_id": "BA-UNIT-3",
+  "unit_title": "Elicitation and Collaboration",
+  "unit_title_vi": "Elicitation và Hợp tác với stakeholder (BABOK KA-4)",
+  "title": "4.2 Conduct Elicitation",
+  "title_vi": "Task 4.2: Conduct Elicitation — Thực hiện Khảo sát (Conduct Elicitation) tại Kho vận Logistics",
+  "mermaid_diagram": "flowchart LR\n    T[\"4.2 Conduct Elicitation\"]\n    subgraph IN[\"Inputs\"]\n        I0[\"Elicitation Activity Plan\"]\n    end\n    IN --> T\n    subgraph GT[\"Guidelines & Tools\"]\n        G0[\"Business Analysis Approach\"]\n        G1[\"Existing Business Analysis Information\"]\n        G2[\"Stakeholder Engagement Approach\"]\n        G3[\"Supporting Materials\"]\n    end\n    GT -.-> T\n    subgraph EL[\"Elements\"]\n        E0[\".1 Guide Elicitation Activity\"]\n        E1[\".2 Capture Elicitation Outcomes\"]\n    end\n    T --- EL\n    subgraph OUT[\"Outputs\"]\n        O0[\"Elicitation Results (unconfirmed)\"]\n    end\n    T --> OUT",
+  "key_takeaways": [
+    "What people say and what people do are two different data sets: an interview gives the norm, observation gives the practice, and only both together are trustworthy.",
+    "Guide the session against the planned representation: without a target model in mind the conversation drifts and the detail level is whatever the loudest person offers.",
+    "Capture during the session, not after: notes written two days later are a reconstruction, and reconstruction quietly fills gaps with assumptions.",
+    "Unplanned elicitation still happens (a corridor conversation, a surprising document) — capture it and integrate it into the planned results, or it is lost.",
+    "Silence and dominance are both data: who is not answering in a workshop usually knows the exception path nobody documented.",
+    "Validate with data where data exists: if the numbers contradict the story, the story is what needs re-eliciting."
+  ],
+  "real_world_example": "**Interview said “just scan the barcode” — the warehouse floor said otherwise**\n\n- **Context:** A logistics company reported a 15 % inventory discrepancy across 3 warehouses. In interviews, 8 of 8 warehouse staff described the goods-in process as simple: scan the barcode, put the pallet away. Average goods-in time was documented as 6 minutes per pallet.\n- **BA role:** Business analyst for the warehouse-management initiative, running elicitation with operations.\n- **What I did:**\n  1. Guided the activity (.1) towards a concrete target: a step-by-step current-state flow with time per step and every exception branch, not a general description.\n  2. Ran 6 interviews first — all clean, all matched the documented process.\n  3. Then observed 3 full shifts at the busiest warehouse (observation / job shadowing): the weight-check step was skipped in 40 % of receipts arriving between 17:00 and 19:00, and the skipped weights were written by hand into a paper notebook, later typed in from memory.\n  4. Captured outcomes during the session (.2) with a time-stamped log of every deviation, then cross-checked the paper notebook against the system records: 214 manually keyed entries in one month, 19 of them with a transposed digit.\n  5. Integrated the observation findings into the confirmed process model and re-interviewed the shift leader with the evidence.\n- **Result:** The real goods-in time was 11 minutes per pallet, not 6, and the 15 % discrepancy traced back to 2 causes: skipped weight capture at peak and manual re-keying. Once the flow was corrected in the design, the discrepancy dropped to 2,1 % in the following quarter.\n- **Lesson:** The staff did not lie — they described the official process because that is what they were trained to describe. Only observation showed the process under peak load, where the real work happens.",
+  "steps": [
+    {
+      "step_id": "BA-U3-L2--s1-1-purpose-of-task-4-2-conduct-elicitation",
+      "step_type": "THEORY_CARD",
+      "heading": "1. Purpose of Task 4.2 — Conduct Elicitation",
+      "heading_vi": "1. Mục đích (Purpose) của Task 4.2 Conduct Elicitation",
+      "content": "The purpose of Conduct Elicitation is to draw out, explore, and identify information relevant to the change.",
+      "content_vi": "Mục đích của Conduct Elicitation là khai thác, khám phá và nhận diện thông tin liên quan tới thay đổi."
+    },
+    {
+      "step_id": "BA-U3-L2--s2-2-core-inputs-outputs",
+      "step_type": "THEORY_CARD",
+      "heading": "2. Core Inputs & Outputs",
+      "heading_vi": "2. Đầu vào (Inputs) & Đầu ra (Outputs) Cốt lõi",
+      "content": "**Inputs:**\n- **Elicitation Activity Plan**: includes the planned elicitation activities and techniques, activity logistics (for example, date, time, location, resources, agenda), scope of the elicitation activity, and available sources of background information.\n\n**Outputs:**\n- **Elicitation Results (unconfirmed)**: captured information in a format that is specific to the elicitation activity.",
+      "content_vi": "**Inputs:**\n- **Elicitation Activity Plan**: bao gồm các hoạt động và kỹ thuật elicitation đã lập kế hoạch, logistics của hoạt động (ví dụ ngày, giờ, địa điểm, nguồn lực, agenda), phạm vi hoạt động và các nguồn thông tin nền sẵn có.\n\n**Outputs:**\n- **Elicitation Results (unconfirmed)**: thông tin được ghi nhận theo định dạng đặc thù của hoạt động elicitation."
+    },
+    {
+      "step_id": "BA-U3-L2--s3-3-core-elements",
+      "step_type": "THEORY_CARD",
+      "heading": "3. Core Elements",
+      "heading_vi": "3. Các Thành phần Chính (Core Elements)",
+      "content": "**.1 Guide Elicitation Activity**\nUnderstanding the proposed representations of business analysis information, which were defined in planning, helps ensure that the elicitation activities are focused on producing the intended information at the desired level of detail. This applies to each instance of an elicitation activity throughout a change and may vary based on the activity. In order to help guide and facilitate towards the expected outcomes, business analysts consider:\n- The objective of the activity and the information it must produce.\n- The representation and level of detail that downstream consumers expect.\n- The agenda and the time-box for each topic.\n- The group dynamics: who speaks first, who may dominate, who stays silent.\n- How to park an out-of-scope issue without losing the main objective.\n\n**.2 Capture Elicitation Outcomes**\nConducting elicitation is frequently iterative and takes place in a series of sessions—in parallel or in sequence—according to the scope of the elicitation activity (see Prepare for Elicitation (p. 56)). If the elicitation activity is unplanned, outcomes are captured and integrated into the appropriate planned outcomes. Capturing the elicitation outcomes helps to ensure that the information produced during elicitation activities is recorded for later reference and use.",
+      "content_vi": "**.1 Guide Elicitation Activity**\nHiểu rõ các biểu diễn thông tin phân tích nghiệp vụ đã được định nghĩa khi lập kế hoạch giúp bảo đảm hoạt động elicitation tập trung tạo ra đúng thông tin với mức chi tiết mong muốn. Điều này áp dụng cho từng lần thực hiện elicitation trong suốt thay đổi và có thể khác nhau tùy hoạt động. Để điều hướng và dẫn dắt tới kết quả kỳ vọng, BA xem xét:\n- Mục tiêu của hoạt động và thông tin bắt buộc phải tạo ra.\n- Cách biểu diễn và mức chi tiết mà người sử dụng phía sau kỳ vọng.\n- Agenda và khung thời gian (time-box) cho từng chủ đề.\n- Động lực nhóm: ai nói trước, ai có thể chiếm sóng, ai im lặng.\n- Cách tạm gác một vấn đề ngoài phạm vi mà không làm mất mục tiêu chính.\n\n**.2 Capture Elicitation Outcomes**\nThực hiện elicitation thường mang tính lặp và diễn ra qua nhiều buổi — song song hoặc nối tiếp — tùy theo phạm vi hoạt động (xem Prepare for Elicitation, tr. 56). Nếu hoạt động elicitation không nằm trong kế hoạch, kết quả vẫn được ghi nhận và tích hợp vào các kết quả đã lập kế hoạch tương ứng. Việc ghi nhận kết quả giúp bảo đảm thông tin tạo ra trong các hoạt động elicitation được lưu lại để tra cứu và sử dụng về sau."
+    },
+    {
+      "step_id": "BA-U3-L2--s4-4-guidelines-tools-related-stakeholders",
+      "step_type": "THEORY_CARD",
+      "heading": "4. Guidelines, Tools & Related Stakeholders",
+      "heading_vi": "4. Guidelines/Tools & Stakeholders Liên quan",
+      "content": "**Guidelines & Tools:** Business Analysis Approach, Existing Business Analysis Information, Stakeholder Engagement Approach, Supporting Materials\n\n**Stakeholders:**\n- **Customer**: will provide valuable business analysis information during elicitation.\n- **Domain Subject Matter Expert**: has expertise in some aspect of the situation and can provide the required business analysis information. Often guides and assists the business analyst in identifying appropriate research sources, and may help to arrange research, experiments, and facilitated elicitation.\n- **End User**: the user of existing and future solutions, who should participate in elicitation.\n- **Implementation Subject Matter Expert**: designs and implements a solution and provides specialist expertise, and can participate in elicitation by asking clarifying questions and offering alternatives.\n- **Sponsor**: authorizes and ensures that the stakeholders necessary to participate in elicitation are involved.\n- **Any stakeholders**: could have relevant knowledge or experience to participate in elicitation activities.",
+      "content_vi": "**Guidelines & Tools:** Business Analysis Approach, Existing Business Analysis Information, Stakeholder Engagement Approach, Supporting Materials\n\n**Stakeholders:**\n- **Customer**: cung cấp thông tin phân tích nghiệp vụ có giá trị trong quá trình elicitation.\n- **Domain Subject Matter Expert**: có chuyên môn về một khía cạnh của tình huống và có thể cung cấp thông tin cần thiết. Thường hướng dẫn, hỗ trợ BA xác định nguồn nghiên cứu phù hợp và có thể giúp thu xếp nghiên cứu, thử nghiệm, buổi elicitation có điều phối.\n- **End User**: người sử dụng giải pháp hiện tại và tương lai, cần tham gia elicitation.\n- **Implementation Subject Matter Expert**: thiết kế và triển khai giải pháp, cung cấp chuyên môn chuyên sâu, có thể tham gia elicitation bằng cách đặt câu hỏi làm rõ và đề xuất phương án thay thế.\n- **Sponsor**: phê duyệt và bảo đảm những stakeholder cần thiết tham gia elicitation.\n- **Any stakeholders**: mọi stakeholder đều có thể có kiến thức hoặc trải nghiệm liên quan để tham gia elicitation."
+    },
+    {
+      "step_id": "BA-U3-L2--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U3-L2--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**Interview said “just scan the barcode” — the warehouse floor said otherwise**\n\n- **Context:** A logistics company reported a 15 % inventory discrepancy across 3 warehouses. In interviews, 8 of 8 warehouse staff described the goods-in process as simple: scan the barcode, put the pallet away. Average goods-in time was documented as 6 minutes per pallet.\n- **BA role:** Business analyst for the warehouse-management initiative, running elicitation with operations.\n- **What I did:**\n  1. Guided the activity (.1) towards a concrete target: a step-by-step current-state flow with time per step and every exception branch, not a general description.\n  2. Ran 6 interviews first — all clean, all matched the documented process.\n  3. Then observed 3 full shifts at the busiest warehouse (observation / job shadowing): the weight-check step was skipped in 40 % of receipts arriving between 17:00 and 19:00, and the skipped weights were written by hand into a paper notebook, later typed in from memory.\n  4. Captured outcomes during the session (.2) with a time-stamped log of every deviation, then cross-checked the paper notebook against the system records: 214 manually keyed entries in one month, 19 of them with a transposed digit.\n  5. Integrated the observation findings into the confirmed process model and re-interviewed the shift leader with the evidence.\n- **Result:** The real goods-in time was 11 minutes per pallet, not 6, and the 15 % discrepancy traced back to 2 causes: skipped weight capture at peak and manual re-keying. Once the flow was corrected in the design, the discrepancy dropped to 2,1 % in the following quarter.\n- **Lesson:** The staff did not lie — they described the official process because that is what they were trained to describe. Only observation showed the process under peak load, where the real work happens.",
+      "content_vi": "**Phỏng vấn nói “chỉ cần quét mã vạch” — nhưng sàn kho nói khác**\n\n- **Bối cảnh:** Một công ty logistics ghi nhận sai lệch tồn kho 15 % trên 3 kho. Khi phỏng vấn, 8/8 nhân viên kho mô tả quy trình nhập kho rất đơn giản: quét mã vạch, đưa pallet vào vị trí. Thời gian nhập kho được ghi nhận trung bình 6 phút/pallet.\n- **Vai trò BA:** BA của sáng kiến quản lý kho, thực hiện elicitation với khối vận hành.\n- **Cách xử lý:**\n  1. Điều hướng hoạt động (.1) tới một đích cụ thể: luồng hiện tại từng bước kèm thời gian mỗi bước và mọi nhánh ngoại lệ, không phải mô tả chung.\n  2. Chạy 6 cuộc phỏng vấn trước — tất cả đều “sạch”, đều khớp với quy trình đã được tài liệu hóa.\n  3. Sau đó quan sát 3 ca liên tục tại kho đông nhất (observation / job shadowing): bước cân trọng lượng bị bỏ qua ở 40 % số lần nhận hàng rơi vào khung 17:00–19:00, và trọng lượng bị bỏ qua được ghi tay vào sổ nháp rồi nhập lại từ trí nhớ.\n  4. Ghi nhận kết quả ngay trong buổi (.2) bằng log có dấu thời gian cho từng sai lệch, rồi đối chiếu sổ nháp với bản ghi hệ thống: 214 dòng nhập tay trong một tháng, 19 dòng bị hoán vị chữ số.\n  5. Tích hợp phát hiện quan sát vào mô hình quy trình đã xác nhận và phỏng vấn lại trưởng ca kèm bằng chứng.\n- **Kết quả:** Thời gian nhập kho thực tế là 11 phút/pallet chứ không phải 6 phút, và sai lệch 15 % truy về 2 nguyên nhân: bỏ bước cân lúc cao điểm và nhập lại tay. Sau khi luồng được sửa trong thiết kế, sai lệch giảm còn 2,1 % trong quý tiếp theo.\n- **Bài học:** Nhân viên không nói dối — họ mô tả quy trình chính thức vì đó là thứ họ được huấn luyện để mô tả. Chỉ quan sát mới cho thấy quy trình dưới tải cao điểm, nơi công việc thật diễn ra."
+    },
+    {
+      "step_id": "BA-U3-L2--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U3-L2--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

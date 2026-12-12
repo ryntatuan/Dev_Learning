@@ -1,0 +1,91 @@
+{
+  "lesson_id": "TECH-U2-L2",
+  "unit_id": "TECH-UNIT-2",
+  "unit_title": "SQL & Database Mastery for Business Analysts (With Live `quizdata.db` Lab)",
+  "unit_title_vi": "Làm chủ Truy vấn SQL & Cơ sở Dữ liệu Thực chiến trên `quizdata.db`",
+  "title": "Interactive SQL Lab on `quizdata.db` (8 Live Business Analysis Challenges)",
+  "title_vi": "Thực hành 8 Bài toán Phân tích Dữ liệu bằng SQL trên Database `quizdata.db`",
+  "mermaid_diagram": "erDiagram\n    STATES ||--o{ PEOPLE : \"states.state_abbrev = people.state_code\"\n    STATES {\n        text state_name\n        text state_abbrev PK\n        text region \"South | West | Northeast | Midwest\"\n        text division\n    }\n    PEOPLE {\n        integer id_number PK\n        text first_name\n        text last_name\n        text city\n        text state_code FK\n        text shirt_or_hat \"shirt | hat\"\n        integer quiz_points \"0..100\"\n        text team\n        text signup\n        integer age\n        text company\n    }",
+  "key_takeaways": [
+    "The lab database has two related tables: STATES (state_name, state_abbrev, region, division) and PEOPLE (person records with a state_code).",
+    "The join key is `states.state_abbrev = people.state_code`, which is how every regional analysis starts.",
+    "Practice deliberately: for each business question, write the join first, then decide where the filter belongs.",
+    "Aggregations belong with GROUP BY, filters on groups belong in HAVING, and row-level filters belong in WHERE.",
+    "Reading the schema before writing SQL is the BA habit that prevents most wrong answers in analysis interviews."
+  ],
+  "real_world_example": "**Context:** A junior BA practising for analysis interviews keeps getting region-level counts wrong in the practice lab.\n**BA role:** I coach her through the eight lab challenges with a fixed procedure.\n**What I did:** Made her read the schema out loud first (STATES: name, abbrev, region, division; PEOPLE: person rows with state_code), then write the join `states.state_abbrev = people.state_code` before touching SELECT. For each question she had to say which clause the condition belonged to — row filter, group filter or sort — before typing it.\n**Outcome:** In three sessions her correctness on the eight challenges went from 3/8 to 8/8, and she stopped producing the classic error of filtering on an aggregate inside WHERE.\n**Lesson:** SQL practice is not about memorising syntax but about a repeatable order of thinking: schema, join, filter placement, then output.",
+  "steps": [
+    {
+      "step_id": "TECH-U2-L2--s1-lab-orientation-the-two-tables-the-grain-and-the",
+      "step_type": "THEORY_CARD",
+      "heading": "Lab orientation: the two tables, the grain and the join key",
+      "heading_vi": "Định hướng lab: hai bảng, mức chi tiết và khoá join",
+      "content": "Read the schema before writing a single line — this habit alone fixes most wrong answers.\n\n| Table | Columns | Grain |\n|---|---|---|\n| `STATES` | `state_name`, `state_abbrev` (PK), `region`, `division` | one row per state (about 50) |\n| `PEOPLE` | `id_number` (PK), `first_name`, `last_name`, `city`, `state_code` (FK), `shirt_or_hat`, `quiz_points`, `team`, `signup`, `age`, `company` | one row per person |\n\n- The join key is `states.state_abbrev = people.state_code`; joining on `state_name` returns nothing.\n- `region` and `division` live on `STATES`, so every regional question needs the join — that is the point of the lab.\n- Check two numbers first: `SELECT COUNT(*) FROM people;` and `SELECT COUNT(*) FROM people WHERE state_code NOT IN (SELECT state_abbrev FROM states);`. An orphan count above zero means some rows will silently disappear from an `INNER JOIN`.\n- `quiz_points` is an integer, and `signup` is a date stored as text, so use `strftime('%Y-%m', signup)` for monthly grouping.",
+      "content_vi": "Đọc schema trước khi viết bất kỳ dòng nào — riêng thói quen này đã sửa được phần lớn câu trả lời sai.\n\n| Bảng | Cột | Mức chi tiết |\n|---|---|---|\n| `STATES` | `state_name`, `state_abbrev` (PK), `region`, `division` | một dòng mỗi bang (khoảng 50) |\n| `PEOPLE` | `id_number` (PK), `first_name`, `last_name`, `city`, `state_code` (FK), `shirt_or_hat`, `quiz_points`, `team`, `signup`, `age`, `company` | một dòng mỗi người |\n\n- Khoá join là `states.state_abbrev = people.state_code`; join theo `state_name` sẽ không trả về gì.\n- `region` và `division` nằm ở bảng `STATES`, nên mọi câu hỏi theo vùng đều cần join — đó chính là mục đích của lab.\n- Kiểm tra hai con số trước: `SELECT COUNT(*) FROM people;` và `SELECT COUNT(*) FROM people WHERE state_code NOT IN (SELECT state_abbrev FROM states);`. Số dòng mồ côi lớn hơn 0 nghĩa là một phần dữ liệu sẽ âm thầm biến mất khi `INNER JOIN`.\n- `quiz_points` là số nguyên, còn `signup` là ngày lưu dạng text, nên dùng `strftime('%Y-%m', signup)` để nhóm theo tháng."
+    },
+    {
+      "step_id": "TECH-U2-L2--s2-worked-solutions-challenges-1-to-4",
+      "step_type": "THEORY_CARD",
+      "heading": "Worked solutions: challenges 1 to 4",
+      "heading_vi": "Lời giải mẫu: bài tập 1 đến 4",
+      "content": "**1. How many people in each region?**\n```sql\nSELECT s.region, COUNT(*) AS people\nFROM people p JOIN states s ON s.state_abbrev = p.state_code\nGROUP BY s.region ORDER BY people DESC;\n```\n**2. Average quiz score per team, teams with at least 5 members**\n```sql\nSELECT team, COUNT(*) AS members, ROUND(AVG(quiz_points), 1) AS avg_points\nFROM people GROUP BY team HAVING COUNT(*) >= 5 ORDER BY avg_points DESC;\n```\n**3. States with nobody registered (anti-join)**\n```sql\nSELECT s.state_abbrev, s.state_name\nFROM states s LEFT JOIN people p ON p.state_code = s.state_abbrev\nWHERE p.id_number IS NULL ORDER BY s.state_abbrev;\n```\n**4. Shirt versus hat share per region**\n```sql\nSELECT s.region,\n       SUM(CASE WHEN p.shirt_or_hat = 'shirt' THEN 1 ELSE 0 END) AS shirts,\n       ROUND(100.0 * SUM(CASE WHEN p.shirt_or_hat = 'shirt' THEN 1 ELSE 0 END) / COUNT(*), 1) AS shirt_pct\nFROM people p JOIN states s ON s.state_abbrev = p.state_code\nGROUP BY s.region ORDER BY shirt_pct DESC;\n```",
+      "content_vi": "**1. Mỗi vùng có bao nhiêu người?**\n```sql\nSELECT s.region, COUNT(*) AS people\nFROM people p JOIN states s ON s.state_abbrev = p.state_code\nGROUP BY s.region ORDER BY people DESC;\n```\n**2. Điểm quiz trung bình theo team, chỉ team từ 5 người**\n```sql\nSELECT team, COUNT(*) AS members, ROUND(AVG(quiz_points), 1) AS avg_points\nFROM people GROUP BY team HAVING COUNT(*) >= 5 ORDER BY avg_points DESC;\n```\n**3. Bang không có ai đăng ký (anti-join)**\n```sql\nSELECT s.state_abbrev, s.state_name\nFROM states s LEFT JOIN people p ON p.state_code = s.state_abbrev\nWHERE p.id_number IS NULL ORDER BY s.state_abbrev;\n```\n**4. Tỷ lệ áo so với mũ theo vùng**\n```sql\nSELECT s.region,\n       SUM(CASE WHEN p.shirt_or_hat = 'shirt' THEN 1 ELSE 0 END) AS shirts,\n       ROUND(100.0 * SUM(CASE WHEN p.shirt_or_hat = 'shirt' THEN 1 ELSE 0 END) / COUNT(*), 1) AS shirt_pct\nFROM people p JOIN states s ON s.state_abbrev = p.state_code\nGROUP BY s.region ORDER BY shirt_pct DESC;\n```"
+    },
+    {
+      "step_id": "TECH-U2-L2--s3-worked-solutions-challenges-5-to-8",
+      "step_type": "THEORY_CARD",
+      "heading": "Worked solutions: challenges 5 to 8",
+      "heading_vi": "Lời giải mẫu: bài tập 5 đến 8",
+      "content": "**5. Top 3 scorers per region (window function)**\n```sql\nWITH ranked AS (\n  SELECT p.first_name, p.last_name, p.quiz_points, s.region,\n         ROW_NUMBER() OVER (PARTITION BY s.region ORDER BY p.quiz_points DESC, p.id_number) AS rn\n  FROM people p JOIN states s ON s.state_abbrev = p.state_code)\nSELECT region, first_name, last_name, quiz_points\nFROM ranked WHERE rn <= 3 ORDER BY region, rn;\n```\n**6. People scoring above the overall average (scalar subquery)**\n```sql\nSELECT first_name, last_name, quiz_points\nFROM people WHERE quiz_points > (SELECT AVG(quiz_points) FROM people)\nORDER BY quiz_points DESC;\n```\n**7. Sign-ups per month**\n```sql\nSELECT strftime('%Y-%m', signup) AS month, COUNT(*) AS signups\nFROM people GROUP BY month ORDER BY month;\n```\n**8. Each state's share of its region's quiz points**\n```sql\nSELECT s.region, s.state_abbrev, SUM(p.quiz_points) AS points,\n       ROUND(100.0 * SUM(p.quiz_points) / SUM(SUM(p.quiz_points)) OVER (PARTITION BY s.region), 1) AS pct_of_region\nFROM people p JOIN states s ON s.state_abbrev = p.state_code\nGROUP BY s.region, s.state_abbrev ORDER BY s.region, points DESC;\n```",
+      "content_vi": "**5. Top 3 người điểm cao mỗi vùng (hàm cửa sổ)**\n```sql\nWITH ranked AS (\n  SELECT p.first_name, p.last_name, p.quiz_points, s.region,\n         ROW_NUMBER() OVER (PARTITION BY s.region ORDER BY p.quiz_points DESC, p.id_number) AS rn\n  FROM people p JOIN states s ON s.state_abbrev = p.state_code)\nSELECT region, first_name, last_name, quiz_points\nFROM ranked WHERE rn <= 3 ORDER BY region, rn;\n```\n**6. Người có điểm trên trung bình toàn bộ (subquery vô hướng)**\n```sql\nSELECT first_name, last_name, quiz_points\nFROM people WHERE quiz_points > (SELECT AVG(quiz_points) FROM people)\nORDER BY quiz_points DESC;\n```\n**7. Số người đăng ký theo tháng**\n```sql\nSELECT strftime('%Y-%m', signup) AS month, COUNT(*) AS signups\nFROM people GROUP BY month ORDER BY month;\n```\n**8. Tỷ trọng điểm quiz của từng bang trong vùng**\n```sql\nSELECT s.region, s.state_abbrev, SUM(p.quiz_points) AS points,\n       ROUND(100.0 * SUM(p.quiz_points) / SUM(SUM(p.quiz_points)) OVER (PARTITION BY s.region), 1) AS pct_of_region\nFROM people p JOIN states s ON s.state_abbrev = p.state_code\nGROUP BY s.region, s.state_abbrev ORDER BY s.region, points DESC;\n```"
+    },
+    {
+      "step_id": "TECH-U2-L2--s4-reading-explain-and-making-a-lab-query-fast",
+      "step_type": "THEORY_CARD",
+      "heading": "Reading EXPLAIN and making a lab query fast",
+      "heading_vi": "Đọc EXPLAIN và làm câu truy vấn chạy nhanh",
+      "content": "In SQLite, `EXPLAIN QUERY PLAN SELECT ...` prints one line per access step:\n\n```\nSEARCH people USING INDEX idx_people_state_code (state_code=?)\nSCAN states\nUSE TEMP B-TREE FOR GROUP BY\n```\n\n- **`SCAN` reads the whole table; `SEARCH ... USING INDEX` jumps to matching rows.** A `SCAN` on the large table joined to a filter is the thing to fix.\n- **Index the foreign key and the filter column** (`people.state_code`, `people.team`), because the join and the `WHERE` both probe them.\n- **Functions kill index use:** `WHERE strftime('%Y', signup) = '2026'` cannot use an index on `signup`; use a range `signup >= '2026-01-01' AND signup < '2027-01-01'` instead.\n- **`USE TEMP B-TREE FOR GROUP BY`** is expected with `GROUP BY`; it becomes a problem only when the grouped intermediate result is huge.\n- **`EXPLAIN` (not `QUERY PLAN`) shows the bytecode**, which is useful for verifying that a subquery is executed once rather than per row.",
+      "content_vi": "Trong SQLite, `EXPLAIN QUERY PLAN SELECT ...` in ra một dòng cho mỗi bước truy cập:\n\n```\nSEARCH people USING INDEX idx_people_state_code (state_code=?)\nSCAN states\nUSE TEMP B-TREE FOR GROUP BY\n```\n\n- **`SCAN` đọc toàn bảng; `SEARCH ... USING INDEX` nhảy thẳng tới dòng khớp.** Một `SCAN` trên bảng lớn nối với điều kiện lọc chính là thứ cần sửa.\n- **Đánh index cho khoá ngoại và cột lọc** (`people.state_code`, `people.team`) vì cả join và `WHERE` đều dò trên đó.\n- **Bọc hàm sẽ vô hiệu hoá index:** `WHERE strftime('%Y', signup) = '2026'` không dùng được index trên `signup`; hãy dùng khoảng `signup >= '2026-01-01' AND signup < '2027-01-01'`.\n- **`USE TEMP B-TREE FOR GROUP BY`** là bình thường khi có `GROUP BY`; chỉ thành vấn đề khi kết quả trung gian rất lớn.\n- **`EXPLAIN` (không có `QUERY PLAN`) hiện bytecode**, hữu ích để xác nhận subquery chạy một lần thay vì mỗi dòng."
+    },
+    {
+      "step_id": "TECH-U2-L2--s5-the-five-mistakes-that-fail-the-lab",
+      "step_type": "THEORY_CARD",
+      "heading": "The five mistakes that fail the lab",
+      "heading_vi": "Năm lỗi khiến bài lab trả kết quả sai",
+      "content": "1. **`GROUP BY` missing a selected column.** `SELECT region, state_abbrev, COUNT(*) ... GROUP BY region` returns one arbitrary state per region; every non-aggregated column must be listed.\n2. **Filtering an aggregate in `WHERE`.** `WHERE COUNT(*) > 5` is a syntax error and `WHERE AVG(...) > 70` is a logic error — the filter belongs in `HAVING`.\n3. **Joining on the wrong key.** `ON s.state_name = p.state_code` returns zero rows and looks like an empty database rather than a bug.\n4. **`COUNT(*)` after a `LEFT JOIN`.** The question \"how many people per state\" answered with `COUNT(*)` counts the one `NULL` row for empty states, so the answer becomes 1 instead of 0; use `COUNT(p.id_number)`.\n5. **`LIMIT` without `ORDER BY`.** \"Top 3 teams\" without a deterministic sort returns a different three teams on every run, and a missing tiebreaker silently reorders ties.\n\nAdd a habit that catches all five: run the query, then run a control query that counts the expected population.",
+      "content_vi": "1. **Thiếu cột trong `GROUP BY`.** `SELECT region, state_abbrev, COUNT(*) ... GROUP BY region` trả về một bang tuỳ ý cho mỗi vùng; mọi cột không tổng hợp phải được liệt kê.\n2. **Lọc hàm tổng hợp trong `WHERE`.** `WHERE COUNT(*) > 5` là lỗi cú pháp còn `WHERE AVG(...) > 70` là lỗi logic — bộ lọc phải nằm trong `HAVING`.\n3. **Join sai khoá.** `ON s.state_name = p.state_code` trả 0 dòng, trông như database rỗng chứ không như một lỗi.\n4. **`COUNT(*)` sau `LEFT JOIN`.** Câu \"mỗi bang có bao nhiêu người\" mà dùng `COUNT(*)` sẽ đếm cả dòng `NULL` của bang trống, nên kết quả thành 1 thay vì 0; hãy dùng `COUNT(p.id_number)`.\n5. **`LIMIT` mà không có `ORDER BY`.** \"Top 3 team\" không sắp xếp xác định sẽ trả ba team khác nhau mỗi lần chạy, và thiếu khoá phá đồng hạng sẽ âm thầm đảo thứ tự.\n\nHãy thêm một thói quen bắt được cả năm lỗi trên: chạy truy vấn, rồi chạy một truy vấn đối chứng đếm tổng thể mong đợi."
+    },
+    {
+      "step_id": "TECH-U2-L2--s6-step-6",
+      "step_type": "DIAGRAM",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "TECH-U2-L2--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "TECH-U2-L2--s8-step-8",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "**Context:** A junior BA practising for analysis interviews keeps getting region-level counts wrong in the practice lab.\n**BA role:** I coach her through the eight lab challenges with a fixed procedure.\n**What I did:** Made her read the schema out loud first (STATES: name, abbrev, region, division; PEOPLE: person rows with state_code), then write the join `states.state_abbrev = people.state_code` before touching SELECT. For each question she had to say which clause the condition belonged to — row filter, group filter or sort — before typing it.\n**Outcome:** In three sessions her correctness on the eight challenges went from 3/8 to 8/8, and she stopped producing the classic error of filtering on an aggregate inside WHERE.\n**Lesson:** SQL practice is not about memorising syntax but about a repeatable order of thinking: schema, join, filter placement, then output.",
+      "content_vi": "**Bối cảnh:** Một BA junior luyện phỏng vấn phân tích dữ liệu liên tục đếm sai số theo vùng trong bài lab.\n**Vai trò BA:** Tôi kèm cô ấy qua tám bài lab với một quy trình cố định.\n**Tôi đã làm gì:** Bắt cô đọc schema thành tiếng trước (STATES: name, abbrev, region, division; PEOPLE: bản ghi người kèm state_code), rồi viết join `states.state_abbrev = people.state_code` trước khi chạm vào SELECT. Với mỗi câu hỏi, cô phải nói điều kiện thuộc mệnh đề nào — lọc dòng, lọc nhóm hay sắp xếp — trước khi gõ.\n**Kết quả:** Sau ba buổi, độ chính xác trên tám bài từ 3/8 lên 8/8, và cô thôi mắc lỗi kinh điển là lọc trên hàm tổng hợp trong WHERE.\n**Bài học:** Luyện SQL không phải học thuộc cú pháp mà là một thứ tự tư duy lặp lại được: schema, join, chỗ đặt điều kiện, rồi mới tới đầu ra."
+    },
+    {
+      "step_id": "TECH-U2-L2--s9-step-9",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

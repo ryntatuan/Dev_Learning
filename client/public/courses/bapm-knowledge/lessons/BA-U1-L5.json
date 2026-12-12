@@ -1,0 +1,91 @@
+{
+  "lesson_id": "BA-U1-L5",
+  "unit_id": "BA-UNIT-1",
+  "unit_title": "BABOK Foundations & Core Concepts (Ch. 1 & 2)",
+  "unit_title_vi": "Nền tảng BABOK & Các khái niệm cốt lõi (Chương 1 & 2)",
+  "title": "How the BABOK Guide is organised: knowledge areas, tasks, techniques and perspectives",
+  "title_vi": "Cấu trúc BABOK v3: Knowledge Area, tác vụ, kỹ thuật và các góc nhìn",
+  "mermaid_diagram": "flowchart TD\n    BA[\"Business Analysis per BABOK v3\"] --> KA[\"6 knowledge areas\"]\n    BA --> TE[\"50 techniques\"]\n    BA --> PE[\"5 perspectives\"]\n    BA --> CO[\"6 underlying competencies\"]\n    KA --> TA[\"30 tasks\"]\n    TA --> AN[\"Purpose, inputs, elements, guidelines, stakeholders, outputs\"]",
+  "key_takeaways": [
+    "BABOK v3 has six knowledge areas, and each one answers a single question that must be asked on every initiative.",
+    "Its 30 tasks are units of work, not phases: they can run in any order, repeat, and scale from a two-hour workshop to a multi-year programme.",
+    "All 50 techniques are optional — the guide lists what is commonly used, and the BA must justify the choice by the decision being made.",
+    "The five perspectives (Agile, BI, IT, Business Architecture, BPM) re-weight the same knowledge areas rather than replacing them.",
+    "Six underlying competencies decide whether the techniques work in the room, and interviews test them far more than exams do."
+  ],
+  "real_world_example": "**Reading the guide as a map, not a manual**\n\n- **Context:** You join a payments team that has no documented requirements process. The sponsor wants \"a proper BA approach\" in three weeks.\n- **What the guide gives you:** KA3 tells you to plan the approach and governance before eliciting; KA4 reminds you that elicitation needs preparation and confirmation, not just interviews; KA5 forces decisions about traceability and approval; KA6 asks whether the initiative is the right change at all; KA7 defines how requirements and options get specified; KA8 defines how success will be measured after release.\n- **What you actually deliver:** a one-page approach (KA3), a stakeholder map and elicitation calendar (KA4), a traceability and change-control rule (KA5), a measurable business goal (KA6), two viable solution options with a recommendation (KA7), and the success metrics with a review date (KA8).\n- **Lesson:** You did not need 50 techniques. You needed to know which six questions to answer — that is what the structure of BABOK is for.",
+  "steps": [
+    {
+      "step_id": "BA-U1-L5--s1-six-knowledge-areas-six-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Six knowledge areas, six questions",
+      "heading_vi": "Sáu knowledge area, sáu câu hỏi",
+      "content": "Aside from the introduction and the key concepts (Chapters 1–2), BABOK v3 is organised into six **knowledge areas** — areas of expertise, not project phases:\n\n- **KA3 Business Analysis Planning and Monitoring** — how will we do the analysis work?\n- **KA4 Elicitation and Collaboration** — how do we get information and keep people engaged?\n- **KA5 Requirements Life Cycle Management** — how do we keep requirements traceable, prioritised and approved?\n- **KA6 Strategy Analysis** — what must change, and is the change worth it?\n- **KA7 Requirements Analysis and Design Definition** — how do we turn information into specifications and options?\n- **KA8 Solution Evaluation** — is the delivered solution actually delivering the value?\n\nEach knowledge area answers one question, and every question is asked on every initiative — only the depth changes.",
+      "content_vi": "Ngoài phần giới thiệu và các khái niệm cốt lõi (Chương 1–2), BABOK v3 gồm sáu **knowledge area** — đây là vùng chuyên môn, không phải pha của dự án:\n\n- **KA3 Lập kế hoạch và Giám sát phân tích nghiệp vụ** — công việc phân tích sẽ được làm thế nào?\n- **KA4 Elicitation và Hợp tác** — lấy thông tin bằng cách nào và giữ người ta tham gia ra sao?\n- **KA5 Quản lý vòng đời yêu cầu** — giữ yêu cầu truy vết được, có ưu tiên và được phê duyệt thế nào?\n- **KA6 Phân tích chiến lược** — cái gì phải thay đổi, và thay đổi đó có đáng không?\n- **KA7 Phân tích yêu cầu và Định nghĩa thiết kế** — chuyển thông tin thành đặc tả và phương án ra sao?\n- **KA8 Đánh giá giải pháp** — giải pháp đã bàn giao có thật sự mang lại giá trị không?\n\nMỗi knowledge area trả lời một câu hỏi, và mọi câu hỏi đều được hỏi trong mọi sáng kiến — chỉ khác nhau về độ sâu."
+    },
+    {
+      "step_id": "BA-U1-L5--s2-thirty-tasks-the-unit-of-work",
+      "step_type": "THEORY_CARD",
+      "heading": "Thirty tasks — the unit of work",
+      "heading_vi": "Ba mươi tác vụ — đơn vị công việc",
+      "content": "BABOK decomposes the six knowledge areas into **30 tasks**. A task is *\"a discrete piece of work that may be performed formally or informally\"* — not a phase, not a deliverable, and not necessarily performed once.\n\nThree properties are exam-critical and practical: tasks can be **performed in any order**, they **iterate** (you will elicit again after you model), and they can be **performed at any scale** — a two-hour workshop and a six-month programme both contain the same tasks at different depths. That is why a good BA can pick up an unfamiliar domain quickly: the task map does not change, only the content does.",
+      "content_vi": "BABOK chia sáu knowledge area thành **30 tác vụ**. Tác vụ là *\"một phần công việc rời rạc, có thể thực hiện chính thức hoặc không chính thức\"* — không phải một pha, không phải một sản phẩm bàn giao, và không nhất thiết chỉ làm một lần.\n\nBa thuộc tính vừa quan trọng cho thi cử vừa đúng trong thực tế: tác vụ có thể **thực hiện theo bất kỳ thứ tự nào**, chúng **lặp lại** (bạn sẽ elicitation lại sau khi mô hình hoá), và chúng **làm được ở mọi quy mô** — một workshop hai giờ và một chương trình sáu tháng đều chứa cùng những tác vụ, chỉ khác độ sâu. Vì thế một BA giỏi có thể tiếp cận lĩnh vực mới rất nhanh: bản đồ tác vụ không đổi, chỉ nội dung đổi."
+    },
+    {
+      "step_id": "BA-U1-L5--s3-fifty-techniques-a-toolbox-with-no-prescribed-or",
+      "step_type": "THEORY_CARD",
+      "heading": "Fifty techniques — a toolbox with no prescribed order",
+      "heading_vi": "Năm mươi kỹ thuật — hộp đồ nghề không có thứ tự bắt buộc",
+      "content": "The guide catalogues **50 techniques**, from Acceptance and Evaluation Criteria to Workshops. Crucially, BABOK does **not** require any technique: each task chapter lists which techniques are *commonly* used, and the BA decides.\n\nThat decision is where seniority shows. A junior BA runs a 30-person workshop because workshops are on the list; a senior BA runs 6 interviews and one whiteboard session because the decision has three stakeholders and one open constraint. Technique choice must be justified by the decision you are trying to make, not by familiarity.",
+      "content_vi": "Sách liệt kê **50 kỹ thuật**, từ Acceptance and Evaluation Criteria tới Workshops. Điều quan trọng: BABOK **không** bắt buộc kỹ thuật nào — mỗi chương tác vụ chỉ nêu những kỹ thuật *thường dùng*, và BA là người quyết định.\n\nChính quyết định đó thể hiện mức độ già dặn. Một BA non cho chạy workshop 30 người vì workshop có trong danh sách; một BA già dặn phỏng vấn 6 người và mở một buổi whiteboard, vì quyết định chỉ có ba stakeholder và một ràng buộc chưa rõ. Chọn kỹ thuật phải được biện minh bằng quyết định cần đưa ra, không phải bằng sự quen tay."
+    },
+    {
+      "step_id": "BA-U1-L5--s4-five-perspectives-the-same-work-in-different-con",
+      "step_type": "THEORY_CARD",
+      "heading": "Five perspectives — the same work in different contexts",
+      "heading_vi": "Năm góc nhìn — cùng công việc trong bối cảnh khác nhau",
+      "content": "The last major block is five **perspectives**: Agile, Business Intelligence, Information Technology, Business Architecture and Business Process Management. A perspective is a lens that changes the *emphasis* of the six knowledge areas — not a separate method with its own tasks.\n\nIn the Agile perspective, elicitation is continuous and modelling is deliberately light; in Business Intelligence, data modelling and source analysis dominate KA7; in Business Architecture, KA6 strategy work expands to the whole enterprise. Same guide, different weighting — and a BA is expected to move between them.",
+      "content_vi": "Khối lớn cuối cùng là năm **perspective**: Agile, Business Intelligence, Information Technology, Business Architecture và Business Process Management. Perspective là một lăng kính làm thay đổi *trọng số* của sáu knowledge area — không phải một phương pháp riêng với tác vụ riêng.\n\nỞ góc nhìn Agile, elicitation diễn ra liên tục và mô hình hoá cố ý nhẹ; ở Business Intelligence, mô hình dữ liệu và phân tích nguồn chiếm ưu thế trong KA7; ở Business Architecture, phần chiến lược của KA6 mở rộng ra toàn doanh nghiệp. Cùng một cuốn sách, trọng số khác nhau — và một BA được kỳ vọng chuyển được giữa các góc nhìn."
+    },
+    {
+      "step_id": "BA-U1-L5--s5-underlying-competencies-what-makes-the-technique",
+      "step_type": "THEORY_CARD",
+      "heading": "Underlying competencies — what makes the techniques usable",
+      "heading_vi": "Năng lực nền — thứ làm cho kỹ thuật dùng được",
+      "content": "Chapters 1–2 define the concepts, but BABOK also assumes six **underlying competencies**: analytical thinking and problem solving, behavioural characteristics, business knowledge, communication skills, interaction skills, and tools and technology.\n\nThey are the difference between knowing 50 techniques and being able to use 5 of them well. A BA who models beautifully but cannot run a difficult conversation produces artefacts nobody validates; a BA who communicates well but cannot structure a problem produces agreement on the wrong problem. Exams test knowledge areas; interviews test competencies.",
+      "content_vi": "Chương 1–2 định nghĩa các khái niệm, nhưng BABOK cũng giả định sáu **năng lực nền**: tư duy phân tích và giải quyết vấn đề, đặc điểm hành vi, kiến thức nghiệp vụ, kỹ năng truyền thông, kỹ năng tương tác, và công cụ – công nghệ.\n\nĐây chính là khác biệt giữa việc biết 50 kỹ thuật và việc dùng giỏi 5 kỹ thuật. Một BA mô hình hoá đẹp nhưng không dẫn được một cuộc trao đổi khó sẽ tạo ra sản phẩm không ai xác nhận; một BA giao tiếp tốt nhưng không cấu trúc được vấn đề sẽ tạo ra sự đồng thuận về sai vấn đề. Thi cử kiểm tra knowledge area; phỏng vấn kiểm tra năng lực."
+    },
+    {
+      "step_id": "BA-U1-L5--s6-step-6",
+      "step_type": "DIAGRAM",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L5--s7-step-7",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "**Reading the guide as a map, not a manual**\n\n- **Context:** You join a payments team that has no documented requirements process. The sponsor wants \"a proper BA approach\" in three weeks.\n- **What the guide gives you:** KA3 tells you to plan the approach and governance before eliciting; KA4 reminds you that elicitation needs preparation and confirmation, not just interviews; KA5 forces decisions about traceability and approval; KA6 asks whether the initiative is the right change at all; KA7 defines how requirements and options get specified; KA8 defines how success will be measured after release.\n- **What you actually deliver:** a one-page approach (KA3), a stakeholder map and elicitation calendar (KA4), a traceability and change-control rule (KA5), a measurable business goal (KA6), two viable solution options with a recommendation (KA7), and the success metrics with a review date (KA8).\n- **Lesson:** You did not need 50 techniques. You needed to know which six questions to answer — that is what the structure of BABOK is for.",
+      "content_vi": "**Đọc sách như một bản đồ, không phải cuốn cẩm nang**\n\n- **Bối cảnh:** Bạn vào một đội thanh toán chưa có quy trình yêu cầu nào được tài liệu hoá. Sponsor muốn có \"một cách làm BA đàng hoàng\" trong ba tuần.\n- **Cuốn sách cho bạn gì:** KA3 nhắc lập kế hoạch cách làm và quản trị trước khi elicitation; KA4 nhắc rằng elicitation cần chuẩn bị và xác nhận, không chỉ phỏng vấn; KA5 buộc phải quyết định về truy vết và phê duyệt; KA6 hỏi liệu sáng kiến này có phải thay đổi đúng không; KA7 định nghĩa cách đặc tả yêu cầu và phương án; KA8 định nghĩa cách đo thành công sau khi phát hành.\n- **Thứ bạn thực sự bàn giao:** một trang cách làm (KA3), bản đồ stakeholder và lịch elicitation (KA4), quy tắc truy vết và kiểm soát thay đổi (KA5), một mục tiêu nghiệp vụ đo được (KA6), hai phương án khả thi kèm khuyến nghị (KA7), và bộ chỉ số thành công kèm ngày đánh giá (KA8).\n- **Bài học:** Bạn không cần 50 kỹ thuật. Bạn cần biết phải trả lời sáu câu hỏi nào — cấu trúc của BABOK tồn tại để làm việc đó."
+    },
+    {
+      "step_id": "BA-U1-L5--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L5--s9-step-9",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

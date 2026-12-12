@@ -1,0 +1,76 @@
+{
+  "lesson_id": "PM-U17-L3",
+  "unit_id": "PM-UNIT-17",
+  "unit_title": "PMBOK 8 — The Seven Performance Domains (2.1–2.7)",
+  "unit_title_vi": "PMBOK 8 — Bảy miền hiệu suất (2.1–2.7)",
+  "title": "Domain 2.3 Schedule — the schedule is a model, not a list of dates",
+  "title_vi": "Miền 2.3 Tiến độ — tiến độ là một mô hình, không phải danh sách ngày",
+  "mermaid_diagram": "flowchart LR\n    P[\"Plan: ground rules\"] --> D[\"Develop schedule model\"]\n    D --> M[\"Monitor and control\"]\n    M --> F[\"Forecast\"]\n    F --> M\n    D --> S1[\"1 Define activities\"]\n    S1 --> S2[\"2 Determine sequence\"]\n    S2 --> S3[\"3 Estimate effort\"]\n    S3 --> S4[\"4 Adjust for realism\"]",
+  "key_takeaways": [
+    "A schedule is a model of connections, durations, milestones and resources — not a list of dates.",
+    "The baseline is the approved plan and changes formally; a forecast looks forward from current data.",
+    "The four steps are define activities, sequence, estimate, then adjust — and adjusting is the step teams skip.",
+    "Hofstadter's law explains why buffer and contingency are realism, not pessimism.",
+    "Planning poker cancels individual bias by having the whole team estimate together instead of one expert alone.",
+    "Judge a schedule by consistency with the approach, stakeholder buy-in and realism — not by the dates alone."
+  ],
+  "real_world_example": "**Context:** A 12-month data-centre migration with a hard lease-exit date; the previous PM had produced a spreadsheet of 400 dates that nobody trusted.\n**PM role:** I rebuild the schedule as a model and have to defend the extra time I am adding.\n**What I did:** Defined activities to work-package level, sequenced with hard and soft dependencies made explicit, estimated with bottom-up plus planning poker for the migration waves (the team's individual estimates ranged 3–8 weeks; the poker estimate settled at 5,5). Then I did the step everyone skips: added a 15 % buffer justified with Hofstadter's law and a forecast update every fortnight instead of a monthly variance report.\n**Outcome:** The first wave overran by 9 days exactly as forecast; the buffer absorbed it, and the migration finished 4 days before the lease exit — versus the original plan that had zero float and would have been late from wave one.\n**Lesson:** The buffer is not padding, it is the price of an honest schedule — and a forecast built from current data is what makes that honesty visible early.",
+  "steps": [
+    {
+      "step_id": "PM-U17-L3--s1-a-schedule-model-a-baseline-and-a-forecast",
+      "step_type": "THEORY_CARD",
+      "heading": "A schedule model, a baseline and a forecast",
+      "heading_vi": "Mô hình tiến độ, đường cơ sở và dự báo",
+      "content": "A list of dates on a spreadsheet *feels* like a plan, but for a project with real moving parts it is like navigating a city with a sketch on a napkin. The professional object is a **schedule model**: a living system that shows **how every task is connected**, so you can see how one small delay ripples out; it tracks **durations, milestones and who you need** for each step.\n\nTwo objects are constantly confused:\n- **Schedule baseline** — the **officially approved** version of the plan, the stake in the ground you measure against. Answering \"are we on track?\" means comparing to this, and it changes only through a **formal process**.\n- **Forecast** — a look **forward**, from current data, at where you will probably end up. Not a crystal ball: educated prediction from real data, which is what lets a team get ahead of problems before they become project killers.\n\nOne concrete consequence of the baseline idea, from the edition's editor: whether the project is \"late\" is **defined in the schedule management plan**, not argued case by case. If the plan says one day of delay is a red flag, then one day is a red flag — the same one-week slip may be trivial on another project. Fixing the threshold in advance is what makes the baseline measurable.",
+      "content_vi": "Một danh sách ngày trên bảng tính *có cảm giác* như kế hoạch, nhưng với dự án có nhiều bộ phận chuyển động thì nó giống như dò đường trong thành phố bằng bản phác trên khăn giấy. Vật thể chuyên nghiệp là **mô hình tiến độ**: một hệ thống sống cho thấy **mọi công việc nối với nhau thế nào**, để bạn thấy một chậm trễ nhỏ lan ra sao; nó theo dõi **thời lượng, mốc và ai cần cho từng bước**.\n\nHai vật thể hay bị lẫn:\n- **Đường cơ sở tiến độ** — phiên bản **được duyệt chính thức**, cọc mốc bạn đo vào. Trả lời \"có đúng tiến độ không?\" là so với nó, và nó chỉ đổi qua **quy trình chính thức**.\n- **Dự báo** — cái nhìn **về phía trước**, từ dữ liệu hiện tại, về nơi bạn sẽ tới. Không phải quả cầu tiên tri: dự đoán có căn cứ từ dữ liệu thật, và chính điều đó giúp đội vượt trước vấn đề trước khi chúng thành kẻ giết dự án.\n\nMột hệ quả cụ thể của ý niệm đường cơ sở, từ biên tập viên ấn bản: dự án có \"trễ\" hay không được **định nghĩa trong kế hoạch quản lý tiến độ**, không tranh luận theo từng trường hợp. Nếu kế hoạch nói trễ một ngày là cờ đỏ thì một ngày là cờ đỏ — cùng một tuần trễ có thể vô hại ở dự án khác. Ấn định ngưỡng trước chính là điều làm đường cơ sở đo được."
+    },
+    {
+      "step_id": "PM-U17-L3--s2-four-steps-with-adjust-as-the-one-everyone-skips",
+      "step_type": "THEORY_CARD",
+      "heading": "Four steps, with 'adjust' as the one everyone skips",
+      "heading_vi": "Bốn bước, với \"điều chỉnh\" là bước ai cũng bỏ qua",
+      "content": "Building the model:\n1. **Define activities** — break the big scary goals into small manageable tasks.\n2. **Determine sequence** — the dominoes: what must fall before the next thing can happen.\n3. **Estimate effort** — analogous (\"last time it took about 3 weeks\"), bottom-up (split to the tiniest pieces and add up), or **planning poker**, where the whole team estimates together so individual biases cancel out.\n4. **Adjust** — pressure-test the schedule and make it realistic. This is the step almost everyone forgets.\n\nWhy step four matters: **Hofstadter's law** — we are wired to be too optimistic when we plan. Given that, building in **buffer and contingency time is not pessimism, it is realism**. A schedule with zero buffer is a schedule that will be late by exactly the amount of the first surprise.\n\nThe whole domain runs as a **three-part cycle**: plan (the ground rules for managing the schedule) → develop the model → **monitor and control**, tracking progress and making informed adjustments as things change.",
+      "content_vi": "Dựng mô hình:\n1. **Xác định hoạt động** — chia mục tiêu lớn đáng sợ thành việc nhỏ quản được.\n2. **Xác định trình tự** — chuỗi domino: cái gì phải đổ trước khi cái sau xảy ra.\n3. **Ước lượng công sức** — tương tự (\"lần trước mất khoảng 3 tuần\"), từ dưới lên (chia tới đơn vị nhỏ nhất rồi cộng), hoặc **planning poker**, cả đội cùng ước lượng để triệt tiêu thiên kiến cá nhân.\n4. **Điều chỉnh** — đục lỗ, thử áp lực cho tiến độ và làm nó thực tế. Đây là bước gần như ai cũng quên.\n\nVì sao bước bốn quan trọng: **định luật Hofstadter** — con người vốn lạc quan quá mức khi lập kế hoạch. Biết vậy, đưa **buffer và thời gian dự phòng** vào không phải bi quan mà là thực tế. Tiến độ không có buffer là tiến độ sẽ trễ đúng bằng độ lớn của bất ngờ đầu tiên.\n\nCả miền chạy theo **chu trình ba phần**: lập kế hoạch (luật chơi quản lý tiến độ) → xây dựng mô hình → **giám sát và kiểm soát**, theo dõi tiến trình và điều chỉnh có căn cứ khi mọi thứ thay đổi."
+    },
+    {
+      "step_id": "PM-U17-L3--s3-tailor-the-approach-then-judge-the-schedule-by-o",
+      "step_type": "THEORY_CARD",
+      "heading": "Tailor the approach, then judge the schedule by outcomes",
+      "heading_vi": "Tailoring cách tiếp cận, rồi đánh giá tiến độ bằng kết quả",
+      "content": "There is no single right way to build a schedule. **Predictive** (construction) plans every detail up front and treats change as a big event; **adaptive** (software) plans in **short cycles or sprints** and adapts as it learns.\n\nThe choice is not only about the work: how **experienced** is the team, is the culture **risk-averse** and demanding a detailed plan, is the **technology new** and full of unknowns — all of these shape the right schedule.\n\nA good schedule is judged by **outcomes, not dates**:\n- Is it **consistent** — does it actually match the approach chosen (predictive or adaptive)?\n- Were key **stakeholders involved in building it**, so they are bought in?\n- Is it **realistic** — did you build in enough buffer for the surprises you know are coming?\n\nYes to those three and the dates take care of themselves; no to them and the dates are decoration.",
+      "content_vi": "Không có một cách đúng duy nhất để lập tiến độ. **Dự báo được** (xây dựng) lập mọi chi tiết trước và coi thay đổi là sự kiện lớn; **thích ứng** (phần mềm) lập theo **chu kỳ ngắn hoặc sprint** và thích nghi khi học được.\n\nLựa chọn không chỉ phụ thuộc công việc: đội ngũ **kinh nghiệm** tới đâu, văn hoá có **ngại rủi ro** và đòi kế hoạch chi tiết không, **công nghệ có mới** và nhiều ẩn số không — tất cả định hình tiến độ đúng.\n\nTiến độ tốt được đánh giá bằng **kết quả, không phải ngày tháng**:\n- Có **nhất quán** không — có khớp cách tiếp cận đã chọn (dự báo hay thích ứng)?\n- **Bên liên quan chủ chốt có tham gia xây dựng** để họ thật sự ủng hộ?\n- Có **thực tế** không — có đủ buffer cho những bất ngờ biết chắc sẽ tới?\n\nĐạt ba điều đó thì ngày tháng tự lo được; không đạt thì ngày tháng chỉ là trang trí."
+    },
+    {
+      "step_id": "PM-U17-L3--s4-step-4",
+      "step_type": "DIAGRAM",
+      "heading": "Section 4",
+      "heading_vi": "Phần 4",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L3--s5-step-5",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "**Context:** A 12-month data-centre migration with a hard lease-exit date; the previous PM had produced a spreadsheet of 400 dates that nobody trusted.\n**PM role:** I rebuild the schedule as a model and have to defend the extra time I am adding.\n**What I did:** Defined activities to work-package level, sequenced with hard and soft dependencies made explicit, estimated with bottom-up plus planning poker for the migration waves (the team's individual estimates ranged 3–8 weeks; the poker estimate settled at 5,5). Then I did the step everyone skips: added a 15 % buffer justified with Hofstadter's law and a forecast update every fortnight instead of a monthly variance report.\n**Outcome:** The first wave overran by 9 days exactly as forecast; the buffer absorbed it, and the migration finished 4 days before the lease exit — versus the original plan that had zero float and would have been late from wave one.\n**Lesson:** The buffer is not padding, it is the price of an honest schedule — and a forecast built from current data is what makes that honesty visible early.",
+      "content_vi": "**Bối cảnh:** Dự án di trú trung tâm dữ liệu 12 tháng với hạn trả mặt bằng không thể dời; PM trước để lại bảng tính 400 ngày không ai tin.\n**Vai trò PM:** Tôi dựng lại tiến độ thành mô hình và phải bảo vệ phần thời gian cộng thêm.\n**Tôi đã làm gì:** Xác định hoạt động tới cấp gói công việc, sắp trình tự với phụ thuộc cứng và mềm được nêu rõ, ước lượng từ dưới lên cộng planning poker cho các đợt di trú (ước lượng cá nhân dao 3–8 tuần; poker chốt 5,5). Rồi làm bước ai cũng bỏ: thêm buffer 15% với lý lẽ từ định luật Hofstadter và cập nhật dự báo hai tuần một lần thay vì báo cáo phương sai hằng tháng.\n**Kết quả:** Đợt đầu vượt 9 ngày đúng như dự báo; buffer hấp thụ được, và di trú kết thúc trước hạn trả mặt bằng 4 ngày — so với kế hoạch gốc không có dự trữ và sẽ trễ ngay từ đợt đầu.\n**Bài học:** Buffer không phải độn số, đó là cái giá của một tiến độ trung thực — và dự báo từ dữ liệu hiện tại là thứ làm sự trung thực đó hiện ra sớm."
+    },
+    {
+      "step_id": "PM-U17-L3--s6-step-6",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L3--s7-step-7",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

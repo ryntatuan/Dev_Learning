@@ -1,0 +1,123 @@
+{
+  "lesson_id": "DOMAIN-U1-L2",
+  "unit_id": "DOMAIN-UNIT-1",
+  "unit_title": "Banking, Lending & Payment Systems Domain (Core Banking, Clearing/Settlement, SWIFT & ISO 20022)",
+  "unit_title_vi": "Domain Tài chính - Ngân hàng & Hệ thống Thanh toán (Core Banking, Lending, SEPA, SWIFT & ISO 20022)",
+  "title": "Interbank Payment Systems (Clearing vs Settlement, ACH/SEPA, RTGS) & the ISO 20022 Standard",
+  "title_vi": "Hệ thống Thanh toán Liên ngân hàng (Clearing vs Settlement, ACH/SEPA, RTGS) & Chuẩn ISO 20022",
+  "mermaid_diagram": "sequenceDiagram\n    autonumber\n    actor Payer as Payer (Originator)\n    participant OB as Originating Bank (Debtor Agent)\n    participant CSM as Clearing House & Central Bank (CSM / RTGS)\n    participant BB as Beneficiary Bank (Creditor Agent)\n    actor Payee as Payee (Beneficiary)\n\n    Payer->>OB: 1. Payment instruction (pain.001)\n    OB->>OB: 2. Balance check, AML/Sanctions & debit posting\n    OB->>CSM: 3. ISO 20022 payment message (pacs.008)\n    CSM->>CSM: 4. Clearing & Settlement (funds between the two banks)\n    CSM->>BB: 5. Forward the settled pacs.008\n    BB->>BB: 6. Credit posting to the payee account\n    BB-->>Payee: 7. Credit advice / statement (camt.054 / camt.053)",
+  "key_takeaways": [
+    "The four-corner model names four parties and four messages: cardholder, issuer, merchant, acquirer — authorisation then clearing then settlement.",
+    "Clearing is the exchange and reconciliation of transaction details; settlement is the actual movement of funds between institutions.",
+    "ACH is batched and cheap, RTGS is real-time and expensive — the choice is a settlement-risk versus cost trade-off.",
+    "SWIFT MT messages are being replaced by ISO 20022 (MX/XML), which carries richer structured data and needs field-level mapping.",
+    "For a BA, payment requirements live in the message specification: field length, mandatory flags, character set and reason codes."
+  ],
+  "real_world_example": "**Context:** A bank must migrate domestic and cross-border payments from SWIFT MT to ISO 20022 in 9 months while keeping the clearing cut-off times.\n**BA role:** I own the message mapping and the non-functional requirements.\n**What I did:** Mapped the four-corner flow first so every message had an owner and a direction. Built a field-level translation table (MT 103 → pacs.008) with mandatory flags, max lengths and code-set differences, and flagged the fields with no direct equivalent for a business decision. Separated clearing from settlement in the requirements so RTGS traffic stayed real-time while batch ACH traffic kept its window.\n**Outcome:** The migration passed certification first attempt; 43 of 260 fields needed a business rule rather than a rename, and those were resolved in two workshops because they were visible in the mapping table instead of discovered in test.\n**Lesson:** In payments the requirement is the message contract — a field mapping table with mandatory flags is worth more than a page of prose.",
+  "steps": [
+    {
+      "step_id": "DOMAIN-U1-L2--s1-the-four-corner-payment-model",
+      "step_type": "THEORY_CARD",
+      "heading": "The four-corner payment model",
+      "heading_vi": "Mô hình 4 Góc trong Thanh toán (4-Corner Payment Model)",
+      "content": "Four parties, four message flows:\n- **Cardholder** — the payer.\n- **Issuer** — the cardholder's bank, which authorises and funds the payment.\n- **Merchant (acquirer's customer)** — the payee that accepts the payment.\n- **Acquirer** — the merchant's bank, which submits the transaction into the network.\nThe lifecycle runs **authorisation → clearing (exchange and reconciliation of details) → settlement (movement of funds between the banks)**.",
+      "content_vi": "Mọi giao dịch chuyển tiền/thanh toán thẻ đều đi qua 4 chủ thể: 1) `Originator / Payer` (Người chuyển tiền), 2) `Originator's Bank / Issuing Bank` (Ngân hàng phát hành/gửi), 3) `Beneficiary's Bank / Acquiring Bank` (Ngân hàng thụ hưởng/thanh toán), và 4) `Beneficiary / Payee / Merchant` (Người nhận tiền), kết nối qua tổ chức chuyển mạch & bù trừ (CSM / Clearing House)."
+    },
+    {
+      "step_id": "DOMAIN-U1-L2--s2-clearing-versus-settlement-and-ach-versus-rtgs",
+      "step_type": "THEORY_CARD",
+      "heading": "Clearing versus settlement, and ACH versus RTGS",
+      "heading_vi": "Clearing (Bù trừ) vs Settlement (Quyết toán) & ACH vs RTGS",
+      "content": "- **Clearing:** the exchange, matching and netting of transaction details between institutions — agreement on *what* is owed.\n- **Settlement:** the actual transfer of funds to discharge that obligation — agreement on *when the money moves*.\n- **ACH:** batched, deferred, low cost per transaction — used for salaries, direct debits, bulk credits.\n- **RTGS:** real-time gross settlement, transaction by transaction, immediate finality — used for high-value and time-critical payments, at a higher cost.",
+      "content_vi": "`Clearing` là việc truyền bản tin, đối chiếu và tính toán vị thế ròng giữa các ngân hàng. `Settlement` là việc chuyển tiền thực sự trên tài khoản dự trữ tại Ngân hàng Trung ương. `ACH / SEPA SCT` xử lý theo lô (Batch Net Settlement), còn `RTGS` quyết toán tổng tức thời từng giao dịch lớn."
+    },
+    {
+      "step_id": "DOMAIN-U1-L2--s3-migrating-from-swift-mt-to-iso-20022-mx-xml",
+      "step_type": "THEORY_CARD",
+      "heading": "Migrating from SWIFT MT to ISO 20022 (MX/XML)",
+      "heading_vi": "Chuyển đổi SWIFT MT sang Chuẩn ISO 20022 (MX XML)",
+      "content": "- **MT** messages are the legacy fixed-field SWIFT format (e.g. MT 103 for a single customer credit transfer).\n- **ISO 20022** uses XML schemas (the **MX** family, e.g. `pacs.008`) with **structured, richer data** — structured party names and addresses, purpose codes, remittance data.\n- Migration is not a rename: it needs a **field-level mapping** with mandatory flags, maximum lengths, character sets and code-set translations, plus a business decision for every field with no direct equivalent.",
+      "content_vi": "ISO 20022 thay thế các điện SWIFT MT cũ bằng cấu trúc XML giàu dữ liệu: `pain.001` (Khách hàng khởi tạo lệnh chuyển tiền), `pacs.008` (Chuyển tiền liên ngân hàng thay cho `MT103`), `pacs.002` (Báo cáo trạng thái thanh toán), `camt.052/053/054` (Báo có/Báo nợ & Sao kê tài khoản thay cho `MT940/MT942`)."
+    },
+    {
+      "step_id": "DOMAIN-U1-L2--s4-choosing-the-rail-ach-rtgs-swift-card-networks-a",
+      "step_type": "THEORY_CARD",
+      "heading": "Choosing the rail: ACH, RTGS, SWIFT, card networks and instant payments",
+      "heading_vi": "Chọn đường ray thanh toán: ACH, RTGS, SWIFT, mạng thẻ và thanh toán tức thời",
+      "content": "Match the rail to the money, not to fashion.\n\n| Rail | Typical use | Speed and finality | Cost |\n|---|---|---|---|\n| ACH / batch | salaries, direct debits, bulk supplier payments | next business day, netted | very low |\n| RTGS | high-value and time-critical interbank payments | real time, gross, immediate finality | high |\n| SWIFT messaging | cross-border, correspondent banking | minutes to days, depends on the chain | per message |\n| Card network | consumer purchases, authorisation then clearing | seconds to authorise, T+1/T+2 funds | interchange |\n| Instant payments | retail P2P and P2M, 24/7 | seconds, irrevocable | low |\n\nOne payment can travel several rails: a cross-border transfer is initiated over an instant or internet-banking rail, instructed over SWIFT messaging, and settled on the correspondent's RTGS book. The BA must name the rail at each hop, because finality and reversal rules change with it.",
+      "content_vi": "Hãy chọn đường ray theo tính chất đồng tiền, không theo mốt.\n\n| Đường ray | Dùng cho | Tốc độ và tính chung thẩm | Chi phí |\n|---|---|---|---|\n| ACH / theo lô | lương, uỷ nhiệm thu, trả nhà cung cấp hàng loạt | ngày làm việc kế tiếp, bù trừ ròng | rất thấp |\n| RTGS | thanh toán liên ngân hàng giá trị lớn, gấp | thời gian thực, từng lệnh, chung thẩm ngay | cao |\n| Thông điệp SWIFT | thanh toán quốc tế, ngân hàng đại lý | vài phút đến vài ngày, tuỳ chuỗi | theo thông điệp |\n| Mạng thẻ | mua sắm tiêu dùng, uỷ quyền rồi bù trừ | vài giây uỷ quyền, tiền về T+1/T+2 | phí interchange |\n| Thanh toán tức thời | P2P và P2M bán lẻ, 24/7 | vài giây, không huỷ | thấp |\n\nMột lệnh có thể đi nhiều đường ray: chuyển tiền quốc tế khởi tạo qua kênh tức thời hoặc internet banking, chỉ thị qua thông điệp SWIFT, rồi quyết toán trên sổ RTGS của ngân hàng đại lý. BA phải gọi tên đường ray ở từng chặng, vì quy tắc chung thẩm và huỷ lệnh thay đổi theo từng chặng."
+    },
+    {
+      "step_id": "DOMAIN-U1-L2--s5-iso-20022-in-practice-pain-001-pacs-008-pacs-002",
+      "step_type": "THEORY_CARD",
+      "heading": "ISO 20022 in practice: pain.001, pacs.008, pacs.002 and camt.053",
+      "heading_vi": "ISO 20022 trong thực tế: pain.001, pacs.008, pacs.002 và camt.053",
+      "content": "The standard is a family of message sets, and knowing which set does what is half the migration work.\n\n- **pain (payment initiation)** — the customer instructs its bank. `pain.001` is a bulk credit transfer initiation; `pain.002` returns the status of that instruction.\n- **pacs (payments clearing and settlement)** — bank to bank. `pacs.008` is the single credit transfer that actually moves value; `pacs.002` reports its status; `pacs.004` returns funds.\n- **camt (cash management)** — `camt.053` is the end-of-day statement, `camt.054` the debit/credit notification, `camt.056` a recall request.\n\nThe chain for one transfer is therefore `pain.001 → pacs.008 → pacs.002 → camt.054 → camt.053`. For the BA the deliverable is a field-level mapping: source field, target element, mandatory flag, length, code set, and a business decision wherever no equivalent exists.",
+      "content_vi": "Chuẩn này là một họ thông điệp, và biết họ nào làm gì đã là một nửa công việc chuyển đổi.\n\n- **pain (khởi tạo thanh toán)** — khách hàng chỉ thị cho ngân hàng mình. `pain.001` là lệnh chuyển tiền hàng loạt; `pain.002` trả về trạng thái của lệnh đó.\n- **pacs (bù trừ và quyết toán)** — ngân hàng với ngân hàng. `pacs.008` là lệnh chuyển tiền đơn lẻ thực sự di chuyển giá trị; `pacs.002` báo trạng thái; `pacs.004` hoàn trả tiền.\n- **camt (quản lý tiền mặt)** — `camt.053` là sao kê cuối ngày, `camt.054` là thông báo ghi nợ/ghi có, `camt.056` là yêu cầu tra soát.\n\nChuỗi của một lệnh vì thế là `pain.001 → pacs.008 → pacs.002 → camt.054 → camt.053`. Với BA, sản phẩm bàn giao là bảng ánh xạ từng trường: trường nguồn, phần tử đích, cờ bắt buộc, độ dài, bộ mã, và quyết định nghiệp vụ ở mọi chỗ không có tương đương."
+    },
+    {
+      "step_id": "DOMAIN-U1-L2--s6-lifecycle-of-one-cross-border-transfer-message-b",
+      "step_type": "THEORY_CARD",
+      "heading": "Lifecycle of one cross-border transfer, message by message",
+      "heading_vi": "Vòng đời một lệnh chuyển tiền quốc tế, theo từng thông điệp",
+      "content": "Follow the money, not the diagram. A payer instructs its bank (PSP A): `pain.001` becomes a `pacs.008` addressed to the next bank in the chain, carrying the **UETR** (unique end-to-end transaction reference) that every hop must preserve.\n\nEach intermediary debits its **nostro** account with the next bank, deducts its charges and forwards the message; a bank with no direct relationship routes through a correspondent. The beneficiary bank validates the account, applies FX and local rules, and credits the customer, returning `pacs.002` with status `ACSC` (accepted, settlement completed).\n\nStatuses are part of the requirements: accepted, in progress, rejected, returned, pending clarification. So are value dating, charge code (SHA/BEN/OUR) and the cut-off of each hop. Most \"money disappeared\" incidents are a hop that never sent its status, not a lost payment.",
+      "content_vi": "Hãy đi theo dòng tiền, đừng đi theo sơ đồ. Người trả chỉ thị cho ngân hàng mình (PSP A): `pain.001` biến thành `pacs.008` gửi tới ngân hàng kế tiếp trong chuỗi, mang theo **UETR** (mã tham chiếu giao dịch đầu-cuối duy nhất) mà mọi chặng phải giữ nguyên.\n\nMỗi ngân hàng trung gian ghi nợ tài khoản **nostro** của mình tại ngân hàng kế tiếp, trừ phí và chuyển tiếp thông điệp; ngân hàng không có quan hệ trực tiếp sẽ đi qua đại lý. Ngân hàng thụ hưởng kiểm tra tài khoản, áp tỷ giá và quy định địa phương, ghi có cho khách rồi trả `pacs.002` với trạng thái `ACSC` (đã chấp nhận, quyết toán xong).\n\nTrạng thái là một phần của yêu cầu: đã nhận, đang xử lý, bị từ chối, hoàn trả, chờ làm rõ. Ngày giá trị, mã phí (SHA/BEN/OUR) và mốc cắt của từng chặng cũng vậy. Phần lớn sự cố \"tiền biến mất\" là do một chặng không gửi trạng thái, chứ không phải lệnh bị mất."
+    },
+    {
+      "step_id": "DOMAIN-U1-L2--s7-reconciliation-nostro-accounts-suspense-and-the-",
+      "step_type": "THEORY_CARD",
+      "heading": "Reconciliation: nostro accounts, suspense and the three-way match",
+      "heading_vi": "Đối soát: tài khoản nostro, tài khoản treo và khớp ba chiều",
+      "content": "A payment system is only as trustworthy as its reconciliation. Three books must agree: the bank's internal ledger, the scheme's clearing file, and the statement of the nostro account held at the correspondent or central bank.\n\nDifferences are classified, not just counted: **missing** (in the ledger, absent from the file), **duplicate**, **amount mismatch**, **FX difference**, **timing** (value date differs by a day), and **unknown** (in the file, absent from the ledger — often an unreleased incoming payment). Each type needs an owner and an ageing rule.\n\nMoney in flight sits in a **suspense or transit account**, which must trend to zero; a rising suspense balance is the earliest warning of a broken interface. The BA writes the break queue, the matching keys, the tolerance for FX noise, and the write-off policy with its approval level.",
+      "content_vi": "Một hệ thanh toán chỉ đáng tin đúng bằng năng lực đối soát của nó. Ba sổ phải khớp nhau: sổ nội bộ của ngân hàng, file bù trừ của hệ thống thanh toán, và sao kê tài khoản nostro tại ngân hàng đại lý hoặc ngân hàng trung ương.\n\nChênh lệch phải được phân loại, không chỉ đếm: **thiếu** (có trên sổ, không có trong file), **trùng**, **lệch số tiền**, **lệch tỷ giá**, **lệch thời điểm** (ngày giá trị khác một ngày), và **không rõ** (có trong file, không có trên sổ — thường là lệnh đến chưa được ghi có). Mỗi loại cần một người phụ trách và một quy tắc tuổi nợ.\n\nTiền đang trên đường nằm ở **tài khoản treo hoặc trung chuyển**, và số dư này phải có xu hướng về không; số dư treo tăng là cảnh báo sớm nhất về một giao diện hỏng. BA đặc tả hàng đợi chênh lệch, khoá khớp, ngưỡng dung sai cho nhiễu tỷ giá, và chính sách xoá chênh lệch kèm cấp phê duyệt."
+    },
+    {
+      "step_id": "DOMAIN-U1-L2--s8-failure-modes-and-idempotency-duplicate-timeout-",
+      "step_type": "THEORY_CARD",
+      "heading": "Failure modes and idempotency: duplicate, timeout, reversal, return",
+      "heading_vi": "Các kiểu lỗi và tính idempotent: trùng lệnh, hết thời gian chờ, đảo lệnh, hoàn trả",
+      "content": "Payment requirements are mostly about what happens when something goes wrong.\n\n- **Timeout is not failure.** The sender does not know whether the receiver processed the message; retrying blindly creates a duplicate. Every request carries an idempotency key (often the UETR plus an internal reference), and the receiver must return the original result for a repeated key.\n- **Duplicate** — detected on business keys (debtor, creditor, amount, remittance, date) inside a defined window, then held for review rather than silently dropped.\n- **Reversal** — the bank cancels its own erroneous posting before settlement.\n- **Return** — the beneficiary bank sends funds back after settlement (`pacs.004`).\n- **Recall** — the sender asks for money back; it may be refused.\n\nFor each, specify the trigger, the message, the accounting entries and the customer notification.",
+      "content_vi": "Yêu cầu thanh toán phần lớn là về những gì xảy ra khi có sự cố.\n\n- **Hết thời gian chờ không phải thất bại.** Bên gửi không biết bên nhận đã xử lý hay chưa; thử lại mù quáng sẽ tạo lệnh trùng. Mọi yêu cầu mang một khoá idempotent (thường là UETR cộng mã tham chiếu nội bộ), và bên nhận phải trả lại đúng kết quả gốc khi khoá lặp lại.\n- **Trùng lệnh** — phát hiện theo khoá nghiệp vụ (người trả, người nhận, số tiền, nội dung, ngày) trong một cửa sổ xác định, rồi giữ lại để rà soát thay vì âm thầm bỏ.\n- **Đảo lệnh (reversal)** — ngân hàng huỷ bút toán sai của chính mình trước khi quyết toán.\n- **Hoàn trả (return)** — ngân hàng thụ hưởng gửi trả tiền sau quyết toán (`pacs.004`).\n- **Tra soát (recall)** — bên gửi yêu cầu lấy lại tiền; có thể bị từ chối.\n\nVới mỗi trường hợp, hãy đặc tả điều kiện kích hoạt, thông điệp, bút toán và thông báo cho khách."
+    },
+    {
+      "step_id": "DOMAIN-U1-L2--s9-cut-off-times-value-dating-and-money-that-has-ar",
+      "step_type": "THEORY_CARD",
+      "heading": "Cut-off times, value dating and money that has arrived but not settled",
+      "heading_vi": "Mốc cắt, ngày giá trị và chuyện tiền đã đến nhưng chưa quyết toán",
+      "content": "Two dates govern every payment and they are not the same date. The **value date** is when the money starts or stops earning interest for the customer; the **booking date** is when the entry hits the ledger. A payment received after the scheme cut-off is booked today with tomorrow's value date.\n\nRequirements to pin down:\n\n- **Cut-off table** per rail, currency and destination, including holidays in both countries.\n- **Back-value and forward-value** rules: which transactions may be back-dated, who may approve it, and how the audit trail records it.\n- **Liquidity**: RTGS needs prefunding or a credit line; an intraday liquidity report is part of the design, not an afterthought.\n- **Customer promise**: what the app says (\"arriving today\") must match the settlement calendar, or the call centre absorbs the difference.\n\nWhere value dating and customer expectation diverge, write the requirement explicitly.",
+      "content_vi": "Hai loại ngày chi phối mọi lệnh thanh toán và chúng không phải cùng một ngày. **Ngày giá trị** là lúc tiền bắt đầu hoặc thôi sinh lãi cho khách; **ngày hạch toán** là lúc bút toán vào sổ. Lệnh đến sau mốc cắt của hệ thống sẽ được hạch toán hôm nay nhưng mang ngày giá trị mai.\n\nNhững yêu cầu cần chốt:\n\n- **Bảng mốc cắt** theo đường ray, loại tiền và điểm đến, tính cả ngày lễ ở hai quốc gia.\n- **Quy tắc lùi ngày và tiến ngày giá trị**: giao dịch nào được lùi ngày, ai được duyệt, và vết kiểm toán ghi nhận việc đó ra sao.\n- **Thanh khoản**: RTGS cần tiền nộp trước hoặc hạn mức tín dụng; báo cáo thanh khoản trong ngày là một phần của thiết kế, không phải việc làm thêm.\n- **Cam kết với khách**: điều ứng dụng hiển thị (\"hôm nay sẽ đến\") phải khớp lịch quyết toán, nếu không trung tâm liên lạc sẽ phải giải thích phần chênh.\n\nỞ đâu ngày giá trị và kỳ vọng của khách lệch nhau, hãy viết yêu cầu một cách tường minh."
+    },
+    {
+      "step_id": "DOMAIN-U1-L2--s10-step-10",
+      "step_type": "DIAGRAM",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DOMAIN-U1-L2--s11-step-11",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DOMAIN-U1-L2--s12-step-12",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 12",
+      "heading_vi": "Phần 12",
+      "content": "**Context:** A bank must migrate domestic and cross-border payments from SWIFT MT to ISO 20022 in 9 months while keeping the clearing cut-off times.\n**BA role:** I own the message mapping and the non-functional requirements.\n**What I did:** Mapped the four-corner flow first so every message had an owner and a direction. Built a field-level translation table (MT 103 → pacs.008) with mandatory flags, max lengths and code-set differences, and flagged the fields with no direct equivalent for a business decision. Separated clearing from settlement in the requirements so RTGS traffic stayed real-time while batch ACH traffic kept its window.\n**Outcome:** The migration passed certification first attempt; 43 of 260 fields needed a business rule rather than a rename, and those were resolved in two workshops because they were visible in the mapping table instead of discovered in test.\n**Lesson:** In payments the requirement is the message contract — a field mapping table with mandatory flags is worth more than a page of prose.",
+      "content_vi": "**Bối cảnh:** Một ngân hàng phải chuyển thanh toán nội địa và xuyên biên giới từ SWIFT MT sang ISO 20022 trong 9 tháng mà vẫn giữ các mốc cắt bù trừ.\n**Vai trò BA:** Tôi phụ trách ánh xạ thông điệp và các yêu cầu phi chức năng.\n**Tôi đã làm gì:** Vẽ luồng bốn góc trước để mọi thông điệp có chủ sở hữu và hướng đi. Dựng bảng dịch từng trường (MT 103 → pacs.008) với cờ bắt buộc, độ dài tối đa và khác biệt bộ mã, đồng thời đánh dấu các trường không có tương đương trực tiếp để lãnh đạo quyết định. Tách bù trừ khỏi quyết toán trong yêu cầu để luồng RTGS vẫn thời gian thực còn luồng ACH theo lô giữ đúng cửa sổ.\n**Kết quả:** Chuyển đổi đạt chứng nhận ngay lần đầu; 43 trong 260 trường cần quy tắc nghiệp vụ thay vì chỉ đổi tên, và chúng được xử lý trong hai buổi hội thảo vì hiện ra ngay trên bảng ánh xạ thay vì phát hiện lúc kiểm thử.\n**Bài học:** Trong thanh toán, yêu cầu chính là hợp đồng thông điệp — một bảng ánh xạ trường kèm cờ bắt buộc đáng giá hơn một trang văn xuôi."
+    },
+    {
+      "step_id": "DOMAIN-U1-L2--s13-step-13",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 13",
+      "heading_vi": "Phần 13",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

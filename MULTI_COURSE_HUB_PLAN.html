@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Learning Hub — Blueprint v2.0 &amp; Prompt Exporter</title>
+  <style>
+    :root {
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --transition: 0.16s ease;
+    }
+
+    html[data-theme="dark"] {
+      --bg-app: #09090b;
+      --bg-surface: #111114;
+      --bg-elevated: #18181c;
+      --bg-code: #0c0d10;
+      --bg-hover: rgba(255, 255, 255, 0.05);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --border: #27272a;
+      --border-subtle: #1f1f23;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      color-scheme: dark;
+    }
+
+    html[data-theme="light"] {
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-code: #f1f5f9;
+      --bg-hover: rgba(15, 23, 42, 0.05);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-subtle: #eef2f6;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 62px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform 0.08s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover { filter: brightness(1.08); }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+    .btn-outline:hover { background: var(--bg-hover); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--bg-hover); }
+
+    /* Shell Layout */
+    .layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 28px;
+      padding: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; padding: 16px; }
+      .sidenav { display: none; }
+    }
+
+    .sidenav {
+      position: sticky;
+      top: 86px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidenav-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 550;
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-link:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .sidenav-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-app);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 0.25s ease;
+    }
+
+    /* Main Content */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      scroll-margin-top: 82px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 750;
+    }
+
+    .section-desc {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+    .pill-p0 { background: var(--danger-soft); color: var(--danger); }
+    .pill-p1 { background: var(--warning-soft); color: var(--warning); }
+    .pill-ok { background: var(--success-soft); color: var(--success); }
+    .pill-info { background: var(--accent-soft); color: var(--accent); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      font-weight: 650;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      color: var(--text-primary);
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Grid Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+    .mini-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mini-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Roadmap Phase Cards */
+    .phase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .phase-card {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .phase-card.done {
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .phase-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .phase-title {
+      margin: 4px 0 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .phase-goal {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin: 0 0 12px;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .task-item input {
+      margin-top: 4px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+    .task-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Prompt Exporter Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .hidden { display: none !important; }
+
+    .modal {
+      width: 100%;
+      max-width: 880px;
+      max-height: 90vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 20px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .prompt-controls {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .prompt-controls { grid-template-columns: 1fr; }
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.83rem;
+    }
+
+    .control-group label {
+      font-weight: 650;
+      color: var(--text-secondary);
+    }
+
+    select, input[type="text"] {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 4px;
+    }
+    .toggles-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .prompt-textarea {
+      width: 100%;
+      min-height: 310px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-code);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .modal-foot {
+      padding: 12px 20px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 120;
+      background: var(--success);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 650;
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">DH</div>
+      <div>
+        <div class="brand-title">Dev Learning Hub — Architecture Plan v2.0</div>
+        <div class="brand-sub">React 19 + Vite 6 + Zustand 5 + Supabase RLS/RPC + Pluggable Multi-Course Engine</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="export-next-btn" class="btn btn-outline btn-sm" type="button" title="Xuất nhanh prompt cho Phase tiếp theo chưa hoàn thành">
+        <svg class="icon" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        Prompt Phase Tiếp Theo
+      </button>
+      <button id="open-exporter-btn" class="btn btn-primary" type="button">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1"/></svg>
+        Export Prompt
+      </button>
+      <button id="theme-btn" class="icon-btn" type="button" aria-label="Đổi giao diện Sáng/Tối" title="Đổi Sáng/Tối">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Sticky Navigation -->
+    <aside class="sidenav">
+      <div class="sidenav-label">Mục lục thiết kế</div>
+      <a class="nav-link" href="#sec-benchmarks"><span>1. Tinh hoa EdTech &amp; Stack</span></a>
+      <a class="nav-link" href="#sec-feedback"><span>2. Ma trận Feedback P0/P1</span><span class="pill pill-ok">13/13</span></a>
+      <a class="nav-link" href="#sec-monorepo"><span>3. Monorepo &amp; Media</span></a>
+      <a class="nav-link" href="#sec-courses"><span>4. Course Schema &amp; BAPM</span></a>
+      <a class="nav-link" href="#sec-database"><span>5. Supabase Ledger &amp; RPC</span></a>
+      <a class="nav-link" href="#sec-sync"><span>6. Cloud Sync &amp; Gamification</span></a>
+      <a class="nav-link" href="#sec-roadmap"><span>7. Lộ trình &amp; Xuất Prompt</span></a>
+
+      <div class="sidenav-box">
+        <div style="display:flex;justify-content:space-between;font-weight:650;">
+          <span>Tiến độ triển khai</span>
+          <span id="overall-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="overall-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="overall-count" style="margin-top:6px;color:var(--text-muted);font-size:0.75rem;">0 / 0 hạng mục</div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <main class="main">
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Feedback P0 &amp; P1</div>
+          <div class="kpi-value" style="color:var(--success)">100% Đã chốt</div>
+          <div class="kpi-sub">Đóng kín 6/6 P0 &amp; 7/7 P1</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bảo mật &amp; Chống cheat</div>
+          <div class="kpi-value">9 Bảng · 5 RPC</div>
+          <div class="kpi-sub">Tách <code>user_stats</code> + sổ cái <code>xp_events</code></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tài nguyên sẵn có</div>
+          <div class="kpi-value">221 Bài học</div>
+          <div class="kpi-sub">30 bài JS + 191 bài BAPM song ngữ</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tối ưu Media ngay Phase 0</div>
+          <div class="kpi-value" style="color:var(--accent)">-31.6 MB</div>
+          <div class="kpi-sub">Loại bỏ 2 video thừa + Lazy images</div>
+        </div>
+      </div>
+
+      <!-- 1. Benchmarks -->
+      <section id="sec-benchmarks" class="section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">1. Tham chiếu Nền tảng Lớn Nhất Thế giới &amp; Chốt Tech Stack</h2>
+            <p class="section-desc">Kết hợp kiến trúc của 6 nền tảng EdTech hàng đầu trên bộ stack quen thuộc từ dự án <code>2.Education</code>.</p>
+          </div>
+          <span class="pill pill-info">React 19 + Vite 6 + Supabase</span>
+        </div>
+
+        <div class="cards-grid">
+          <div class="mini-card">
+            <h4>Duolingo <span class="pill pill-ok">Retention</span></h4>
+            <p>Giải đấu tuần 5 hạng (cohort 30 người, Top 10 lên, Bottom 5 xuống, bot gắn nhãn <code>Pacer</code> minh bạch), mua <strong>Streak Freeze</strong> bằng Credits để chống lạm phát tiền thưởng.</p>
+          </div>
+          <div class="mini-card">
+            <h4>freeCodeCamp &amp; Exercism <span class="pill pill-info">Schema</span></h4>
+            <p>Content-as-Data đặt tại <code>client/public/courses/</code> kèm script CI <code>npm run validate:content</code> kiểm tra trùng ID, thiếu ảnh và tính toàn vẹn đáp án Quiz.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Boot.dev &amp; LeetCode <span class="pill pill-p0">Ledger</span></h4>
+            <p>Client không bao giờ gửi số XP/Credits. Server tự tra mức thưởng qua RPC, ghi sổ cái bất biến <code>xp_events</code> và chạy code trong Web Worker / WASM cô lập.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Brilliant <span class="pill pill-p1">Micro-Steps</span></h4>
+            <p>Mỗi màn hình chỉ 1 khái niệm (3–5 phút) định danh bằng <code>stepId</code> ổn định, hỗ trợ vẽ sơ đồ <strong>Mermaid</strong>, Case Study thực tế và nút chuyển song ngữ <code>EN | VI</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. P0/P1 Matrix -->
+      <section id="sec-feedback" class="section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">2. Ma trận Giải quyết Triệt để Phản biện (P0 &amp; P1)</h2>
+            <p class="section-desc">Đối chiếu từng lỗ hổng trong <code>MULTI_COURSE_HUB_PLAN_FEEDBACK.md</code> với giải pháp kỹ thuật đã khóa.</p>
+          </div>
+          <div class="filter-bar">
+            <button class="chip active" data-filter="all" type="button">Tất cả (13)</button>
+            <button class="chip" data-filter="P0" type="button">Chỉ P0 (6)</button>
+            <button class="chip" data-filter="P1" type="button">Chỉ P1 (7)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã</th>
+                <th>Vấn đề phát hiện</th>
+                <th>Giải pháp kỹ thuật chốt trong v2.0</th>
+              </tr>
+            </thead>
+            <tbody id="feedback-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Monorepo -->
+      <section id="sec-monorepo" class="section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">3. Cấu trúc Monorepo &amp; Cơ chế Phục vụ <code>client/public/courses/</code></h2>
+            <p class="section-desc">Không cần Vite copy plugin tùy chỉnh — hoạt động giống hệt nhau giữa <code>vite dev</code> và <code>vite build</code>.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" type="button" onclick="openExporterFor('phase-0')">Xuất Prompt Phase 0</button>
+        </div>
+
+        <pre>Dev_Learning/
+├── vercel.json                        # cd client &amp;&amp; npm install &amp;&amp; npm run build -> client/dist
+├── package.json                       # dev, build, lint, test, validate:content, etl:bapm
+├── .github/workflows/ci.yml           # Oxlint + validate:content + Vitest + Vite build (thay deploy.yml cũ)
+├── scripts/
+│   ├── validate-content.mjs           # CI Gate kiểm tra registry, course.json, ảnh, đáp án quiz, 35 bài JS
+│   ├── migrate-js-course.mjs          # Chuyển dữ liệu JS sang client/public/courses/js-30-days/
+│   ├── etl-bapm.mjs                   # ETL từ ../3.BAPM_Knowledge/knowledge_base sang bapm-knowledge/
+│   └── test-rls.sql                   # Kiểm thử 5 đòn tấn công RLS &amp; replay RPC
+├── supabase/migrations/
+│   ├── 0001_core_and_stats.sql        # profiles (không email), user_stats (SELECT-only), progress, mistakes
+│   ├── 0002_ledger_and_shop.sql       # xp_events, reward_anomalies, daily_quests, inventory, achievements + RPC
+│   └── 0003_leagues_rollover.sql      # league_weeks, weekly_leaderboard (PK entry_id, week_key) + rollover
+└── client/
+    ├── public/courses/                # Serve trực tiếp tại /courses/&lt;courseId&gt;/... qua courseAssetUrl()
+    │   ├── registry.json
+    │   ├── js-30-days/                # lessons/, images/ (-31.6MB video thừa), challenges.json, quizzes.json
+    │   └── bapm-knowledge/            # Sinh tự động từ etl-bapm.mjs (52 units, 191 lessons, song ngữ EN/VI)
+    └── src/
+        ├── config/                    # supabase.js, assetUrl.js, gamificationRules.js
+        ├── engines/                   # contentEngine.js (markdown + structured-json), sandboxRunner.js, testRunner.js
+        ├── services/                  # courseService.js, syncService.js, rpcService.js
+        ├── store/                     # useAuthStore.js, useLearningStore.js, useGameStore.js
+        ├── components/                # layout/, reader/, practice/ (kèm CapstoneTracker), quiz/, gamification/
+        └── pages/                     # HubHomePage, CourseLearnPage, CourseCapstonePage, LeaderboardPage, MistakesPage, ShopProfilePage</pre>
+      </section>
+
+      <!-- 4. Course Schema & BAPM -->
+      <section id="sec-courses" class="section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">4. Hợp đồng Dữ liệu Đa Khóa Học &amp; Pipeline ETL <code>3.BAPM_Knowledge</code></h2>
+            <p class="section-desc">Định danh bước học ổn định theo slug và chuẩn hóa đáp án Quiz theo <code>correctOptionId</code>.</p>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="mini-card">
+            <h4>Stable <code>stepId</code> <span class="pill pill-ok">No Drift</span></h4>
+            <p>Thay vì lưu chỉ số <code>stepIndex</code> dễ trượt khi sửa bài, mỗi bước mang ID ổn định <code>${lessonId}--${slugify(heading)}</code> (vd: <code>day-05--slice-array-elements</code>).</p>
+          </div>
+          <div class="mini-card">
+            <h4>2 Định dạng Bài học <span class="pill pill-info">Dual Adapter</span></h4>
+            <p><code>format: "markdown"</code> cho khóa JS/Python/Go và <code>format: "structured-json"</code> dựng trực tiếp thẻ <code>THEORY_CARD</code> song ngữ + Mermaid + Case Study cho BAPM.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Canonical Quiz Option ID <span class="pill pill-p1">Consistent</span></h4>
+            <p>Mọi phương án có <code>id: "a"|"b"|"c"|"d"</code> và <code>correctOptionId</code> kiểu chuỗi, khớp 1-1 với cột <code>user_mistakes.correct_option_id TEXT</code> trên Postgres.</p>
+          </div>
+          <div class="mini-card">
+            <h4>BAPM <code>SHARED_CORE</code> Dedupe <span class="pill pill-p0">52 Units</span></h4>
+            <p>Các unit <code>AGILE-UNIT-1..6</code> và <code>TECH-UNIT-1..4</code> được gom thành Track độc lập trong <code>etl-bapm.mjs</code> để 191 bài học không bị nhân đôi giữa BA và PM.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Database & Security -->
+      <section id="sec-database" class="section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">5. Kiến trúc Supabase: Sổ cái <code>xp_events</code>, RLS &amp; 5 Hàm RPC</h2>
+            <p class="section-desc">Áp dụng triệt để bài học bảo mật từ <code>2.Education</code> (migrations <code>0001</code>, <code>0004</code>, <code>0012</code>, <code>0020</code>).</p>
+          </div>
+          <span class="pill pill-p0">Zero Client XP Trust</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng / Hàm RPC</th>
+                <th>Quyền từ Client (RLS)</th>
+                <th>Cơ chế Bảo vệ &amp; Nghiệp vụ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>public.profiles</code></td>
+                <td><code>SELECT</code> tất cả; <code>UPDATE</code> chính chủ</td>
+                <td><strong>Không lưu email</strong>; chỉ chứa <code>display_name</code>, <code>avatar_url</code>, <code>active_title</code> (trigger kiểm tra đã sở hữu), <code>preferred_lang</code>.</td>
+              </tr>
+              <tr>
+                <td><code>public.user_stats</code></td>
+                <td><strong>Chỉ <code>SELECT</code></strong></td>
+                <td>Chứa <code>xp</code>, <code>credits</code>, <code>level</code>, <code>league_tier</code>, <code>current_streak</code>, <code>streak_freezes</code>. Client gọi <code>UPDATE</code> trực tiếp sẽ bị chặn 100%.</td>
+              </tr>
+              <tr>
+                <td><code>public.xp_events</code></td>
+                <td><strong>Chỉ <code>SELECT</code> chính chủ</strong></td>
+                <td><code>UNIQUE (user_id, event_type, ref_id)</code> chống cộng điểm trùng + phục vụ truy vấn <strong>Activity Heatmap 365 ngày</strong>.</td>
+              </tr>
+              <tr>
+                <td><code>public.weekly_leaderboard</code></td>
+                <td><strong>Chỉ <code>SELECT</code></strong></td>
+                <td><code>PRIMARY KEY (entry_id, week_key)</code> + index <code>(week_key, tier, cohort_id, weekly_xp DESC, updated_at ASC)</code>.</td>
+              </tr>
+              <tr>
+                <td><code>award_learning_event(...)</code></td>
+                <td><code>EXECUTE</code> (authenticated)</td>
+                <td>Server tự tra mức thưởng (+5/+25/+40/+30/+15 XP), rate-limit ≤ 60 sự kiện/phút (ghi <code>reward_anomalies</code> nếu bất thường), tự dùng <code>streak_freeze</code> nếu nghỉ 1 ngày.</td>
+              </tr>
+              <tr>
+                <td><code>claim_daily_chest()</code> &amp; <code>purchase_shop_item()</code></td>
+                <td><code>EXECUTE</code> (authenticated)</td>
+                <td>Kiểm tra đủ nhiệm vụ theo ngày giờ server (<code>Asia/Ho_Chi_Minh</code>), khóa dòng <code>FOR UPDATE</code> khi trừ Credits mua Streak Freeze / Danh hiệu.</td>
+              </tr>
+              <tr>
+                <td><code>ensure_week_rollover()</code></td>
+                <td>Nội bộ RPC</td>
+                <td>Khóa <code>pg_advisory_xact_lock</code>, chốt tuần cũ idempotent (Top 10 thăng hạng, Bottom 5 giáng hạng, trao Cúp Top 3) và seed bot <code>[Pacer]</code> cho tuần mới.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. Sync & Gamification -->
+      <section id="sec-sync" class="section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">6. Quy tắc Merge Đa Thiết Bị &amp; Kinh tế Học Gamification</h2>
+            <p class="section-desc">Cách ly dữ liệu trên máy dùng chung và công thức cấp độ rõ ràng.</p>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="mini-card">
+            <h4>Cách ly Guest &amp; User Cache</h4>
+            <p>Tách riêng <code>devHub_guest_v2</code> và <code>devHub_user_&lt;uid&gt;_v2</code>. Khi Logout xóa ngay cache user; khi Login bật hộp thoại hỏi xác nhận trước khi gộp tiến độ Guest.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Quy tắc Merge Chuẩn</h4>
+            <p>Bài/Step/Bookmark dùng <strong>Union</strong>; điểm Quiz lấy <strong>Max</strong>; Notes &amp; Code dùng <strong>Last-Write-Wins theo <code>updatedAt</code></strong>; XP replay qua RPC <code>award_learning_event</code>.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Công thức Cấp độ &amp; Sink</h4>
+            <p><code>Level = floor(sqrt(XP / 100)) + 1</code> (Lv2: 100 XP, Lv3: 400 XP, Lv5: 1.600 XP). Credits tiêu vào <strong>Streak Freeze (40c, max 2)</strong> và Danh hiệu hồ sơ.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Spaced Repetition (SRS)</h4>
+            <p>Câu Quiz sai vào <code>/review</code> theo lịch <code>+1d → +3d → +7d → +14d → Mastered</code>. Làm sai khi ôn tập sẽ đưa <code>stage</code> về lại mức <code>1 (+1d)</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Interactive Roadmap & Per-Phase Prompt Exporter -->
+      <section id="sec-roadmap" class="section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">7. Lộ trình Triển khai Từng Phase (Checklist &amp; Xuất Prompt Trực Tiếp)</h2>
+            <p class="section-desc">Đánh dấu các hạng mục đã làm (lưu tự động trên trình duyệt) và bấm <strong>Export Prompt</strong> trên từng Phase để giao việc ngay cho AI Agent.</p>
+          </div>
+          <button id="reset-checks-btn" class="btn btn-outline btn-sm" type="button">Reset Checklist</button>
+        </div>
+
+        <div id="phases-container" class="phase-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Prompt Exporter Modal -->
+  <div id="exporter-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="modal-title">Export AI Implementation Prompt</strong>
+        <button id="close-exporter-btn" class="icon-btn" type="button" aria-label="Đóng">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="prompt-controls">
+          <div class="control-group">
+            <label for="phase-select">Chọn phạm vi cần xuất Prompt</label>
+            <select id="phase-select"></select>
+          </div>
+          <div class="control-group">
+            <label for="custom-note">Ghi chú bổ sung (tùy chọn)</label>
+            <input id="custom-note" type="text" placeholder="VD: Giữ code tối giản theo /ponytail, không cài thư viện thừa..." />
+          </div>
+        </div>
+
+        <div class="toggles-row">
+          <label><input id="opt-guardrails" type="checkbox" checked /> Kèm chốt kiến trúc &amp; bảo mật bắt buộc (P0 Guardrails)</label>
+          <label><input id="opt-verify" type="checkbox" checked /> Kèm lệnh kiểm thử &amp; tiêu chí nghiệm thu (DoD Gate)</label>
+          <label><input id="opt-vi" type="checkbox" checked /> Yêu cầu báo cáo kết quả bằng Tiếng Việt</label>
+        </div>
+
+        <textarea id="prompt-output" class="prompt-textarea" spellcheck="false"></textarea>
+      </div>
+
+      <div class="modal-foot">
+        <span id="prompt-char-count" style="font-size:0.78rem;color:var(--text-muted);">0 ký tự</span>
+        <div style="display:flex;gap:8px;">
+          <button id="download-prompt-btn" class="btn btn-outline" type="button">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Tải file .md
+          </button>
+          <button id="copy-prompt-btn" class="btn btn-success" type="button">
+            <svg class="icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            Copy Prompt
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">Đã copy Prompt vào Clipboard!</div>
+
+  <script>
+    const STORAGE_KEY = 'devHubPlanChecks_v2';
+
+    const FEEDBACK_ITEMS = [
+      { code: 'P0-1', tier: 'P0', issue: 'weekly_leaderboard dùng id TEXT PK làm tuần sau ghi đè tuần trước.', fix: 'Đổi sang PRIMARY KEY (entry_id, week_key) + index xếp hạng + lazy rollover ensure_week_rollover() có khóa advisory lock.' },
+      { code: 'P0-2', tier: 'P0', issue: 'Hở cột xp/credits trong profiles; thiếu sổ cái chống gửi trùng; sót bài học 0020.', fix: 'Tách bảng user_stats (SELECT-only), thêm xp_events UNIQUE(user_id, event_type, ref_id), bảng reward_anomalies, 5 hàm RPC tính giờ server Asia/Ho_Chi_Minh.' },
+      { code: 'P0-3', tier: 'P0', issue: 'courses/ nằm ngoài client/ sẽ bị 404 trên Vite dev và thiếu khi build.', fix: 'Đặt chuẩn tại client/public/courses/ và truy cập thống nhất qua hàm courseAssetUrl(courseId, relPath).' },
+      { code: 'P0-4', tier: 'P0', issue: 'Đổi từ GitHub Pages sang Vercel đổi origin làm mất localStorage cũ; deploy.yml cũ hỏng.', fix: 'Chốt Vercel làm target chính, thay deploy.yml bằng ci.yml, tích hợp nút 1-click Import file backup JSON từ jsLearningHub_v1.' },
+      { code: 'P0-5', tier: 'P0', issue: 'markdownProcessor hardcode lesson.day, regex Day N, window.marked, stepIndex dễ vỡ tiến độ.', fix: 'Viết contentEngine hỗ trợ cả markdown & structured-json, cache courseId:lessonId, dùng stepId theo slug ổn định, đưa CapstoneTracker vào cây React.' },
+      { code: 'P0-6', tier: 'P0', issue: '3.BAPM_Knowledge gồm 52 units, 191 bài, 984 câu ở JSON/Python, không phải Markdown copy tay.', fix: 'Tách Phase 5a riêng với scripts/etl-bapm.mjs đọc curriculum_index.json + canonical/, khử trùng lặp SHARED_CORE, giữ song ngữ EN/VI & sơ đồ Mermaid.' },
+      { code: 'P1-1', tier: 'P1', issue: 'Dung lượng media ~103.6 MB (trong đó 31.6 MB video không dùng).', fix: 'Xóa ngay 2 video .mp4/.mkv thừa (-31.6 MB), gắn loading="lazy" decoding="async", tách code chunk giữ initial JS < 180 KB gzip.' },
+      { code: 'P1-2', tier: 'P1', issue: 'Quy tắc merge mơ hồ; nguy cơ gộp nhầm dữ liệu trên máy dùng chung.', fix: 'Tách devHub_guest_v2 & devHub_user_<uid>_v2 (xóa khi logout), hộp thoại hỏi trước khi merge, ma trận Union / Max / LWW theo updatedAt.' },
+      { code: 'P1-3', tier: 'P1', issue: 'Thiếu công thức Level, quy tắc League, nhãn Bot, sink tiêu Credits, nguồn Heatmap.', fix: 'Level = floor(sqrt(XP/100))+1, cohort 30, bot gắn nhãn [Pacer], mua Streak Freeze bằng Credits, Heatmap tổng hợp từ xp_events.' },
+      { code: 'P1-4', tier: 'P1', issue: 'Chưa có validator nội dung; answerIndex lệch với correct_answer TEXT.', fix: 'Chuẩn hóa options[].id ("a".."d") + correctOptionId xuyên suốt JSON & DB; chạy scripts/validate-content.mjs trong CI.' },
+      { code: 'P1-5', tier: 'P1', issue: 'Vitest Node thuần thiếu DOM/Worker; chưa có kịch bản test tấn công RLS.', fix: 'Kết hợp Vitest + happy-dom, test 35 bài JS và scripts/test-rls.sql kiểm chứng 5 đòn tấn công trực tiếp vào DB.' },
+      { code: 'P1-6', tier: 'P1', issue: 'Thiếu .env.example, ErrorBoundary mạng và runbook vận hành Supabase.', fix: 'Thêm client/.env.example, ErrorBoundary + SyncStatusBadge, và hướng dẫn chống pause Supabase Free Tier trong README.' },
+      { code: 'P1-7', tier: 'P1', issue: 'Thiếu đặc tả responsive mobile, a11y, đa ngôn ngữ UI/nội dung và bản quyền.', fix: 'Mobile 1 cột + Drawer, WCAG AA contrast/focus, UI Tiếng Việt + nội dung EN/VI theo khóa, AttributionFooter ghi nhận MIT License.' }
+    ];
+
+    const PHASES = [
+      {
+        id: 'phase-0',
+        badge: 'Phase 0',
+        title: 'Chuẩn hóa Dữ liệu, Dọn Media (-31.6 MB), Khung Vite & Khóa SQL Bảo mật',
+        goal: 'Tạo nền móng monorepo client/, chuẩn hóa dữ liệu khóa JS + dummy course trong client/public/courses/, CI validator và toàn bộ SQL migrations.',
+        deliverables: [
+          'Xóa 2 file video không dùng (dom_min_project_solar_system_day_4.1.mp4 & .mkv) giảm 31.6 MB.',
+          'Khởi tạo client/ (React 19.2 + Vite 6.2 + Zustand 5 + React Router 7 + Lucide + Vitest + Oxlint), vercel.json và .github/workflows/ci.yml.',
+          'Viết scripts/migrate-js-course.mjs chuyển 30 bài .md, ảnh, data, 35 challenges, 10 DOM templates, 90 quizzes (chuẩn hóa correctOptionId) vào client/public/courses/js-30-days/.',
+          'Tạo khóa kiểm chứng client/public/courses/_smoke-test/ (runnerType: "none") và scripts/validate-content.mjs.',
+          'Viết supabase/migrations/0001_core_and_stats.sql, 0002_ledger_and_shop.sql, 0003_leagues_rollover.sql và scripts/test-rls.sql.'
+        ],
+        verification: 'Chạy `npm run validate:content`, `npm run lint`, `npm run build` thành công; xác nhận `/courses/js-30-days/course.json` và `/courses/_smoke-test/course.json` truy cập được ở cả dev và dist.'
+      },
+      {
+        id: 'phase-1a',
+        badge: 'Phase 1a',
+        title: 'App Shell, Hub Home, Course Switcher & Multi-Format Step Reader',
+        goal: 'Đưa luồng chọn khóa học và đọc bài Step-by-Step lên React với stepId ổn định theo slug và hàm courseAssetUrl thống nhất.',
+        deliverables: [
+          'Xây dựng assetUrl.js, courseService.js (cache theo courseId:lessonId) và contentEngine.js hỗ trợ cả markdown lẫn structured-json.',
+          'Tạo stable stepId dạng `${lessonId}--${slug}` (không dùng stepIndex), Accordion cho nhóm >= 3 thẻ H4, gắn loading="lazy" cho ảnh.',
+          'Dựng AppShell, Sidebar (có Course Switcher & nút thu gọn), Topbar, HubHomePage (/), CourseLearnPage, NotFoundPage, AttributionFooter và ErrorBoundary.'
+        ],
+        verification: 'Vitest (`contentEngine.test.js` với happy-dom) pass cho cả bài JS có "Day N", bài Markdown thường ở `_smoke-test`, và mẫu JSON song ngữ; chuyển đổi mượt giữa 2 khóa trên UI.'
+      },
+      {
+        id: 'phase-1b',
+        badge: 'Phase 1b',
+        title: 'Quick Quiz Canonical, Ghi chú, Bookmarks & Cầu nối Import Bản Cũ',
+        goal: 'Hoàn thiện trắc nghiệm cuối bài theo correctOptionId cùng công cụ ghi chú, đánh dấu bước học và import dữ liệu từ jsLearningHub_v1.',
+        deliverables: [
+          'Dựng QuizView chấm điểm theo option.id / correctOptionId, lưu điểm cao nhất vào useLearningStore.',
+          'Dựng NotesBookmarksBackupModal: ghi chú từng bài có trường updatedAt, bookmark theo stepId nhảy chính xác tới bước học.',
+          'Viết bộ importLegacyBackup nhận diện cả file JSON version 1 (jsLearningHub_v1) lẫn version 2, kèm auto-import nếu còn cùng origin.'
+        ],
+        verification: 'Test import một file JSON xuất từ bản Vanilla JS cũ: xác nhận completedDays, notes, bookmarks, quizScores ánh xạ chính xác sang courses["js-30-days"].'
+      },
+      {
+        id: 'phase-1c',
+        badge: 'Phase 1c',
+        title: 'Web Worker Sandbox & 35 Thử thách Auto-Grade (Day 01–20)',
+        goal: 'Tích hợp Live Playground chạy code JS cô lập và hệ thống chấm bài tự động kèm gợi ý từng bước.',
+        deliverables: [
+          'Port sandboxRunner.js & testRunner.js vào client/src/engines/, tự động ẩn Playground khi khóa học có runnerType === "none".',
+          'Dựng SandboxDrawer (kéo giãn trên desktop, drawer gọn trên mobile, phím tắt Ctrl+Enter & Ctrl+`, lưu code kèm updatedAt).',
+          'Dựng AutoGradePanel (35 bài JS, mở Hint từng bước, Show Solution có xác nhận, bảng kết quả Pass/Fail) và BookTaskPanel.'
+        ],
+        verification: 'Vitest `challenges.test.js` xác nhận đủ 35 đáp án mẫu vượt qua 79/79 unit tests; khóa `_smoke-test` tự động ẩn hoàn toàn Playground.'
+      },
+      {
+        id: 'phase-1d',
+        badge: 'Phase 1d',
+        title: 'DOM Live Studio (Day 21–30), Capstone Tracker & Dọn Code Vanilla Cũ',
+        goal: 'Đạt 100% tính năng tương đương bản cũ trên nền React mới và dọn sạch các thư mục Vanilla JS cũ ở root.',
+        deliverables: [
+          'Dựng DomLiveStudio 3 tab (HTML | CSS | JS) + iframe preview tự nạp countries_data.js qua courseAssetUrl và bắt console qua postMessage.',
+          'Dựng CourseCapstonePage / CapstoneTracker (chỉ bật khi course.hasCapstone === true).',
+          'Xóa các thư mục Vanilla cũ ở root (src/, styles/, vendor/, content/, index.html cũ, start.bat cũ) sau khi kiểm tra parity hoàn tất.'
+        ],
+        verification: 'Kiểm tra Day 25/26/30 hiển thị biểu đồ quốc gia đúng trong DOM Studio; `npm run lint`, `npm test`, `npm run build` xanh 100%.'
+      },
+      {
+        id: 'phase-2',
+        badge: 'Phase 2',
+        title: 'Supabase Auth, Tách Kho Local & Đồng bộ Cloud Đa Thiết Bị',
+        goal: 'Đăng nhập Google OAuth / Email, đồng bộ tiến độ an toàn giữa các máy và cách ly tuyệt đối dữ liệu trên máy dùng chung.',
+        deliverables: [
+          'Tích hợp supabase.js (tự chạy Guest Mode nếu chưa có biến môi trường .env), useAuthStore.js và AuthModal.jsx.',
+          'Tách localStorage thành devHub_guest_v2 và devHub_user_<uid>_v2; xóa sạch cache user khi Logout.',
+          'Xây dựng syncService.js theo thứ tự Auth -> Cloud Baseline -> GuestMergeConfirmModal (áp dụng đúng Ma trận Merge: Union, Max, LWW updatedAt).'
+        ],
+        verification: 'Vitest `mergeRules.test.js` pass toàn bộ kịch bản hợp nhất và chuyển đổi tài khoản A -> B không rò rỉ dữ liệu; chạy `scripts/test-rls.sql` trên Supabase pass 100%.'
+      },
+      {
+        id: 'phase-3',
+        badge: 'Phase 3',
+        title: 'Gamification: Sổ cái XP, Daily Quests, Cửa hàng Streak Freeze & Giải đấu Tuần',
+        goal: 'Kích hoạt vòng lặp động lực học tập với nguồn điểm 100% do server quyết định qua RPC.',
+        deliverables: [
+          'Kết nối rpcService.js với award_learning_event, claim_daily_chest, purchase_shop_item và ensure_week_rollover.',
+          'Dựng XpLevelPill, DailyQuestsPopover, ChestRewardModal (hiệu ứng mở rương Confetti).',
+          'Dựng LeaderboardPage (5 hạng Bronze -> Master, cohort 30, nhãn bot [Pacer], bảng vinh danh Cúp) và ShopProfilePage (mua Streak Freeze, mở khóa Danh hiệu, kệ Huy hiệu).'
+        ],
+        verification: 'Gọi lặp award_learning_event cùng ref_id không cộng điểm lần 2; thử UPDATE trực tiếp user_stats.xp từ client bị RLS từ chối.'
+      },
+      {
+        id: 'phase-4',
+        badge: 'Phase 4',
+        title: 'Sổ tay Lỗi sai (Spaced Repetition) & Analytics Heatmap',
+        goal: 'Tự động lưu câu trả lời sai để nhắc ôn theo đường cong quên lãng và trực quan hóa chuỗi ngày học.',
+        deliverables: [
+          'Kết nối submit_quiz_attempt đẩy câu sai vào user_mistakes (lưu canonical correct_option_id).',
+          'Dựng MistakesPage (/review) lọc câu đến hạn ôn, nâng bậc 1d -> 3d -> 7d -> 14d -> Mastered (sai quay về 1d).',
+          'Dựng ActivityHeatmap 365 ngày (từ xp_events) và biểu đồ tiến độ đa khóa học bằng Recharts (lazy-loaded chunk).'
+        ],
+        verification: 'Làm sai 1 câu Quiz -> kiểm tra xuất hiện đúng lịch ôn -> ôn đúng tăng stage và nhận +15 XP qua RPC (tối đa 1 lần/câu/ngày).'
+      },
+      {
+        id: 'phase-5a',
+        badge: 'Phase 5a',
+        title: 'Pipeline ETL & Tích hợp Khóa học 3.BAPM_Knowledge (191 Bài Song Ngữ)',
+        goal: 'Chuyển hóa tự động toàn bộ kho tri thức BA/PM (52 units, 2.249 steps, 984 câu hỏi, từ điển) vào Hub.',
+        deliverables: [
+          'Hoàn thiện scripts/etl-bapm.mjs đọc ../3.BAPM_Knowledge/knowledge_base/, gom SHARED_CORE (AGILE-*, TECH-*) thành track riêng không trùng lặp.',
+          'Tích hợp MermaidBlock (dynamic import) để vẽ sơ đồ quy trình, khối Case Study thực tế, Key Takeaways, Glossary tra cứu nhanh và nút chuyển EN | VI | Song ngữ.',
+          'Chuyển trạng thái bapm-knowledge trong registry.json sang "published" và xóa khóa _smoke-test.'
+        ],
+        verification: 'Chạy `npm run etl:bapm && npm run validate:content` pass 0 lỗi; mở bài AG-U1-L1 hiển thị đẹp sơ đồ Mermaid, chuyển đổi song ngữ EN/VI mượt và ẩn hoàn toàn Code Playground.'
+      },
+      {
+        id: 'phase-5b',
+        badge: 'Phase 5b',
+        title: 'Mở rộng Khóa học Python (Pyodide WASM) & Go Lang',
+        goal: 'Hoàn tất hệ sinh thái đa ngôn ngữ lập trình trên cùng một kiến trúc Runner.',
+        deliverables: [
+          'Xây dựng pyodideRunner.js nạp Pyodide v0.27.2 trong Web Worker khi mở khóa python-basics, hỗ trợ bắt stdout/stderr và chấm assert Python.',
+          'Thêm adapter go-external (highlight cú pháp Go + mở nhanh sang Go Playground) và biên soạn bộ bài nền tảng cho python-basics & golang-basics.'
+        ],
+        verification: 'Mở khóa JS không tải Pyodide; mở khóa Python chạy được code & pass test Python ngay trên trình duyệt; `npm run validate:content` pass toàn bộ 4 khóa.'
+      }
+    ];
+
+    // Load saved checklist state
+    function loadChecks() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveChecks(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    let checksState = loadChecks();
+
+    // Render Feedback Table
+    function renderFeedback(filter = 'all') {
+      const tbody = document.getElementById('feedback-tbody');
+      const items = FEEDBACK_ITEMS.filter((i) => filter === 'all' || i.tier === filter);
+      tbody.innerHTML = items.map((item) => `
+        <tr>
+          <td><span class="pill ${item.tier === 'P0' ? 'pill-p0' : 'pill-p1'}">${item.code}</span></td>
+          <td>${escapeHtml(item.issue)}</td>
+          <td>${escapeHtml(item.fix)}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.querySelectorAll('.chip[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.chip[data-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderFeedback(btn.dataset.filter);
+      });
+    });
+
+    // Render Phases & Checklists
+    function renderPhases() {
+      const container = document.getElementById('phases-container');
+      let totalTasks = 0;
+      let doneTasks = 0;
+
+      container.innerHTML = '';
+
+      PHASES.forEach((phase) => {
+        const phaseDoneCount = phase.deliverables.filter((_, idx) => checksState[`${phase.id}-${idx}`]).length;
+        const allPhaseDone = phaseDoneCount === phase.deliverables.length;
+        totalTasks += phase.deliverables.length;
+        doneTasks += phaseDoneCount;
+
+        const card = document.createElement('div');
+        card.className = `phase-card${allPhaseDone ? ' done' : ''}`;
+
+        const top = document.createElement('div');
+        top.className = 'phase-top';
+        top.innerHTML = `
+          <div>
+            <span class="pill ${allPhaseDone ? 'pill-ok' : 'pill-info'}">${phase.badge} • ${phaseDoneCount}/${phase.deliverables.length}</span>
+            <h3 class="phase-title">${escapeHtml(phase.title)}</h3>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" data-export-phase="${phase.id}">
+            <svg class="icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            Export Prompt (${phase.badge})
+          </button>
+        `;
+        card.appendChild(top);
+
+        const goal = document.createElement('p');
+        goal.className = 'phase-goal';
+        goal.textContent = phase.goal;
+        card.appendChild(goal);
+
+        const list = document.createElement('div');
+        list.className = 'task-list';
+
+        phase.deliverables.forEach((taskText, idx) => {
+          const key = `${phase.id}-${idx}`;
+          const checked = Boolean(checksState[key]);
+          const label = document.createElement('label');
+          label.className = `task-item${checked ? ' checked' : ''}`;
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.addEventListener('change', () => {
+            checksState[key] = cb.checked;
+            saveChecks(checksState);
+            renderPhases();
+          });
+
+          const span = document.createElement('span');
+          span.textContent = taskText;
+
+          label.appendChild(cb);
+          label.appendChild(span);
+          list.appendChild(label);
+        });
+
+        card.appendChild(list);
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('[data-export-phase]').forEach((btn) => {
+        btn.addEventListener('click', () => openExporterFor(btn.dataset.exportPhase));
+      });
+
+      const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      document.getElementById('overall-pct').textContent = `${pct}%`;
+      document.getElementById('overall-bar').style.width = `${pct}%`;
+      document.getElementById('overall-count').textContent = `${doneTasks} / ${totalTasks} hạng mục hoàn thành`;
+    }
+
+    document.getElementById('reset-checks-btn').addEventListener('click', () => {
+      if (!confirm('Đặt lại toàn bộ dấu tích tiến độ trong bảng kế hoạch này?')) return;
+      checksState = {};
+      saveChecks(checksState);
+      renderPhases();
+    });
+
+    // Prompt Builder Logic
+    const modalEl = document.getElementById('exporter-modal');
+    const phaseSelectEl = document.getElementById('phase-select');
+    const customNoteEl = document.getElementById('custom-note');
+    const optGuardrailsEl = document.getElementById('opt-guardrails');
+    const optVerifyEl = document.getElementById('opt-verify');
+    const optViEl = document.getElementById('opt-vi');
+    const promptOutputEl = document.getElementById('prompt-output');
+    const charCountEl = document.getElementById('prompt-char-count');
+
+    function populatePhaseSelect() {
+      phaseSelectEl.innerHTML = '';
+      PHASES.forEach((p) => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${p.badge}: ${p.title}`;
+        phaseSelectEl.appendChild(opt);
+      });
+      const allOpt = document.createElement('option');
+      allOpt.value = 'all-phases';
+      allOpt.textContent = 'Full Roadmap (Tổng quan toàn bộ Phase 0 → Phase 5b)';
+      phaseSelectEl.appendChild(allOpt);
+    }
+
+    function getNextUnfinishedPhaseId() {
+      for (const p of PHASES) {
+        const allDone = p.deliverables.every((_, idx) => checksState[`${p.id}-${idx}`]);
+        if (!allDone) return p.id;
+      }
+      return PHASES[0].id;
+    }
+
+    function buildPromptText() {
+      const selectedId = phaseSelectEl.value;
+      const customNote = customNoteEl.value.trim();
+      const withGuardrails = optGuardrailsEl.checked;
+      const withVerify = optVerifyEl.checked;
+      const inVietnamese = optViEl.checked;
+
+      const lines = [];
+
+      if (selectedId === 'all-phases') {
+        lines.push('Hãy đọc kỹ tài liệu thiết kế kỹ thuật `D:\\1.Jobs\\6.PersonalProject\\10.JS_Learning\\MULTI_COURSE_HUB_PLAN.md` (v2.0) và triển khai dự án **Dev Learning Hub** theo đúng kiến trúc đã chốt.');
+        lines.push('');
+        lines.push('## Lộ trình các Phase cần bám sát:');
+        PHASES.forEach((p) => {
+          lines.push(`- **${p.badge} — ${p.title}**: ${p.goal}`);
+        });
+        lines.push('');
+        lines.push('Hãy bắt đầu thực hiện **Phase 0** trước, kiểm thử đầy đủ rồi dừng lại báo cáo trước khi sang Phase tiếp theo.');
+      } else {
+        const phase = PHASES.find((p) => p.id === selectedId) || PHASES[0];
+        lines.push(`Hãy đọc kỹ file kế hoạch chuẩn ` + '`D:\\1.Jobs\\6.PersonalProject\\10.JS_Learning\\MULTI_COURSE_HUB_PLAN.md`' + ` (v2.0) và thực hiện trọn vẹn **${phase.badge}: ${phase.title}** trong thư mục \`D:\\1.Jobs\\6.PersonalProject\\10.JS_Learning\`.`);
+        lines.push('');
+        lines.push(`## Mục tiêu ${phase.badge}`);
+        lines.push(phase.goal);
+        lines.push('');
+        lines.push('## Các hạng mục cần hoàn thành (Deliverables)');
+        phase.deliverables.forEach((d, idx) => {
+          const done = checksState[`${phase.id}-${idx}`];
+          lines.push(`${idx + 1}. ${done ? '[Đã xong - kiểm tra lại] ' : ''}${d}`);
+        });
+
+        if (withVerify) {
+          lines.push('');
+          lines.push('## Yêu cầu Kiểm thử & Nghiệm thu (Definition of Done)');
+          lines.push(`- ${phase.verification}`);
+          lines.push('- Không để lại lỗi lint (`oxlint`), lỗi validate nội dung hay broken import.');
+        }
+      }
+
+      if (withGuardrails) {
+        lines.push('');
+        lines.push('## Ràng buộc Kiến trúc & Bảo mật Bất biến (P0 Guardrails — Không được vi phạm)');
+        lines.push('1. **Vị trí khóa học**: Mọi khóa học đặt trong `client/public/courses/<courseId>/` và truy cập tài nguyên duy nhất qua `courseAssetUrl(courseId, relPath)` — tuyệt đối không hardcode đường dẫn cũ.');
+        lines.push('2. **Định danh ổn định**: Dùng `lessonId` dạng chuỗi, cache theo `courseId:lessonId`, `stepId` sinh theo slug tiêu đề ổn định (không dùng `stepIndex` làm khóa lưu tiến độ), đáp án Quiz chuẩn hóa theo `options[].id` & `correctOptionId`.');
+        lines.push('3. **Chống gian lận phía Server**: Tách bảng `user_stats` (client chỉ `SELECT`, không chứa email trong `profiles`), mọi thay đổi XP/Credits/Streak/Quests/Leaderboard bắt buộc đi qua sổ cái `xp_events` (`UNIQUE(user_id, event_type, ref_id)`) và RPC `SECURITY DEFINER` (`SET search_path = public, pg_temp`, tính giờ theo `Asia/Ho_Chi_Minh`).');
+        lines.push('4. **Bảng xếp hạng tuần**: `weekly_leaderboard` dùng khóa chính `(entry_id, week_key)` kèm lazy rollover idempotent.');
+        lines.push('5. **Cách ly dữ liệu Local**: Tách riêng `devHub_guest_v2` và `devHub_user_<uid>_v2`; xóa cache user khi Logout và hỏi xác nhận trước khi merge Guest -> Cloud.');
+      }
+
+      if (customNote) {
+        lines.push('');
+        lines.push('## Ghi chú bổ sung');
+        lines.push(customNote);
+      }
+
+      if (inVietnamese) {
+        lines.push('');
+        lines.push('Trình bày báo cáo kết quả ngắn gọn, chính xác bằng Tiếng Việt kèm danh sách file đã tạo/cập nhật và kết quả chạy lệnh kiểm thử thực tế.');
+      }
+
+      const finalPrompt = lines.join('\n');
+      promptOutputEl.value = finalPrompt;
+      charCountEl.textContent = `${finalPrompt.length.toLocaleString('vi-VN')} ký tự`;
+    }
+
+    function openExporterFor(phaseId) {
+      phaseSelectEl.value = phaseId;
+      buildPromptText();
+      modalEl.classList.remove('hidden');
+    }
+
+    window.openExporterFor = openExporterFor;
+
+    document.getElementById('open-exporter-btn').addEventListener('click', () => {
+      openExporterFor(getNextUnfinishedPhaseId());
+    });
+
+    document.getElementById('export-next-btn').addEventListener('click', () => {
+      openExporterFor(getNextUnfinishedPhaseId());
+    });
+
+    document.getElementById('close-exporter-btn').addEventListener('click', () => {
+      modalEl.classList.add('hidden');
+    });
+
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) modalEl.classList.add('hidden');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+        modalEl.classList.add('hidden');
+      }
+    });
+
+    [phaseSelectEl, customNoteEl, optGuardrailsEl, optVerifyEl, optViEl].forEach((el) => {
+      el.addEventListener('input', buildPromptText);
+      el.addEventListener('change', buildPromptText);
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2000);
+    }
+
+    document.getElementById('copy-prompt-btn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(promptOutputEl.value);
+        showToast('Đã copy Prompt vào Clipboard!');
+      } catch {
+        promptOutputEl.select();
+        document.execCommand('copy');
+        showToast('Đã copy Prompt!');
+      }
+    });
+
+    document.getElementById('download-prompt-btn').addEventListener('click', () => {
+      const slug = phaseSelectEl.value;
+      const blob = new Blob([promptOutputEl.value], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `prompt-dev-learning-hub-${slug}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Đã tải prompt-dev-learning-hub-${slug}.md`);
+    });
+
+    // Theme Toggle
+    const themeBtn = document.getElementById('theme-btn');
+    const savedTheme = localStorage.getItem('devHubPlanTheme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('devHubPlanTheme', next); } catch {}
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // Boot
+    populatePhaseSelect();
+    renderFeedback('all');
+    renderPhases();
+  </script>
+</body>
+</html>

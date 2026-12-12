@@ -1,0 +1,115 @@
+{
+  "lesson_id": "DOMAIN-U3-L2",
+  "unit_id": "DOMAIN-UNIT-3",
+  "unit_title": "E-Commerce (OMS/Inventory), Healthcare (EHR/HL7/FHIR/Claims) & Telecom (OSS/BSS/Billing)",
+  "unit_title_vi": "Domain Thương mại Điện tử (E-Commerce), Y tế (Healthcare IT) & Viễn thông (Telecom OSS/BSS)",
+  "title": "Digital Healthcare (EHR, HL7/FHIR, HIPAA, EDI Claims) & Telecom (OSS/BSS & Convergent Billing)",
+  "title_vi": "Y tế Số (Healthcare EHR, HL7/FHIR, HIPAA, EDI Claims) & Viễn thông (Telecom OSS/BSS & Convergent Billing)",
+  "mermaid_diagram": "flowchart TD\n    subgraph HC[\"1. Care Delivery & Health Insurance (Healthcare RCM)\"]\n        H1[\"Patient books an appointment & eligibility check<br/>(EDI 270/271)\"] --> H2[\"Clinical encounter (EHR)<br/>ICD-10 diagnosis & CPT procedure coding\"]\n        H2 --> H3[\"Claim submission<br/>(EDI 837)\"]\n        H3 --> H4[\"Payer adjudication:<br/>deductible / copay / coinsurance\"]\n        H4 --> H5[\"Reimbursement to the hospital (EDI 835)<br/>& EOB to the patient\"]\n    end\n    subgraph TEL[\"2. Activation & Charging (Telecom OSS/BSS)\"]\n        T1[\"BSS: customer subscribes to a plan<br/>(CRM & Product Catalog)\"] --> T2[\"OSS: service activation on the network<br/>(Provisioning / HLR / 5G Core)\"]\n        T2 --> T3[\"Subscriber uses the service<br/>-> CDR / UDR records\"]\n        T3 --> T4[\"Mediation: de-duplicate & normalize CDR\"]\n        T4 --> T5[\"Rating & Billing: prepaid deduction (OCS)<br/>or postpaid invoice\"]\n    end",
+  "key_takeaways": [
+    "Healthcare integration runs on HL7 v2 messages or FHIR REST APIs, and both sit under HIPAA-grade privacy requirements.",
+    "Revenue cycle management links clinical coding to money: ICD-10 diagnosis codes and CPT procedure codes become an EDI 837 claim.",
+    "The payer answers with EDI 835 (ERA) and an explanation of benefits, which is where denials are born.",
+    "Telecom splits into BSS (customers, products, billing) and OSS (network inventory, provisioning, fault management).",
+    "Telco charging is a pipeline: CDR → mediation → rating → billing, with OCS for prepaid real-time and bill cycles for postpaid."
+  ],
+  "real_world_example": "**Context:** A hospital group's insurance claims are rejected 22 % of the time, and the billing team blames the payers.\n**BA role:** I specify the RCM integration between the EHR and the clearing house.\n**What I did:** Traced the claim journey: coding in the EHR (ICD-10 + CPT), eligibility check (EDI 270/271), claim submission (EDI 837), and the payer's 835/EOB response. Found that 70 % of rejections were eligibility or coding-rule failures detectable **before** submission. Specified a pre-submission validation step with the payer's rule set, and made the 835 denial reason codes a mandatory data element feeding a weekly denial-analysis report.\n**Outcome:** First-pass acceptance rose from 78 % to 94 % in one quarter, and days in accounts receivable fell from 51 to 34 — the denial reason codes turned an argument into a fix list.\n**Lesson:** In healthcare the money is in the message flow, so the requirement is the validation point — a claim rejected after submission costs ten times one rejected before it.",
+  "steps": [
+    {
+      "step_id": "DOMAIN-U3-L2--s1-healthcare-it-ehr-emr-hl7-fhir-icd-10-cpt-and-th",
+      "step_type": "THEORY_CARD",
+      "heading": "Healthcare IT: EHR/EMR, HL7/FHIR, ICD-10/CPT and the revenue cycle",
+      "heading_vi": "Healthcare IT: EHR/EMR, Chuẩn HL7/FHIR, Mã ICD-10/CPT & Chu trình Bồi thường Y tế (RCM)",
+      "content": "- Hospitals keep electronic medical records (**EMR/EHR**) and connect laboratory (**LIS**) and radiology (**RIS/PACS**) systems through **HL7 v2** messages or **FHIR** REST APIs, under **HIPAA**-grade privacy rules.\n- **Revenue cycle management (RCM):** the clinician assigns an **ICD-10** diagnosis code and a **CPT** procedure code → an **EDI 837** claim is sent to the payer → the payer adjudicates and returns **EDI 835 (ERA)** with an **EOB** (explanation of benefits) listing what was paid, adjusted or denied.",
+      "content_vi": "Bệnh viện quản lý hồ sơ bệnh án điện tử (`EMR/EHR`), kết nối hệ thống xét nghiệm (`LIS`) và chẩn đoán hình ảnh (`RIS/PACS`) qua chuẩn bản tin `HL7 v2` hoặc RESTful API `FHIR (Fast Healthcare Interoperability Resources)` tuân thủ bảo mật `HIPAA`. Trong thanh toán bảo hiểm y tế (`Revenue Cycle Management - RCM`): Bác sĩ gán mã chẩn đoán bệnh `ICD-10` và mã thủ thuật điều trị `CPT` $\\rightarrow$ Gửi yêu cầu thanh toán điện tử `EDI 837` sang hãng bảo hiểm (Payer) $\\rightarrow$ Payer thẩm định (Adjudication) và trả kết quả `EDI 835 (ERA)` kèm giải trình chi trả `EOB (Explanation of Benefits)` (khách tự trả phần `Deductible`, `Copay`, `Coinsurance`)."
+    },
+    {
+      "step_id": "DOMAIN-U3-L2--s2-telecom-oss-versus-bss-and-the-charging-pipeline",
+      "step_type": "THEORY_CARD",
+      "heading": "Telecom: OSS versus BSS and the charging pipeline",
+      "heading_vi": "Telecommunications: Kiến trúc OSS vs BSS & Chu trình Tính cước (Mediation -> Rating -> Billing)",
+      "content": "- **BSS (business support systems):** customers, product catalogue, orders and revenue — CRM, product catalogue, order management, billing.\n- **OSS (operations support systems):** the network — inventory, service activation/provisioning, fault management.\n- **Charging pipeline:** network usage produces a **CDR (call detail record)** → the **mediation** system collects and normalises it → the **rating and charging** engine prices it in real time (**OCS** for prepaid) or accumulates it for the end-of-cycle invoice (**bill cycle** for postpaid).",
+      "content_vi": "`BSS (Business Support Systems)` quản lý khách hàng, gói cước, đơn hàng và thu cước (`CRM`, `Product Catalog`, `Order Management`, `Billing`). `OSS (Operations Support Systems)` quản lý hạ tầng mạng (`Network Inventory`, `Service Activation/Provisioning`, `Fault Management`). Khi thuê bao dùng dịch vụ, mạng viễn thông sinh ra bản ghi cước `CDR (Call Detail Record)` $\\rightarrow$ `Mediation System` thu thập và chuẩn hóa $\\rightarrow$ `Rating & Charging Engine` tính tiền theo thời gian thực (`OCS` cho thuê bao trả trước Prepaid) hoặc gom vào hóa đơn cuối kỳ (`Bill Cycle` cho thuê bao trả sau Postpaid)."
+    },
+    {
+      "step_id": "DOMAIN-U3-L2--s3-hl7-v2-versus-fhir-choosing-an-integration-style",
+      "step_type": "THEORY_CARD",
+      "heading": "HL7 v2 versus FHIR: choosing an integration style",
+      "heading_vi": "HL7 v2 so với FHIR: chọn kiểu tích hợp",
+      "content": "Two standards, two eras, and most hospitals run both.\n\n| Aspect | HL7 v2 | FHIR |\n|---|---|---|\n| Shape | pipe-delimited segments (MSH, PID, OBX) | REST resources in JSON or XML |\n| Trigger | event-driven messages, often over MLLP | API calls, subscriptions, bundles |\n| Granularity | whole message per event | individual resource per read |\n| Typical use | ADT, orders, results inside a hospital | mobile apps, cross-organisation exchange, patient access |\n| Weakness | inconsistent local variants (Z-segments) | immature profiles, version drift |\n\nThe practical rule: keep v2 for the high-volume internal interfaces that already work, and use FHIR for anything new that crosses an organisation boundary or feeds a patient-facing app. The BA's job is the mapping: which segment maps to which resource, which local Z-segment must be preserved, and which code system is authoritative for each field.",
+      "content_vi": "Hai chuẩn, hai thời kỳ, và phần lớn bệnh viện chạy cả hai.\n\n| Khía cạnh | HL7 v2 | FHIR |\n|---|---|---|\n| Hình thức | các đoạn phân tách bằng dấu sổ (MSH, PID, OBX) | tài nguyên REST dạng JSON hoặc XML |\n| Kích hoạt | thông điệp theo sự kiện, thường qua MLLP | gọi API, đăng ký theo dõi, gói bundle |\n| Độ chi tiết | cả thông điệp cho mỗi sự kiện | từng tài nguyên cho mỗi lần đọc |\n| Dùng điển hình | ADT, chỉ định, kết quả trong nội bộ bệnh viện | ứng dụng di động, trao đổi liên tổ chức, khách truy cập dữ liệu |\n| Điểm yếu | biến thể cục bộ thiếu nhất quán (đoạn Z) | hồ sơ đặc tả chưa chín, lệch phiên bản |\n\nNguyên tắc thực dụng: giữ v2 cho các giao diện nội bộ lưu lượng lớn đang chạy tốt, dùng FHIR cho mọi thứ mới vượt ranh giới tổ chức hoặc phục vụ ứng dụng cho bệnh nhân. Việc của BA là ánh xạ: đoạn nào ứng với tài nguyên nào, đoạn Z cục bộ nào phải giữ, và hệ mã nào là chuẩn cho từng trường."
+    },
+    {
+      "step_id": "DOMAIN-U3-L2--s4-hipaa-and-phi-the-minimum-a-ba-must-design-for",
+      "step_type": "THEORY_CARD",
+      "heading": "HIPAA and PHI: the minimum a BA must design for",
+      "heading_vi": "HIPAA và PHI: mức tối thiểu BA phải thiết kế",
+      "content": "Health data requirements are usually framed by **HIPAA** in the US and by GDPR or a local health-records law elsewhere, but the design questions are the same.\n\n**PHI (protected health information)** is any health data linked to an identifiable person — name, date of birth, address, record number, photos, even a rare diagnosis combined with a date. The controls:\n\n- **Minimum necessary** — each role sees only the fields required for its task; the receptionist does not see the diagnosis.\n- **Access control and audit** — every read of a record is logged with user, patient, purpose and timestamp; logs are immutable.\n- **Encryption in transit and at rest**, plus key management.\n- **Business associate agreement** with every vendor that touches PHI, including the cloud provider.\n- **Breach notification** — a defined process, because the clock starts at discovery.\n- **De-identification** for analytics and test data.\n\nThe BA writes the access matrix and the audit requirement, not just the screen layout.",
+      "content_vi": "Yêu cầu dữ liệu y tế thường được khung bằng **HIPAA** ở Mỹ và GDPR hoặc luật hồ sơ y tế địa phương ở nơi khác, nhưng câu hỏi thiết kế thì giống nhau.\n\n**PHI (thông tin sức khoẻ được bảo vệ)** là mọi dữ liệu sức khoẻ gắn với một người nhận diện được — họ tên, ngày sinh, địa chỉ, số hồ sơ, ảnh, thậm chí một chẩn đoán hiếm gắn với ngày tháng. Các kiểm soát:\n\n- **Tối thiểu cần thiết** — mỗi vai trò chỉ thấy trường cần cho công việc; nhân viên tiếp đón không thấy chẩn đoán.\n- **Kiểm soát truy cập và kiểm toán** — mọi lần đọc hồ sơ đều ghi lại người dùng, bệnh nhân, mục đích và thời điểm; nhật ký phải bất biến.\n- **Mã hoá khi truyền và khi lưu**, kèm quản lý khoá.\n- **Hợp đồng xử lý dữ liệu** với mọi nhà cung cấp chạm vào PHI, kể cả nhà cung cấp đám mây.\n- **Thông báo vi phạm** — quy trình định nghĩa sẵn, vì đồng hồ bắt đầu từ lúc phát hiện.\n- **Khử nhận dạng** cho phân tích và dữ liệu kiểm thử.\n\nBA viết ma trận truy cập và yêu cầu kiểm toán, không chỉ bố cục màn hình."
+    },
+    {
+      "step_id": "DOMAIN-U3-L2--s5-the-claim-lifecycle-270-271-eligibility-837-subm",
+      "step_type": "THEORY_CARD",
+      "heading": "The claim lifecycle: 270/271 eligibility, 837 submission, 835 payment",
+      "heading_vi": "Vòng đời yêu cầu bồi thường: 270/271, gửi 837, thanh toán 835",
+      "content": "A medical claim is a small EDI conversation with three moves.\n\n1. **Eligibility (270/271)** — before treatment, the provider asks the payer whether the patient is covered, what the copay is and whether a referral is needed.\n2. **Submission (837)** — the encounter is coded: **ICD-10** for diagnosis, **CPT/HCPCS** for procedure. The claim carries provider, subscriber, service lines, charges and the referral or prior authorisation number.\n3. **Remittance (835 / ERA)** — the payer adjudicates and returns the payment plus the reason codes for every adjustment: contractual write-off, patient responsibility, denial. The **EOB** explains it to the patient.\n\nDenials are the interesting part: a denial needs a category (coding, eligibility, authorisation, medical necessity, timely filing), an owner and an appeal path with its own deadline. Most revenue loss is not in the first submission but in unreworked denials, so ageing by denial reason belongs in the requirements.",
+      "content_vi": "Một yêu cầu bồi thường y tế là cuộc trao đổi EDI nhỏ với ba nước đi.\n\n1. **Kiểm tra quyền lợi (270/271)** — trước khi điều trị, cơ sở y tế hỏi bên chi trả xem bệnh nhân có quyền lợi không, đồng chi trả bao nhiêu, có cần giấy chuyển tuyến không.\n2. **Gửi hồ sơ (837)** — lần khám được mã hoá: **ICD-10** cho chẩn đoán, **CPT/HCPCS** cho thủ thuật. Hồ sơ mang thông tin cơ sở, người tham gia, các dòng dịch vụ, chi phí và số chuyển tuyến hoặc phê duyệt trước.\n3. **Thông báo thanh toán (835/ERA)** — bên chi trả phán quyết và trả về số tiền cùng mã lý do cho từng khoản điều chỉnh: giảm trừ theo hợp đồng, phần bệnh nhân chịu, từ chối. **EOB** giải thích cho bệnh nhân.\n\nPhần thú vị nằm ở các lần từ chối: mỗi từ chối cần một nhóm lý do (mã hoá, quyền lợi, phê duyệt, y tế cần thiết, nộp muộn), một người phụ trách và một lối khiếu nại có thời hạn riêng. Phần lớn thất thu không nằm ở lần gửi đầu mà ở những từ chối không được xử lý lại, nên tuổi nợ theo lý do từ chối phải nằm trong yêu cầu."
+    },
+    {
+      "step_id": "DOMAIN-U3-L2--s6-telemedicine-booking-to-prescription-to-billing",
+      "step_type": "THEORY_CARD",
+      "heading": "Telemedicine: booking to prescription to billing",
+      "heading_vi": "Khám bệnh từ xa: từ đặt lịch đến kê đơn đến thanh toán",
+      "content": "A telemedicine product is a chain of consents and records, not a video call.\n\nFlow: search a clinician → book a slot → consent and identity check → payment or insurance verification → video consultation → clinical note and prescription → follow-up or referral → claim and remittance.\n\nRequirements that decide whether it works:\n\n- **Identity and consent** — the patient must be identified to a stated assurance level; recording consent must be explicit and revocable.\n- **Store-and-forward** — images and documents uploaded before the call, with a size limit and a retention rule.\n- **Prescription rules** — which drug classes may be prescribed remotely, e-signature, and integration with the pharmacy or the national prescription service.\n- **Jurisdiction and licensure** — the clinician must be licensed where the patient sits, which is a routing rule, not a note.\n- **Continuity** — the note must land in the EHR with the right patient identifier, or the next clinician is blind.\n\nEvery one of these is auditable, and audits are where telemedicine projects fail.",
+      "content_vi": "Một sản phẩm khám từ xa là chuỗi đồng ý và hồ sơ, không phải một cuộc gọi video.\n\nLuồng: tìm bác sĩ → đặt khung giờ → đồng ý và xác minh danh tính → thanh toán hoặc kiểm tra bảo hiểm → khám qua video → ghi chép lâm sàng và kê đơn → tái khám hoặc chuyển tuyến → gửi yêu cầu và nhận thanh toán.\n\nNhững yêu cầu quyết định sản phẩm có chạy được hay không:\n\n- **Danh tính và đồng ý** — bệnh nhân phải được nhận diện tới một mức bảo đảm đã nêu; đồng ý ghi âm, ghi hình phải rõ ràng và có thể rút lại.\n- **Lưu và chuyển tiếp** — ảnh và tài liệu tải lên trước cuộc gọi, có giới hạn dung lượng và quy tắc lưu trữ.\n- **Quy tắc kê đơn** — nhóm thuốc nào được kê từ xa, ký điện tử, và tích hợp với nhà thuốc hoặc dịch vụ kê đơn quốc gia.\n- **Thẩm quyền hành nghề** — bác sĩ phải được cấp phép tại nơi bệnh nhân ở; đây là quy tắc định tuyến, không phải một ghi chú.\n- **Liên tục** — ghi chép phải vào đúng hồ sơ bệnh nhân, nếu không bác sĩ kế tiếp sẽ mù thông tin.\n\nMỗi điểm trên đều phải kiểm toán được, và kiểm toán là nơi dự án khám từ xa thường gục."
+    },
+    {
+      "step_id": "DOMAIN-U3-L2--s7-telecom-provisioning-from-order-to-activated-ser",
+      "step_type": "THEORY_CARD",
+      "heading": "Telecom provisioning: from order to activated service and its fallout",
+      "heading_vi": "Cấp dịch vụ viễn thông: từ đơn hàng đến dịch vụ được kích hoạt và các tồn đọng",
+      "content": "Provisioning is the bridge between **BSS** (what the customer bought) and **OSS** (what the network must do).\n\nThe flow: order capture in CRM → feasibility and address qualification → service order decomposed into technical orders (port, line, SIM, router) → resource reservation in network inventory → field-work scheduling if a visit is needed → activation and test → number portability cut-over → billing start.\n\nThe interesting requirement is **fallout**: an order that cannot proceed because a resource is missing, an address is ambiguous, a port request was rejected by the donor operator, or a technician found something different on site. Every fallout needs a reason code, an owner queue and an SLA, otherwise orders rot silently.\n\nAlso specify the **billing start trigger** — activation, first use, or contract date — and what the customer is told when the promise date slips.",
+      "content_vi": "Cấp dịch vụ là cầu nối giữa **BSS** (khách đã mua gì) và **OSS** (mạng phải làm gì).\n\nLuồng: ghi nhận đơn trong CRM → kiểm tra khả thi và điều kiện địa chỉ → tách đơn dịch vụ thành đơn kỹ thuật (cổng, đường dây, SIM, router) → giữ tài nguyên trong kho tài nguyên mạng → lên lịch thi công nếu cần → kích hoạt và kiểm thử → chuyển mạng giữ số → bắt đầu tính cước.\n\nYêu cầu thú vị nhất là **tồn đọng (fallout)**: đơn không chạy tiếp được vì thiếu tài nguyên, địa chỉ mơ hồ, yêu cầu chuyển số bị nhà mạng cũ từ chối, hay kỹ thuật viên thấy hiện trường khác mô tả. Mỗi tồn đọng cần mã lý do, hàng đợi có người phụ trách và cam kết thời gian, nếu không đơn sẽ mục âm thầm.\n\nCũng phải nêu rõ **mốc bắt đầu tính cước** — lúc kích hoạt, lần sử dụng đầu, hay ngày hợp đồng — và khách được thông báo gì khi ngày hẹn bị trượt."
+    },
+    {
+      "step_id": "DOMAIN-U3-L2--s8-cdr-billing-disputes-mediation-rating-and-the-re",
+      "step_type": "THEORY_CARD",
+      "heading": "CDR billing disputes: mediation, rating and the revenue assurance loop",
+      "heading_vi": "Tranh chấp cước CDR: trung gian hoá, định giá và vòng bảo đảm doanh thu",
+      "content": "When a customer disputes a bill, the answer lives in the charging pipeline: network element → **CDR** → mediation → rating → billing → invoice.\n\n- **Mediation** collects records from many network elements, normalises formats, removes duplicates and rejects malformed records to a suspense file. A record dropped here is revenue lost silently.\n- **Rating** applies price plans, tiers, roaming zones, promotions and caps. Requirements must state precedence: which rule wins when a promotion and a price plan both apply.\n- **Billing** aggregates, applies tax and discounts, and produces the invoice; **OCS** handles prepaid in real time with a balance reserve.\n- **Revenue assurance** reconciles CDRs in from the network against CDRs rated and billed, and chases the gap daily.\n\nFor a dispute requirement, specify the drill-down: from invoice line to rated event to raw CDR, with the timestamp and the cell or session identifier, and the correction path (credit note, not a silent edit).",
+      "content_vi": "Khi khách tranh chấp hoá đơn, câu trả lời nằm trong chuỗi tính cước: phần tử mạng → **CDR** → trung gian hoá → định giá → lập hoá đơn → hoá đơn.\n\n- **Trung gian hoá** thu bản ghi từ nhiều phần tử mạng, chuẩn hoá định dạng, loại bản ghi trùng và đẩy bản ghi lỗi sang file treo. Một bản ghi bị rơi ở đây là doanh thu mất âm thầm.\n- **Định giá** áp gói cước, bậc thang, vùng roaming, khuyến mãi và mức trần. Yêu cầu phải nêu thứ tự ưu tiên: luật nào thắng khi khuyến mãi và gói cước cùng áp dụng.\n- **Lập hoá đơn** tổng hợp, áp thuế và giảm giá rồi xuất hoá đơn; **OCS** xử lý trả trước theo thời gian thực với việc giữ số dư.\n- **Bảo đảm doanh thu** đối chiếu CDR nhận từ mạng với CDR đã định giá và đã xuất hoá đơn, và truy tìm phần chênh mỗi ngày.\n\nVới yêu cầu xử lý tranh chấp, phải đặc tả khả năng truy vết: từ dòng hoá đơn xuống sự kiện đã định giá rồi tới CDR gốc, kèm dấu thời gian và mã trạm hoặc phiên, cùng đường sửa sai (giấy báo có, không sửa âm thầm)."
+    },
+    {
+      "step_id": "DOMAIN-U3-L2--s9-step-9",
+      "step_type": "DIAGRAM",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DOMAIN-U3-L2--s10-step-10",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DOMAIN-U3-L2--s11-step-11",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "**Context:** A hospital group's insurance claims are rejected 22 % of the time, and the billing team blames the payers.\n**BA role:** I specify the RCM integration between the EHR and the clearing house.\n**What I did:** Traced the claim journey: coding in the EHR (ICD-10 + CPT), eligibility check (EDI 270/271), claim submission (EDI 837), and the payer's 835/EOB response. Found that 70 % of rejections were eligibility or coding-rule failures detectable **before** submission. Specified a pre-submission validation step with the payer's rule set, and made the 835 denial reason codes a mandatory data element feeding a weekly denial-analysis report.\n**Outcome:** First-pass acceptance rose from 78 % to 94 % in one quarter, and days in accounts receivable fell from 51 to 34 — the denial reason codes turned an argument into a fix list.\n**Lesson:** In healthcare the money is in the message flow, so the requirement is the validation point — a claim rejected after submission costs ten times one rejected before it.",
+      "content_vi": "**Bối cảnh:** Hồ sơ bảo hiểm y tế của một tập đoàn bệnh viện bị từ chối 22% và đội billing đổ lỗi cho bên chi trả.\n**Vai trò BA:** Tôi đặc tả tích hợp RCM giữa EHR và clearing house.\n**Tôi đã làm gì:** Truy vết hành trình hồ sơ: mã hoá trong EHR (ICD-10 + CPT), kiểm tra quyền lợi (EDI 270/271), gửi hồ sơ (EDI 837), và phản hồi 835/EOB của bên chi trả. Phát hiện 70% lần từ chối là lỗi quyền lợi hoặc lỗi quy tắc mã hoá có thể phát hiện **trước** khi gửi. Đặc tả bước kiểm tra trước khi gửi theo bộ quy tắc của bên chi trả, và biến mã lý do từ chối trong 835 thành dữ liệu bắt buộc nuôi báo cáo phân tích từ chối hằng tuần.\n**Kết quả:** Tỷ lệ chấp nhận lần đầu từ 78% lên 94% trong một quý, và số ngày công nợ phải thu từ 51 xuống 34 — mã lý do từ chối biến tranh cãi thành danh sách việc cần sửa.\n**Bài học:** Trong y tế, tiền nằm ở luồng thông điệp, nên yêu cầu chính là điểm kiểm tra — một hồ sơ bị từ chối sau khi gửi tốn gấp mười lần một hồ sơ bị chặn trước đó."
+    },
+    {
+      "step_id": "DOMAIN-U3-L2--s12-step-12",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 12",
+      "heading_vi": "Phần 12",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "lesson_id": "INT-U1-L1",
+  "unit_id": "INTERVIEW-UNIT-1",
+  "unit_title": "Winning Interview Frameworks (STAR, CIRCLES, MECE) & ATS Resume Mastery",
+  "unit_title_vi": "Khung Trả lời Phỏng vấn Điểm Tuyệt đối (STAR, CIRCLES, MECE) & Bí quyết Viết CV Vượt ATS",
+  "title": "Mastering STAR (Behavioral) & CIRCLES (Product/BA Case Design) Frameworks",
+  "title_vi": "Làm chủ Khung STAR (Câu hỏi Tình huống Hành vi) & CIRCLES (Thiết kế Giải pháp Sản phẩm)",
+  "mermaid_diagram": "flowchart LR\n    subgraph STAR[\"Khung STAR (Behavioral Interview)\"]\n        S[\"1. Situation (15%)\"] --> T[\"2. Task (15%)\"] --> A[\"3. Action (50%)\"] --> R[\"4. Result (20% Quantified)\"]\n    end\n    subgraph CIRCLES[\"Khung CIRCLES (Product / BA Case Study)\"]\n        C1[\"Comprehend\"] --> I1[\"Identify Persona\"] --> R1[\"Report Needs\"] --> C2[\"Cut (Prioritize)\"] --> L1[\"List Solutions\"] --> E1[\"Evaluate Trade-offs\"] --> S1[\"Summarize & Metrics\"]\n    end",
+  "key_takeaways": [
+    "STAR allocates roughly 15 % situation, 15 % task, 50 % action and 20 % result — the action is where the interview is won.",
+    "Speak in the first person in the action section; \"we did\" hides the only thing the interviewer is assessing.",
+    "Quantify the result — error rate, hours saved, cost, on-time go-live — and end with the lesson you took away.",
+    "CIRCLES structures product and case questions: comprehend, identify the customer, report needs, cut through prioritisation, list solutions, evaluate trade-offs, summarise.",
+    "The strongest case answers state success metrics in the summary, because a recommendation without a measure is an opinion."
+  ],
+  "real_world_example": "**Context:** A middle-level BA candidate with strong experience keeps failing final rounds because his answers ramble and sound like team achievements.\n**Coach role:** I run three mock interviews and rebuild his story bank.\n**What I did:** Converted six of his projects into STAR scripts with explicit time budgets (2 minutes: 20 s situation, 20 s task, 60 s action, 20 s result). Rewrote every action in the first person and forced a number into every result. For the product case, drilled CIRCLES: comprehend by asking about the constraint, identify the customer segment, report needs as user stories, cut with RICE, list three solutions, evaluate trade-offs, and summarise with success metrics.\n**Outcome:** He passed the next two final rounds; interviewers' written feedback changed from \"unclear impact\" to \"structured, quantified\"; his answers dropped from 5 minutes to 2,5.\n**Lesson:** Interview frameworks are requirements engineering applied to yourself — structure, evidence and a measure of success beat raw experience.",
+  "steps": [
+    {
+      "step_id": "INT-U1-L1--s1-the-star-framework-for-every-tell-me-about-a-tim",
+      "step_type": "THEORY_CARD",
+      "heading": "The STAR framework for every \"tell me about a time when…\" question",
+      "heading_vi": "Khung STAR cho mọi câu hỏi 'Hãy kể về một lần bạn...' (Behavioral Questions)",
+      "content": "- **S — Situation (15 %):** the project context in brief — industry, size, what made it tense.\n- **T — Task (15 %):** your specific role and responsibility in that situation.\n- **A — Action (50 %, the most important):** the professional steps **you personally** took — which BA/PM technique, which diagram, whom you negotiated with, what the data showed. Use \"I\", not a vague \"we\".\n- **R — Result (20 %):** the quantified outcome — percentage of defects removed, hours or cost saved, on-time go-live — plus the lesson you took away.",
+      "content_vi": "- **S — Situation (15%):** Bối cảnh dự án ngắn gọn (Ngành gì, quy mô bao nhiêu, vấn đề căng thẳng ở đâu).\n- **T — Task (15%):** Nhiệm vụ và trách nhiệm cụ thể của bạn trong tình huống đó.\n- **A — Action (50% - Quan trọng nhất):** Các bước chuyên môn bạn đã trực tiếp thực hiện (Dùng kỹ thuật BA/PM nào, vẽ sơ đồ gì, đàm phán với ai, phân tích dữ liệu ra sao — dùng ngôi 'Tôi', không nói chung chung 'Chúng tôi').\n- **R — Result (20%):** Kết quả định lượng bằng con số (Giảm bao nhiêu % lỗi, tiết kiệm bao nhiêu giờ/chi phí, dự án Go-live đúng hạn ra sao) + Bài học rút ra."
+    },
+    {
+      "step_id": "INT-U1-L1--s2-the-circles-framework-lewis-lin-for-feature-desi",
+      "step_type": "THEORY_CARD",
+      "heading": "The CIRCLES framework (Lewis Lin) for feature-design and live case questions",
+      "heading_vi": "Khung CIRCLES (Lewis Lin) cho câu hỏi Thiết kế Tính năng / Giải Case Study trực tiếp",
+      "content": "1. **C — Comprehend the situation:** ask about the goal, the constraints and the context.\n2. **I — Identify the customer:** pick the persona you are designing for.\n3. **R — Report customer needs:** state the pain points and user stories for that persona.\n4. **C — Cut through prioritisation:** choose the one or two pains that matter most using RICE or MoSCoW.\n5. **L — List solutions:** propose two or three creative options.\n6. **E — Evaluate trade-offs:** analyse the pros, cons and risks of each option.\n7. **S — Summarise the recommendation:** commit to one option and name the success metrics.",
+      "content_vi": "1. **C — Comprehend the Situation:** Hỏi làm rõ mục tiêu, ràng buộc, bối cảnh.\n2. **I — Identify the Customer:** Xác định các nhóm User Personas chính.\n3. **R — Report Customer Needs:** Nêu các Pain Points & User Stories của nhóm Persona đó.\n4. **C — Cut, Through Prioritization:** Chốt 1-2 nỗi đau quan trọng nhất bằng RICE / MoSCoW.\n5. **L — List Solutions:** Đề xuất 2-3 phương án giải pháp sáng tạo.\n6. **E — Evaluate Trade-offs:** Phân tích ưu/nhược điểm và rủi ro của từng phương án.\n7. **S — Summarize Recommendation:** Chốt phương án đề xuất kèm chỉ số đo lường thành công (Success Metrics)."
+    },
+    {
+      "step_id": "INT-U1-L1--s3-a-worked-star-answer-annotated-line-by-line",
+      "step_type": "THEORY_CARD",
+      "heading": "A worked STAR answer, annotated line by line",
+      "heading_vi": "Một câu trả lời STAR mẫu, chú giải từng phần",
+      "content": "Question: \"Tell me about a time you handled conflicting requirements.\"\n\n- **S (2 sentences):** \"Our insurance client had three departments demanding changes to the claims screen in the same release, and the release date was fixed by a regulator.\"\n- **T (1 sentence):** \"As the BA, I had to produce one prioritised scope that all three would accept.\"\n- **A (4–5 sentences, first person):** \"I ran separate 30-minute sessions to capture each demand and its underlying pain, then built a value-versus-effort matrix. I found two demands were the same field shown differently. I wrote a one-page trade-off note with three options and the cost of each, and walked the claims head through it before the steering meeting.\"\n\nThen **R**: \"We shipped one screen all three signed off, two weeks early, and the same trade-off note became the template for the next release.\"\n\nNotice the proportions: action dominates, result is a number plus a change in how the team works.",
+      "content_vi": "Câu hỏi: \"Kể về một lần bạn xử lý các yêu cầu xung đột.\"\n\n- **S (2 câu):** \"Khách hàng bảo hiểm của chúng tôi có ba phòng ban cùng yêu cầu thay đổi màn hình bồi thường trong một bản phát hành, mà ngày phát hành đã bị cơ quan quản lý ấn định.\"\n- **T (1 câu):** \"Với vai trò BA, tôi phải tạo ra một phạm vi ưu tiên mà cả ba đều chấp nhận.\"\n- **A (4–5 câu, ngôi thứ nhất):** \"Tôi chạy riêng từng buổi 30 phút để ghi nhận yêu cầu và nỗi đau thực sự phía sau, rồi dựng ma trận giá trị trên công sức. Tôi phát hiện hai yêu cầu thực chất là cùng một trường dữ liệu hiển thị khác nhau. Tôi viết bản ghi đánh đổi một trang với ba phương án và chi phí từng phương án, rồi trao đổi với trưởng bộ phận bồi thường trước cuộc họp điều hành.\"\n\nSau đó là **R**: \"Chúng tôi phát hành một màn hình được cả ba ký duyệt, sớm hai tuần, và bản ghi đánh đổi đó trở thành mẫu cho bản phát hành kế tiếp.\"\n\nHãy để ý tỷ lệ: phần hành động chiếm ưu thế, phần kết quả là một con số cộng với thay đổi trong cách đội làm việc."
+    },
+    {
+      "step_id": "INT-U1-L1--s4-quantifying-results-when-you-have-no-revenue-num",
+      "step_type": "THEORY_CARD",
+      "heading": "Quantifying results when you have no revenue number",
+      "heading_vi": "Lượng hoá kết quả khi bạn không có con số doanh thu",
+      "content": "Most BAs never see revenue. That is not an excuse for a result without a number — it is a reason to pick a different number.\n\nFour families of measurable result:\n\n- **Time** — cycle time from request to release, hours of manual work removed per week, days saved in month-end close.\n- **Quality** — defect escape rate, rework percentage, number of production incidents, first-time-right rate on requirements.\n- **Cost and effort** — cost per transaction, licences removed, overtime in the operations team.\n- **Adoption and behaviour** — percentage of users on the new flow, drop-off reduction, tickets to the service desk.\n\nIf you truly have no measurement, say what you would measure now: \"we never instrumented it; if I ran it again I would track time-to-approval, because that was the pain.\" That sentence demonstrates judgement, which is what the question is actually testing.",
+      "content_vi": "Phần lớn BA không bao giờ nhìn thấy doanh thu. Đó không phải lý do để kết quả thiếu con số — mà là lý do để chọn một con số khác.\n\nBốn nhóm kết quả đo được:\n\n- **Thời gian** — thời gian chu kỳ từ yêu cầu đến phát hành, số giờ làm tay được cắt mỗi tuần, số ngày tiết kiệm trong kỳ chốt sổ.\n- **Chất lượng** — tỷ lệ lỗi lọt ra production, tỷ lệ làm lại, số sự cố vận hành, tỷ lệ yêu cầu đúng ngay từ lần đầu.\n- **Chi phí và công sức** — chi phí mỗi giao dịch, giấy phép cắt giảm, giờ làm thêm của đội vận hành.\n- **Mức sử dụng và hành vi** — tỷ lệ người dùng chuyển sang luồng mới, giảm tỷ lệ bỏ ngang, số ticket gửi bộ phận hỗ trợ.\n\nNếu thật sự không có số đo, hãy nói bạn sẽ đo gì ngay bây giờ: \"chúng tôi chưa từng đo; nếu làm lại tôi sẽ theo dõi thời gian đến lúc phê duyệt, vì đó chính là nỗi đau.\" Câu đó thể hiện phán đoán — đúng thứ câu hỏi muốn kiểm tra."
+    },
+    {
+      "step_id": "INT-U1-L1--s5-choosing-the-structure-star-car-starl-and-circle",
+      "step_type": "THEORY_CARD",
+      "heading": "Choosing the structure: STAR, CAR, STARL and CIRCLES",
+      "heading_vi": "Chọn cấu trúc: STAR, CAR, STARL và CIRCLES",
+      "content": "One framework does not fit every question. Match the structure to what is being tested.\n\n| Question shape | Best structure | Why |\n|---|---|---|\n| \"Tell me about a time…\" | STAR | proves behaviour with a past event |\n| \"What would you do if…\" | Situation → options → decision → check | tests judgement, not memory |\n| \"Walk me through a failure\" | STARL (add Lesson) | the lesson is the answer |\n| \"Design a feature for…\" | CIRCLES | forces customer, needs and trade-offs |\n| \"Why this role / company\" | three-part argument: evidence, gap, contribution | tests motivation and fit |\n\nSTAR fails on hypothetical questions because there is no real action to describe; CIRCLES fails on behavioural questions because it invents a case instead of recalling one.\n\nThe signal of a strong candidate is structural flexibility: the same story can be compressed to 90 seconds, expanded on request, and re-told through a different lens without changing the facts.",
+      "content_vi": "Một khung không hợp với mọi câu hỏi. Hãy chọn cấu trúc theo thứ đang được kiểm tra.\n\n| Dạng câu hỏi | Cấu trúc phù hợp | Lý do |\n|---|---|---|\n| \"Kể về một lần…\" | STAR | chứng minh hành vi bằng sự việc đã xảy ra |\n| \"Bạn sẽ làm gì nếu…\" | Tình huống → phương án → quyết định → kiểm tra | kiểm tra phán đoán, không phải trí nhớ |\n| \"Kể về một thất bại\" | STARL (thêm Bài học) | bài học chính là câu trả lời |\n| \"Thiết kế một tính năng cho…\" | CIRCLES | buộc phải có khách hàng, nhu cầu và đánh đổi |\n| \"Vì sao chọn vai trò / công ty này\" | lập luận ba phần: bằng chứng, khoảng trống, đóng góp | kiểm tra động lực và độ phù hợp |\n\nSTAR thất bại với câu hỏi giả định vì không có hành động thật để kể; CIRCLES thất bại với câu hỏi hành vi vì nó bịa ra một case thay vì nhớ lại một việc.\n\nDấu hiệu của ứng viên mạnh là sự linh hoạt về cấu trúc: cùng một câu chuyện có thể nén còn 90 giây, mở rộng khi được hỏi, và kể lại qua lăng kính khác mà không đổi sự thật."
+    },
+    {
+      "step_id": "INT-U1-L1--s6-the-five-failure-modes-of-behavioural-answers-an",
+      "step_type": "THEORY_CARD",
+      "heading": "The five failure modes of behavioural answers, and the fix for each",
+      "heading_vi": "Năm kiểu hỏng của câu trả lời hành vi và cách sửa",
+      "content": "Almost every weak behavioural answer fails in one of five ways.\n\n1. **Rambling** — 4 minutes of context and no action. *Fix:* cap the situation at two sentences; rehearse with a timer.\n2. **\"We\" instead of \"I\"** — the interviewer cannot see you. *Fix:* narrate your own decisions and what you personally produced.\n3. **No metric** — \"it went well\" is not a result. *Fix:* prepare one number per story; if none exists, state what you would measure.\n4. **Villain story** — the answer blames a colleague, a vendor or management. *Fix:* describe the constraint, not the culprit; show what you changed within your control.\n5. **No lesson** — the story ends at the outcome. *Fix:* add one sentence on what you would do differently, which is where seniority shows.\n\nA useful test: record yourself and check whether a stranger could repeat your story back with the action and the number. If not, the structure is still doing the work instead of the content.",
+      "content_vi": "Gần như mọi câu trả lời hành vi yếu đều hỏng theo một trong năm cách.\n\n1. **Lan man** — bốn phút bối cảnh mà không có hành động. *Sửa:* giới hạn phần bối cảnh trong hai câu; luyện với đồng hồ bấm giây.\n2. **\"Chúng tôi\" thay vì \"tôi\"** — người phỏng vấn không nhìn thấy bạn. *Sửa:* kể quyết định của chính bạn và thứ bạn trực tiếp tạo ra.\n3. **Không có số** — \"mọi thứ diễn ra tốt\" không phải kết quả. *Sửa:* chuẩn bị một con số cho mỗi câu chuyện; nếu không có, nêu bạn sẽ đo gì.\n4. **Câu chuyện đổ lỗi** — câu trả lời quy trách nhiệm cho đồng nghiệp, nhà cung cấp hay ban lãnh đạo. *Sửa:* mô tả ràng buộc thay vì thủ phạm; cho thấy bạn đã thay đổi gì trong phạm vi kiểm soát của mình.\n5. **Không có bài học** — câu chuyện dừng ở kết quả. *Sửa:* thêm một câu về điều bạn sẽ làm khác đi, vì đó là nơi thể hiện độ chín.\n\nMột phép thử hữu ích: ghi âm lại và tự hỏi liệu người lạ có kể lại được câu chuyện kèm hành động và con số không. Nếu không, cấu trúc vẫn đang gánh thay cho nội dung."
+    },
+    {
+      "step_id": "INT-U1-L1--s7-rehearsal-protocol-two-minutes-recorded-scored",
+      "step_type": "THEORY_CARD",
+      "heading": "Rehearsal protocol: two minutes, recorded, scored",
+      "heading_vi": "Quy trình luyện: hai phút, ghi âm, chấm điểm",
+      "content": "Practice that is not measured does not improve. A working loop:\n\n1. **Build the story bank** — eight to ten stories covering conflict, failure, influence without authority, ambiguity, a tight deadline, a data-driven decision and a mistake you owned. Most behavioural questions draw from this pool.\n2. **Write only keywords** — five bullets per story, never a script; a script makes you sound recited.\n3. **Speak for 2 minutes** into a recorder, no notes.\n4. **Score against four criteria, 1–5 each:** structure (can a listener follow S-T-A-R?), evidence (specific action, real numbers), trade-offs (did you consider alternatives?), self-awareness (what you learned or would change).\n5. **Fix one thing per round** and repeat. Two rounds a day for two weeks beats one marathon session.\n\nAnything scoring below 3 on evidence is a content gap, not a delivery gap — go and find the number first.",
+      "content_vi": "Luyện tập không đo lường thì không tiến bộ. Một vòng lặp hiệu quả:\n\n1. **Xây kho câu chuyện** — tám đến mười câu chuyện bao phủ xung đột, thất bại, gây ảnh hưởng không có quyền, mơ hồ, hạn chót gấp, quyết định dựa trên dữ liệu và một sai lầm bạn đã nhận. Phần lớn câu hỏi hành vi rút từ kho này.\n2. **Chỉ viết từ khoá** — năm gạch đầu dòng mỗi câu chuyện, tuyệt đối không viết kịch bản; kịch bản khiến bạn nghe như đang đọc.\n3. **Nói trong 2 phút** vào máy ghi âm, không nhìn giấy.\n4. **Chấm theo bốn tiêu chí, mỗi tiêu chí 1–5:** cấu trúc (người nghe có theo được S-T-A-R?), bằng chứng (hành động cụ thể, con số thật), đánh đổi (bạn có cân nhắc phương án khác?), tự nhận thức (bạn học được gì hoặc sẽ đổi gì).\n5. **Mỗi vòng sửa một điểm** rồi lặp lại. Ngày hai vòng trong hai tuần hiệu quả hơn một buổi marathon.\n\nĐiểm dưới 3 ở tiêu chí bằng chứng là lỗ hổng nội dung, không phải lỗi trình bày — hãy đi tìm con số trước."
+    },
+    {
+      "step_id": "INT-U1-L1--s8-step-8",
+      "step_type": "DIAGRAM",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U1-L1--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U1-L1--s10-step-10",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "**Context:** A middle-level BA candidate with strong experience keeps failing final rounds because his answers ramble and sound like team achievements.\n**Coach role:** I run three mock interviews and rebuild his story bank.\n**What I did:** Converted six of his projects into STAR scripts with explicit time budgets (2 minutes: 20 s situation, 20 s task, 60 s action, 20 s result). Rewrote every action in the first person and forced a number into every result. For the product case, drilled CIRCLES: comprehend by asking about the constraint, identify the customer segment, report needs as user stories, cut with RICE, list three solutions, evaluate trade-offs, and summarise with success metrics.\n**Outcome:** He passed the next two final rounds; interviewers' written feedback changed from \"unclear impact\" to \"structured, quantified\"; his answers dropped from 5 minutes to 2,5.\n**Lesson:** Interview frameworks are requirements engineering applied to yourself — structure, evidence and a measure of success beat raw experience.",
+      "content_vi": "**Bối cảnh:** Một ứng viên BA middle có kinh nghiệm tốt nhưng liên tục trượt vòng cuối vì trả lời lan man và nghe như thành tích của cả đội.\n**Vai trò người kèm:** Tôi chạy ba buổi phỏng vấn thử và dựng lại kho câu chuyện của anh ấy.\n**Tôi đã làm gì:** Chuyển sáu dự án thành kịch bản STAR với ngân sách thời gian rõ (2 phút: 20 giây tình huống, 20 giây nhiệm vụ, 60 giây hành động, 20 giây kết quả). Viết lại mọi hành động ở ngôi thứ nhất và buộc mỗi kết quả phải có con số. Với câu hỏi sản phẩm, luyện CIRCLES: hỏi làm rõ ràng buộc, xác định phân khúc khách, nêu nhu cầu dưới dạng user story, chốt bằng RICE, liệt kê ba giải pháp, đánh giá đánh đổi, tóm tắt kèm chỉ số thành công.\n**Kết quả:** Anh ấy đỗ hai vòng cuối tiếp theo; phản hồi bằng văn bản của nhà tuyển dụng đổi từ \"tác động không rõ\" sang \"có cấu trúc, có số liệu\"; câu trả lời giảm từ 5 phút xuống 2,5 phút.\n**Bài học:** Khung phỏng vấn là kỹ thuật yêu cầu áp lên chính mình — cấu trúc, bằng chứng và thước đo thành công thắng kinh nghiệm thuần tuý."
+    },
+    {
+      "step_id": "INT-U1-L1--s11-step-11",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

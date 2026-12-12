@@ -1,0 +1,107 @@
+{
+  "lesson_id": "DATA-U2-L1",
+  "unit_id": "DATA-UNIT-2",
+  "unit_title": "Data Visualization (Chart Selection Matrix), BI Dashboards (Star Schema) & Big Data Architecture",
+  "unit_title_vi": "Trực quan hóa Dữ liệu (Data Visualization), Thiết kế BI Dashboard & Kiến trúc Big Data / Lakehouse",
+  "title": "Choosing the Right Chart (Chart Selection Matrix) & Dashboard Design Principles (Power BI / Tableau)",
+  "title_vi": "Khung Chọn Đúng Loại Biểu đồ (Chart Selection Matrix) & Nguyên tắc Thiết kế Dashboard (Power BI / Tableau)",
+  "mermaid_diagram": "flowchart TD\n    Q{\"What is the message<br/>the data must carry?\"}\n    Q -->|1 Comparison| C1[\"Bar / Column chart<br/>(Y axis starts at 0)\"]\n    Q -->|2 Trend over time| C2[\"Line / Area chart\"]\n    Q -->|3 Composition| C3[\"Stacked bar / Treemap /<br/>Waterfall (Pie only when 5 parts or fewer)\"]\n    Q -->|4 Distribution| C4[\"Histogram / Box plot\"]\n    Q -->|5 Relationship| C5[\"Scatter / Bubble chart\"]",
+  "key_takeaways": [
+    "Choose the chart from the question, not from taste: comparison, trend, composition, distribution or relationship.",
+    "Bar and column charts must start the value axis at zero; truncated axes are the most common misleading visual.",
+    "Pie and donut charts only work with five or fewer slices that sum to 100 % — otherwise use a stacked bar or treemap.",
+    "A dashboard follows the five-second rule and a Z layout: KPI cards top-left, trends and breakdowns in the middle, detail table at the bottom.",
+    "Tufte's data-ink ratio removes 3D, shadows and heavy gridlines; a star schema with one fact table and conformed dimensions is what makes that possible."
+  ],
+  "real_world_example": "**Context:** An operations dashboard has 23 charts, and the director still asks \"so are we on track?\" in every meeting.\n**BA role:** I redesign the dashboard and the model behind it.\n**What I did:** Started from the questions, not the data: five decisions the director actually makes, each mapped to one chart type (composition → stacked bar instead of two pie charts, trend → line, relationship → scatter). Enforced axis rules (zero baseline, no truncated bars), replaced eight pie charts with a treemap and a stacked bar, and rebuilt the model as a star schema with one fact table and conformed date, customer and product dimensions. Cut chartjunk: 3D, shadows, heavy grids.\n**Outcome:** Chart count fell from 23 to 7, the \"are we on track\" question is answered by three KPI cards with MoM change, and refresh time dropped from 40 to 6 seconds because the star schema replaced five cross-joined queries.\n**Lesson:** A dashboard is an argument, so each visual must answer one decision question — and the star schema is what lets you delete the other sixteen charts.",
+  "steps": [
+    {
+      "step_id": "DATA-U2-L1--s1-the-chart-selection-framework",
+      "step_type": "THEORY_CARD",
+      "heading": "The chart selection framework",
+      "heading_vi": "Ma trận Chọn Biểu đồ Chuẩn (Chart Selection Framework)",
+      "content": "Choose the chart from the analysis question:\n1. **Comparison across categories:** **bar** chart (horizontal bars when category names are long) or **column** chart (always start the value axis at `0`).\n2. **Trend over time:** **line** or **area** chart.\n3. **Composition:** stacked column/bar, **treemap**, **waterfall** (for financial bridges); use **pie/donut** only when there are `≤ 5` slices and they sum to `100 %`.\n4. **Distribution:** **histogram**, **box-and-whisker** plot.\n5. **Relationship between two or three variables:** **scatter** plot (or bubble chart).",
+      "content_vi": "Chọn biểu đồ dựa trên câu hỏi phân tích: 1) `Comparison (So sánh giữa các danh mục)`: `Bar Chart` (thanh ngang khi tên danh mục dài) hoặc `Column Chart` (luôn bắt đầu trục tung từ `0`). 2) `Trend over Time (Xu hướng theo thời gian)`: `Line Chart` hoặc `Area Chart`. 3) `Composition (Cơ cấu thành phần)`: `Stacked Column/Bar`, `Treemap`, `Waterfall Chart` (biến động tăng/giảm cầu nối tài chính); chỉ dùng `Pie/Donut Chart` khi số phần `<= 5` và tổng bằng `100%`. 4) `Distribution (Phân phối)`: `Histogram`, `Box-and-Whisker Plot`. 5) `Relationship (Tương quan giữa 2-3 biến số)`: `Scatter Plot` hoặc `Bubble Chart`."
+    },
+    {
+      "step_id": "DATA-U2-L1--s2-dashboard-design-principles-and-the-star-schema-",
+      "step_type": "THEORY_CARD",
+      "heading": "Dashboard design principles and the star schema in Power BI / Tableau",
+      "heading_vi": "Nguyên lý Thiết kế Dashboard & Mô hình Star Schema trong Power BI / Tableau",
+      "content": "1. **Five-second rule and Z layout:** **KPI cards (BANs)** with MoM/YoY change and semantic colour in the top-left; trend and breakdown charts in the middle; a granular detail table at the bottom.\n2. **Data-ink ratio (Edward Tufte):** remove 3D, shadows and heavy gridlines — the *chartjunk* that distracts from the signal.\n3. **Star schema:** the model that suits Power BI/Tableau — one central **fact table** (measures and foreign keys) joined `1-N` to surrounding **dimension tables** (`Dim_Date`, `Dim_Customer`, `Dim_Product`).",
+      "content_vi": "1) `Quy tắc 5 giây & Bố cục chữ Z`: Góc trên cùng bên trái đặt `KPI Cards (BANs - Big Ass Numbers)` kèm `% thay đổi so với kỳ trước (MoM/YoY)` và màu sắc ngữ nghĩa; phần giữa đặt biểu đồ xu hướng và phân rã; phần dưới cùng đặt bảng chi tiết (Granular Table). 2) `Data-Ink Ratio (Edward Tufte)`: Loại bỏ 3D, đổ bóng, lưới đậm gây nhiễu (Chartjunk). 3) `Star Schema (Mô hình Hình sao)`: Mô hình dữ liệu tối ưu cho Power BI/Tableau gồm 1 bảng `Fact Table` ở trung tâm (chứa các thước đo số lượng/doanh thu và khóa ngoại) nối `1-N` với các bảng `Dimension Tables` xung quanh (`Dim_Date`, `Dim_Customer`, `Dim_Product`, `Dim_Geography`)."
+    },
+    {
+      "step_id": "DATA-U2-L1--s3-chart-anti-patterns-and-the-fix-for-each",
+      "step_type": "THEORY_CARD",
+      "heading": "Chart anti-patterns and the fix for each",
+      "heading_vi": "Các lỗi biểu đồ phổ biến và cách sửa",
+      "content": "| Anti-pattern | Why it misleads | Fix |\n|---|---|---|\n| **Dual axis** (revenue vs margin %) | the reader infers a relationship between two unrelated scales | split into two aligned charts, or index both to 100 |\n| **Pie with 7+ slices** | angles below 5 % cannot be compared | sorted bar chart or treemap |\n| **Truncated value axis** | a 2 % difference looks like a crash | start at zero for bars, keep lines proportional |\n| **3D and shadows** | perspective distorts length and area | flat 2D |\n| **Rainbow palette, 12 colours** | colour stops carrying information | 5-7 hues, one accent for the point that matters |\n| **Stacked area for 6 series** | only the bottom series is readable | line chart for trends, stacked bar for composition |\n| **Table of 500 rows as \"dashboard\"** | no message, just data | top 10 plus \"other\", with a drill-through page |\n\n- **A chart is an argument.** If you cannot write the sentence it proves in one line, the chart is not ready.\n- **Test with the five-second rule:** show it for five seconds, hide it, ask what it said. If the answer is \"lots of data\", redesign.",
+      "content_vi": "| Lỗi | Vì sao gây hiểu sai | Cách sửa |\n|---|---|---|\n| **Hai trục tung** (doanh thu và biên %) | người đọc suy ra quan hệ giữa hai thang đo không liên quan | tách thành hai biểu đồ thẳng hàng, hoặc quy cả hai về chỉ số 100 |\n| **Bánh tròn 7+ lát** | góc dưới 5 % không thể so sánh | biểu đồ cột đã sắp xếp hoặc treemap |\n| **Cắt trục giá trị** | chênh lệch 2 % trông như sụp đổ | cột phải bắt đầu từ 0, đường giữ tỷ lệ |\n| **Hiệu ứng 3D và bóng đổ** | phối cảnh làm sai độ dài và diện tích | phẳng 2D |\n| **Bảng màu cầu vồng, 12 màu** | màu không còn truyền tải thông tin | 5-7 màu, một màu nhấn cho điểm cần nói |\n| **Stacked area 6 chuỗi** | chỉ chuỗi dưới cùng đọc được | đường cho xu hướng, cột chồng cho cơ cấu |\n| **Bảng 500 dòng gọi là \"dashboard\"** | không có thông điệp, chỉ có dữ liệu | top 10 kèm \"khác\", có trang drill-through |\n\n- **Biểu đồ là một lập luận.** Nếu không viết được câu nó chứng minh trong một dòng, biểu đồ chưa sẵn sàng.\n- **Thử bằng quy tắc 5 giây:** cho xem 5 giây, che đi, hỏi nó nói gì. Nếu câu trả lời là \"nhiều dữ liệu quá\", hãy thiết kế lại."
+    },
+    {
+      "step_id": "DATA-U2-L1--s4-layout-patterns-f-pattern-z-pattern-and-the-dril",
+      "step_type": "THEORY_CARD",
+      "heading": "Layout patterns: F-pattern, Z-pattern and the drill path",
+      "heading_vi": "Mẫu bố cục: F-pattern, Z-pattern và đường drill",
+      "content": "- **F-pattern (reading-heavy pages):** eyes sweep the top bar, then down the left edge. Put the answer in the top-left and keep KPI labels left-aligned in a column.\n- **Z-pattern (single-screen dashboards):** top-left to top-right (headline KPIs), diagonal down to bottom-left (main trend), then bottom-right (detail or action). Filter and period selectors belong top-right, not bottom-left.\n- **Three visual zones:** *summary* (3-4 KPI cards with change vs target), *trend and breakdown* (one line chart, one bar chart), *detail* (table with 10 rows and a link to the full list).\n- **The drill path is a requirement:** click a region bar, land on a filtered page with the same colours and a visible breadcrumb plus a \"clear filters\" control.\n- **Mobile is a different layout, not a smaller one:** one KPI per row, tables replaced by cards, and the date filter persistent.\n- **Cap the chart count.** Above seven visuals on one screen, users stop reading and start scrolling; move the rest behind navigation.",
+      "content_vi": "- **F-pattern (trang nhiều chữ):** mắt quét thanh trên rồi men theo mép trái. Đặt câu trả lời ở góc trên bên trái và giữ nhãn KPI căn trái theo cột.\n- **Z-pattern (dashboard một màn hình):** từ trái trên sang phải trên (KPI tiêu đề), chéo xuống trái dưới (xu hướng chính), rồi phải dưới (chi tiết hoặc hành động). Bộ lọc và chọn kỳ nằm ở phải trên, không phải trái dưới.\n- **Ba vùng thị giác:** *tóm tắt* (3-4 thẻ KPI kèm thay đổi so với mục tiêu), *xu hướng và phân rã* (một biểu đồ đường, một biểu đồ cột), *chi tiết* (bảng 10 dòng kèm liên kết tới danh sách đầy đủ).\n- **Đường drill là một yêu cầu:** bấm vào cột vùng, sang trang đã lọc với cùng bảng màu, breadcrumb nhìn thấy được và nút \"xoá bộ lọc\".\n- **Di động là bố cục khác, không phải bố cục thu nhỏ:** một KPI mỗi dòng, bảng thay bằng thẻ, bộ lọc ngày luôn hiển thị.\n- **Giới hạn số biểu đồ.** Trên bảy hình một màn hình, người dùng ngừng đọc và bắt đầu cuộn; hãy đưa phần còn lại vào menu."
+    },
+    {
+      "step_id": "DATA-U2-L1--s5-kpi-cards-conditional-formatting-and-colour-sema",
+      "step_type": "THEORY_CARD",
+      "heading": "KPI cards, conditional formatting and colour semantics",
+      "heading_vi": "Thẻ KPI, định dạng theo điều kiện và ngữ nghĩa màu",
+      "content": "- **A KPI card carries four things:** the value, the comparison (vs target, vs same period last year), the trend sparkline, and the delta in both absolute and percentage terms. A number alone is not information.\n- **Colour must mean one thing, consistently:** green = at or above target, amber = within tolerance, red = breach. Never use red for \"important\" and red for \"bad\" on the same screen.\n- **Add the arrow and the sign**, not just colour: `▼ 4.2 %` beside a red figure, because about 8 % of men have red-green colour vision deficiency and printers are monochrome.\n- **Thresholds are business decisions, not designer choices** — write them in the metric definition (\"green at or above 95 %, amber 90-95 %, red below 90 %\").\n- **Conditional formatting needs an owner:** a table where every row is orange communicates nothing. Limit to the two or three rows that require an action.\n- **Contrast at least 4.5:1** for text, and never encode a category by brightness alone.",
+      "content_vi": "- **Một thẻ KPI chở bốn thứ:** giá trị, mốc so sánh (so với mục tiêu, so với cùng kỳ năm trước), sparkline xu hướng, và mức thay đổi cả tuyệt đối lẫn phần trăm. Một con số đơn lẻ không phải thông tin.\n- **Màu phải mang một nghĩa duy nhất, nhất quán:** xanh = đạt hoặc vượt mục tiêu, vàng = trong ngưỡng cho phép, đỏ = vượt ngưỡng. Không dùng đỏ vừa cho \"quan trọng\" vừa cho \"xấu\" trên cùng màn hình.\n- **Thêm mũi tên và dấu**, không chỉ màu: `▼ 4,2 %` cạnh con số đỏ, vì khoảng 8 % nam giới mắc chứng khó phân biệt đỏ-lục và máy in chỉ in đen trắng.\n- **Ngưỡng là quyết định nghiệp vụ, không phải lựa chọn của designer** — phải ghi trong định nghĩa metric (\"xanh từ 95 % trở lên, vàng 90-95 %, đỏ dưới 90 %\").\n- **Định dạng theo điều kiện cần người sở hữu:** một bảng mà dòng nào cũng cam thì không truyền đạt gì. Chỉ giới hạn ở hai hoặc ba dòng cần hành động.\n- **Độ tương phản tối thiểu 4,5:1** cho chữ, và không bao giờ mã hoá hạng mục chỉ bằng độ sáng."
+    },
+    {
+      "step_id": "DATA-U2-L1--s6-the-dashboard-requirements-document",
+      "step_type": "THEORY_CARD",
+      "heading": "The dashboard requirements document",
+      "heading_vi": "Tài liệu yêu cầu cho dashboard",
+      "content": "A dashboard is a product with requirements. Seven sections make it buildable:\n\n1. **Purpose and decisions:** which three decisions this screen supports, and what someone does differently when a number moves.\n2. **Audience:** role, frequency of use, device (a warehouse supervisor uses a tablet on shift, a CFO uses a laptop on Monday).\n3. **Questions list:** phrased as questions, each mapped to exactly one visual.\n4. **Metrics table:** name, formula, grain, filters, source column, target and thresholds — the same definition card used in the SRS.\n5. **Layout and interaction:** zones, drill path, filters (date, region, product), export, bookmark, refresh indicator.\n6. **Data and performance:** refresh cadence and data latency (for example every 15 minutes), expected row counts, maximum acceptable load time (under 5 seconds), aggregation table used.\n7. **Access and acceptance:** row-level security rules per role, certification status, and three acceptance scenarios with seed data.\n\nWithout section 7 a dashboard ships with the salary column visible to every intern.",
+      "content_vi": "Dashboard là một sản phẩm có yêu cầu. Bảy phần sau làm nó xây được:\n\n1. **Mục đích và quyết định:** màn hình này hỗ trợ ba quyết định nào, và khi một con số dịch chuyển thì ai làm gì khác đi.\n2. **Người dùng:** vai trò, tần suất dùng, thiết bị (giám sát kho dùng máy tính bảng trong ca, CFO dùng laptop vào thứ Hai).\n3. **Danh sách câu hỏi:** phát biểu dưới dạng câu hỏi, mỗi câu ánh xạ đúng một hình.\n4. **Bảng metric:** tên, công thức, mức chi tiết, bộ lọc, cột nguồn, mục tiêu và ngưỡng — dùng chung thẻ định nghĩa như trong SRS.\n5. **Bố cục và tương tác:** các vùng, đường drill, bộ lọc (ngày, vùng, sản phẩm), xuất dữ liệu, bookmark, chỉ báo làm mới.\n6. **Dữ liệu và hiệu năng:** nhịp làm mới và độ trễ dữ liệu (ví dụ 15 phút một lần), số dòng dự kiến, thời gian tải tối đa chấp nhận (dưới 5 giây), bảng tổng hợp sử dụng.\n7. **Truy cập và nghiệm thu:** quy tắc bảo mật theo dòng cho từng vai trò, trạng thái chứng nhận, và ba kịch bản nghiệm thu với dữ liệu mồi.\n\nThiếu phần 7 là dashboard ra mắt với cột lương hiển thị cho mọi thực tập sinh."
+    },
+    {
+      "step_id": "DATA-U2-L1--s7-performance-security-and-governance-of-a-dashboa",
+      "step_type": "THEORY_CARD",
+      "heading": "Performance, security and governance of a dashboard",
+      "heading_vi": "Hiệu năng, bảo mật và quản trị dashboard",
+      "content": "- **Row-level security (RLS)** is a requirement, not a setting: a regional manager sees only their region, and the rule must hold for drill-through, export and the underlying dataset — not just the visual.\n- **Import mode vs direct query:** import (scheduled refresh) is fast and cheap but stale; direct query is fresh but every interaction hits the source. State the acceptable latency in minutes; that number decides the mode.\n- **Aggregation tables are the usual fix** for a slow visual: pre-aggregate at day × region × product instead of scanning 400 million transaction rows.\n- **High-cardinality visuals kill performance:** a table or chart sliced by customer ID with 2 million members loads slowly and reads badly.\n- **Certification and lineage:** one certified dataset per domain, with an owner, a documented refresh, and a change log; a dashboard built on a personal file is a rumour with a logo.\n- **Retire dashboards explicitly.** Track usage; a screen used by nobody costs a refresh slot, a maintenance task and a wrong number waiting to be quoted in a meeting.",
+      "content_vi": "- **Bảo mật theo dòng (RLS) là yêu cầu, không phải một thiết lập:** quản lý vùng chỉ thấy vùng của mình, và quy tắc phải đúng cả khi drill-through, khi xuất dữ liệu và trên dataset gốc — không chỉ trên hình hiển thị.\n- **Chế độ import và direct query:** import (làm mới theo lịch) nhanh và rẻ nhưng có độ trễ; direct query tươi mới nhưng mỗi tương tác đều đánh vào nguồn. Hãy nêu độ trễ chấp nhận được bằng số phút; con số đó quyết định chế độ.\n- **Bảng tổng hợp là cách sửa phổ biến** cho hình chậm: tổng hợp trước theo ngày × vùng × sản phẩm thay vì quét 400 triệu dòng giao dịch.\n- **Hình có số phần tử lớn làm sập hiệu năng:** bảng hay biểu đồ chia theo mã khách với 2 triệu phần tử vừa tải chậm vừa khó đọc.\n- **Chứng nhận và nguồn gốc:** mỗi miền nghiệp vụ một dataset được chứng nhận, có chủ sở hữu, lịch làm mới được ghi lại và changelog; dashboard dựng trên file cá nhân chỉ là tin đồn có logo.\n- **Ngừng dùng dashboard một cách có ý thức.** Theo dõi lượt sử dụng; một màn hình không ai dùng vẫn tốn một slot làm mới, một việc bảo trì và một con số sai chờ được trích dẫn trong cuộc họp."
+    },
+    {
+      "step_id": "DATA-U2-L1--s8-step-8",
+      "step_type": "DIAGRAM",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DATA-U2-L1--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DATA-U2-L1--s10-step-10",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "**Context:** An operations dashboard has 23 charts, and the director still asks \"so are we on track?\" in every meeting.\n**BA role:** I redesign the dashboard and the model behind it.\n**What I did:** Started from the questions, not the data: five decisions the director actually makes, each mapped to one chart type (composition → stacked bar instead of two pie charts, trend → line, relationship → scatter). Enforced axis rules (zero baseline, no truncated bars), replaced eight pie charts with a treemap and a stacked bar, and rebuilt the model as a star schema with one fact table and conformed date, customer and product dimensions. Cut chartjunk: 3D, shadows, heavy grids.\n**Outcome:** Chart count fell from 23 to 7, the \"are we on track\" question is answered by three KPI cards with MoM change, and refresh time dropped from 40 to 6 seconds because the star schema replaced five cross-joined queries.\n**Lesson:** A dashboard is an argument, so each visual must answer one decision question — and the star schema is what lets you delete the other sixteen charts.",
+      "content_vi": "**Bối cảnh:** Một dashboard vận hành có 23 biểu đồ, mà giám đốc vẫn hỏi \"vậy ta có đúng tiến độ không?\" ở mọi cuộc họp.\n**Vai trò BA:** Tôi thiết kế lại dashboard và mô hình dữ liệu phía sau.\n**Tôi đã làm gì:** Bắt đầu từ câu hỏi, không từ dữ liệu: năm quyết định giám đốc thực sự đưa ra, mỗi quyết định ánh xạ một loại biểu đồ (cơ cấu → cột xếp chồng thay vì hai biểu đồ tròn, xu hướng → đường, tương quan → scatter). Áp quy tắc trục (bắt đầu từ 0, không cắt cột), thay tám biểu đồ tròn bằng treemap và cột xếp chồng, và dựng lại mô hình thành star schema với một bảng fact cùng các dimension ngày, khách, sản phẩm. Cắt chartjunk: 3D, đổ bóng, lưới đậm.\n**Kết quả:** Số biểu đồ từ 23 xuống 7, câu hỏi \"có đúng tiến độ không\" được trả lời bằng ba thẻ KPI kèm thay đổi MoM, và thời gian refresh từ 40 giây xuống 6 giây nhờ star schema thay năm truy vấn cross-join.\n**Bài học:** Dashboard là một lập luận, nên mỗi hình phải trả lời một câu hỏi quyết định — và star schema là thứ cho phép bạn xoá mười sáu biểu đồ còn lại."
+    },
+    {
+      "step_id": "DATA-U2-L1--s11-step-11",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

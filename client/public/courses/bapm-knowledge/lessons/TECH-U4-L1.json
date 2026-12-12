@@ -1,0 +1,107 @@
+{
+  "lesson_id": "TECH-U4-L1",
+  "unit_id": "TECH-UNIT-4",
+  "unit_title": "Software Testing Techniques (EP, BVA, Decision Table), Bug Lifecycle & UAT Leadership",
+  "unit_title_vi": "Kỹ thuật Thiết kế Test Case (EP, BVA), Vòng đời Lỗi & Tổ chức Nghiệm thu UAT",
+  "title": "Black-Box Test Design (BVA & EP), Bug Severity vs. Priority & Leading UAT",
+  "title_vi": "Kỹ thuật Phân vùng Tương đương (EP), Giá trị Biên (BVA), Severity vs. Priority & Dẫn dắt UAT",
+  "mermaid_diagram": "stateDiagram-v2\n    [*] --> NEW: Tester/BA finds the defect\n    NEW --> ASSIGNED: PM/Lead assigns it to a Dev\n    NEW --> REJECTED: Not a defect (By Design / Duplicate)\n    ASSIGNED --> IN_PROGRESS: Dev fixes the code\n    IN_PROGRESS --> FIXED: Dev finishes & deploys to Staging\n    FIXED --> RETEST: Tester retests\n    RETEST --> VERIFIED_CLOSED: Fixed & no regression\n    RETEST --> REOPENED: Still failing\n    REOPENED --> IN_PROGRESS\n    VERIFIED_CLOSED --> [*]",
+  "key_takeaways": [
+    "Equivalence partitioning divides inputs into classes and tests one representative per class, so you never test every value.",
+    "Boundary value analysis targets the edges where `<` and `<=` mistakes hide: for 18–60 that means 17, 18, 19 and 59, 60, 61.",
+    "Severity describes technical damage; priority describes business urgency — they are independent axes.",
+    "High priority with low severity is a homepage typo on launch day; high severity with low priority is a crash on an obsolete browser.",
+    "Leading UAT means preparing data, entry and exit criteria and a defect triage rhythm before the first tester logs in."
+  ],
+  "real_world_example": "**Context:** A loan application form went live accepting a 17-year-old borrower because the validation used `<` instead of `<=` on the lower bound.\n**BA role:** I own test coverage requirements for the lending product.\n**What I did:** Rewrote the validation requirements with explicit partitions and boundaries: age 18–60 as integer, representative values 15 (invalid below), 35 (valid) and 70 (invalid above), plus the six boundary values 17, 18, 19, 59, 60, 61. Specified severity and priority definitions so triage would be consistent, and set the UAT entry criteria: 40 seeded accounts, entry/exit conditions, one triage call per day with the business owner.\n**Outcome:** The boundary test caught the `<=` defect in the first UAT round instead of in production; UAT defects dropped 44 % because severity/priority debates stopped consuming triage time; the lending compliance team accepted the test evidence as audit documentation.\n**Lesson:** Writing the test design into the requirement is what makes quality predictable — and boundary values are the cheapest six tests a BA will ever specify.",
+  "steps": [
+    {
+      "step_id": "TECH-U4-L1--s1-equivalence-partitioning-ep-and-boundary-value-a",
+      "step_type": "THEORY_CARD",
+      "heading": "Equivalence partitioning (EP) and boundary value analysis (BVA)",
+      "heading_vi": "Kỹ thuật Phân vùng Tương đương (EP) & Phân tích Giá trị Biên (BVA)",
+      "content": "Example: a loan-age field accepts an integer from **18 to 60**.\n- **EP (three partitions):** invalid below (`< 18`, representative `15`), valid (`18..60`, representative `35`), invalid above (`> 60`, representative `70`).\n- **BVA (test the edges where `<` versus `<=` mistakes hide):** six boundary values — **`17`, `18`, `19`** and **`59`, `60`, `61`**.",
+      "content_vi": "Ví dụ trường `Tuổi vay vốn` cho phép nhập số nguyên từ **18 đến 60**:\n- **Equivalence Partitioning (EP - 3 phân vùng):** Phân vùng không hợp lệ dưới (`< 18`, lấy đại diện `15`), Phân vùng hợp lệ (`18..60`, lấy `35`), Phân vùng không hợp lệ trên (`> 60`, lấy `70`).\n- **Boundary Value Analysis (BVA - Kiểm tra ngay tại ranh giới dễ lỗi `<` vs `<=` nhất):** Kiểm tra 6 giá trị biên: **`17`, `18`, `19`** và **`59`, `60`, `61`**."
+    },
+    {
+      "step_id": "TECH-U4-L1--s2-severity-versus-priority-for-defects",
+      "step_type": "THEORY_CARD",
+      "heading": "Severity versus priority for defects",
+      "heading_vi": "Phân biệt Severity (Mức độ nghiêm trọng kỹ thuật) vs. Priority (Độ ưu tiên sửa)",
+      "content": "- **Severity:** how badly the defect damages the system (critical/blocker → major → minor → trivial).\n- **Priority:** how urgently the business needs it fixed (P1 high → P2 medium → P3 low).\n- **Classic interview examples:**\n  + *High priority + low severity:* the bank logo is misspelled on the homepage on launch day — the system works, but reputation demands an immediate fix.\n  + *Low priority + high severity:* the app crashes, but only on Internet Explorer 6 with a rare key combination on 29 February.",
+      "content_vi": "- **Severity:** Mức độ phá hủy của lỗi đối với hệ thống (Critical/Blocker -> Major -> Minor -> Trivial).\n- **Priority:** Mức độ khẩn cấp về mặt kinh doanh cần sửa trước hay sau (P1 High -> P2 Medium -> P3 Low).\n- **Ví dụ kinh điển khi phỏng vấn:**\n  + *High Priority + Low Severity:* Viết sai chính tả tên Logo Ngân hàng ngay trang chủ trong ngày ra mắt (Không làm sập hệ thống nhưng ảnh hưởng uy tín thương hiệu nên phải sửa ngay!).\n  + *Low Priority + High Severity:* Hệ thống bị Crash văng ứng dụng nhưng chỉ xảy ra khi người dùng dùng trình duyệt Internet Explorer 6 bấm tổ hợp phím hiếm vào ngày nhuận 29/2."
+    },
+    {
+      "step_id": "TECH-U4-L1--s3-test-levels-and-what-the-ba-actually-owns",
+      "step_type": "THEORY_CARD",
+      "heading": "Test levels and what the BA actually owns",
+      "heading_vi": "Các cấp độ kiểm thử và phần việc thật của BA",
+      "content": "| Level | Who runs it | Question answered | BA contribution |\n|---|---|---|---|\n| Unit | developer | does this function behave? | none, but coverage of business rules is worth asking for |\n| Integration | developer / QA | do the API, database and queue agree? | contract examples, test data |\n| System / functional | QA | does the end-to-end scenario work? | acceptance criteria, traceability matrix |\n| UAT | business users | can we accept and operate this? | scoping, entry/exit criteria, triage, sign-off |\n| Regression | QA, automated | did we break something else? | which business-critical flows must be in the suite |\n\n- **The BA owns the \"what good looks like\",** not the test code: acceptance criteria per requirement, data for the scenarios, and the definition of done.\n- **Traceability is the cheap control:** one row per requirement with the test ID and its result; when an auditor asks, the answer already exists.\n- **A requirement without an acceptance criterion is untestable**, and untestable requirements are where scope arguments begin.",
+      "content_vi": "| Cấp độ | Ai chạy | Trả lời câu hỏi | BA đóng góp gì |\n|---|---|---|---|\n| Unit | lập trình viên | hàm này có đúng không? | không trực tiếp, nhưng nên yêu cầu phủ các quy tắc nghiệp vụ |\n| Integration | lập trình viên / QA | API, database và queue có khớp? | ví dụ hợp đồng, dữ liệu kiểm thử |\n| System / chức năng | QA | kịch bản đầu-cuối có chạy? | tiêu chí chấp nhận, ma trận truy vết |\n| UAT | người dùng nghiệp vụ | có thể nghiệm thu và vận hành? | phạm vi, điều kiện vào/ra, phân loại lỗi, ký nhận |\n| Regression | QA, tự động | có làm hỏng chỗ khác không? | những luồng nghiệp vụ trọng yếu phải có trong bộ test |\n\n- **BA sở hữu \"thế nào là đạt\",** không sở hữu mã kiểm thử: tiêu chí chấp nhận cho từng yêu cầu, dữ liệu cho kịch bản và định nghĩa hoàn thành.\n- **Truy vết là biện pháp kiểm soát rẻ nhất:** mỗi yêu cầu một dòng kèm mã ca kiểm thử và kết quả; khi kiểm toán hỏi, câu trả lời đã có sẵn.\n- **Yêu cầu không có tiêu chí chấp nhận là yêu cầu không kiểm thử được**, và đó là nơi mọi tranh cãi về phạm vi bắt đầu."
+    },
+    {
+      "step_id": "TECH-U4-L1--s4-decision-tables-and-state-transition-testing",
+      "step_type": "THEORY_CARD",
+      "heading": "Decision tables and state transition testing",
+      "heading_vi": "Bảng quyết định và kiểm thử chuyển trạng thái",
+      "content": "When several conditions combine, prose hides the gaps. A decision table exposes them, and a state model exposes illegal transitions.\n\n**Decision table for a discount rule** (member, order value, coupon):\n\n| Member | Value over 2 000 000 | Coupon | Discount |\n|---|---|---|---|\n| Y | Y | Y | 20 % |\n| Y | Y | N | 15 % |\n| Y | N | Y | 10 % |\n| Y | N | N | 5 % |\n| N | any | Y | 3 % |\n| N | any | N | 0 % |\n\n- **Completeness check:** 2 conditions with 3 and 2 values give 6 combinations; if the table has 5 rows, one case is undefined — usually the one that reaches production.\n- **State transition test** for an order: `NEW → PAID → SHIPPED → CLOSED`, plus `PAID → REFUNDED` and a cancellation window. Test the illegal jumps (`SHIPPED → PAID`) because those are the data-integrity defects.\n- **For the SRS:** the table and the state diagram are requirements, not annexes.",
+      "content_vi": "Khi nhiều điều kiện kết hợp, văn xuôi che mất lỗ hổng. Bảng quyết định phơi bày chúng, còn mô hình trạng thái phơi bày các chuyển trạng thái bất hợp lệ.\n\n**Bảng quyết định cho quy tắc chiết khấu** (thành viên, giá trị đơn, mã giảm giá):\n\n| Thành viên | Giá trị trên 2 000 000 | Mã giảm giá | Chiết khấu |\n|---|---|---|---|\n| Có | Có | Có | 20 % |\n| Có | Có | Không | 15 % |\n| Có | Không | Có | 10 % |\n| Có | Không | Không | 5 % |\n| Không | bất kỳ | Có | 3 % |\n| Không | bất kỳ | Không | 0 % |\n\n- **Kiểm tra đầy đủ:** 2 điều kiện với 3 và 2 giá trị cho 6 tổ hợp; nếu bảng chỉ có 5 dòng thì một ca chưa được định nghĩa — thường đúng là ca lọt ra production.\n- **Kiểm thử chuyển trạng thái** cho đơn hàng: `MỚI → ĐÃ THANH TOÁN → ĐÃ GỬI → ĐÓNG`, thêm `ĐÃ THANH TOÁN → ĐÃ HOÀN TIỀN` và cửa sổ huỷ. Phải test các bước nhảy bất hợp lệ (`ĐÃ GỬI → ĐÃ THANH TOÁN`) vì đó là lỗi toàn vẹn dữ liệu.\n- **Với SRS:** bảng quyết định và sơ đồ trạng thái là yêu cầu, không phải phụ lục."
+    },
+    {
+      "step_id": "TECH-U4-L1--s5-a-defect-report-a-developer-can-fix-on-the-first",
+      "step_type": "THEORY_CARD",
+      "heading": "A defect report a developer can fix on the first read",
+      "heading_vi": "Báo lỗi để lập trình viên sửa được ngay lần đọc đầu",
+      "content": "Required fields, with a real example:\n\n- **Title:** `[Checkout] Totals do not recalculate after removing the last item` — screen, action, wrong result.\n- **ID and build:** `DEF-4127`, build `2.14.0-rc3`, environment UAT-2 with seed data set 4.\n- **Preconditions:** logged in as `member_02`, cart with 2 items, coupon `SAVE10` applied.\n- **Steps:** 1) open cart; 2) remove the second item; 3) read the total.\n- **Expected:** total = 249 000 VND, coupon recalculated.\n- **Actual:** total stays 449 000 VND and the coupon shows \"applied\".\n- **Evidence:** screen recording 12 s, HAR file, correlation ID from the response header.\n- **Frequency:** 5 of 5 attempts, also reproducible on Chrome and Safari.\n- **Severity / priority:** major / P1, because it blocks checkout for returning customers.\n- **Workaround:** empty the cart and add items again.\n\nAmbiguous reports cost more than the defect: \"the cart is broken\" sends three people hunting for a day.",
+      "content_vi": "Các trường bắt buộc, kèm ví dụ thật:\n\n- **Tiêu đề:** `[Checkout] Tổng tiền không tính lại sau khi xoá món cuối` — màn hình, hành động, kết quả sai.\n- **Mã và bản dựng:** `DEF-4127`, bản dựng `2.14.0-rc3`, môi trường UAT-2 với bộ dữ liệu số 4.\n- **Điều kiện trước:** đăng nhập `member_02`, giỏ có 2 món, đã áp mã `SAVE10`.\n- **Các bước:** 1) mở giỏ; 2) xoá món thứ hai; 3) đọc tổng tiền.\n- **Mong đợi:** tổng = 249 000 VND, mã giảm giá được tính lại.\n- **Thực tế:** tổng vẫn là 449 000 VND và mã vẫn hiện \"đã áp dụng\".\n- **Bằng chứng:** video màn hình 12 giây, file HAR, correlation ID lấy từ header response.\n- **Tần suất:** 5/5 lần, tái hiện được trên cả Chrome và Safari.\n- **Severity / priority:** major / P1, vì chặn thanh toán của khách quay lại.\n- **Cách vòng tránh:** xoá hết giỏ rồi thêm lại.\n\nBáo lỗi mơ hồ tốn kém hơn chính lỗi đó: \"giỏ hàng bị lỗi\" khiến ba người đi tìm suốt một ngày."
+    },
+    {
+      "step_id": "TECH-U4-L1--s6-bug-or-change-request-the-triage-rules",
+      "step_type": "THEORY_CARD",
+      "heading": "Bug or change request? The triage rules",
+      "heading_vi": "Lỗi hay yêu cầu thay đổi? Quy tắc phân loại",
+      "content": "| Situation | Classification | Action |\n|---|---|---|\n| Behaviour differs from the signed-off spec | **bug** | fix in the current scope, no change control |\n| Spec was silent or ambiguous | **requirement gap** | BA clarifies, then it becomes a bug or a change request |\n| Spec was wrong for the business | **change request** | impact assessment, approval, scope/budget adjustment |\n| Works as designed but users dislike it | **change request / enhancement** | backlog, sized and prioritised |\n| Data from the source system is wrong | **data defect** | owner is the source system, not this sprint |\n\n- **The deciding question is not \"is this bad?\" but \"what did we agree?\"** Without a versioned spec, every argument becomes opinion.\n- **Track the gap count.** A rising number of requirement gaps for one module is a signal that the analysis, not the code, is the weak point.\n- **Say it in the triage meeting,** out loud: \"this is out of the agreed scope, here is the impact, here is who approves it\". Silence converts a change request into an unpaid bug fix.",
+      "content_vi": "| Tình huống | Phân loại | Hành động |\n|---|---|---|\n| Hành vi khác với đặc tả đã ký | **lỗi** | sửa trong phạm vi hiện tại, không qua kiểm soát thay đổi |\n| Đặc tả im lặng hoặc mơ hồ | **lỗ hổng yêu cầu** | BA làm rõ, sau đó thành lỗi hoặc yêu cầu thay đổi |\n| Đặc tả sai so với nhu cầu nghiệp vụ | **yêu cầu thay đổi** | đánh giá tác động, phê duyệt, điều chỉnh phạm vi/ngân sách |\n| Chạy đúng thiết kế nhưng người dùng không thích | **yêu cầu thay đổi / cải tiến** | đưa vào backlog, ước lượng và ưu tiên |\n| Dữ liệu từ hệ thống nguồn sai | **lỗi dữ liệu** | chủ sở hữu là hệ thống nguồn, không phải sprint này |\n\n- **Câu hỏi quyết định không phải \"cái này có tệ không?\" mà là \"chúng ta đã thống nhất gì?\"** Không có đặc tả có phiên bản thì mọi tranh luận thành ý kiến cá nhân.\n- **Theo dõi số lỗ hổng yêu cầu.** Con số này tăng ở một module là tín hiệu điểm yếu nằm ở phân tích chứ không phải ở code.\n- **Nói thẳng trong buổi phân loại:** \"việc này ngoài phạm vi đã thống nhất, tác động thế này, người phê duyệt là đây\". Im lặng biến một yêu cầu thay đổi thành một lần sửa lỗi không được trả tiền."
+    },
+    {
+      "step_id": "TECH-U4-L1--s7-uat-that-finishes-on-time-entry-criteria-exit-cr",
+      "step_type": "THEORY_CARD",
+      "heading": "UAT that finishes on time: entry criteria, exit criteria and metrics",
+      "heading_vi": "UAT xong đúng hạn: điều kiện vào, điều kiện ra và số đo",
+      "content": "- **Entry criteria (do not start without them):** environment at production parity, seed data covering empty and volume cases, all high-priority defects from system test closed, named business testers with time booked, scripts reviewed by the BA.\n- **Test scope by risk:** 100 % of money, compliance and data-loss flows; a sample of cosmetic ones. Write the coverage decision down, because someone will ask why a screen was not tested.\n- **Exit criteria:** 95 % of scripts executed, zero open severity-1 or severity-2 defects, every open severity-3 with an accepted workaround, business owner signature.\n- **Metrics worth reporting daily:** execution progress, pass rate, open defects by severity, **defect leakage** (defects found after UAT) and **defect removal efficiency** (defects found before release ÷ all defects found).\n- **One triage call a day, 15 minutes.** Severity and priority get decided there by the business owner, not by whoever shouts first.",
+      "content_vi": "- **Điều kiện vào (không đủ thì chưa bắt đầu):** môi trường tương đương production, dữ liệu mồi phủ ca rỗng và ca khối lượng lớn, mọi lỗi ưu tiên cao từ kiểm thử hệ thống đã đóng, người test nghiệp vụ đã được nêu tên và đặt lịch, kịch bản đã được BA review.\n- **Phạm vi theo rủi ro:** 100 % luồng liên quan tiền, tuân thủ và mất dữ liệu; các luồng giao diện thì lấy mẫu. Ghi lại quyết định phủ sóng, vì sẽ có người hỏi tại sao màn hình kia không được test.\n- **Điều kiện ra:** 95 % kịch bản đã chạy, không còn lỗi mức 1 hoặc 2, mọi lỗi mức 3 còn mở đều có cách vòng tránh được chấp nhận, chủ nghiệp vụ ký nhận.\n- **Số đo nên báo hằng ngày:** tiến độ chạy, tỷ lệ đạt, lỗi mở theo mức, **lỗi rò rỉ** (lỗi phát hiện sau UAT) và **hiệu quả loại bỏ lỗi** (lỗi tìm được trước phát hành ÷ tổng lỗi tìm được).\n- **Mỗi ngày một cuộc phân loại 15 phút.** Severity và priority được chủ nghiệp vụ quyết tại đó, không phải do ai nói to nhất."
+    },
+    {
+      "step_id": "TECH-U4-L1--s8-step-8",
+      "step_type": "DIAGRAM",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "TECH-U4-L1--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "TECH-U4-L1--s10-step-10",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "**Context:** A loan application form went live accepting a 17-year-old borrower because the validation used `<` instead of `<=` on the lower bound.\n**BA role:** I own test coverage requirements for the lending product.\n**What I did:** Rewrote the validation requirements with explicit partitions and boundaries: age 18–60 as integer, representative values 15 (invalid below), 35 (valid) and 70 (invalid above), plus the six boundary values 17, 18, 19, 59, 60, 61. Specified severity and priority definitions so triage would be consistent, and set the UAT entry criteria: 40 seeded accounts, entry/exit conditions, one triage call per day with the business owner.\n**Outcome:** The boundary test caught the `<=` defect in the first UAT round instead of in production; UAT defects dropped 44 % because severity/priority debates stopped consuming triage time; the lending compliance team accepted the test evidence as audit documentation.\n**Lesson:** Writing the test design into the requirement is what makes quality predictable — and boundary values are the cheapest six tests a BA will ever specify.",
+      "content_vi": "**Bối cảnh:** Một biểu mẫu vay vốn đưa vào chạy và chấp nhận người vay 17 tuổi vì phần kiểm tra dùng `<` thay vì `<=` ở biên dưới.\n**Vai trò BA:** Tôi phụ trách yêu cầu độ phủ kiểm thử cho sản phẩm tín dụng.\n**Tôi đã làm gì:** Viết lại yêu cầu kiểm tra với phân vùng và biên rõ ràng: tuổi 18–60 là số nguyên, giá trị đại diện 15 (không hợp lệ dưới), 35 (hợp lệ) và 70 (không hợp lệ trên), cộng sáu giá trị biên 17, 18, 19, 59, 60, 61. Định nghĩa severity và priority để phân loại nhất quán, và đặt tiêu chí vào UAT: 40 tài khoản mẫu, điều kiện vào/ra, mỗi ngày một buổi phân loại lỗi với chủ nghiệp vụ.\n**Kết quả:** Kiểm thử biên bắt được lỗi `<=` ngay vòng UAT đầu thay vì trên production; lỗi UAT giảm 44% vì tranh luận severity/priority không còn chiếm thời gian phân loại; đội tuân thủ tín dụng chấp nhận bằng chứng kiểm thử làm hồ sơ kiểm toán.\n**Bài học:** Viết thiết kế kiểm thử ngay trong yêu cầu là điều làm chất lượng dự đoán được — và giá trị biên là sáu bài kiểm thử rẻ nhất mà một BA có thể đặc tả."
+    },
+    {
+      "step_id": "TECH-U4-L1--s11-step-11",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

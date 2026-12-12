@@ -1,0 +1,83 @@
+{
+  "lesson_id": "PM-U15-L3",
+  "unit_id": "PM-UNIT-15",
+  "unit_title": "PMBOK 8th Edition — 40 Processes in 5 Process Groups",
+  "unit_title_vi": "PMBOK 8 — 40 quy trình trong 5 nhóm quy trình",
+  "title": "Planning part 2: resources, schedule, finance and risk",
+  "title_vi": "Lập kế hoạch phần 2: nguồn lực, tiến độ, tài chính và rủi ro",
+  "mermaid_diagram": "flowchart TD\n    R[\"Plan Resource Management\"] --> ER[\"Estimate Resources\"]\n    S[\"Plan Schedule Management\"] --> DS[\"Develop Schedule\"]\n    F[\"Plan Financial Management\"] --> EC[\"Estimate Costs\"]\n    EC --> DB[\"Develop Budget\"]\n    RM[\"Plan Risk Management\"] --> IR[\"Identify Risks\"]\n    IR --> RA[\"Perform Risk Analysis\"]\n    RA --> RR[\"Plan Risk Responses\"]\n    ER --> BL[\"Resource, schedule, cost baselines\"]\n    DS --> BL\n    DB --> BL",
+  "key_takeaways": [
+    "Planning part 2 holds 11 processes, bringing Planning to 19 — half of the 40 in the whole edition.",
+    "Develop Schedule is a single process that absorbs sequencing, duration estimating and schedule development.",
+    "Plan Financial Management is new and owns the funding strategy, not just the cost management plan.",
+    "Qualitative and quantitative risk analysis are now one process: Perform Risk Analysis.",
+    "Cost baseline excludes management reserve; the project budget includes it — a classic trap question."
+  ],
+  "real_world_example": "**Context:** An insurance core-system rollout with a fixed-price vendor contract, a 14-month schedule and a board that has already approved a funding line of 48 billion VND.\n**PM role:** I plan resources, schedule, finance and risk together because the four constrain each other.\n**What I did:** Built a RACI for 9 roles and a team charter; estimated 26 resource types; ran Develop Schedule as one pass with CPM and resource levelling, which pushed the end date by 5 weeks; wrote the funding strategy (60 % internal cash, 40 % bank loan drawn in three tranches) into the financial management plan; and quantified the top risk — vendor delivery delay — with a three-point estimate plus a Monte Carlo run showing an 18 % chance of a 6-week slip.\n**Outcome:** The sponsor approved a 5-week schedule extension and a 2,4 billion VND contingency reserve instead of discovering both mid-delivery; the vendor delay eventually cost 1,7 billion.\n**Lesson:** Levelling resources and quantifying one top risk before baselining costs a week and saves months — and funding strategy is a planning conversation, not a finance-department afterthought.",
+  "steps": [
+    {
+      "step_id": "PM-U15-L3--s1-resources-plan-the-people-then-estimate-them",
+      "step_type": "THEORY_CARD",
+      "heading": "Resources: plan the people, then estimate them",
+      "heading_vi": "Nguồn lực: lập kế hoạch con người, rồi ước lượng",
+      "content": "**Plan Resource Management** produces the resource management plan, the **RACI / responsibility assignment matrix**, the project organisation chart, resource calendars and the **team charter**. The lecture flags two newer tools: **green HR management** (sustainable, people-first talent practices that keep workload and wellbeing inside limits) and **organisational cultural intelligence** (reading norms across geographies and business units).\n\n**Estimate Resources** answers *how much of what* — resource requirements by activity and by period, using analogous, parametric or bottom-up estimating, alternatives analysis and a resource breakdown structure. Physical resources (equipment, materials, facilities) and team resources are estimated separately because they are acquired differently.",
+      "content_vi": "**Lập Kế hoạch Quản lý Nguồn lực** tạo ra kế hoạch quản lý nguồn lực, **ma trận phân công trách nhiệm RACI**, sơ đồ tổ chức dự án, lịch nguồn lực và **hiến chương đội ngũ**. Bài giảng nêu hai công cụ mới hơn: **quản trị nhân sự xanh** (thực hành nhân sự bền vững, đặt con người trước, giữ khối lượng công việc và sức khoẻ trong giới hạn) và **trí tuệ văn hoá tổ chức** (đọc chuẩn mực giữa các vùng địa lý và đơn vị kinh doanh).\n\n**Ước lượng Nguồn lực** trả lời *bao nhiêu cái gì* — yêu cầu nguồn lực theo hoạt động và theo kỳ, dùng ước lượng tương tự, tham số hoặc từ dưới lên, phân tích phương án thay thế và cấu trúc phân rã nguồn lực. Nguồn lực vật chất (thiết bị, vật tư, cơ sở) và nguồn lực đội ngũ được ước lượng riêng vì cách thu nhận khác nhau."
+    },
+    {
+      "step_id": "PM-U15-L3--s2-schedule-one-consolidated-develop-schedule-proce",
+      "step_type": "THEORY_CARD",
+      "heading": "Schedule: one consolidated Develop Schedule process",
+      "heading_vi": "Tiến độ: một quy trình Xây dựng Tiến độ hợp nhất",
+      "content": "**Plan Schedule Management** sets the scheduling method, tool, estimating units and control thresholds in the schedule management plan.\n\n**Develop Schedule** is the biggest consolidation in the edition: activity sequencing, duration estimating and schedule development arrive as a single process. Expect to see, in one place: **critical path method**, leads and lags, dependency determination, schedule compression (crashing and fast tracking), resource optimisation (levelling and smoothing), and calendar and milestone definition. The lecture also lists newer analytical options — predictive analytics, Monte Carlo style simulation, and optimisation algorithms such as **branch-and-bound** or **genetic algorithms** — alongside the classic bar chart, milestone chart and network diagram.\n\nOutputs: the schedule baseline, project schedule, schedule data and the project calendar.",
+      "content_vi": "**Lập Kế hoạch Quản lý Tiến độ** đặt ra phương pháp lập tiến độ, công cụ, đơn vị ước lượng và ngưỡng kiểm soát trong kế hoạch quản lý tiến độ.\n\n**Xây dựng Tiến độ** là lần gộp lớn nhất của ấn bản: sắp xếp trình tự hoạt động, ước lượng thời lượng và xây dựng tiến độ nằm chung một quy trình. Trong cùng một chỗ sẽ có: **phương pháp đường găng**, độ trễ và bước nhảy, xác định phụ thuộc, nén tiến độ (crashing và fast tracking), tối ưu nguồn lực (san bằng và làm mượt), cùng định nghĩa lịch và mốc. Bài giảng cũng nêu các lựa chọn phân tích mới — phân tích dự báo, mô phỏng kiểu Monte Carlo, và thuật toán tối ưu như **branch-and-bound** hay **giải thuật di truyền** — bên cạnh biểu đồ thanh, biểu đồ mốc và sơ đồ mạng cổ điển.\n\nĐầu ra: đường cơ sở tiến độ, tiến độ dự án, dữ liệu tiến độ và lịch dự án."
+    },
+    {
+      "step_id": "PM-U15-L3--s3-finance-the-new-planning-home-for-money",
+      "step_type": "THEORY_CARD",
+      "heading": "Finance: the new planning home for money",
+      "heading_vi": "Tài chính: ngôi nhà lập kế hoạch mới cho tiền",
+      "content": "**Plan Financial Management** is genuinely new. Beyond the cost management plan it addresses the **funding strategy**: how the organisation raises the money the project needs — internal cash flow, loans, bonds, or equity such as shares and an IPO — plus funding limit reconciliation and the expenditure curve the sponsor must approve.\n\n**Estimate Costs** produces activity cost estimates with analogous, parametric, three-point or bottom-up techniques, reserve analysis for contingency and cost of quality.\n\n**Develop Budget** aggregates estimates into the **cost baseline**, adds contingency and management reserves, and derives the funding requirements (often drawn as an S-curve). Exam point: the cost baseline excludes management reserve; the project budget includes it.",
+      "content_vi": "**Lập Kế hoạch Quản lý Tài chính** thực sự là quy trình mới. Ngoài kế hoạch quản lý chi phí, quy trình này giải quyết **chiến lược huy động vốn**: tổ chức lấy tiền cho dự án từ đâu — dòng tiền nội bộ, vay, trái phiếu, hay vốn chủ sở hữu như phát hành cổ phiếu và IPO — cùng việc hoà giải giới hạn nguồn vốn và đường cong chi tiêu mà nhà tài trợ phải phê duyệt.\n\n**Ước lượng Chi phí** tạo ra ước lượng chi phí theo hoạt động bằng kỹ thuật tương tự, tham số, ba điểm hoặc từ dưới lên, kèm phân tích dự phòng và chi phí chất lượng.\n\n**Xây dựng Ngân sách** tổng hợp ước lượng thành **đường cơ sở chi phí**, thêm dự phòng rủi ro đã biết và dự phòng quản lý, rồi suy ra yêu cầu nguồn vốn (thường vẽ thành đường cong chữ S). Điểm thi: đường cơ sở chi phí **không** gồm dự phòng quản lý; ngân sách dự án thì có."
+    },
+    {
+      "step_id": "PM-U15-L3--s4-risk-plan-identify-analyse-one-process-respond",
+      "step_type": "THEORY_CARD",
+      "heading": "Risk: plan, identify, analyse (one process), respond",
+      "heading_vi": "Rủi ro: lập kế hoạch, nhận diện, phân tích (một quy trình), ứng phó",
+      "content": "**Plan Risk Management** sets risk appetite and thresholds, the risk breakdown structure and the risk management plan. **Identify Risks** uses brainstorming, the Delphi technique, interviews, root cause analysis, SWOT, **prompt lists** and assumption/constraint analysis to fill the risk register and risk report.\n\n**Perform Risk Analysis** merges what PMBOK 6 split in two: qualitative assessment (probability and impact matrix, urgency, data quality) and quantitative analysis (Monte Carlo simulation, decision trees, expected monetary value, sensitivity analysis such as the tornado diagram, simulation).\n\n**Plan Risk Responses** applies the strategy sets — for threats *escalate, avoid, transfer, mitigate, accept*; for opportunities *escalate, exploit, share, enhance, accept* — and assigns a **risk owner**, a contingency plan and a fallback plan, while tracking residual and secondary risks.",
+      "content_vi": "**Lập Kế hoạch Quản lý Rủi ro** đặt ra khẩu vị rủi ro và ngưỡng, cấu trúc phân rã rủi ro và kế hoạch quản lý rủi ro. **Nhận diện Rủi ro** dùng động não, kỹ thuật Delphi, phỏng vấn, phân tích nguyên nhân gốc, SWOT, **danh sách gợi ý** và phân tích giả định/ràng buộc để điền sổ đăng ký rủi ro và báo cáo rủi ro.\n\n**Thực hiện Phân tích Rủi ro** gộp điều mà PMBOK 6 chia làm hai: đánh giá định tính (ma trận xác suất – tác động, mức khẩn cấp, chất lượng dữ liệu) và phân tích định lượng (mô phỏng Monte Carlo, cây quyết định, giá trị tiền tệ kỳ vọng, phân tích độ nhạy như biểu đồ tornado, mô phỏng).\n\n**Lập Kế hoạch Ứng phó Rủi ro** áp bộ chiến lược — với mối đe doạ: *chuyển lên cấp trên, né tránh, chuyển giao, giảm thiểu, chấp nhận*; với cơ hội: *chuyển lên cấp trên, tận dụng, chia sẻ, tăng cường, chấp nhận* — đồng thời chỉ định **chủ sở hữu rủi ro**, kế hoạch dự phòng và kế hoạch phương án lùi, theo dõi rủi ro tồn dư và rủi ro thứ cấp."
+    },
+    {
+      "step_id": "PM-U15-L3--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U15-L3--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**Context:** An insurance core-system rollout with a fixed-price vendor contract, a 14-month schedule and a board that has already approved a funding line of 48 billion VND.\n**PM role:** I plan resources, schedule, finance and risk together because the four constrain each other.\n**What I did:** Built a RACI for 9 roles and a team charter; estimated 26 resource types; ran Develop Schedule as one pass with CPM and resource levelling, which pushed the end date by 5 weeks; wrote the funding strategy (60 % internal cash, 40 % bank loan drawn in three tranches) into the financial management plan; and quantified the top risk — vendor delivery delay — with a three-point estimate plus a Monte Carlo run showing an 18 % chance of a 6-week slip.\n**Outcome:** The sponsor approved a 5-week schedule extension and a 2,4 billion VND contingency reserve instead of discovering both mid-delivery; the vendor delay eventually cost 1,7 billion.\n**Lesson:** Levelling resources and quantifying one top risk before baselining costs a week and saves months — and funding strategy is a planning conversation, not a finance-department afterthought.",
+      "content_vi": "**Bối cảnh:** Dự án thay hệ thống lõi bảo hiểm với hợp đồng nhà cung cấp giá cố định, tiến độ 14 tháng và hội đồng đã duyệt hạn mức vốn 48 tỷ đồng.\n**Vai trò PM:** Tôi lập kế hoạch nguồn lực, tiến độ, tài chính và rủi ro cùng lúc vì bốn yếu tố ràng buộc lẫn nhau.\n**Tôi đã làm gì:** Dựng RACI cho 9 vai trò và hiến chương đội ngũ; ước lượng 26 loại nguồn lực; chạy Xây dựng Tiến độ một lần với CPM và san bằng nguồn lực (kéo ngày kết thúc thêm 5 tuần); viết chiến lược huy động vốn (60% tiền nội bộ, 40% vay ngân hàng giải ngân 3 đợt) vào kế hoạch quản lý tài chính; và định lượng rủi ro lớn nhất — nhà cung cấp giao chậm — bằng ước lượng ba điểm kèm mô phỏng Monte Carlo cho thấy 18% khả năng trễ 6 tuần.\n**Kết quả:** Nhà tài trợ duyệt gia hạn 5 tuần và dự phòng 2,4 tỷ đồng thay vì phát hiện cả hai giữa lúc triển khai; sự cố nhà cung cấp cuối cùng tốn 1,7 tỷ.\n**Bài học:** San bằng nguồn lực và định lượng một rủi ro trọng yếu trước khi chốt đường cơ sở tốn một tuần và tiết kiệm nhiều tháng — chiến lược huy động vốn là cuộc trao đổi ở khâu lập kế hoạch, không phải việc phụ của phòng tài chính."
+    },
+    {
+      "step_id": "PM-U15-L3--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U15-L3--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

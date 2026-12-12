@@ -3,8 +3,13 @@
 Thumbs.db
 desktop.ini
 
-# Node / Logs
+# Node / Build / Env
 node_modules/
+client/node_modules/
+client/dist/
+.env
+.env.local
+.env.*.local
 *.log
 npm-debug.log*
 

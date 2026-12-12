@@ -1,0 +1,38 @@
+[
+  {
+    "id": "py-ch-01",
+    "lessonId": "py-01-variables",
+    "title": "Format Learner Badge",
+    "description": "Write a function format_badge(name, xp) returning '<name>: <xp> XP'.",
+    "starterCode": "def format_badge(name, xp):\n    # Return formatted string using f-string\n    pass\n",
+    "solution": "def format_badge(name, xp):\n    return f\"{name}: {xp} XP\"\n",
+    "tests": [
+      { "name": "Formats standard badge", "check": "assert format_badge('Linh', 120) == 'Linh: 120 XP'" },
+      { "name": "Handles zero XP", "check": "assert format_badge('Guest', 0) == 'Guest: 0 XP'" }
+    ]
+  },
+  {
+    "id": "py-ch-02",
+    "lessonId": "py-02-lists-dicts",
+    "title": "Even Squares Filter",
+    "description": "Write a function even_squares(nums) returning a list of squares for even integers only.",
+    "starterCode": "def even_squares(nums):\n    # Use list comprehension\n    pass\n",
+    "solution": "def even_squares(nums):\n    return [n * n for n in nums if n % 2 == 0]\n",
+    "tests": [
+      { "name": "Filters and squares evens", "check": "assert even_squares([1, 2, 3, 4, 5, 6]) == [4, 16, 36]" },
+      { "name": "Handles empty list", "check": "assert even_squares([]) == []" }
+    ]
+  },
+  {
+    "id": "py-ch-03",
+    "lessonId": "py-03-functions",
+    "title": "Safe Average Calculator",
+    "description": "Write safe_avg(values) returning the arithmetic mean, or 0 if values is empty.",
+    "starterCode": "def safe_avg(values):\n    pass\n",
+    "solution": "def safe_avg(values):\n    if not values:\n        return 0\n    return sum(values) / len(values)\n",
+    "tests": [
+      { "name": "Computes mean of list", "check": "assert safe_avg([10, 20, 30]) == 20" },
+      { "name": "Returns 0 for empty input", "check": "assert safe_avg([]) == 0" }
+    ]
+  }
+]

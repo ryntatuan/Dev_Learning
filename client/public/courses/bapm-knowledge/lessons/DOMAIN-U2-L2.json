@@ -1,0 +1,115 @@
+{
+  "lesson_id": "DOMAIN-U2-L2",
+  "unit_id": "DOMAIN-UNIT-2",
+  "unit_title": "Capital Markets (Trade Lifecycle) & Insurance Domains (Underwriting, PAS, Claims)",
+  "unit_title_vi": "Domain Thị trường Vốn (Capital Markets) & Bảo hiểm (InsurTech: P&C, Life, Health)",
+  "title": "Insurance (InsurTech): 7 Core Principles, Underwriting, Policy Administration (PAS) & Claims",
+  "title_vi": "Nghiệp vụ Bảo hiểm (InsurTech): 7 Nguyên tắc Cốt lõi, Underwriting, Quản lý Hợp đồng (PAS) & Bồi thường (Claims)",
+  "mermaid_diagram": "flowchart LR\n    A[\"1. Quote & Application\"] --> B[\"2. Risk Assessment<br/>(Underwriting Engine)\"]\n    B --> C[\"3. Policy Issuance & Administration<br/>(PAS: Issuance / Endorsement)\"]\n    C --> D[\"4. First Notice of Loss<br/>(FNOL)\"]\n    D --> E[\"5. Claims Investigation & Adjudication\"]\n    E --> F[\"6. Payout &<br/>Subrogation / Reinsurance\"]",
+  "key_takeaways": [
+    "Insurance rests on seven principles, from utmost good faith and insurable interest to indemnity, subrogation and loss minimisation.",
+    "Underwriting prices the risk; the PAS then owns the policy for its whole life through endorsement, renewal and cancellation.",
+    "Claims run FNOL → investigation → adjudication → payout, and reinsurance sits behind the whole book.",
+    "The combined ratio is loss ratio plus expense ratio; below 100 % the underwriting operation is profitable.",
+    "Indemnity is the principle that stops insurance becoming a profit centre for the insured — a claim restores, it does not enrich."
+  ],
+  "real_world_example": "**Context:** A motor insurer's claims backlog grows 12 % a month and its combined ratio crosses 104 %.\n**BA role:** I re-specify the claims and policy flow rather than the backlog.\n**What I did:** Modelled the flow end to end (quote & bind → underwriting → PAS → claims → reinsurance) and found the delay at FNOL intake, where 40 % of cases needed re-keying because the form allowed free-text damage descriptions. Added structured damage codes, made subrogation a mandatory decision at adjudication (the principle was in the handbook but not in the workflow), and specified the loss-ratio and expense-ratio feeds so the combined ratio is computed nightly, not quarterly.\n**Outcome:** Average claim cycle fell from 21 to 9 days; subrogation recovery rose 2,7 % of paid claims; the combined ratio was visible daily and dropped to 98 % within two quarters.\n**Lesson:** The insurance principles are workflow requirements — subrogation and loss minimisation only happen if the system forces the decision at the right step.",
+  "steps": [
+    {
+      "step_id": "DOMAIN-U2-L2--s1-the-seven-principles-of-insurance",
+      "step_type": "THEORY_CARD",
+      "heading": "The seven principles of insurance",
+      "heading_vi": "7 Nguyên tắc Cốt lõi của Bảo hiểm (7 Principles of Insurance)",
+      "content": "1. **Utmost good faith (uberrimae fidei):** both parties must disclose every material fact honestly.\n2. **Insurable interest:** the insured must benefit from the thing insured.\n3. **Indemnity:** the payout restores the actual loss, never more.\n4. **Contribution:** insurers share the payout when several policies cover the same loss.\n5. **Subrogation:** the insurer takes over the right to recover from the third party at fault.\n6. **Proximate cause:** the nearest effective cause of the loss decides whether it is covered.\n7. **Loss minimisation:** the insured has a duty to limit the loss.",
+      "content_vi": "1) `Utmost Good Faith (Uberrimae Fidei - Trung thực tuyệt đối)`: Bên mua và bên bán phải khai báo trung thực mọi thông tin trọng yếu. 2) `Insurable Interest (Quyền lợi có thể được bảo hiểm)`. 3) `Indemnity (Bồi thường đúng bằng tổn thất thực tế, không trục lợi)`. 4) `Contribution (Đóng góp bồi thường khi mua nhiều hợp đồng)`. 5) `Subrogation (Thế quyền đòi bên thứ ba gây thiệt hại)`. 6) `Proximate Cause (Nguyên nhân trực tiếp gần nhất)`. 7) `Loss Minimization (Nghĩa vụ giảm thiểu tổn thất)`."
+    },
+    {
+      "step_id": "DOMAIN-U2-L2--s2-the-insurance-business-flow-and-its-financial-ra",
+      "step_type": "THEORY_CARD",
+      "heading": "The insurance business flow and its financial ratios",
+      "heading_vi": "Chu trình Nghiệp vụ Bảo hiểm & Các chỉ số Tài chính (Loss Ratio, Combined Ratio)",
+      "content": "System flow: `product configuration and actuarial pricing` → `quote & bind` → `underwriting` → `PAS (policy administration: endorsement, renewal, cancellation)` → `claims management (FNOL → investigation → adjudication → payout)` → `reinsurance`.\n\n- **Combined ratio = loss ratio + expense ratio**; below **100 %** the underwriting operation is profitable.\n- **Loss ratio** is claims paid divided by premiums earned; **expense ratio** is operating cost divided by premiums written.",
+      "content_vi": "Luồng hệ thống: `Product Config & Actuarial Pricing` $\\rightarrow$ `Quote & Bind` $\\rightarrow$ `Underwriting (Thẩm định rủi ro)` $\\rightarrow$ `PAS (Policy Administration System: Endorsement, Renewal, Cancellation)` $\\rightarrow$ `Claims Management (FNOL -> Investigation -> Adjudication -> Payout)` $\\rightarrow$ `Reinsurance (Tái bảo hiểm)`. Chỉ số `Combined Ratio = Loss Ratio + Expense Ratio`; nếu `< 100%` thì hoạt động bảo hiểm có lãi."
+    },
+    {
+      "step_id": "DOMAIN-U2-L2--s3-underwriting-how-a-risk-becomes-a-price",
+      "step_type": "THEORY_CARD",
+      "heading": "Underwriting: how a risk becomes a price",
+      "heading_vi": "Thẩm định bảo hiểm: cách một rủi ro trở thành một mức giá",
+      "content": "Underwriting is the step that decides whether the insurer wants the risk and at what price. The flow is: application and disclosure → risk assessment → rating → decision → quote and bind.\n\n- **Risk assessment** uses evidence proportional to the sum insured: medical questionnaire or examination for life and health, vehicle inspection or valuation for motor and property, claims history and occupation or location for almost everything.\n- **Rating** applies factors — age, occupation class, location, construction type, sum insured, deductible, prior claims — to a base rate.\n- **Decision** is one of four: accept at standard terms, accept with a **loading** or **exclusion**, refer for a higher authority, or decline with a reason.\n\nThe BA requirements are the **reason codes**, the referral matrix by authority limit, and a complete audit of who changed which factor. A decline without a recorded reason is a complaint waiting to happen.",
+      "content_vi": "Thẩm định là bước quyết định nhà bảo hiểm có muốn nhận rủi ro hay không và ở mức giá nào. Luồng đi: khai báo và cung cấp thông tin → đánh giá rủi ro → định phí → quyết định → báo giá và cấp đơn.\n\n- **Đánh giá rủi ro** dùng bằng chứng tương xứng với số tiền bảo hiểm: bảng hỏi hoặc khám sức khoẻ với nhân thọ và sức khoẻ, giám định xe hoặc định giá tài sản với xe cơ giới và tài sản, lịch sử bồi thường cùng nghề nghiệp hoặc vị trí địa lý với gần như mọi loại hình.\n- **Định phí** áp các nhân tố — tuổi, nhóm nghề, địa điểm, kết cấu công trình, số tiền bảo hiểm, mức khấu trừ, lịch sử tổn thất — lên mức phí gốc.\n- **Quyết định** có bốn khả năng: chấp nhận theo điều kiện chuẩn, chấp nhận kèm **phụ phí** hoặc **loại trừ**, chuyển cấp có thẩm quyền cao hơn, hoặc từ chối kèm lý do.\n\nYêu cầu của BA là **mã lý do**, ma trận chuyển cấp theo hạn mức thẩm quyền, và vết kiểm toán đầy đủ về việc ai đã sửa nhân tố nào. Một lần từ chối không ghi lý do là một khiếu nại đang chờ xảy ra."
+    },
+    {
+      "step_id": "DOMAIN-U2-L2--s4-policy-administration-the-state-machine-from-quo",
+      "step_type": "THEORY_CARD",
+      "heading": "Policy administration: the state machine from quote to lapse",
+      "heading_vi": "Quản trị hợp đồng bảo hiểm: máy trạng thái từ báo giá đến mất hiệu lực",
+      "content": "The **PAS (policy administration system)** owns the contract for its whole life, and that life is a state machine: `quoted → bound → in force → (endorsed) → renewed | lapsed | cancelled | expired`.\n\nEach transition has money attached:\n\n- **Endorsement** — a mid-term change of sum insured, beneficiary, vehicle or address, priced **pro rata** for the remaining period, with a credit or debit note.\n- **Renewal** — new rate, new sum insured, loyalty discount, and a notice period before the old term ends.\n- **Grace period** — a window (often 30–60 days) in which an unpaid premium keeps cover alive; after it the policy lapses.\n- **Reinstatement** — reviving a lapsed policy, possibly with new evidence of health or a waiting period.\n- **Cancellation** — by the customer, the insurer, or automatically on non-payment, with the refund rule stated.\n\nRequirements must be **effective-dated**, never overwritten, and reversible only by a counter-entry.",
+      "content_vi": "**Hệ thống quản trị hợp đồng (PAS)** sở hữu hợp đồng suốt vòng đời, và vòng đời đó là một máy trạng thái: `báo giá → cấp đơn → đang hiệu lực → (sửa đổi) → tái tục | mất hiệu lực | huỷ | hết hạn`.\n\nMỗi bước chuyển đều gắn với tiền:\n\n- **Sửa đổi (endorsement)** — thay đổi giữa kỳ về số tiền bảo hiểm, người thụ hưởng, xe hoặc địa chỉ, tính phí theo tỷ lệ thời gian còn lại, kèm giấy báo tăng hoặc giảm.\n- **Tái tục** — mức phí mới, số tiền bảo hiểm mới, ưu đãi khách hàng trung thành, và thời hạn thông báo trước khi hết kỳ cũ.\n- **Thời gian gia hạn (grace period)** — khoảng 30–60 ngày phí chưa đóng mà quyền lợi vẫn còn; quá hạn đó hợp đồng mất hiệu lực.\n- **Phục hồi hiệu lực** — làm sống lại hợp đồng đã mất hiệu lực, có thể phải khai báo sức khoẻ mới hoặc chịu thời gian chờ.\n- **Huỷ hợp đồng** — do khách, do nhà bảo hiểm, hoặc tự động khi không đóng phí, với quy tắc hoàn phí được nêu rõ.\n\nYêu cầu phải **có ngày hiệu lực**, không bao giờ ghi đè, và chỉ đảo ngược bằng một bút toán đối ứng."
+    },
+    {
+      "step_id": "DOMAIN-U2-L2--s5-a-worked-motor-claim-fnol-to-payout-in-seven-ste",
+      "step_type": "THEORY_CARD",
+      "heading": "A worked motor claim: FNOL to payout in seven steps",
+      "heading_vi": "Một vụ bồi thường xe máy: từ tiếp nhận đến chi trả qua bảy bước",
+      "content": "A rider reports a collision the same evening.\n\n1. **FNOL** — the call centre records time, place, parties, injuries, photos and a police report number; the system opens a claim with a reserve placeholders.\n2. **Coverage validation** — is the policy in force on the loss date, is the peril covered, does an exclusion apply, was the premium paid?\n3. **Triage** — value, injury and fraud indicators decide straight-through or adjuster handling.\n4. **Investigation** — assessor inspection, repair estimate, medical certificates, third-party correspondence.\n5. **Adjudication** — apply the deductible, depreciation on parts, and any policy limit; record the decision and reason.\n6. **Settlement** — pay the garage directly or the insured, with subrogation rights noted against the at-fault party.\n7. **Recovery and closure** — salvage, reinsurance recovery, and the claim closed with a full audit trail.\n\nRequirements to specify: SLAs per step, reserve revisions, and what the customer sees at each stage.",
+      "content_vi": "Một người đi xe máy báo tai nạn ngay trong buổi tối.\n\n1. **Tiếp nhận tổn thất (FNOL)** — trung tâm liên lạc ghi thời gian, địa điểm, các bên, thương tích, ảnh chụp và số biên bản công an; hệ thống mở hồ sơ kèm mức dự phòng tạm tính.\n2. **Kiểm tra phạm vi bảo hiểm** — hợp đồng còn hiệu lực vào ngày tổn thất không, rủi ro có được bảo hiểm không, có điều khoản loại trừ nào không, phí đã đóng chưa?\n3. **Phân loại** — giá trị, thương tích và dấu hiệu gian lận quyết định xử lý tự động hay chuyển giám định viên.\n4. **Điều tra** — giám định hiện trường, báo giá sửa chữa, giấy chứng nhận y tế, trao đổi với bên thứ ba.\n5. **Phán quyết** — áp mức khấu trừ, khấu hao phụ tùng và hạn mức hợp đồng; ghi lại quyết định kèm lý do.\n6. **Chi trả** — trả trực tiếp cho garage hoặc cho người được bảo hiểm, ghi nhận quyền thế quyền với bên có lỗi.\n7. **Thu hồi và đóng hồ sơ** — thanh lý tài sản tổn thất, thu hồi tái bảo hiểm, đóng hồ sơ với vết kiểm toán đầy đủ.\n\nYêu cầu cần nêu: cam kết thời gian (SLA) từng bước, các lần điều chỉnh dự phòng, và khách nhìn thấy gì ở mỗi giai đoạn."
+    },
+    {
+      "step_id": "DOMAIN-U2-L2--s6-insurance-vocabulary-premium-deductible-sum-insu",
+      "step_type": "THEORY_CARD",
+      "heading": "Insurance vocabulary: premium, deductible, sum insured, limit, reinsurance, IBNR",
+      "heading_vi": "Từ vựng bảo hiểm: phí, khấu trừ, số tiền bảo hiểm, hạn mức, tái bảo hiểm, IBNR",
+      "content": "These terms appear in every insurance requirement, and each one changes a calculation.\n\n- **Premium** — the price of cover; *gross* includes tax and commission, *net* is what the risk costs.\n- **Deductible (excess)** — the first part of a loss the insured bears; it reduces small claims and the premium.\n- **Sum insured** — the maximum the insurer pays for a loss; **sum assured** is the benefit promised in life cover.\n- **Limit** — a cap per event, per year or per category, often with a sub-limit.\n- **Co-insurance** — the percentage of each loss the insured carries above the deductible.\n- **Reinsurance** — insurance for the insurer: *quota share* cedes a fixed percentage, *excess of loss* covers a layer above an attachment point.\n- **IBNR** — incurred but not reported: the reserve for losses that have happened and are not yet claimed.\n\nAn interview answer that confuses sum insured with premium collapses in the second follow-up question.",
+      "content_vi": "Những thuật ngữ này xuất hiện trong mọi yêu cầu bảo hiểm, và mỗi cái đều làm thay đổi một phép tính.\n\n- **Phí bảo hiểm** — giá của quyền lợi; *phí gộp* gồm thuế và hoa hồng, *phí thuần* là chi phí thật của rủi ro.\n- **Mức khấu trừ** — phần tổn thất đầu tiên người được bảo hiểm tự chịu; nó giảm các vụ nhỏ và hạ phí.\n- **Số tiền bảo hiểm** — mức tối đa nhà bảo hiểm trả cho một tổn thất; với nhân thọ đó là **số tiền bảo đảm** được cam kết.\n- **Hạn mức** — trần cho mỗi sự kiện, mỗi năm hoặc mỗi nhóm, thường kèm hạn mức phụ.\n- **Đồng bảo hiểm** — tỷ lệ mỗi tổn thất mà người được bảo hiểm tự chịu thêm sau khấu trừ.\n- **Tái bảo hiểm** — bảo hiểm cho nhà bảo hiểm: *chia tỷ lệ* nhượng một phần trăm cố định, *vượt tổn thất* phủ một tầng trên điểm đính kèm.\n- **IBNR** — tổn thất đã phát sinh nhưng chưa báo cáo: khoản dự phòng cho các vụ đã xảy ra mà chưa có yêu cầu.\n\nMột câu trả lời phỏng vấn lẫn số tiền bảo hiểm với phí bảo hiểm sẽ sụp ngay ở câu hỏi đào sâu thứ hai."
+    },
+    {
+      "step_id": "DOMAIN-U2-L2--s7-fraud-control-requirements-red-flags-rules-and-f",
+      "step_type": "THEORY_CARD",
+      "heading": "Fraud control requirements: red flags, rules and four eyes",
+      "heading_vi": "Yêu cầu kiểm soát gian lận: dấu hiệu đỏ, luật và nguyên tắc bốn mắt",
+      "content": "Insurance fraud is a requirements problem before it is a modelling problem.\n\n**Red flags** worth encoding as rules: a claim filed days after inception, a policy upgraded shortly before the loss, repeated claims in a short window, invoices without itemisation from a provider outside the network, staged or single-vehicle accidents with no witnesses, and documents whose metadata or fonts do not match.\n\n**Controls** to specify: a score at FNOL that routes to straight-through processing or to the special investigation unit; mandatory four-eyes approval above a value threshold; provider and garage verification against a contracted panel; duplicate-claim and duplicate-bank-account detection; and a hold on payment while an investigation is open.\n\nTwo non-functionals matter: **explainability** — every block must state why — and **fairness**, so a rule does not systematically penalise a region or a group. Fraud analytics without an appeal path becomes a customer-experience incident.",
+      "content_vi": "Gian lận bảo hiểm là bài toán yêu cầu trước khi là bài toán mô hình.\n\n**Dấu hiệu đỏ** nên mã hoá thành luật: khiếu nại nộp vài ngày sau khi cấp đơn, hợp đồng được nâng cấp ngay trước tổn thất, nhiều vụ trong thời gian ngắn, hoá đơn không chi tiết từ cơ sở ngoài mạng lưới, tai nạn dàn dựng hoặc chỉ một xe không nhân chứng, và tài liệu có siêu dữ liệu hoặc phông chữ không khớp.\n\n**Kiểm soát** cần đặc tả: điểm số tại bước tiếp nhận để định tuyến xử lý tự động hay chuyển bộ phận điều tra đặc biệt; phê duyệt bốn mắt bắt buộc trên ngưỡng giá trị; xác minh nhà cung cấp và garage theo danh sách đã ký; phát hiện hồ sơ trùng và tài khoản ngân hàng trùng; và tạm giữ chi trả khi đang điều tra.\n\nHai yêu cầu phi chức năng quan trọng: **khả năng giải thích** — mọi lần chặn phải nêu lý do — và **công bằng**, để một luật không âm thầm gây bất lợi cho cả một vùng hay một nhóm người. Phân tích gian lận không có kênh khiếu nại sẽ thành sự cố trải nghiệm khách hàng."
+    },
+    {
+      "step_id": "DOMAIN-U2-L2--s8-distribution-and-commission-agency-bancassurance",
+      "step_type": "THEORY_CARD",
+      "heading": "Distribution and commission: agency, bancassurance, broker and direct",
+      "heading_vi": "Kênh phân phối và hoa hồng: đại lý, bancassurance, môi giới và trực tuyến",
+      "content": "Who sells the policy decides a surprising share of the requirements.\n\n- **Agency** — tied agents with a producer code, licensing status and a hierarchical structure; commission by product, first year and renewal.\n- **Bancassurance** — the bank's counter or app sells the product; requirements cover lead hand-over, suitability checks, dual branding and data-sharing boundaries.\n- **Broker** — an intermediary that compares products; commission disclosure and independence rules apply.\n- **Direct digital** — self-service quote and buy; requirements shift to identity verification, e-signature, payment and instant policy issuance.\n\nCross-cutting requirements: producer licensing must be valid at the point of sale, commission must be calculated per schedule and **clawed back** when a policy lapses early, statements must reconcile to the ledger, and every sale must retain evidence of advice and consent. The commission engine is usually a small project of its own.",
+      "content_vi": "Ai bán hợp đồng quyết định một phần đáng ngạc nhiên các yêu cầu.\n\n- **Đại lý** — đại lý độc quyền có mã đại lý, trạng thái giấy phép và cấu trúc cấp bậc; hoa hồng theo sản phẩm, năm đầu và tái tục.\n- **Bancassurance** — quầy hoặc ứng dụng của ngân hàng bán sản phẩm; yêu cầu gồm chuyển giao khách hàng tiềm năng, kiểm tra phù hợp, đồng thương hiệu và ranh giới chia sẻ dữ liệu.\n- **Môi giới** — trung gian so sánh sản phẩm; áp dụng quy tắc công bố hoa hồng và tính độc lập.\n- **Trực tuyến** — tự phục vụ báo giá và mua; yêu cầu chuyển sang xác minh danh tính, ký điện tử, thanh toán và cấp đơn tức thời.\n\nCác yêu cầu xuyên suốt: giấy phép đại lý phải còn hiệu lực tại thời điểm bán, hoa hồng tính theo bảng và phải **thu hồi** khi hợp đồng mất hiệu lực sớm, sao kê phải khớp sổ cái, và mọi giao dịch bán phải lưu bằng chứng tư vấn và đồng ý. Bộ máy tính hoa hồng thường là một dự án nhỏ riêng."
+    },
+    {
+      "step_id": "DOMAIN-U2-L2--s9-step-9",
+      "step_type": "DIAGRAM",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DOMAIN-U2-L2--s10-step-10",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DOMAIN-U2-L2--s11-step-11",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "**Context:** A motor insurer's claims backlog grows 12 % a month and its combined ratio crosses 104 %.\n**BA role:** I re-specify the claims and policy flow rather than the backlog.\n**What I did:** Modelled the flow end to end (quote & bind → underwriting → PAS → claims → reinsurance) and found the delay at FNOL intake, where 40 % of cases needed re-keying because the form allowed free-text damage descriptions. Added structured damage codes, made subrogation a mandatory decision at adjudication (the principle was in the handbook but not in the workflow), and specified the loss-ratio and expense-ratio feeds so the combined ratio is computed nightly, not quarterly.\n**Outcome:** Average claim cycle fell from 21 to 9 days; subrogation recovery rose 2,7 % of paid claims; the combined ratio was visible daily and dropped to 98 % within two quarters.\n**Lesson:** The insurance principles are workflow requirements — subrogation and loss minimisation only happen if the system forces the decision at the right step.",
+      "content_vi": "**Bối cảnh:** Tồn đọng bồi thường của một hãng bảo hiểm xe tăng 12% mỗi tháng và combined ratio vượt 104%.\n**Vai trò BA:** Tôi đặc tả lại luồng bồi thường và hợp đồng thay vì xử lý tồn đọng.\n**Tôi đã làm gì:** Mô hình hoá luồng đầu-cuối (báo giá và ký → thẩm định → PAS → bồi thường → tái bảo hiểm) và tìm ra nút thắt ở khâu tiếp nhận FNOL, nơi 40% hồ sơ phải nhập lại vì biểu mẫu cho phép mô tả thiệt hại tự do. Thêm bộ mã thiệt hại có cấu trúc, buộc quyết định thế quyền ở bước phán quyết (nguyên tắc có trong sổ tay nhưng không có trong quy trình), và đặc tả nguồn dữ liệu loss ratio và expense ratio để combined ratio được tính hằng đêm thay vì hằng quý.\n**Kết quả:** Chu kỳ bồi thường trung bình từ 21 xuống 9 ngày; thu hồi thế quyền tăng 2,7% giá trị bồi thường; combined ratio hiển thị hằng ngày và giảm về 98% trong hai quý.\n**Bài học:** Các nguyên tắc bảo hiểm chính là yêu cầu quy trình — thế quyền và giảm thiểu tổn thất chỉ xảy ra nếu hệ thống buộc phải quyết định ở đúng bước."
+    },
+    {
+      "step_id": "DOMAIN-U2-L2--s12-step-12",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 12",
+      "heading_vi": "Phần 12",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

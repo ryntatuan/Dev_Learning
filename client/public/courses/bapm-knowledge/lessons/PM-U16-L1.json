@@ -1,0 +1,84 @@
+{
+  "lesson_id": "PM-U16-L1",
+  "unit_id": "PM-UNIT-16",
+  "unit_title": "PMBOK 8 — PM Standard & Guide Framework (Principles, Value Delivery, Tailoring, Tools)",
+  "unit_title_vi": "PMBOK 8 — Chuẩn PM & khung Guide (Nguyên lý, Chuyển giao giá trị, Tailoring, Công cụ)",
+  "title": "PM Standard 1–2: projects turn strategy into value",
+  "title_vi": "Chuẩn PM 1–2: dự án biến chiến lược thành giá trị",
+  "mermaid_diagram": "flowchart LR\n    ST[\"Strategy\"] --> PF[\"Portfolio\"]\n    PF --> PR[\"Programs\"]\n    PR --> PJ[\"Projects\"]\n    PJ --> OP[\"Operations keeps the value\"]\n    EXT[\"External: weather\"] -.-> PJ\n    INT[\"Internal: tools and lessons learned\"] -.-> PJ\n    PJ --> V[\"Value: tangible and intangible\"]",
+  "key_takeaways": [
+    "A project is temporary, unique and exists to create value — the bridge from current state to future state.",
+    "Projects change the business; operations maintain it — the assembly line versus the work that built it.",
+    "Programmes coordinate related projects; portfolios check everything against strategic goals.",
+    "Success is judged differently: project on time and budget, programme on combined benefits, portfolio on strategic value.",
+    "Value beats efficiency — the Opera House overran and became an icon, the on-budget overpass was demolished within a year.",
+    "External influences are weather you navigate; internal ones are tools you own, including lessons learned."
+  ],
+  "real_world_example": "**Context:** A bank's board cancels a programme that was delivered on time and on budget, and keeps funding one that is 40 % over — the room is confused.\n**PM role:** I have to explain why, using the value logic rather than the delivery logic.\n**What I did:** Mapped both against the levels. The cancelled programme had perfect project metrics (on time, on budget, combined benefits delivered as scoped) but zero portfolio value: it automated a product line the board had decided to exit. Kept programme had intangible value the numbers missed — it moved the bank's regulatory standing and the brand, worth an estimated 3× the overrun. Then rebuilt the portfolio review so each initiative is judged at its own level, with strategy alignment as a gate before funding, not after.\n**Outcome:** Two of the 9 funded initiatives were stopped at gate 0 the following year, freeing 11 % of the portfolio budget; delivery teams stopped being punished for strategic mistakes they did not make.\n**Lesson:** On-time and on-budget answers the project question; only strategy alignment answers the portfolio question — and confusing the two is how organisations pay for the wrong thing efficiently.",
+  "steps": [
+    {
+      "step_id": "PM-U16-L1--s1-what-a-project-is-and-what-it-is-not",
+      "step_type": "THEORY_CARD",
+      "heading": "What a project is — and what it is not",
+      "heading_vi": "Dự án là gì — và không là gì",
+      "content": "Project management is the **engine that turns strategy into action**. That matters more now because the ground is genuinely shifting: **climate change, political instability and technological leaps such as AI** are not bumps in the road, they change the rules. You cannot only react; you need a systematic way to drive change from the inside.\n\nYou drive it **one focused effort at a time**, and the building block is the project. Every word of the definition carries weight:\n- **Temporary** — a definite start and a definite end; it does not go on forever.\n- **Unique** — not business as usual; something new.\n- **To create value** — a project has a purpose: to make something better.\n\n**Projects are not operations.** Operations are the day-to-day work that keeps the lights on — an assembly line. The project is the temporary work it took to **design, build and launch** that new, more efficient assembly line. One maintains, the other **changes**.\n\nThe mental model: a project is a **journey** from the organisation's **current state**, through a series of planned activities, to a specific **future state** — and that future state is where the new value sits. The project is the bridge from here to there.",
+      "content_vi": "Quản lý dự án là **động cơ biến chiến lược thành hành động**. Điều này càng quan trọng vì nền đất thật sự đang dịch chuyển: **biến đổi khí hậu, bất ổn chính trị và những bước nhảy công nghệ như AI** không phải ổ gà trên đường, chúng đổi luật chơi. Không thể chỉ phản ứng; cần cách có hệ thống để thúc đẩy thay đổi từ bên trong.\n\nBạn thúc đẩy nó **từng nỗ lực tập trung một**, và viên gạch nền là dự án. Từng chữ trong định nghĩa đều có sức nặng:\n- **Tạm thời** — có khởi đầu và kết thúc xác định; không kéo dài mãi.\n- **Duy nhất** — không phải việc thường ngày; là thứ mới.\n- **Để tạo giá trị** — dự án có mục đích: làm điều gì đó tốt hơn.\n\n**Dự án không phải vận hành.** Vận hành là công việc hằng ngày giữ guồng máy chạy — một dây chuyền lắp ráp. Dự án là công việc tạm thời để **thiết kế, xây và đưa vào chạy** dây chuyền mới hiệu quả hơn. Một bên duy trì, bên kia **thay đổi**.\n\nMô hình tư duy: dự án là **hành trình** từ **trạng thái hiện tại** của tổ chức, qua một loạt hoạt động có kế hoạch, tới **trạng thái tương lai** xác định — và giá trị mới nằm ở trạng thái tương lai đó. Dự án là cây cầu từ đây tới đó."
+    },
+    {
+      "step_id": "PM-U16-L1--s2-program-portfolio-governance-and-how-each-level-",
+      "step_type": "THEORY_CARD",
+      "heading": "Program, portfolio, governance — and how each level is judged",
+      "heading_vi": "Chương trình, danh mục, quản trị — và mỗi cấp được đánh giá thế nào",
+      "content": "Most organisations juggle dozens or hundreds of projects, so they need a system that keeps everything pulling in the same direction:\n- **Program** — **related and coordinated** projects managed together. Launching a smartphone: a camera project, a software project and a battery project. Managed separately you get a disaster; managed as one programme they work together seamlessly.\n- **Portfolio** — everything the organisation is doing, projects and programmes, checked against the main strategic goals. It answers one question: **are we investing our money and people in the right places to win?**\n\n**Success is measured differently at each level** — a favourite exam trap:\n- **Project** — did we deliver what we promised, on time and on budget?\n- **Program** — did we get the **combined benefits** of the related projects?\n- **Portfolio** — how much **strategic value** did all these investments deliver for the organisation as a whole?\n\n**Governance** is the rule book for a single project: the structure, roles, responsibilities and the way decisions get made — including who has the authority to approve a major change.",
+      "content_vi": "Phần lớn tổ chức xoay hàng chục tới hàng trăm dự án, nên cần hệ thống giữ mọi thứ cùng hướng:\n- **Chương trình** — các dự án **liên quan và được điều phối** cùng nhau. Ra mắt smartphone: dự án camera, dự án phần mềm, dự án pin. Quản lý riêng rẽ sẽ thành thảm hoạ; quản lý như một chương trình thì chúng ăn khớp thành một sản phẩm hoàn chỉnh.\n- **Danh mục** — mọi thứ tổ chức đang làm, cả dự án và chương trình, đối chiếu với mục tiêu chiến lược chính. Nó trả lời một câu: **ta có đang đầu tư tiền và người vào đúng chỗ để thắng?**\n\n**Thành công được đo khác nhau ở mỗi cấp** — bẫy thi quen thuộc:\n- **Dự án** — có giao đúng điều đã hứa, đúng hạn và đúng ngân sách?\n- **Chương trình** — có đạt **lợi ích cộng gộp** của các dự án liên quan?\n- **Danh mục** — các khoản đầu tư đó mang lại bao nhiêu **giá trị chiến lược** cho toàn tổ chức?\n\n**Quản trị** là sổ luật cho một dự án: cấu trúc, vai trò, trách nhiệm và cách ra quyết định — gồm cả ai có thẩm quyền duyệt một thay đổi lớn."
+    },
+    {
+      "step_id": "PM-U16-L1--s3-value-not-efficiency-the-opera-house-and-the-ove",
+      "step_type": "THEORY_CARD",
+      "heading": "Value, not efficiency: the Opera House and the overpass",
+      "heading_vi": "Giá trị, không phải hiệu quả: Nhà hát Opera và cầu vượt",
+      "content": "Two construction projects make the point better than any definition:\n- **Sydney Opera House** — budgeted at **7 million** Australian dollars, final cost **102 million**; meant to take **4 years**, it took **14**. A disaster by every traditional metric — and it became a global icon, a UNESCO World Heritage site drawing close to **11 million visitors a year**.\n- **A Montreal overpass** — on time, on budget, a project manager's dream. It was **torn down a year later** because it did not fit the city's future plans. It delivered **zero** value.\n\nSo the true north of a project is **not efficiency, it is creating value**. The formal term is **business value**: any benefit that helps the organisation.\n- **Tangible** — countable: money, market share, buildings.\n- **Intangible** — felt rather than counted: brand reputation, public goodwill, employees happier to come to work. Squishy, but extremely powerful.\n\nThe Opera House process failed and the outcome paid for the overruns many times over; the perfectly managed overpass was perfectly useless. Delivering the wrong thing efficiently is still the wrong thing.",
+      "content_vi": "Hai dự án xây dựng nói rõ điều này hơn mọi định nghĩa:\n- **Nhà hát Opera Sydney** — dự toán **7 triệu** đô Australia, chi phí cuối **102 triệu**; dự kiến **4 năm**, thực tế **14 năm**. Thảm hoạ theo mọi thước đo truyền thống — và nó thành biểu tượng toàn cầu, di sản thế giới UNESCO, đón gần **11 triệu lượt khách mỗi năm**.\n- **Một cầu vượt ở Montreal** — đúng hạn, đúng ngân sách, giấc mơ của PM. Nó bị **dỡ bỏ một năm sau** vì không khớp quy hoạch tương lai của thành phố. Giá trị bằng **không**.\n\nVậy sao Bắc Đẩu của dự án **không phải hiệu quả, mà là tạo giá trị**. Thuật ngữ chính thức là **giá trị kinh doanh**: mọi lợi ích giúp tổ chức tốt hơn.\n- **Hữu hình** — đếm được: tiền, thị phần, toà nhà.\n- **Vô hình** — cảm nhận nhiều hơn đếm: uy tín thương hiệu, thiện cảm công chúng, nhân viên vui vẻ tới công sở. Mềm, nhưng cực kỳ mạnh.\n\nQuá trình xây Opera thất bại, còn kết quả trả lại gấp nhiều lần phần vượt chi; cầu vượt được quản lý hoàn hảo thì hoàn hảo một cách vô ích. Giao đúng thứ sai một cách hiệu quả vẫn là thứ sai."
+    },
+    {
+      "step_id": "PM-U16-L1--s4-the-value-delivery-system-and-two-kinds-of-influ",
+      "step_type": "THEORY_CARD",
+      "heading": "The value delivery system, and two kinds of influence",
+      "heading_vi": "Hệ thống chuyển giao giá trị, và hai loại ảnh hưởng",
+      "content": "Organisations do not get value by accident; they **engineer a system** that connects the CEO's vision to what somebody is working on this Tuesday:\n**Strategy** (the big picture vision) → **portfolio** of initiatives → **programs and projects** (the actual work) → **operations**, which keeps the value going day in and day out. A clean flow from a big idea to lasting impact.\n\nThat system is constantly knocked around by two kinds of influence, and the analogy is worth remembering:\n- **External influences are the weather.** You cannot change that it is raining — the economy, new laws, social trends — you can only navigate it.\n- **Internal influences are your tools** — the gear in the truck. Things the organisation has already built: project templates, checklists and, importantly, **lessons learned from past projects**. A smart team leans on them so it is not starting from scratch every time.\n\nPractical consequence: you cannot control the weather, but you are responsible for the equipment. The internal assets — including the knowledge captured in `Manage Project Knowledge` — are the part of the environment you are expected to improve.",
+      "content_vi": "Tổ chức không có giá trị nhờ may mắn; họ **thiết kế một hệ thống** nối tầm nhìn của CEO tới việc ai đó đang làm vào thứ Ba này:\n**Chiến lược** (tầm nhìn lớn) → **danh mục** sáng kiến → **chương trình và dự án** (công việc thật) → **vận hành**, nơi giữ giá trị chạy hằng ngày. Dòng chảy gọn từ ý tưởng lớn tới tác động bền.\n\nHệ thống đó liên tục bị hai loại ảnh hưởng va đập, và ẩn dụ này đáng nhớ:\n- **Ảnh hưởng bên ngoài là thời tiết.** Bạn không đổi được việc trời đang mưa — kinh tế, luật mới, xu hướng xã hội — bạn chỉ có thể đi trong mưa.\n- **Ảnh hưởng bên trong là dụng cụ** — đồ nghề trong xe. Những thứ tổ chức đã dựng sẵn: biểu mẫu dự án, danh mục kiểm tra và quan trọng là **bài học kinh nghiệm từ dự án trước**. Đội khôn dựa vào chúng để không phải bắt đầu lại từ số không.\n\nHệ quả thực dụng: bạn không kiểm soát được thời tiết, nhưng bạn chịu trách nhiệm về dụng cụ. Các tài sản bên trong — gồm tri thức ghi lại trong `Quản lý Tri thức Dự án` — là phần môi trường mà bạn được kỳ vọng cải thiện."
+    },
+    {
+      "step_id": "PM-U16-L1--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U16-L1--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**Context:** A bank's board cancels a programme that was delivered on time and on budget, and keeps funding one that is 40 % over — the room is confused.\n**PM role:** I have to explain why, using the value logic rather than the delivery logic.\n**What I did:** Mapped both against the levels. The cancelled programme had perfect project metrics (on time, on budget, combined benefits delivered as scoped) but zero portfolio value: it automated a product line the board had decided to exit. Kept programme had intangible value the numbers missed — it moved the bank's regulatory standing and the brand, worth an estimated 3× the overrun. Then rebuilt the portfolio review so each initiative is judged at its own level, with strategy alignment as a gate before funding, not after.\n**Outcome:** Two of the 9 funded initiatives were stopped at gate 0 the following year, freeing 11 % of the portfolio budget; delivery teams stopped being punished for strategic mistakes they did not make.\n**Lesson:** On-time and on-budget answers the project question; only strategy alignment answers the portfolio question — and confusing the two is how organisations pay for the wrong thing efficiently.",
+      "content_vi": "**Bối cảnh:** Hội đồng một ngân hàng huỷ một chương trình đã bàn giao đúng hạn, đúng ngân sách, và tiếp tục rót vốn cho một chương trình vượt 40% — cả phòng họp bối rối.\n**Vai trò PM:** Tôi phải giải thích vì sao, bằng logic giá trị chứ không phải logic bàn giao.\n**Tôi đã làm gì:** Ánh xạ cả hai theo từng cấp. Chương trình bị huỷ có chỉ số dự án hoàn hảo (đúng hạn, đúng ngân sách, lợi ích cộng gộp đúng phạm vi) nhưng giá trị danh mục bằng không: nó tự động hoá một dòng sản phẩm mà hội đồng đã quyết định rút. Chương trình được giữ có giá trị vô hình mà con số bỏ sót — nó cải thiện vị thế tuân thủ và thương hiệu, ước tính gấp 3 lần phần vượt chi. Sau đó tôi dựng lại quy trình xét danh mục để mỗi sáng kiến được đánh giá ở đúng cấp của nó, với điều kiện khớp chiến lược đặt trước khi cấp vốn.\n**Kết quả:** Hai trong 9 sáng kiến được cấp vốn bị dừng ngay cổng 0 năm sau, giải phóng 11% ngân sách danh mục; các đội bàn giao thôi bị phạt vì sai lầm chiến lược mà họ không gây ra.\n**Bài học:** Đúng hạn đúng ngân sách trả lời câu hỏi cấp dự án; chỉ sự khớp chiến lược mới trả lời câu hỏi cấp danh mục — và lẫn hai câu hỏi này là cách tổ chức trả tiền hiệu quả cho thứ sai."
+    },
+    {
+      "step_id": "PM-U16-L1--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U16-L1--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

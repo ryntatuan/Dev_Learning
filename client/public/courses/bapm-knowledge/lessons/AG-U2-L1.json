@@ -1,0 +1,107 @@
+{
+  "lesson_id": "AG-U2-L1",
+  "unit_id": "AGILE-UNIT-2",
+  "unit_title": "The Official 2020 Scrum Guide: 3 Pillars, 5 Values, 3 Accountabilities, 5 Events & 3 Artifacts",
+  "unit_title_vi": "Khung Scrum Chuẩn Quốc tế (2020 Scrum Guide): 3 Trụ cột, 5 Giá trị, 3 Vai trò, 5 Sự kiện & 3 Hiện vật",
+  "title": "3 Empirical Pillars, 5 Scrum Values & 3 Accountabilities (PO, SM, Developers)",
+  "title_vi": "3 Trụ cột Thực nghiệm, 5 Giá trị Scrum & 3 Trách nhiệm trong Scrum Team",
+  "mermaid_diagram": "flowchart TD\n    subgraph EMP[\"3 Pillars of Empiricism\"]\n        TR[\"Transparency\"] --> INSP[\"Inspection\"] --> AD[\"Adaptation\"]\n        AD -.-> TR\n    end\n    subgraph TEAM[\"Scrum Team (<= 10 members, Self-managing & Cross-functional)\"]\n        PO[\"Product Owner\\n(Maximizes Value & Product Backlog)\"]\n        SM[\"Scrum Master\\n(Scrum Effectiveness & Impediments)\"]\n        DEV[\"Developers\\n(Create Usable Increment & Sprint Backlog)\"]\n    end\n    EMP --> TEAM",
+  "key_takeaways": [
+    "Empiricism rests on three pillars in order — transparency, inspection, adaptation — and without transparency the other two produce wrong decisions.",
+    "The five Scrum values are commitment, courage, focus, openness and respect; they are the behavioural fuel of the pillars.",
+    "A Scrum Team is ten people or fewer, cross-functional and self-managing, with exactly three accountabilities and no sub-teams.",
+    "The Product Owner is one person, not a committee, owns the backlog and maximises product value; only the PO may cancel a sprint.",
+    "The Scrum Master serves the team and organisation as a true leader, and Developers are everyone who creates the usable increment each sprint."
+  ],
+  "real_world_example": "**Context:** A 14-person \"Scrum team\" at a bank has a PO committee of three managers, a tech-lead sub-team, and a QA sub-team that receives work by ticket.\n**SM/BA role:** I coach the team and must fix the structure, not the ceremonies.\n**What I did:** Used the three pillars as the diagnostic: the committee meant no single PO, so backlog ordering was a negotiation and transparency died first. Collapsed the committee into one PO with a written delegation, merged the sub-teams into one cross-functional team of 9, and made the impediment visible with a blocked-items column the SM owned.\n**Outcome:** Sprint Goal achievement went from 3 of 6 sprints to 5 of 6 in one quarter; lead time on backlog decisions fell from 9 days to 2; the tech-lead stopped being a proxy PO.\n**Lesson:** Most \"Scrum problems\" are accountability problems — and the pillars tell you which one broke first, which is where you intervene.",
+  "steps": [
+    {
+      "step_id": "AG-U2-L1--s1-the-three-pillars-of-empiricism-and-the-five-scr",
+      "step_type": "THEORY_CARD",
+      "heading": "The three pillars of empiricism and the five Scrum values",
+      "heading_vi": "3 Trụ cột của Chủ nghĩa Thực nghiệm (Empiricism) & 5 Giá trị Scrum",
+      "content": "- **Three pillars:** **Transparency** → **Inspection** → **Adaptation**. Without transparency, inspection and adaptation lead to the wrong decisions.\n- **Five Scrum values:** **C**ommitment, **C**ourage, **F**ocus, **O**penness, **R**espect — mnemonic **CCFOR**.",
+      "content_vi": "- **3 Pillars:** **Transparency** (Minh bạch) -> **Inspection** (Thanh tra/Kiểm tra) -> **Adaptation** (Thích nghi). Nếu thiếu Minh bạch, việc Thanh tra và Thích nghi sẽ dẫn đến quyết định sai lầm.\n- **5 Scrum Values:** **C**ommitment (Cam kết), **C**ourage (Can đảm), **F**ocus (Tập trung), **O**penness (Cởi mở), **R**espect (Tôn trọng) — Mẹo nhớ: **CCFOR**."
+    },
+    {
+      "step_id": "AG-U2-L1--s2-the-three-accountabilities-in-a-scrum-team-ten-p",
+      "step_type": "THEORY_CARD",
+      "heading": "The three accountabilities in a Scrum Team (ten people or fewer)",
+      "heading_vi": "3 Trách nhiệm (Accountabilities) trong Scrum Team (Quy mô <= 10 người)",
+      "content": "1. **Product Owner** — one person, never a committee: maximises product value and manages the Product Backlog; the only accountability that may cancel a sprint when the Sprint Goal is obsolete.\n2. **Scrum Master** — accountable for the team working *by the book* of the Scrum Guide and for the team's effectiveness; a true leader who serves.\n3. **Developers** — everyone who creates a usable Increment each sprint (coders, testers, BAs, designers), with no sub-titles or sub-teams inside the Scrum Team.",
+      "content_vi": "1. **Product Owner (1 người duy nhất, không phải hội đồng):** Chịu trách nhiệm tối đa hóa Giá trị sản phẩm (Maximizing Value) và quản lý Product Backlog. Là người DUY NHẤT có quyền hủy Sprint khi Sprint Goal không còn phù hợp.\n2. **Scrum Master:** Chịu trách nhiệm thiết lập Scrum theo đúng Scrum Guide và tối ưu hóa hiệu quả của Scrum Team (True Leader who serves).\n3. **Developers:** Những người trực tiếp tạo ra Usable Increment trong mỗi Sprint (bao gồm cả Coder, Tester, BA, Designer — không phân chia chức danh phụ hay nhóm con trong Scrum Team)."
+    },
+    {
+      "step_id": "AG-U2-L1--s3-transparency-is-the-pillar-that-fails-first-thre",
+      "step_type": "THEORY_CARD",
+      "heading": "Transparency is the pillar that fails first: three signals",
+      "heading_vi": "Tính minh bạch là trụ cột sụp trước: ba dấu hiệu",
+      "content": "The three pillars only work in order. Inspection of a false picture produces a confident adaptation in the wrong direction, so transparency is where a Scrum Team loses the most value.\n\n**Three signals to watch:**\n1. **Two definitions of done.** Developers say \"done, apart from testing\", the Product Owner hears \"done\". Fix: one written Definition of Done, applied to everyone.\n2. **Percentage work.** Cards that sit at \"95% for two weeks\" mean work is not sliced small enough to be verifiable.\n3. **Invisible work.** Hotfixes, support tickets and analysis that never appear in the Sprint Backlog.\n\n**A worked example:** the team reports 42 points finished at the Sprint Review, but only 31 meet the Definition of Done. The real figure is 31 - a 26% overstatement - and every forecast built on 42 is broken.\n\n**Practice:** make the Increment inspectable weekly (a working environment stakeholders can touch), and treat the gap between reported and demonstrable work as the first retrospective topic.",
+      "content_vi": "Ba trụ cột chỉ hoạt động theo đúng thứ tự. Kiểm tra trên một bức tranh sai sẽ tạo ra điều chỉnh tự tin theo hướng sai, nên minh bạch là nơi đội Scrum mất giá trị nhiều nhất.\n\n**Ba dấu hiệu cần theo dõi:**\n1. **Hai định nghĩa hoàn thành.** Kỹ thuật viên nói \"xong, trừ phần test\", Product Owner nghe thành \"xong\". Cách sửa: một Definition of Done bằng văn bản, áp dụng cho mọi người.\n2. **Việc tính theo phần trăm.** Thẻ nằm ở \"95% suốt hai tuần\" nghĩa là việc chưa được chia đủ nhỏ để kiểm chứng.\n3. **Việc vô hình.** Hotfix, ticket hỗ trợ và phân tích không bao giờ xuất hiện trong Sprint Backlog.\n\n**Ví dụ có số:** đội báo cáo 42 điểm hoàn thành ở Sprint Review, nhưng chỉ 31 điểm đạt Definition of Done. Con số thật là 31 — phóng đại 26% — và mọi dự báo dựa trên 42 đều sai.\n\n**Thực hành:** làm cho Increment có thể kiểm tra hằng tuần (một môi trường chạy được mà stakeholder chạm vào được), và coi khoảng cách giữa việc báo cáo và việc chứng minh được là chủ đề retrospective đầu tiên."
+    },
+    {
+      "step_id": "AG-U2-L1--s4-self-managing-not-merely-self-organising-what-ch",
+      "step_type": "THEORY_CARD",
+      "heading": "Self-managing, not merely self-organising: what changed in 2020",
+      "heading_vi": "Tự quản lý chứ không chỉ tự tổ chức: điều gì đổi năm 2020",
+      "content": "The 2017 Guide described **self-organising** teams that choose how to do their work. The 2020 Guide raises the bar to **self-managing**: the team internally decides *who* does *what*, *when* and *how*.\n\n**Where the boundary sits:**\n- Product direction, value and ordering belong to the **Product Owner** - the team does not vote on priority.\n- Estimation, task breakdown, technical approach and pairing belong to the **Developers**.\n- Process coaching, facilitation and impediment removal belong to the **Scrum Master**.\n\n**A test for a real decision:** if the choice affects only how the work is done, the team decides and informs; if it changes what the customer gets next, the Product Owner decides after hearing the team. When the two collide, the Sprint Goal is the tie-breaker and the conversation happens before the sprint degrades.\n\n**Why small teams help:** communication paths grow as `n(n-1)/2`, so five people carry 10 paths and ten people carry 45. That arithmetic, not sentiment, is why the Guide caps the team at ten.",
+      "content_vi": "Bản 2017 nói về đội **tự tổ chức** — tự chọn cách làm việc. Bản 2020 nâng lên **tự quản lý**: đội tự quyết định *ai* làm *việc gì*, *khi nào* và *như thế nào*.\n\n**Ranh giới nằm ở đâu:**\n- Hướng sản phẩm, giá trị và thứ tự thuộc về **Product Owner** — đội không bỏ phiếu về ưu tiên.\n- Ước lượng, chia việc, cách làm kỹ thuật và ghép cặp thuộc về **Kỹ thuật viên**.\n- Khai vấn quy trình, điều hành sự kiện và dẹp trở ngại thuộc về **Scrum Master**.\n\n**Phép thử cho một quyết định thật:** nếu lựa chọn chỉ ảnh hưởng cách làm việc, đội quyết và thông báo; nếu nó đổi thứ khách hàng nhận được tiếp theo, Product Owner quyết sau khi nghe đội. Khi hai bên xung đột, Sprint Goal là trọng tài và cuộc trao đổi phải diễn ra trước khi sprint xuống cấp.\n\n**Vì sao đội nhỏ có lợi:** số kênh giao tiếp tăng theo `n(n-1)/2`, nên năm người có 10 kênh còn mười người có 45. Chính phép tính đó, không phải cảm tính, là lý do Guide giới hạn đội ở mười người."
+    },
+    {
+      "step_id": "AG-U2-L1--s5-decision-rights-for-the-three-accountabilities",
+      "step_type": "THEORY_CARD",
+      "heading": "Decision rights for the three accountabilities",
+      "heading_vi": "Quyền quyết định của ba trách nhiệm",
+      "content": "Most Scrum conflicts are ownership conflicts, so make the rights explicit.\n\n| Decision | Owner |\n|---|---|\n| Product vision, value and what to build next | Product Owner |\n| Ordering of the Product Backlog | Product Owner |\n| Cancelling a sprint when the Sprint Goal is obsolete | Product Owner only |\n| Size estimate and confidence | Developers |\n| Technical approach, architecture inside the sprint | Developers |\n| Sprint scope negotiation during the sprint | Developers with the Product Owner |\n| Definition of Done: organisation minimum plus team refinement | Whole Scrum Team |\n| Facilitation of events, process coaching | Scrum Master |\n| Removing impediments, escalating what the team cannot clear | Scrum Master |\n| Performance reviews, salary, hiring | Line manager - never the Scrum Master |\n\nTwo rules complete the table: there are **no sub-teams or sub-titles** inside a Scrum Team, and if the Product Owner or Scrum Master also works on Sprint Backlog items, they do so **as Developers** - the accountability does not add authority over the work.",
+      "content_vi": "Phần lớn xung đột Scrum là xung đột quyền sở hữu, nên hãy viết rõ quyền ra.\n\n| Quyết định | Người sở hữu |\n|---|---|\n| Tầm nhìn sản phẩm, giá trị và xây gì tiếp theo | Product Owner |\n| Thứ tự Product Backlog | Product Owner |\n| Hủy sprint khi Sprint Goal không còn phù hợp | Chỉ Product Owner |\n| Ước lượng kích thước và độ tin cậy | Kỹ thuật viên |\n| Cách làm kỹ thuật, kiến trúc trong sprint | Kỹ thuật viên |\n| Thương lượng phạm vi sprint trong lúc chạy | Kỹ thuật viên với Product Owner |\n| Definition of Done: mức tối thiểu của tổ chức cộng tinh chỉnh của đội | Toàn bộ đội Scrum |\n| Điều hành sự kiện, khai vấn quy trình | Scrum Master |\n| Dẹp trở ngại, leo thang việc đội không tự xử lý được | Scrum Master |\n| Đánh giá hiệu suất, lương, tuyển dụng | Quản lý trực tiếp — không bao giờ là Scrum Master |\n\nHai quy tắc hoàn thiện bảng: **không có đội con hay chức danh con** trong một đội Scrum, và nếu Product Owner hoặc Scrum Master cũng làm mục trong Sprint Backlog thì họ làm **với tư cách Kỹ thuật viên** — trách nhiệm không thêm quyền trên công việc."
+    },
+    {
+      "step_id": "AG-U2-L1--s6-turning-the-five-values-into-observable-behaviou",
+      "step_type": "THEORY_CARD",
+      "heading": "Turning the five values into observable behaviour",
+      "heading_vi": "Biến năm giá trị thành hành vi quan sát được",
+      "content": "Values only matter when they change what people do on a Tuesday.\n\n- **Commitment:** the team finishes what it forecast, or renegotiates early and openly. Anti-signal: quietly dropping items at the end of the sprint.\n- **Courage:** someone says \"we cannot do that by Friday, and here is what we can do\". Anti-signal: silent overtime that hides a real constraint.\n- **Focus:** one Sprint Goal, limited parallel work, no queue of \"just one small thing\". Anti-signal: every developer on three unrelated cards.\n- **Openness:** impediments, bad news and mistakes surface within a day. Anti-signal: problems discovered at the Sprint Review.\n- **Respect:** disagreement targets ideas, and people are not blamed for surfacing risk.\n\n**A practical ritual:** in the retrospective, ask for one example per value from the sprint, and one counter-example. Teams that can only produce examples for \"commitment\" and \"focus\" are usually tolerating a culture where bad news travels slowly - which is the fastest route back to the first pillar, transparency, failing.",
+      "content_vi": "Giá trị chỉ có nghĩa khi nó đổi việc người ta làm vào một ngày thường.\n\n- **Cam kết:** đội hoàn thành điều đã dự báo, hoặc thương lượng lại sớm và công khai. Dấu hiệu ngược: lặng lẽ bỏ mục vào cuối sprint.\n- **Can đảm:** có người nói \"thứ Sáu không xong được, và đây là điều chúng ta làm được\". Dấu hiệu ngược: tăng ca âm thầm che đi ràng buộc thật.\n- **Tập trung:** một Sprint Goal, ít việc song song, không có hàng đợi \"chỉ một việc nhỏ nữa\". Dấu hiệu ngược: mỗi kỹ thuật viên ôm ba thẻ không liên quan.\n- **Cởi mở:** trở ngại, tin xấu và sai sót nổi lên trong vòng một ngày. Dấu hiệu ngược: vấn đề chỉ lộ ra ở Sprint Review.\n- **Tôn trọng:** tranh luận nhắm vào ý tưởng, và người nêu rủi ro không bị quy trách nhiệm.\n\n**Một nghi thức thực dụng:** trong retrospective, hỏi mỗi giá trị một ví dụ trong sprint và một phản ví dụ. Đội chỉ kể được ví dụ cho \"cam kết\" và \"tập trung\" thường đang dung dưỡng văn hóa mà tin xấu di chuyển chậm — con đường nhanh nhất quay lại trụ cột đầu tiên, minh bạch, đang sụp."
+    },
+    {
+      "step_id": "AG-U2-L1--s7-scrum-theory-the-numbers-examiners-like",
+      "step_type": "THEORY_CARD",
+      "heading": "Scrum theory: the numbers examiners like",
+      "heading_vi": "Lý thuyết Scrum: những con số đề thi hay hỏi",
+      "content": "Precision questions repeat, so learn the counts as a set.\n\n- **3 pillars:** transparency, inspection, adaptation.\n- **5 values:** commitment, courage, focus, openness, respect.\n- **3 accountabilities:** Product Owner, Scrum Master, Developers (the 2020 Guide replaced \"roles\" with \"accountabilities\").\n- **5 events:** the Sprint plus Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective.\n- **3 artifacts:** Product Backlog, Sprint Backlog, Increment.\n- **3 commitments:** Product Goal, Sprint Goal, Definition of Done.\n- **Limits:** team of ten or fewer; sprint of one month or less; Daily Scrum 15 minutes; Planning at most 8 hours, Review 4 hours, Retrospective 3 hours for a one-month sprint.\n- **History:** Scrum was first presented with Ken Schwaber and Jeff Sutherland in 1995; the current guide is the 2020 edition.\n\n**Traps:** the Scrum Master is not a project manager and holds no people-management authority; the Product Owner is one person, never a committee; a sprint may be cancelled only by the Product Owner, and only when its Sprint Goal is obsolete; and \"Increment\" means the sum of all completed items, not only this sprint's work.",
+      "content_vi": "Câu hỏi về độ chính xác lặp lại nhiều, nên học các con số thành một bộ.\n\n- **3 trụ cột:** minh bạch, kiểm tra, điều chỉnh.\n- **5 giá trị:** cam kết, can đảm, tập trung, cởi mở, tôn trọng.\n- **3 trách nhiệm:** Product Owner, Scrum Master, Kỹ thuật viên (bản 2020 thay \"vai trò\" bằng \"trách nhiệm\").\n- **5 sự kiện:** Sprint cùng Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective.\n- **3 sản phẩm bàn giao:** Product Backlog, Sprint Backlog, Increment.\n- **3 cam kết:** Product Goal, Sprint Goal, Definition of Done.\n- **Giới hạn:** đội từ mười người trở xuống; sprint từ một tháng trở xuống; Daily Scrum 15 phút; Planning tối đa 8 giờ, Review 4 giờ, Retrospective 3 giờ với sprint một tháng.\n- **Lịch sử:** Scrum được trình bày lần đầu bởi Ken Schwaber và Jeff Sutherland năm 1995; bản hiện hành là bản 2020.\n\n**Bẫy:** Scrum Master không phải quản lý dự án và không có quyền quản lý con người; Product Owner là một người, không phải hội đồng; chỉ Product Owner được hủy sprint, và chỉ khi Sprint Goal không còn phù hợp; \"Increment\" là tổng mọi mục đã hoàn thành, không chỉ việc của sprint này."
+    },
+    {
+      "step_id": "AG-U2-L1--s8-step-8",
+      "step_type": "DIAGRAM",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "AG-U2-L1--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "AG-U2-L1--s10-step-10",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "**Context:** A 14-person \"Scrum team\" at a bank has a PO committee of three managers, a tech-lead sub-team, and a QA sub-team that receives work by ticket.\n**SM/BA role:** I coach the team and must fix the structure, not the ceremonies.\n**What I did:** Used the three pillars as the diagnostic: the committee meant no single PO, so backlog ordering was a negotiation and transparency died first. Collapsed the committee into one PO with a written delegation, merged the sub-teams into one cross-functional team of 9, and made the impediment visible with a blocked-items column the SM owned.\n**Outcome:** Sprint Goal achievement went from 3 of 6 sprints to 5 of 6 in one quarter; lead time on backlog decisions fell from 9 days to 2; the tech-lead stopped being a proxy PO.\n**Lesson:** Most \"Scrum problems\" are accountability problems — and the pillars tell you which one broke first, which is where you intervene.",
+      "content_vi": "**Bối cảnh:** Một \"Scrum team\" 14 người ở ngân hàng có hội đồng PO gồm ba quản lý, một nhóm con tech-lead và một nhóm QA nhận việc qua ticket.\n**Vai trò SM/BA:** Tôi huấn luyện đội và phải sửa cấu trúc, không phải sửa nghi thức.\n**Tôi đã làm gì:** Dùng ba trụ cột làm chẩn đoán: có hội đồng nghĩa là không có một PO duy nhất, nên việc xếp ưu tiên backlog thành đàm phán và minh bạch chết trước tiên. Gộp hội đồng thành một PO với văn bản uỷ quyền, hợp nhất các nhóm con thành một đội đa chức năng 9 người, và làm rào cản hiện ra bằng cột \"đang bị chặn\" do SM phụ trách.\n**Kết quả:** Tỷ lệ đạt Sprint Goal từ 3/6 lên 5/6 sprint trong một quý; thời gian ra quyết định backlog từ 9 ngày xuống 2; tech-lead thôi làm PO không chính thức.\n**Bài học:** Phần lớn \"vấn đề Scrum\" là vấn đề trách nhiệm — và ba trụ cột cho biết cái nào vỡ trước, đó chính là chỗ cần can thiệp."
+    },
+    {
+      "step_id": "AG-U2-L1--s11-step-11",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

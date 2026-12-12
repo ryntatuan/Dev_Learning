@@ -1,0 +1,107 @@
+{
+  "lesson_id": "TECH-U3-L1",
+  "unit_id": "TECH-UNIT-3",
+  "unit_title": "UI/UX Design Principles, Wireframing & Usability Heuristics for BAs & POs",
+  "unit_title_vi": "Thiết kế UI/UX, Vẽ Wireframe/Prototype & 10 Nguyên tắc Usability cho BA / PO",
+  "title": "Sketch vs. Wireframe vs. Mockup vs. Prototype & The 5 Screen States Every BA Must Specify",
+  "title_vi": "Phân biệt Wireframe - Mockup - Prototype & 5 Trạng thái Màn hình BA Không Được Quên",
+  "mermaid_diagram": "flowchart LR\n    SK[\"1. Sketch\\n(rough idea)\"] --> WF[\"2. Wireframe (Low-Fi)\\n(data structure & BA flow)\"]\n    WF --> MK[\"3. Mockup (High-Fi)\\n(colour & visual UI)\"]\n    MK --> PR[\"4. Interactive Prototype\\n(clickable & usability test)\"]",
+  "key_takeaways": [
+    "Fidelity is a ladder: sketch, wireframe, mockup, interactive prototype — each level answers a different question.",
+    "A wireframe settles layout, information architecture and navigation; a mockup settles brand and visual design; a prototype settles behaviour.",
+    "Specify five states for every screen: ideal, empty, loading, partial or paginated, and error or offline.",
+    "Most rework comes from a screen specified only in its ideal state — the empty and error states are where users actually live.",
+    "Empty states need an illustration and a call to action, error states need an inline explanation and a recovery path."
+  ],
+  "real_world_example": "**Context:** A B2B ordering portal goes live and the support queue fills with \"the page is broken\" tickets — all from screens that had been designed only in their happy state.\n**BA role:** I rewrite the UI specification standard.\n**What I did:** Introduced a five-state requirement per screen and made it part of the Definition of Done: ideal, empty (with illustration and a create-order call to action), loading (skeleton, not blank), partial (one row or 10.000 rows, with pagination), and error/offline (inline validation plus retry). Separated the fidelity ladder in the spec so wireframes settled layout before anyone argued about colour, and required an interactive prototype only for the two flows with money in them.\n**Outcome:** \"Broken page\" tickets fell 71 % in the first month; the empty-state call to action became the main entry point for new orders; designers delivered wireframes 30 % faster because visual debates moved later.\n**Lesson:** Screen states are requirements, not polish — and the cheapest UX improvement available to a BA is to stop specifying only the ideal case.",
+  "steps": [
+    {
+      "step_id": "TECH-U3-L1--s1-the-four-levels-of-ui-visualisation",
+      "step_type": "THEORY_CARD",
+      "heading": "The four levels of UI visualisation",
+      "heading_vi": "Phân biệt 4 Cấp độ Trực quan hóa Giao diện",
+      "content": "1. **Sketch:** a quick hand or whiteboard drawing to agree the main flow of ideas.\n2. **Wireframe (low fidelity):** black-grey layout skeleton (Balsamiq, Figma wireframe) focused on **layout, information architecture and navigation flow**, with no discussion of colour yet.\n3. **Mockup (mid/high-fidelity static):** brand guidelines, colour, typography and icons applied precisely — but still a static image.\n4. **Interactive prototype:** allows clicking between screens so the flow can be usability-tested with users before any code is written.",
+      "content_vi": "1. **Sketch:** Bản phác thảo nhanh bằng tay/bảng trắng để thống nhất ý tưởng luồng chính.\n2. **Wireframe (Low-Fidelity):** Bản thiết kế khung xương trắng-đen/xám (Balsamiq, Figma Wireframe) tập trung vào **Bố cục (Layout), Cấu trúc thông tin (Information Architecture) và Luồng điều hướng** mà không bàn về màu sắc.\n3. **Mockup (Mid/High-Fidelity Static):** Áp dụng Brand Guideline, màu sắc, Typography, Icon chuẩn xác nhưng là ảnh tĩnh.\n4. **Prototype (Interactive):** Cho phép bấm chuyển màn hình, tương tác thử để kiểm thử với người dùng (Usability Testing) trước khi code."
+    },
+    {
+      "step_id": "TECH-U3-L1--s2-the-five-screen-states-every-ba-must-specify",
+      "step_type": "THEORY_CARD",
+      "heading": "The five screen states every BA must specify",
+      "heading_vi": "5 Trạng thái Lý tưởng của Mọi Màn hình (The 5 UI States Checklist cho BA)",
+      "content": "Developers keep asking because a BA often draws only the state with full data. A strong BA specifies all **five states**:\n1. **Ideal state:** the screen with complete, standard data.\n2. **Empty / blank state:** a first-time user with no data (illustration plus a call to action).\n3. **Loading / skeleton state:** while an API call is in flight.\n4. **Partial / pagination state:** one row, or ten thousand rows (lazy loading, pagination).\n5. **Error / offline state:** API 500, network loss or invalid input (inline validation).",
+      "content_vi": "Khi viết SRS/User Story cho một màn hình, lập trình viên rất hay hỏi lại vì BA chỉ vẽ mỗi trạng thái có đủ dữ liệu. Một BA giỏi luôn đặc tả đủ **5 trạng thái**:\n1. **Ideal State:** Khi màn hình có đầy đủ dữ liệu chuẩn.\n2. **Empty / Blank State:** Khi người dùng mới vào lần đầu chưa có đơn hàng/dữ liệu nào (Cần hiển thị hình minh họa + nút CTA 'Tạo đơn hàng đầu tiên').\n3. **Loading / Skeleton State:** Khi đang chờ gọi API tải dữ liệu.\n4. **Partial / Pagination State:** Khi chỉ có 1 dòng hoặc có tới 10.000 dòng (Lazy load / Phân trang).\n5. **Error / Offline State:** Khi API lỗi 500, mất mạng hoặc nhập sai định dạng (Inline validation)."
+    },
+    {
+      "step_id": "TECH-U3-L1--s3-choosing-the-fidelity-level-from-the-risk-not-fr",
+      "step_type": "THEORY_CARD",
+      "heading": "Choosing the fidelity level from the risk, not from the calendar",
+      "heading_vi": "Chọn cấp độ trực quan theo rủi ro, không theo lịch",
+      "content": "| Open question | Artifact | Effort per screen | Signed off by |\n|---|---|---|---|\n| Is this the right flow at all? | sketch on paper or whiteboard | ~5 minutes | product owner, BA |\n| Where does information sit? | low-fi wireframe | ~1 hour | BA, tech lead |\n| Does it look and read correctly? | high-fi mockup | ~4 hours | brand, business owner |\n| Does the flow work for a real user? | clickable prototype | ~2 days | 5 usability testers |\n\n- **Cheapest artifact that answers the open question wins.** Drawing a mockup while the flow is still argued is the most expensive way to be wrong.\n- **Fidelity signals commitment.** A pixel-perfect mockup freezes the discussion; a sketch invites correction. Show the right one to the right audience.\n- **Prototype only the money flows.** Two or three flows justify interactive testing; the rest are settled by wireframes plus written states.",
+      "content_vi": "| Câu hỏi còn mở | Sản phẩm | Công sức mỗi màn hình | Người duyệt |\n|---|---|---|---|\n| Luồng này có đúng không? | phác thảo giấy hoặc bảng trắng | ~5 phút | product owner, BA |\n| Thông tin nằm ở đâu? | wireframe độ trung thực thấp | ~1 giờ | BA, tech lead |\n| Nhìn và đọc có đúng không? | mockup độ trung thực cao | ~4 giờ | brand, chủ nghiệp vụ |\n| Luồng có dùng được với người thật? | prototype bấm được | ~2 ngày | 5 người dùng thử |\n\n- **Sản phẩm rẻ nhất trả lời được câu hỏi đang mở là sản phẩm nên dùng.** Vẽ mockup khi luồng còn đang tranh cãi là cách đắt nhất để sai.\n- **Mức trung thực truyền tín hiệu cam kết.** Mockup sắc nét chốt luôn cuộc tranh luận; bản phác thảo mời gọi góp ý. Hãy cho đúng người xem đúng loại.\n- **Chỉ prototype các luồng liên quan tới tiền.** Hai hoặc ba luồng là đủ để test tương tác; phần còn lại chốt bằng wireframe kèm mô tả trạng thái."
+    },
+    {
+      "step_id": "TECH-U3-L1--s4-ten-usability-heuristics-as-a-ba-review-checklis",
+      "step_type": "THEORY_CARD",
+      "heading": "Ten usability heuristics as a BA review checklist",
+      "heading_vi": "Mười heuristic khả dụng làm checklist review cho BA",
+      "content": "Use these as review questions on every wireframe (condensed from Jakob Nielsen's ten heuristics):\n\n1. **Visibility of system status** — does the user always know what is happening (spinner, saved badge, step 2 of 4)?\n2. **Match with the real world** — business words, not database words (\"Pending approval\", not `status=2`).\n3. **User control and freedom** — undo, cancel, back; can a mistaken action be reversed?\n4. **Consistency and standards** — the same action has the same label and position on every screen.\n5. **Error prevention** — disable impossible choices, confirm destructive ones, validate inline.\n6. **Recognition over recall** — show the order ID and customer name instead of asking the user to remember them.\n7. **Flexibility and efficiency** — keyboard shortcuts, saved filters, bulk actions for power users.\n8. **Aesthetic and minimalist design** — every element earns its place; no chartjunk.\n9. **Help users recover from errors** — say what happened, why, and what to do, in plain language, near the field.\n10. **Help and documentation** — contextual hint, tooltip, and an answer to \"what does this field mean?\".",
+      "content_vi": "Dùng những câu hỏi này khi review mọi wireframe (lược từ mười heuristic của Jakob Nielsen):\n\n1. **Hiển thị trạng thái hệ thống** — người dùng luôn biết chuyện gì đang xảy ra (spinner, nhãn \"đã lưu\", bước 2/4)?\n2. **Khớp với thế giới thực** — dùng từ nghiệp vụ, không dùng từ database (\"Đơn chờ duyệt\", không phải `status=2`).\n3. **Người dùng kiểm soát và tự do** — hoàn tác, huỷ, quay lại; thao tác nhầm có đảo ngược được không?\n4. **Nhất quán và theo chuẩn** — cùng một hành động có cùng nhãn và cùng vị trí trên mọi màn hình.\n5. **Phòng ngừa lỗi** — vô hiệu hoá lựa chọn bất khả thi, xác nhận thao tác phá huỷ, kiểm tra ngay tại chỗ.\n6. **Nhận biết thay vì ghi nhớ** — hiện mã đơn và tên khách thay vì bắt người dùng nhớ.\n7. **Linh hoạt và hiệu quả** — phím tắt, bộ lọc đã lưu, thao tác hàng loạt cho người dùng thành thạo.\n8. **Thiết kế tối giản, thẩm mỹ** — mỗi phần tử phải xứng chỗ; không có yếu tố trang trí thừa.\n9. **Giúp người dùng phục hồi sau lỗi** — nói rõ chuyện gì xảy ra, vì sao, cần làm gì, bằng ngôn ngữ đơn giản, ngay cạnh trường nhập.\n10. **Trợ giúp và tài liệu** — gợi ý theo ngữ cảnh, tooltip và câu trả lời cho \"trường này nghĩa là gì?\"."
+    },
+    {
+      "step_id": "TECH-U3-L1--s5-writing-acceptance-criteria-for-a-screen",
+      "step_type": "THEORY_CARD",
+      "heading": "Writing acceptance criteria for a screen",
+      "heading_vi": "Viết tiêu chí chấp nhận cho một màn hình",
+      "content": "A screen requirement is testable only if each state has a criterion. Use Given/When/Then and add the measurable limits:\n\n```gherkin\nScenario: Empty order list\n  Given the customer has no orders\n  When the order list screen loads\n  Then an illustration, the text \"You have no orders yet\"\n    and a primary button \"Create your first order\" are shown\n  And the table header is hidden and no pagination is rendered\n\nScenario: Large result set\n  Given the customer has 1,200 orders\n  When the order list loads\n  Then at most 20 rows are rendered per page\n  And the pagination shows the total count from the API\n```\n\n- **Put numbers in the criterion:** max 20 rows per page, 1 000 orders, 200-character names truncated with a tooltip.\n- **One scenario per state**, not one scenario per screen: ideal, empty, loading, partial, error.\n- **Name the copy.** \"An error message is displayed\" is untestable; the exact text is a requirement.",
+      "content_vi": "Yêu cầu màn hình chỉ kiểm thử được khi mỗi trạng thái có một tiêu chí. Dùng Given/When/Then và thêm các giới hạn đo được:\n\n```gherkin\nScenario: Danh sách đơn rỗng\n  Given khách hàng chưa có đơn nào\n  When màn hình danh sách đơn tải xong\n  Then hiển thị hình minh hoạ, dòng chữ \"Bạn chưa có đơn hàng nào\"\n    và nút chính \"Tạo đơn đầu tiên\"\n  And phần tiêu đề bảng bị ẩn và không có phân trang\n\nScenario: Kết quả lớn\n  Given khách hàng có 1.200 đơn\n  When danh sách đơn tải xong\n  Then tối đa 20 dòng mỗi trang được hiển thị\n  And phân trang hiển thị tổng số lấy từ API\n```\n\n- **Đưa con số vào tiêu chí:** tối đa 20 dòng mỗi trang, 1 000 đơn, tên dài 200 ký tự bị cắt kèm tooltip.\n- **Mỗi trạng thái một kịch bản**, không phải mỗi màn hình một kịch bản: lý tưởng, rỗng, đang tải, một phần, lỗi.\n- **Nêu rõ câu chữ.** \"Hiển thị thông báo lỗi\" không kiểm thử được; nội dung chính xác mới là yêu cầu."
+    },
+    {
+      "step_id": "TECH-U3-L1--s6-the-ui-specification-pack-that-travels-with-a-wi",
+      "step_type": "THEORY_CARD",
+      "heading": "The UI specification pack that travels with a wireframe",
+      "heading_vi": "Bộ đặc tả UI đi kèm wireframe",
+      "content": "A wireframe alone is a picture. The pack that makes it buildable has six parts:\n\n1. **Field table:** name, label, type, mandatory Y/N, validation, default, max length, help text.\n2. **State matrix:** the five states per screen with the exact copy for each.\n3. **Interaction notes:** what happens on save, on cancel, on double submit, on concurrent edit; which fields are read-only per role.\n4. **Navigation map:** where each button goes, including the back path that keeps unsaved data.\n5. **Data and limits:** rows per page, page size, export limit (for example 10 000 rows), file size cap (5 MB), sort default.\n6. **Accessibility:** contrast ratio at least 4.5:1, visible keyboard focus, tab order, touch target at least 44x44 px, labels tied to inputs, error announced to screen readers.\n\nIf a screen states its fields, states, copy and limits, the designer builds it and the tester can write the case without asking a single question.",
+      "content_vi": "Wireframe chỉ là một bức tranh. Bộ hồ sơ để lập trình được từ nó gồm sáu phần:\n\n1. **Bảng trường:** tên, nhãn, kiểu, bắt buộc Có/Không, kiểm tra hợp lệ, giá trị mặc định, độ dài tối đa, văn bản trợ giúp.\n2. **Ma trận trạng thái:** năm trạng thái của màn hình kèm câu chữ chính xác cho từng trạng thái.\n3. **Ghi chú tương tác:** điều gì xảy ra khi lưu, khi huỷ, khi bấm hai lần, khi có người sửa cùng lúc; trường nào chỉ đọc theo vai trò.\n4. **Sơ đồ điều hướng:** mỗi nút dẫn đi đâu, kể cả đường quay lại giữ dữ liệu chưa lưu.\n5. **Dữ liệu và giới hạn:** số dòng mỗi trang, kích thước trang, giới hạn xuất (ví dụ 10 000 dòng), dung lượng file tối đa (5 MB), thứ tự sắp xếp mặc định.\n6. **Khả năng tiếp cận:** độ tương phản tối thiểu 4,5:1, tiêu điểm bàn phím rõ ràng, thứ tự tab, vùng chạm tối thiểu 44x44 px, nhãn gắn với ô nhập, lỗi được đọc cho trình đọc màn hình.\n\nNếu một màn hình nêu đủ trường, trạng thái, câu chữ và giới hạn thì designer làm được ngay và tester viết được ca kiểm thử mà không cần hỏi thêm câu nào."
+    },
+    {
+      "step_id": "TECH-U3-L1--s7-the-45-minute-design-walkthrough-that-prevents-r",
+      "step_type": "THEORY_CARD",
+      "heading": "The 45-minute design walkthrough that prevents rework",
+      "heading_vi": "Buổi walkthrough thiết kế 45 phút giúp tránh làm lại",
+      "content": "- **Minutes 0-5: goal and task.** One persona, one job to be done, one success measure. If the room cannot agree on the task, stop and fix the requirement first.\n- **Minutes 5-15: happy path only.** Walk the ideal state top to bottom and confirm the data shown matches the field table.\n- **Minutes 15-30: the four hostile cases.** Zero rows, 10 000 rows, a 200-character name, a slow or failed request. This is where 70 % of rework is found.\n- **Minutes 30-40: roles and permissions.** Show the same screen for each role: what is hidden, what is read-only, what changes label.\n- **Minutes 40-45: decisions and owners.** Log every open question with a name and a date; a walkthrough without a decision log is a meeting, not a review.\n- **Attendance matters:** BA, designer, tech lead and one person from the business who actually does the job. Missing the business user is why empty states get designed for developers.",
+      "content_vi": "- **Phút 0-5: mục tiêu và tác vụ.** Một persona, một việc cần hoàn thành, một thước đo thành công. Nếu phòng họp không thống nhất được tác vụ, hãy dừng lại chỉnh yêu cầu trước.\n- **Phút 5-15: chỉ đi luồng thuận.** Đi từ trên xuống trạng thái lý tưởng và xác nhận dữ liệu hiển thị khớp bảng trường.\n- **Phút 15-30: bốn ca khắc nghiệt.** Không có dòng nào, 10 000 dòng, tên dài 200 ký tự, request chậm hoặc lỗi. Đây là nơi phát hiện 70 % khối lượng làm lại.\n- **Phút 30-40: vai trò và phân quyền.** Chiếu cùng màn hình cho từng vai trò: phần nào bị ẩn, phần nào chỉ đọc, nhãn nào đổi.\n- **Phút 40-45: quyết định và người phụ trách.** Ghi lại mọi câu hỏi còn mở kèm tên và ngày; walkthrough không có biên bản quyết định chỉ là một cuộc họp, không phải buổi review.\n- **Thành phần tham dự rất quan trọng:** BA, designer, tech lead và một người nghiệp vụ thực sự làm công việc đó. Thiếu người dùng nghiệp vụ chính là lý do các trạng thái rỗng bị thiết kế cho lập trình viên."
+    },
+    {
+      "step_id": "TECH-U3-L1--s8-step-8",
+      "step_type": "DIAGRAM",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "TECH-U3-L1--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "TECH-U3-L1--s10-step-10",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "**Context:** A B2B ordering portal goes live and the support queue fills with \"the page is broken\" tickets — all from screens that had been designed only in their happy state.\n**BA role:** I rewrite the UI specification standard.\n**What I did:** Introduced a five-state requirement per screen and made it part of the Definition of Done: ideal, empty (with illustration and a create-order call to action), loading (skeleton, not blank), partial (one row or 10.000 rows, with pagination), and error/offline (inline validation plus retry). Separated the fidelity ladder in the spec so wireframes settled layout before anyone argued about colour, and required an interactive prototype only for the two flows with money in them.\n**Outcome:** \"Broken page\" tickets fell 71 % in the first month; the empty-state call to action became the main entry point for new orders; designers delivered wireframes 30 % faster because visual debates moved later.\n**Lesson:** Screen states are requirements, not polish — and the cheapest UX improvement available to a BA is to stop specifying only the ideal case.",
+      "content_vi": "**Bối cảnh:** Một cổng đặt hàng B2B đi vào hoạt động và hàng đợi hỗ trợ đầy ticket \"trang bị lỗi\" — tất cả từ những màn hình chỉ được thiết kế ở trạng thái thuận lợi.\n**Vai trò BA:** Tôi viết lại chuẩn đặc tả giao diện.\n**Tôi đã làm gì:** Đưa quy định năm trạng thái cho mỗi màn hình và gắn vào Definition of Done: lý tưởng, rỗng (kèm hình minh hoạ và nút \"tạo đơn đầu tiên\"), đang tải (skeleton, không để trắng), một phần (1 dòng hoặc 10.000 dòng, có phân trang), và lỗi/mất mạng (kiểm tra tại chỗ và nút thử lại). Tách bậc thang độ chi tiết trong đặc tả để wireframe chốt bố cục trước khi ai đó tranh luận về màu, và chỉ yêu cầu prototype tương tác cho hai luồng có liên quan tới tiền.\n**Kết quả:** Ticket \"trang bị lỗi\" giảm 71% trong tháng đầu; nút trong trạng thái rỗng trở thành cửa vào chính cho đơn hàng mới; designer giao wireframe nhanh hơn 30% vì tranh luận thị giác chuyển về sau.\n**Bài học:** Trạng thái màn hình là yêu cầu, không phải trang trí — và cải thiện UX rẻ nhất mà BA có thể làm là ngừng đặc tả chỉ trường hợp lý tưởng."
+    },
+    {
+      "step_id": "TECH-U3-L1--s11-step-11",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

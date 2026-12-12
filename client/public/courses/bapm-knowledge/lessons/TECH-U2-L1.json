@@ -1,0 +1,99 @@
+{
+  "lesson_id": "TECH-U2-L1",
+  "unit_id": "TECH-UNIT-2",
+  "unit_title": "SQL & Database Mastery for Business Analysts (With Live `quizdata.db` Lab)",
+  "unit_title_vi": "Làm chủ Truy vấn SQL & Cơ sở Dữ liệu Thực chiến trên `quizdata.db`",
+  "title": "SQL Joins Visualized & Logical Query Execution Order",
+  "title_vi": "Trực quan hóa 6 Loại SQL Joins & Thứ tự Thực thi Câu lệnh SQL trong Động cơ DB",
+  "mermaid_diagram": "flowchart LR\n    S1[\"1. FROM & JOIN\\n(join the tables)\"] --> S2[\"2. WHERE\\n(filter raw rows)\"]\n    S2 --> S3[\"3. GROUP BY\\n(group the rows)\"]\n    S3 --> S4[\"4. HAVING\\n(filter groups after aggregation)\"]\n    S4 --> S5[\"5. SELECT\\n(compute columns & window functions)\"]\n    S5 --> S6[\"6. ORDER BY & LIMIT\\n(sort & paginate)\"]",
+  "key_takeaways": [
+    "SQL is written in one order and executed in another: FROM and JOIN first, then WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT.",
+    "WHERE filters raw rows before aggregation, so aggregate functions are illegal there — HAVING filters groups after aggregation.",
+    "Aliases defined in SELECT cannot be used in WHERE but can be used in ORDER BY, which follows the execution order.",
+    "INNER JOIN keeps matches only; LEFT JOIN keeps every row of the left table with nulls where the right side has no match.",
+    "Knowing the execution order is what turns a confusing query into a debuggable one for a BA."
+  ],
+  "real_world_example": "**Context:** A monthly report shows 4.812 active customers while the CRM shows 5.230, and finance refuses to sign it off.\n**BA role:** I own the report specification and must find the discrepancy.\n**What I did:** Traced the query against the execution order. The original used `WHERE` with a condition on an aggregate alias (silently excluding customers with no transactions), then `INNER JOIN` to a payments table — which dropped the 418 registered but not-yet-paying customers. Rewrote it as `LEFT JOIN` with the aggregate filter in `HAVING`, and documented in the report spec which rows are intentionally excluded.\n**Outcome:** The numbers reconciled to 5.230 with 418 explicitly labelled \"no transaction yet\"; finance signed off; the same bug pattern was found in two other reports by grepping for aggregate conditions in WHERE.\n**Lesson:** A report is a requirement with a definition of the population — and the join type is where that definition is usually broken.",
+  "steps": [
+    {
+      "step_id": "TECH-U2-L1--s1-how-sql-is-written-versus-how-the-database-engin",
+      "step_type": "THEORY_CARD",
+      "heading": "How SQL is written versus how the database engine executes it",
+      "heading_vi": "Thứ tự Viết Câu lệnh SQL vs. Thứ tự DB Thực thi Thực tế (Câu hỏi phỏng vấn kinh điển)",
+      "content": "- **Written order:** `SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT`.\n- **Engine execution order:**\n1. **`FROM` and `JOIN`** — resolve the source tables and join them.\n2. **`WHERE`** — filter raw rows *before* grouping (aggregate functions cannot be used here).\n3. **`GROUP BY`** — group rows along the analysis dimension.\n4. **`HAVING`** — filter groups *after* aggregation (`HAVING COUNT(*) > 10`).\n5. **`SELECT`** — pick columns and compute expressions or window functions.\n6. **`DISTINCT`** — remove duplicate rows.\n7. **`ORDER BY`** — sort; only now can SELECT aliases be referenced.\n8. **`LIMIT` / `OFFSET`** — paginate.",
+      "content_vi": "- **Thứ tự BA viết:** `SELECT -> FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> ORDER BY -> LIMIT`.\n- **Thứ tự Database Engine chạy ngầm:**\n  1. **`FROM` & `JOIN`**: Xác định các bảng nguồn và ghép nối dữ liệu.\n  2. **`WHERE`**: Lọc các dòng dữ liệu thô TRƯỚC khi gom nhóm (Không dùng được hàm `SUM/AVG/COUNT` trong `WHERE`!).\n  3. **`GROUP BY`**: Gom nhóm các dòng theo chiều phân tích.\n  4. **`HAVING`**: Lọc các nhóm SAU khi đã tính hàm tổng hợp (`HAVING COUNT(*) > 10`).\n  5. **`SELECT`**: Chọn các cột hiển thị và tính biểu thức/Window Functions.\n  6. **`DISTINCT`**: Loại bỏ dòng trùng.\n  7. **`ORDER BY`**: Sắp xếp kết quả (Lúc này mới dùng được Alias đặt ở `SELECT`!).\n  8. **`LIMIT / OFFSET`**: Cắt số dòng trả về."
+    },
+    {
+      "step_id": "TECH-U2-L1--s2-the-join-family-inner-left-right-full-cross-and-",
+      "step_type": "THEORY_CARD",
+      "heading": "The join family: INNER, LEFT, RIGHT, FULL, CROSS and SELF",
+      "heading_vi": "Họ các phép join: INNER, LEFT, RIGHT, FULL, CROSS và SELF",
+      "content": "| Join | Keeps | Use it when |\n|---|---|---|\n| `INNER JOIN` | only rows matching on both sides | both sides must exist (order with its customer) |\n| `LEFT JOIN` | every left row, `NULL` on the right | the left side is the population (all customers, with or without orders) |\n| `RIGHT JOIN` | every right row | rare: rewrite as `LEFT JOIN` for readability |\n| `FULL OUTER JOIN` | both sides, `NULL` filled | reconciliation between two sources |\n| `CROSS JOIN` | every combination | calendar spine, price matrix |\n| `SELF JOIN` | a table joined to itself | employee to manager, previous row comparison |\n\nWorked numbers: 5 230 customers, 4 812 with at least one order. `INNER JOIN` returns 4 812 rows; `LEFT JOIN` returns 5 230, of which 418 have `NULL` order columns. Choosing the join **is** choosing the population of the report.",
+      "content_vi": "| Phép join | Giữ lại | Dùng khi |\n|---|---|---|\n| `INNER JOIN` | chỉ dòng khớp ở cả hai phía | cả hai phía buộc phải tồn tại (đơn hàng có khách hàng) |\n| `LEFT JOIN` | mọi dòng bên trái, `NULL` ở bên phải | bên trái là tổng thể (mọi khách, có hay không có đơn) |\n| `RIGHT JOIN` | mọi dòng bên phải | hiếm dùng: viết lại thành `LEFT JOIN` cho dễ đọc |\n| `FULL OUTER JOIN` | cả hai phía, chỗ thiếu điền `NULL` | đối soát giữa hai nguồn |\n| `CROSS JOIN` | mọi tổ hợp | tạo lịch đủ ngày, ma trận giá |\n| `SELF JOIN` | bảng tự join với chính nó | nhân viên với quản lý, so sánh dòng trước |\n\nSố liệu cụ thể: 5 230 khách hàng, 4 812 khách có ít nhất một đơn. `INNER JOIN` trả 4 812 dòng; `LEFT JOIN` trả 5 230 dòng, trong đó 418 dòng có cột đơn hàng là `NULL`. Chọn phép join **chính là** chọn tổng thể của báo cáo."
+    },
+    {
+      "step_id": "TECH-U2-L1--s3-how-null-breaks-joins-filters-and-counts",
+      "step_type": "THEORY_CARD",
+      "heading": "How NULL breaks joins, filters and counts",
+      "heading_vi": "NULL phá join, bộ lọc và phép đếm như thế nào",
+      "content": "- **`NULL` is unknown, not zero or empty.** `NULL = NULL` is `NULL`, so every comparison against it filters the row out silently.\n- **`<>` and `NOT IN` drop nulls.** `WHERE status <> 'cancelled'` excludes rows where `status IS NULL`; `NOT IN (SELECT ...)` returns **zero rows** if the subquery contains a single `NULL`.\n- **`LEFT JOIN ... WHERE right.col = 'x'` becomes an `INNER JOIN`**, because `NULL = 'x'` is never true. Put the condition in the `ON` clause to keep the outer rows.\n- **`COUNT(*)` counts rows, `COUNT(col)` ignores nulls.** \"Customers with an order\" is `COUNT(DISTINCT o.customer_id)`, never `COUNT(*)`.\n- **`SUM` of an all-null group is `NULL`,** so wrap it: `COALESCE(SUM(amount), 0)`.\n- **Anti-join:** `LEFT JOIN ... WHERE right.key IS NULL` or `NOT EXISTS (...)` — always test it with a known-null case.",
+      "content_vi": "- **`NULL` là \"chưa biết\", không phải số 0 hay chuỗi rỗng.** `NULL = NULL` trả `NULL`, nên mọi so sánh với nó đều âm thầm loại dòng.\n- **`<>` và `NOT IN` làm rơi null.** `WHERE status <> 'cancelled'` loại luôn các dòng có `status IS NULL`; `NOT IN (SELECT ...)` trả **rỗng** chỉ vì subquery có một giá trị `NULL`.\n- **`LEFT JOIN ... WHERE right.col = 'x'` bị biến thành `INNER JOIN`**, vì `NULL = 'x'` không bao giờ đúng. Hãy đặt điều kiện trong mệnh đề `ON` để giữ dòng ngoài.\n- **`COUNT(*)` đếm dòng, `COUNT(col)` bỏ qua null.** \"Số khách có đơn\" phải là `COUNT(DISTINCT o.customer_id)`, không bao giờ là `COUNT(*)`.\n- **`SUM` của nhóm toàn null trả `NULL`,** nên hãy bọc lại: `COALESCE(SUM(amount), 0)`.\n- **Anti-join:** `LEFT JOIN ... WHERE right.key IS NULL` hoặc `NOT EXISTS (...)`, và luôn thử với một ca có null đã biết."
+    },
+    {
+      "step_id": "TECH-U2-L1--s4-subquery-join-or-cte-what-to-specify-and-when",
+      "step_type": "THEORY_CARD",
+      "heading": "Subquery, join or CTE: what to specify and when",
+      "heading_vi": "Subquery, join hay CTE: chọn cái nào và khi nào",
+      "content": "- **`JOIN` for enrichment:** bring columns from another table into the same row grain.\n- **Scalar subquery for one value:** `WHERE amount > (SELECT AVG(amount) FROM orders)` reads like the business sentence and avoids a self-join.\n- **`EXISTS` / `NOT EXISTS` for existence:** usually the safest filter, because it is immune to the `NOT IN` + `NULL` trap and stops at the first match.\n- **Derived table (subquery in `FROM`) for pre-aggregation:** aggregate the many-side first, then join, to avoid fan-out on sums.\n- **CTE (`WITH ... AS`)** is a named subquery for readability and reuse; in PostgreSQL 12+ it can be inlined, so it is not automatically a performance optimisation.\n- **Rule for the SRS:** state the grain of every intermediate step (\"one row per customer per month\"); almost every wrong join is a grain mismatch, not a syntax error.",
+      "content_vi": "- **`JOIN` để làm giàu dữ liệu:** mang cột từ bảng khác về cùng mức chi tiết của dòng.\n- **Subquery vô hướng cho một giá trị:** `WHERE amount > (SELECT AVG(amount) FROM orders)` đọc như câu nghiệp vụ và tránh self-join.\n- **`EXISTS` / `NOT EXISTS` để kiểm tra tồn tại:** thường là bộ lọc an toàn nhất vì miễn nhiễm bẫy `NOT IN` + `NULL` và dừng ngay khi khớp.\n- **Bảng dẫn xuất (subquery trong `FROM`) để tổng hợp trước:** gộp phía \"nhiều\" rồi mới join, tránh nhân dòng làm sai tổng.\n- **CTE (`WITH ... AS`)** là subquery có tên, giúp dễ đọc và tái sử dụng; từ PostgreSQL 12 trở đi nó có thể được inline nên không mặc nhiên là tối ưu hiệu năng.\n- **Quy tắc cho SRS:** ghi rõ mức chi tiết của từng bước trung gian (\"một dòng mỗi khách hàng mỗi tháng\"); gần như mọi join sai đều do lệch mức chi tiết chứ không do cú pháp."
+    },
+    {
+      "step_id": "TECH-U2-L1--s5-aggregation-rules-and-the-fan-out-trap",
+      "step_type": "THEORY_CARD",
+      "heading": "Aggregation rules and the fan-out trap",
+      "heading_vi": "Quy tắc tổng hợp và bẫy nhân dòng (fan-out)",
+      "content": "- **Every non-aggregated column must be in `GROUP BY`** (strict SQL: PostgreSQL, SQL Server, Oracle). MySQL with `ONLY_FULL_GROUP_BY` off returns an arbitrary row — a silent wrong answer.\n- **Fan-out:** joining a one-to-many table multiplies the base rows, so `SUM(o.amount)` after joining order lines counts the order once per line. Pre-aggregate then join, or use `SUM(DISTINCT ...)` only when you can prove uniqueness.\n- **`WHERE` before aggregation, `HAVING` after.** `HAVING COUNT(*) > 10` filters groups; `WHERE COUNT(*) > 10` is a syntax error.\n- **`COUNT(*)` vs `COUNT(col)` vs `COUNT(DISTINCT col)`** answer three different questions; state which one the KPI means.\n- **Average of averages is wrong.** The city average must be `SUM(sales)/SUM(orders)`, not the mean of branch averages — with 3 branches of 10, 20 and 5 employees the error is material.",
+      "content_vi": "- **Mọi cột không tổng hợp phải nằm trong `GROUP BY`** (SQL chuẩn: PostgreSQL, SQL Server, Oracle). MySQL khi tắt `ONLY_FULL_GROUP_BY` sẽ trả một dòng tuỳ ý — một đáp án sai âm thầm.\n- **Fan-out:** join vào bảng một-nhiều làm nhân số dòng gốc, nên `SUM(o.amount)` sau khi join chi tiết đơn sẽ cộng mỗi đơn nhiều lần. Hãy tổng hợp trước rồi mới join, hoặc chỉ dùng `SUM(DISTINCT ...)` khi chứng minh được tính duy nhất.\n- **`WHERE` chạy trước tổng hợp, `HAVING` chạy sau.** `HAVING COUNT(*) > 10` lọc nhóm; `WHERE COUNT(*) > 10` là lỗi cú pháp.\n- **`COUNT(*)`, `COUNT(col)` và `COUNT(DISTINCT col)`** trả lời ba câu hỏi khác nhau; phải nêu rõ KPI dùng cái nào.\n- **Trung bình của các trung bình là sai.** Trung bình toàn thành phố phải là `SUM(sales)/SUM(orders)`, không phải trung bình cộng của trung bình từng chi nhánh — với 3 chi nhánh 10, 20 và 5 nhân viên, sai số là đáng kể."
+    },
+    {
+      "step_id": "TECH-U2-L1--s6-window-functions-without-changing-the-grain",
+      "step_type": "THEORY_CARD",
+      "heading": "Window functions without changing the grain",
+      "heading_vi": "Hàm cửa sổ mà không làm đổi mức chi tiết",
+      "content": "- **`GROUP BY` collapses rows; a window function keeps every row** and adds a computed column — the right tool when the report must show detail and total together.\n- **`ROW_NUMBER()` deduplicates:** `ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY updated_at DESC)` then keep `rn = 1` gives the latest record per customer.\n- **`RANK()` vs `ROW_NUMBER()`:** ties share a rank with gaps in `RANK`, while `ROW_NUMBER` forces an arbitrary order — specify the tiebreaker so \"top 3\" is reproducible.\n- **`SUM(...) OVER (PARTITION BY region)`** adds a share-of-total column without a self-join; `SUM(...) OVER (ORDER BY day)` gives a running total.\n- **Windows run after `WHERE`/`GROUP BY` and before `ORDER BY`**, so a window alias cannot be filtered in `WHERE`; wrap it in a CTE and filter outside.",
+      "content_vi": "- **`GROUP BY` gộp dòng; hàm cửa sổ giữ nguyên mọi dòng** và thêm một cột tính toán — đúng công cụ khi báo cáo phải hiện chi tiết và tổng cùng lúc.\n- **`ROW_NUMBER()` để khử trùng:** `ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY updated_at DESC)` rồi giữ `rn = 1` cho bản ghi mới nhất của mỗi khách.\n- **`RANK()` khác `ROW_NUMBER()`:** đồng hạng chia sẻ thứ hạng và để trống bậc với `RANK`, còn `ROW_NUMBER` buộc một thứ tự tuỳ ý — hãy nêu khoá phá đồng hạng để \"top 3\" tái lập được.\n- **`SUM(...) OVER (PARTITION BY region)`** thêm cột tỷ trọng mà không cần self-join; `SUM(...) OVER (ORDER BY day)` cho tổng luỹ kế.\n- **Cửa sổ chạy sau `WHERE`/`GROUP BY` và trước `ORDER BY`**, nên không thể lọc alias của cửa sổ trong `WHERE`; hãy bọc trong CTE rồi lọc ở ngoài."
+    },
+    {
+      "step_id": "TECH-U2-L1--s7-step-7",
+      "step_type": "DIAGRAM",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "TECH-U2-L1--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "TECH-U2-L1--s9-step-9",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "**Context:** A monthly report shows 4.812 active customers while the CRM shows 5.230, and finance refuses to sign it off.\n**BA role:** I own the report specification and must find the discrepancy.\n**What I did:** Traced the query against the execution order. The original used `WHERE` with a condition on an aggregate alias (silently excluding customers with no transactions), then `INNER JOIN` to a payments table — which dropped the 418 registered but not-yet-paying customers. Rewrote it as `LEFT JOIN` with the aggregate filter in `HAVING`, and documented in the report spec which rows are intentionally excluded.\n**Outcome:** The numbers reconciled to 5.230 with 418 explicitly labelled \"no transaction yet\"; finance signed off; the same bug pattern was found in two other reports by grepping for aggregate conditions in WHERE.\n**Lesson:** A report is a requirement with a definition of the population — and the join type is where that definition is usually broken.",
+      "content_vi": "**Bối cảnh:** Báo cáo tháng ghi 4.812 khách hàng đang hoạt động trong khi CRM ghi 5.230, và phòng tài chính từ chối ký.\n**Vai trò BA:** Tôi phụ trách đặc tả báo cáo và phải tìm ra chênh lệch.\n**Tôi đã làm gì:** Truy vết câu truy vấn theo thứ tự thực thi. Bản gốc dùng `WHERE` với điều kiện trên alias tổng hợp (âm thầm loại khách không có giao dịch), rồi `INNER JOIN` sang bảng thanh toán — làm mất 418 khách đã đăng ký nhưng chưa thanh toán. Viết lại thành `LEFT JOIN` với điều kiện tổng hợp ở `HAVING`, và ghi rõ trong đặc tả báo cáo những dòng bị loại có chủ đích.\n**Kết quả:** Số liệu khớp về 5.230 với 418 khách được ghi nhãn rõ \"chưa có giao dịch\"; tài chính ký duyệt; cùng lỗi này được tìm thấy ở hai báo cáo khác nhờ rà điều kiện tổng hợp nằm trong WHERE.\n**Bài học:** Báo cáo là một yêu cầu kèm định nghĩa về tập dữ liệu — và kiểu join chính là nơi định nghĩa đó thường bị phá."
+    },
+    {
+      "step_id": "TECH-U2-L1--s10-step-10",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

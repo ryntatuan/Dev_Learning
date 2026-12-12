@@ -1,0 +1,91 @@
+{
+  "lesson_id": "BA-U1-L7",
+  "unit_id": "BA-UNIT-1",
+  "unit_title": "BABOK Foundations & Core Concepts (Ch. 1 & 2)",
+  "unit_title_vi": "Nền tảng BABOK & Các khái niệm cốt lõi (Chương 1 & 2)",
+  "title": "From business need to transition: a worked traceability walkthrough",
+  "title_vi": "Từ nhu cầu nghiệp vụ đến chuyển đổi: bài thực hành truy vết bốn tầng yêu cầu",
+  "mermaid_diagram": "flowchart LR\n    BR[\"BR-1: approval time 5 days to 1 day\"] --> SR1[\"SR-1: one exposure view\"]\n    BR --> SR2[\"SR-2: missing documents in minutes\"]\n    BR --> SR3[\"SR-3: auditable overrides\"]\n    SR1 --> FR1[\"FR-1 aggregate exposure\"]\n    SR1 --> NFR1[\"NFR-1 under 2s at p95\"]\n    SR2 --> FR2[\"FR-2 missing document flags\"]\n    SR3 --> FR3[\"FR-3 reason code on override\"]\n    SR3 --> NFR2[\"NFR-2 immutable 7-year retention\"]\n    BR --> TR[\"TR-1 migration, TR-2 parallel run, TR-3 training, TR-4 rollback\"]",
+  "key_takeaways": [
+    "A business requirement needs a baseline, a target, a population and a guardrail — otherwise the team can hit the number and miss the point.",
+    "Stakeholder requirements are written per role, in the stakeholder's language, and must never name a screen, API or vendor.",
+    "Solution requirements carry both halves — functional and non-functional — and an acceptance criterion a tester can execute unaided.",
+    "Transition requirements are temporary by definition, and that is precisely why they must be written before cut-over.",
+    "The traceability matrix turns change impact from an opinion into a lookup: every requirement can name its parent and its consequence."
+  ],
+  "real_world_example": "**What the four levels buy you in a steering committee**\n\n- **Question from the sponsor:** \"Why do we need 7-year retention if we are replacing the system anyway?\"\n- **Weak answer:** \"It is a compliance requirement.\" (true, unhelpful, invites negotiation)\n- **Traceable answer:** NFR-2 traces to SR-3 (auditable overrides), which traces to BR-1's guardrail on credit loss. Removing it means overrides cannot be reconstructed in an audit; the cost of that risk is a regulatory finding, not a storage cost.\n- **Outcome:** The decision moves from taste to evidence, and the storage debate is settled in one minute instead of one sprint.\n- **Lesson:** Traceability is not documentation overhead — it is the artefact that lets an executive decide quickly without reading the specification.",
+  "steps": [
+    {
+      "step_id": "BA-U1-L7--s1-step-1-business-requirement-with-a-metric",
+      "step_type": "THEORY_CARD",
+      "heading": "Step 1 — business requirement with a metric",
+      "heading_vi": "Bước 1 — business requirement có chỉ số",
+      "content": "Start with the outcome, not the system. For a retail bank whose loan approval takes five days:\n\n*BR-1: Reduce end-to-end approval time for retail loan applications from 5 working days to 1 working day for at least 80% of applications, without increasing the credit loss rate.*\n\nEvery clause earns its place: the **baseline** (5 days), the **target** (1 day), the **population** (80% of retail applications), and the **guardrail** (credit loss must not rise). A business requirement without a guardrail invites the team to hit the number by approving everything.",
+      "content_vi": "Bắt đầu từ kết quả, không phải từ hệ thống. Với một ngân hàng bán lẻ có thời gian phê duyệt khoản vay 5 ngày:\n\n*BR-1: Giảm thời gian phê duyệt đầu-cuối cho hồ sơ vay bán lẻ từ 5 ngày làm việc xuống 1 ngày làm việc cho ít nhất 80% hồ sơ, mà không làm tăng tỷ lệ tổn thất tín dụng.*\n\nMỗi mệnh đề đều có lý do: **đường cơ sở** (5 ngày), **mục tiêu** (1 ngày), **phạm vi** (80% hồ sơ bán lẻ), và **rào chắn** (tổn thất tín dụng không được tăng). Một business requirement không có rào chắn mời gọi đội dự án đạt chỉ số bằng cách duyệt tất cả hồ sơ."
+    },
+    {
+      "step_id": "BA-U1-L7--s2-step-2-stakeholder-requirements-who-does-what-di",
+      "step_type": "THEORY_CARD",
+      "heading": "Step 2 — stakeholder requirements: who does what differently",
+      "heading_vi": "Bước 2 — stakeholder requirements: ai phải làm việc khác đi",
+      "content": "Now describe the change from each stakeholder's side, in their language:\n\n- *SR-1 (credit officer): needs the customer's total exposure across all products in one view, so a decision can be made without switching four systems.*\n- *SR-2 (branch staff): needs to know within minutes which documents are missing, so the customer is not sent home twice.*\n- *SR-3 (risk manager): needs every override of the scoring rule to be recorded with a reason, so exceptions can be audited.*\n\nNotice that none of these names a screen, an API or a vendor. Each one is a capability someone needs, and each one traces up to BR-1.",
+      "content_vi": "Giờ mô tả thay đổi từ phía từng stakeholder, bằng ngôn ngữ của họ:\n\n- *SR-1 (cán bộ tín dụng): cần thấy tổng dư nợ của khách hàng trên mọi sản phẩm trong một màn hình, để ra quyết định mà không phải chuyển qua bốn hệ thống.*\n- *SR-2 (nhân viên chi nhánh): cần biết trong vài phút hồ sơ còn thiếu giấy tờ gì, để khách không phải về nhà hai lần.*\n- *SR-3 (quản lý rủi ro): cần mọi lần ghi đè quy tắc chấm điểm đều được ghi lại kèm lý do, để kiểm toán được các ngoại lệ.*\n\nĐể ý: không mục nào nhắc tới màn hình, API hay nhà cung cấp. Mỗi mục là một năng lực ai đó cần, và mỗi mục truy vết lên BR-1."
+    },
+    {
+      "step_id": "BA-U1-L7--s3-step-3-solution-requirements-functional-non-func",
+      "step_type": "THEORY_CARD",
+      "heading": "Step 3 — solution requirements: functional, non-functional, acceptance criteria",
+      "heading_vi": "Bước 3 — solution requirements: chức năng, phi chức năng, tiêu chí chấp nhận",
+      "content": "Only now do we specify the solution, and we specify both halves:\n\n- **Functional** — FR-1 *aggregate exposure from core banking, card and loan systems and display it with an as-of timestamp*; FR-2 *flag missing documents per product with the rule that triggered the flag*; FR-3 *require a reason code when the scoring recommendation is overridden*.\n- **Non-functional** — NFR-1 *exposure view renders in under 2 seconds at p95 with 500 concurrent users*; NFR-2 *every override is retained for 7 years and immutable*; NFR-3 *the view is available 06:00–22:00 with 99.5% monthly availability*.\n\nEach requirement should carry an **acceptance criterion** that a tester could execute without asking the BA: *\"given a customer with an active card and two loans, when the officer opens the exposure view, then all three balances appear with a timestamp no older than 5 minutes.\"*",
+      "content_vi": "Chỉ tới lúc này mới đặc tả giải pháp, và phải đặc tả cả hai nửa:\n\n- **Chức năng** — FR-1 *tổng hợp dư nợ từ hệ thống core banking, thẻ và khoản vay rồi hiển thị kèm mốc thời gian dữ liệu*; FR-2 *đánh dấu giấy tờ còn thiếu theo từng sản phẩm kèm quy tắc đã kích hoạt cảnh báo*; FR-3 *bắt buộc nhập mã lý do khi ghi đè khuyến nghị chấm điểm*.\n- **Phi chức năng** — NFR-1 *màn hình dư nợ hiển thị dưới 2 giây ở p95 với 500 người dùng đồng thời*; NFR-2 *mọi lần ghi đè được lưu 7 năm và không thể sửa*; NFR-3 *màn hình khả dụng 06:00–22:00 với độ sẵn sàng 99,5% theo tháng*.\n\nMỗi yêu cầu nên mang một **tiêu chí chấp nhận** mà kiểm thử viên thực thi được mà không phải hỏi lại BA: *\"với khách hàng có một thẻ đang hoạt động và hai khoản vay, khi cán bộ mở màn hình dư nợ, cả ba số dư hiện ra với mốc thời gian không cũ hơn 5 phút.\"*"
+    },
+    {
+      "step_id": "BA-U1-L7--s4-step-4-transition-requirements-only-during-the-m",
+      "step_type": "THEORY_CARD",
+      "heading": "Step 4 — transition requirements: only during the move",
+      "heading_vi": "Bước 4 — transition requirements: chỉ tồn tại trong lúc chuyển",
+      "content": "The requirements that decide whether go-live survives are temporary:\n\n- **TR-1** *historical applications in progress are migrated with their current status and assigned officer; records older than 24 months are archived, not migrated*.\n- **TR-2** *for the first 10 working days both the old and new approval paths run in parallel, and the old path is read-only.*\n- **TR-3** *credit officers complete a 90-minute simulation on exception handling before receiving production access.*\n- **TR-4** *rollback: if the new path fails for more than 4 hours, approvals revert to the old system with a manual reconciliation log.*\n\nThese retire once the change is embedded — which is exactly why they must be written before the cut-over, not discovered during it.",
+      "content_vi": "Những yêu cầu quyết định go-live có sống sót hay không lại là những yêu cầu tạm thời:\n\n- **TR-1** *các hồ sơ đang xử lý dở được migrate kèm trạng thái hiện tại và cán bộ phụ trách; hồ sơ cũ hơn 24 tháng được lưu trữ chứ không migrate*.\n- **TR-2** *trong 10 ngày làm việc đầu, cả luồng phê duyệt cũ và mới chạy song song, luồng cũ ở chế độ chỉ đọc.*\n- **TR-3** *cán bộ tín dụng hoàn thành bài mô phỏng 90 phút về xử lý ngoại lệ trước khi được cấp quyền trên production.*\n- **TR-4** *rollback: nếu luồng mới lỗi quá 4 giờ, phê duyệt quay về hệ thống cũ kèm nhật ký đối soát thủ công.*\n\nNhững yêu cầu này hết hiệu lực khi thay đổi đã ổn định — chính vì thế chúng phải được viết trước cut-over, không phải phát hiện trong lúc cut-over."
+    },
+    {
+      "step_id": "BA-U1-L7--s5-keeping-the-chain-alive-traceability-and-change-",
+      "step_type": "THEORY_CARD",
+      "heading": "Keeping the chain alive: traceability and change impact",
+      "heading_vi": "Giữ chuỗi sống: truy vết và phân tích ảnh hưởng",
+      "content": "A traceability matrix is a table with four columns — business, stakeholder, solution, transition — and every row tells you *why* a requirement exists and *what breaks* if it changes.\n\nThe payoff appears the first time a stakeholder asks to drop the parallel-run period. Without the matrix the answer is an opinion; with it, the answer is: TR-2 exists because SR-2 (missing documents) has the highest error rate, and removing it leaves the branch exposed for the first two weeks. Change impact stops being a meeting and becomes a lookup.",
+      "content_vi": "Ma trận truy vết là một bảng bốn cột — business, stakeholder, solution, transition — và mỗi dòng cho biết *vì sao* một yêu cầu tồn tại và *cái gì sẽ vỡ* nếu nó thay đổi.\n\nGiá trị của nó xuất hiện ngay lần đầu một stakeholder đề nghị bỏ giai đoạn chạy song song. Không có ma trận, câu trả lời là ý kiến; có ma trận, câu trả lời là: TR-2 tồn tại vì SR-2 (giấy tờ còn thiếu) có tỷ lệ lỗi cao nhất, và bỏ nó sẽ khiến chi nhánh chịu rủi ro trong hai tuần đầu. Phân tích ảnh hưởng không còn là một cuộc họp mà là một lần tra bảng."
+    },
+    {
+      "step_id": "BA-U1-L7--s6-step-6",
+      "step_type": "DIAGRAM",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L7--s7-step-7",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "**What the four levels buy you in a steering committee**\n\n- **Question from the sponsor:** \"Why do we need 7-year retention if we are replacing the system anyway?\"\n- **Weak answer:** \"It is a compliance requirement.\" (true, unhelpful, invites negotiation)\n- **Traceable answer:** NFR-2 traces to SR-3 (auditable overrides), which traces to BR-1's guardrail on credit loss. Removing it means overrides cannot be reconstructed in an audit; the cost of that risk is a regulatory finding, not a storage cost.\n- **Outcome:** The decision moves from taste to evidence, and the storage debate is settled in one minute instead of one sprint.\n- **Lesson:** Traceability is not documentation overhead — it is the artefact that lets an executive decide quickly without reading the specification.",
+      "content_vi": "**Bốn tầng yêu cầu mang lại gì trong một buổi steering committee**\n\n- **Câu hỏi của sponsor:** \"Tại sao cần lưu 7 năm khi chúng ta thay hệ thống rồi?\"\n- **Câu trả lời yếu:** \"Đó là yêu cầu tuân thủ.\" (đúng, nhưng vô ích và mời gọi thương lượng)\n- **Câu trả lời có truy vết:** NFR-2 truy vết lên SR-3 (ghi đè kiểm toán được), rồi lên rào chắn tổn thất tín dụng của BR-1. Bỏ nó nghĩa là không thể dựng lại các lần ghi đè khi kiểm toán; cái giá của rủi ro đó là một kết luận vi phạm của cơ quan quản lý, không phải chi phí lưu trữ.\n- **Kết quả:** Quyết định chuyển từ cảm tính sang bằng chứng, và cuộc tranh luận về dung lượng lưu trữ kết thúc trong một phút thay vì một sprint.\n- **Bài học:** Truy vết không phải gánh nặng tài liệu — nó là sản phẩm cho phép lãnh đạo quyết nhanh mà không phải đọc đặc tả."
+    },
+    {
+      "step_id": "BA-U1-L7--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L7--s9-step-9",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

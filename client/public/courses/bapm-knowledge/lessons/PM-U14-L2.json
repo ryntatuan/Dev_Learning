@@ -1,0 +1,123 @@
+{
+  "lesson_id": "PM-U14-L2",
+  "unit_id": "PM-UNIT-14",
+  "unit_title": "PMBOK 7 Models, Methods, Artifacts & Master PMP Formulas",
+  "unit_title_vi": "Kho Mô hình, Hiện vật PMBOK 7 & Công thức Tính toán PMP (EVM, PERT, EMV)",
+  "title": "Master PMP / CAPM Formulas Cheat Sheet (EVM, PERT, Channels, EMV, PTA)",
+  "title_vi": "Bảng Tổng hợp Công thức Tính toán Thi PMP / CAPM (EVM, PERT, EMV)",
+  "mermaid_diagram": "flowchart LR\n    EVM[\"Earned Value (EV), Planned Value (PV), Actual Cost (AC)\"] --> VAR[\"Variances:\\nCV = EV - AC\\nSV = EV - PV\"]\n    EVM --> IDX[\"Indices:\\nCPI = EV / AC\\nSPI = EV / PV\"]\n    IDX --> FORE[\"Forecasting:\\nEAC = BAC / CPI\\nETC = EAC - AC\\nTCPI = (BAC-EV)/(BAC-AC)\"]",
+  "key_takeaways": [
+    "Earned value starts from three values: planned value (PV), earned value (EV), and actual cost (AC).",
+    "Variances: CV = EV − AC and SV = EV − PV; a negative value means unfavourable, that is behind plan on cost or schedule.",
+    "Indices: CPI = EV / AC and SPI = EV / PV; a value below 1 means worse than planned, above 1 means better.",
+    "Forecasting: EAC = BAC / CPI, ETC = EAC − AC, and TCPI = (BAC − EV)/(BAC − AC) for the efficiency still required.",
+    "Other formulas to memorise: PERT = (O + 4M + P)/6, communication channels = n(n−1)/2, EMV = probability × impact, and PTA on a fixed-price incentive contract."
+  ],
+  "real_world_example": "**One exam question, four ways to be wrong**\n\n- **Context:** A trainee computes CPI as AC/EV and concludes the project is doing well. The numbers: BAC 1,000,000; PV 400,000; EV 360,000; AC 450,000.\n- **PM role:** Coach for the certification study group.\n- **What I did:** Walked through the same data four ways. CPI = 360/450 = 0.80 (cost overrun), SPI = 360/400 = 0.90 (behind schedule), EAC = 1,000,000/0.80 = 1,250,000, and TCPI = (1,000,000−360,000)/(1,000,000−450,000) = 1.16 — the team must be 16% more efficient. Then I asked which formula answers ‘will we finish within budget?’ — only EAC does.\n- **Outcome:** The group stopped mixing indices and variances, and the same four-step check became their revision routine.\n- **Lesson:** Memorise the formulas as questions, not symbols — variance answers ‘are we off?’, index ‘how badly?’, forecast ‘where will we land?’",
+  "steps": [
+    {
+      "step_id": "PM-U14-L2--s1-1-earned-value-management-evm-formulas",
+      "step_type": "THEORY_CARD",
+      "heading": "1. Earned Value Management (EVM) formulas",
+      "heading_vi": "1. Bộ Công thức Earned Value Management (EVM)",
+      "content": "- **CV (Cost Variance)** = EV − AC (CV > 0: under budget; CV < 0: over budget)\n- **SV (Schedule Variance)** = EV − PV (SV > 0: ahead of schedule; SV < 0: behind)\n- **CPI (Cost Performance Index)** = EV / AC (CPI > 1: good; CPI < 1: over budget)\n- **SPI (Schedule Performance Index)** = EV / PV (SPI > 1: good; SPI < 1: behind)\n- **EAC (Estimate at Completion):**\n  + current variance is typical and continues: `EAC = BAC / CPI`\n  + variance is a one-off (atypical): `EAC = AC + (BAC − EV)`\n  + both cost and schedule drive the forecast: `EAC = AC + [(BAC − EV) / (CPI × SPI)]`\n- **ETC (Estimate to Complete)** = EAC − AC\n- **VAC (Variance at Completion)** = BAC − EAC\n- **TCPI (To-Complete Performance Index)** = (BAC − EV) / (BAC − AC) (if > 1, reaching BAC is harder)",
+      "content_vi": "- **CV (Cost Variance)** = EV - AC (CV > 0: Under budget; CV < 0: Over budget)\n- **SV (Schedule Variance)** = EV - PV (SV > 0: Ahead of schedule; SV < 0: Behind schedule)\n- **CPI (Cost Performance Index)** = EV / AC (CPI > 1: Tốt; CPI < 1: Vượt chi phí)\n- **SPI (Schedule Performance Index)** = EV / PV (SPI > 1: Tốt; SPI < 1: Chậm tiến độ)\n- **EAC (Estimate at Completion):**\n  + Nếu sai lệch hiện tại tiếp diễn điển hình: `EAC = BAC / CPI`\n  + Nếu sai lệch chỉ là bất thường 1 lần (Atypical): `EAC = AC + (BAC - EV)`\n  + Nếu cả Cost và Schedule đều ảnh hưởng: `EAC = AC + [(BAC - EV) / (CPI * SPI)]`\n- **ETC (Estimate to Complete)** = EAC - AC\n- **VAC (Variance at Completion)** = BAC - EAC\n- **TCPI (To-Complete Performance Index)** = (BAC - EV) / (BAC - AC) (Nếu > 1: Khó đạt BAC hơn)"
+    },
+    {
+      "step_id": "PM-U14-L2--s2-2-three-point-estimating-pert-communication-chan",
+      "step_type": "THEORY_CARD",
+      "heading": "2. Three-point estimating (PERT), communication channels, and EMV formulas",
+      "heading_vi": "2. Công thức Ước lượng 3 Điểm (PERT), Kênh Giao tiếp & EMV",
+      "content": "- **Three-point estimating (triangular):** `E = (O + M + P) / 3`\n- **Three-point estimating (PERT / beta):** `E = (O + 4M + P) / 6`, standard deviation `SD (sigma) = (P − O) / 6`\n- **Number of communication channels:** `N × (N − 1) / 2`\n- **Expected Monetary Value (EMV):** `EMV = Probability × Impact`",
+      "content_vi": "- **Three-Point Estimating (Triangular):** `E = (O + M + P) / 3`\n- **Three-Point Estimating (PERT / Beta):** `E = (O + 4M + P) / 6`, Độ lệch chuẩn `SD (Sigma) = (P - O) / 6`\n- **Số Kênh Giao tiếp (Communication Channels):** `N * (N - 1) / 2`\n- **Expected Monetary Value (EMV):** `EMV = Probability * Impact`"
+    },
+    {
+      "step_id": "PM-U14-L2--s3-3-evm-in-one-worked-month-pv-ev-ac-variances-and",
+      "step_type": "THEORY_CARD",
+      "heading": "3. EVM in One Worked Month: PV, EV, AC, Variances and Indices",
+      "heading_vi": "3. EVM qua một tháng thực tế: PV, EV, AC, độ lệch và chỉ số",
+      "content": "Take BAC = 500,000; at the end of month 4, PV = 200,000, EV = 180,000, AC = 210,000.\n\n- **PV** is the budgeted cost of work scheduled - what we planned to have earned by now.\n- **EV** is the budgeted cost of work performed - what we have actually earned, priced at planned rates.\n- **AC** is the actual cost of the work performed.\n- **CV = EV - AC = 180,000 - 210,000 = -30,000.** Negative -> over budget by 30,000.\n- **SV = EV - PV = 180,000 - 200,000 = -20,000.** Negative -> behind schedule by 20,000 of planned value.\n- **CPI = EV / AC = 180,000 / 210,000 = 0.86.** We buy 86 cents of planned work for every dollar spent.\n- **SPI = EV / PV = 180,000 / 200,000 = 0.90.** We are earning 10% less value than planned.\n\nTwo sanity checks before trusting any result: EV is never based on hours spent (that is AC in disguise), and percentage complete is measured against BAC: EV = 36% x 500,000 = 180,000. Always label which input is planned, which is earned, which is actual.",
+      "content_vi": "Lấy BAC = 500.000; cuối tháng 4 có PV = 200.000, EV = 180.000, AC = 210.000.\n\n- **PV** là chi phí ngân sách của công việc theo kế hoạch - phần lẽ ra đã kiếm được đến nay.\n- **EV** là chi phí ngân sách của công việc đã thực hiện - phần thực sự kiếm được, tính theo đơn giá kế hoạch.\n- **AC** là chi phí thực tế của công việc đã thực hiện.\n- **CV = EV - AC = 180.000 - 210.000 = -30.000.** Âm -> vượt ngân sách 30.000.\n- **SV = EV - PV = 180.000 - 200.000 = -20.000.** Âm -> chậm tiến độ 20.000 giá trị kế hoạch.\n- **CPI = EV / AC = 180.000 / 210.000 = 0,86.** Mỗi đô la chi ra chỉ mua được 86 xu công việc theo kế hoạch.\n- **SPI = EV / PV = 180.000 / 200.000 = 0,90.** Mỗi kỳ chỉ kiếm được ít hơn kế hoạch 10% giá trị.\n\nHai bước kiểm tra trước khi tin vào bất kỳ kết quả nào: EV không bao giờ tính theo giờ đã bỏ ra (đó là AC trá hình), và phần trăm hoàn thành phải đo trên BAC: EV = 36% x 500.000 = 180.000. Luôn dán nhãn đâu là kế hoạch, đâu là giá trị kiếm được, đâu là chi phí thực tế."
+    },
+    {
+      "step_id": "PM-U14-L2--s4-4-forecasting-the-finish-eac-etc-vac-and-tcpi",
+      "step_type": "THEORY_CARD",
+      "heading": "4. Forecasting the Finish: EAC, ETC, VAC and TCPI",
+      "heading_vi": "4. Dự báo điểm kết thúc: EAC, ETC, VAC và TCPI",
+      "content": "Same data: BAC 500,000, EV 180,000, AC 210,000, CPI 0.86, SPI 0.90. Three forecasts, three assumptions:\n\n- **Variance typical:** EAC = BAC / CPI = 500,000 / 0.86 = 581,395 - current cost efficiency continues.\n- **Variance atypical (one-off):** EAC = AC + (BAC - EV) = 210,000 + 320,000 = 530,000 - remaining work will run at planned cost.\n- **Both cost and schedule pressure continue:** EAC = AC + (BAC - EV) / (CPI x SPI) = 210,000 + 320,000 / 0.774 = 623,400.\n\nThen **ETC = EAC - AC = 371,395** (money still needed), **VAC = BAC - EAC = -81,395** (expected overrun), and **TCPI = (BAC - EV) / (BAC - AC) = 320,000 / 290,000 = 1.10** - the remaining work must be 10% more cost-efficient than plan to still land on BAC.\n\nChoosing the right line is the exam point: typical -> divide by CPI; one-off -> add the remainder at planned cost; schedule is also draining money -> combine CPI and SPI. Never average the three forecasts.",
+      "content_vi": "Cùng bộ số: BAC 500.000, EV 180.000, AC 210.000, CPI 0,86, SPI 0,90. Ba dự báo, ba giả định:\n\n- **Sai lệch tiếp diễn (typical):** EAC = BAC / CPI = 500.000 / 0,86 = 581.395 - hiệu quả chi phí hiện tại tiếp tục.\n- **Sai lệch chỉ một lần (atypical):** EAC = AC + (BAC - EV) = 210.000 + 320.000 = 530.000 - phần còn lại sẽ chạy đúng giá kế hoạch.\n- **Cả áp lực chi phí và tiến độ tiếp diễn:** EAC = AC + (BAC - EV) / (CPI x SPI) = 210.000 + 320.000 / 0,774 = 623.400.\n\nTiếp theo **ETC = EAC - AC = 371.395** (số tiền còn cần), **VAC = BAC - EAC = -81.395** (dự kiến vượt), và **TCPI = (BAC - EV) / (BAC - AC) = 320.000 / 290.000 = 1,10** - phần việc còn lại phải hiệu quả hơn kế hoạch 10% mới về đúng BAC.\n\nChọn đúng công thức là điểm thi: tiếp diễn -> chia cho CPI; một lần -> cộng phần còn lại theo giá kế hoạch; tiến độ cũng đang ngốn tiền -> kết hợp CPI và SPI. Không bao giờ lấy trung bình ba dự báo."
+    },
+    {
+      "step_id": "PM-U14-L2--s5-5-estimating-uncertainty-and-team-size-pert-sigm",
+      "step_type": "THEORY_CARD",
+      "heading": "5. Estimating Uncertainty and Team Size: PERT, Sigma and Channels",
+      "heading_vi": "5. Ước lượng độ bất định và quy mô đội: PERT, Sigma và số kênh",
+      "content": "- **PERT expected duration:** E = (O + 4M + P) / 6. For O = 4, M = 6, P = 14 days: E = (4 + 24 + 14) / 6 = 7 days.\n- **Standard deviation:** sigma = (P - O) / 6 = (14 - 4) / 6 = 1.67 days, so the 68% range is 5.3 to 8.7 days and the 95% range is roughly 3.7 to 10.3 days (plus or minus two sigma).\n- **Triangular estimate** on the same data is (4 + 6 + 14) / 3 = 8 days; it leans toward the pessimistic side, while the beta shape behind PERT does not.\n- **Communication channels:** N(N - 1) / 2. Nine stakeholders give 9 x 8 / 2 = 36 channels; add one person and it becomes 45 - nine new links from a single hire.\n\nPractice points: PERT returns an expected value, not a commitment, so quote the range when you present it. Channels count people who must communicate two-way - state whether the project manager is included and stay consistent inside a question.",
+      "content_vi": "- **Thời lượng kỳ vọng PERT:** E = (O + 4M + P) / 6. Với O = 4, M = 6, P = 14 ngày: E = (4 + 24 + 14) / 6 = 7 ngày.\n- **Độ lệch chuẩn:** sigma = (P - O) / 6 = (14 - 4) / 6 = 1,67 ngày, nên khoảng 68% là 5,3 đến 8,7 ngày và khoảng 95% xấp xỉ 3,7 đến 10,3 ngày (cộng trừ hai sigma).\n- **Ước lượng tam giác** trên cùng dữ liệu là (4 + 6 + 14) / 3 = 8 ngày; nó nghiêng về phía bi quan, còn phân bố beta phía sau PERT thì không.\n- **Số kênh giao tiếp:** N(N - 1) / 2. Chín người liên quan cho 9 x 8 / 2 = 36 kênh; thêm một người thành 45 - chín kết nối mới chỉ từ một người tuyển thêm.\n\nĐiểm thực hành: PERT cho giá trị kỳ vọng, không phải cam kết, nên hãy nêu kèm khoảng khi trình bày. Số kênh đếm những người phải trao đổi hai chiều - nói rõ có tính quản lý dự án hay không và giữ nhất quán trong một câu hỏi."
+    },
+    {
+      "step_id": "PM-U14-L2--s6-6-value-and-selection-formulas-roi-payback-npv-a",
+      "step_type": "THEORY_CARD",
+      "heading": "6. Value and Selection Formulas: ROI, Payback, NPV and IRR",
+      "heading_vi": "6. Công thức giá trị và chọn đầu tư: ROI, Payback, NPV và IRR",
+      "content": "Investment 200,000; net inflows 60,000, 80,000, 90,000 and 70,000 over four years.\n\n- **ROI** = (total benefit - cost) / cost = (300,000 - 200,000) / 200,000 = 50%. Fast to compute, blind to timing.\n- **Payback** = time until cumulative inflow covers the investment: 60,000 + 80,000 = 140,000 by year 2, so payback = 2 + 60,000 / 90,000 = 2.67 years, about 2 years 8 months. It ignores everything after payback.\n- **NPV at 10%** = 54,545 + 66,116 + 67,618 + 47,811 - 200,000 = **+36,090**. Positive -> the project adds value at the hurdle rate.\n- **IRR** is the rate where NPV = 0, here about **17.8%**. Above the 10% hurdle rate -> acceptable.\n\nDecision rules: NPV for absolute value created and for ranking mutually exclusive projects of similar risk and life; IRR for comparing against a hurdle rate, but it misleads with non-conventional cash flows; payback for liquidity and risk screening; ROI for a quick business-case sanity check. State the discount rate, the period length, and whether cash flows are net of tax.",
+      "content_vi": "Đầu tư 200.000; dòng tiền ròng 60.000, 80.000, 90.000 và 70.000 trong bốn năm.\n\n- **ROI** = (tổng lợi ích - chi phí) / chi phí = (300.000 - 200.000) / 200.000 = 50%. Tính nhanh nhưng mù về thời điểm.\n- **Payback** = thời gian đến khi dòng tiền luỹ kế bù được vốn: 60.000 + 80.000 = 140.000 sau năm 2, nên payback = 2 + 60.000 / 90.000 = 2,67 năm, khoảng 2 năm 8 tháng. Nó bỏ qua mọi thứ sau mốc hoàn vốn.\n- **NPV ở 10%** = 54.545 + 66.116 + 67.618 + 47.811 - 200.000 = **+36.090**. Dương -> dự án tạo thêm giá trị theo tỷ suất yêu cầu.\n- **IRR** là tỷ lệ làm NPV = 0, ở đây khoảng **17,8%**. Cao hơn tỷ suất yêu cầu 10% -> chấp nhận được.\n\nQuy tắc quyết định: NPV cho giá trị tuyệt đối và để xếp hạng các dự án loại trừ nhau có cùng rủi ro và vòng đời; IRR để so với tỷ suất yêu cầu nhưng dễ sai với dòng tiền không chuẩn; payback cho thanh khoản và sàng lọc rủi ro; ROI để kiểm tra nhanh business case. Luôn nêu tỷ lệ chiết khấu, độ dài kỳ và dòng tiền đã trừ thuế hay chưa."
+    },
+    {
+      "step_id": "PM-U14-L2--s7-7-risk-and-quality-money-emv-decision-trees-and-",
+      "step_type": "THEORY_CARD",
+      "heading": "7. Risk and Quality Money: EMV, Decision Trees and Cost of Quality",
+      "heading_vi": "7. Tiền cho rủi ro và chất lượng: EMV, cây quyết định và chi phí chất lượng",
+      "content": "- **EMV** = probability x impact, signed. Threat: 20% x (-50,000) = -10,000. Opportunity: 30% x (+40,000) = +12,000. Portfolio EMV = +2,000.\n- **Decision tree:** build option = 0.6 x 300,000 + 0.4 x (-80,000) = 148,000; buy option = 0.9 x 200,000 + 0.1 x (-20,000) = 178,000. EMV favours buying, but it hides the downside - check risk appetite before following it.\n- **Cost of quality:** prevention 40,000 + appraisal 25,000 + internal failure 30,000 + external failure 60,000 = 155,000, of which 90,000 (58%) is failure cost. Moving spend from failure to prevention is usually the cheapest saving available.\n\nEMV ranks options; it does not remove risk. Pair every EMV answer with the worst case and the cost of the mitigation, and remember that a positive EMV can still break a cash-constrained project.",
+      "content_vi": "- **EMV** = xác suất x tác động, có dấu. Rủi ro tiêu cực: 20% x (-50.000) = -10.000. Cơ hội: 30% x (+40.000) = +12.000. EMV của danh mục = +2.000.\n- **Cây quyết định:** phương án tự làm = 0,6 x 300.000 + 0,4 x (-80.000) = 148.000; phương án mua = 0,9 x 200.000 + 0,1 x (-20.000) = 178.000. EMV nghiêng về phương án mua nhưng che mất kịch bản xấu - hãy kiểm tra khẩu vị rủi ro trước khi làm theo.\n- **Chi phí chất lượng:** phòng ngừa 40.000 + đánh giá 25.000 + lỗi nội bộ 30.000 + lỗi bên ngoài 60.000 = 155.000, trong đó 90.000 (58%) là chi phí do lỗi. Chuyển chi tiêu từ xử lý lỗi sang phòng ngừa thường là khoản tiết kiệm rẻ nhất.\n\nEMV xếp hạng phương án, không loại bỏ rủi ro. Mỗi câu trả lời EMV nên đi kèm kịch bản xấu nhất và chi phí biện pháp giảm thiểu, và nhớ rằng EMV dương vẫn có thể làm sập một dự án thiếu tiền mặt."
+    },
+    {
+      "step_id": "PM-U14-L2--s8-8-reading-cpi-and-spi-to-decide-not-to-report",
+      "step_type": "THEORY_CARD",
+      "heading": "8. Reading CPI and SPI to Decide, Not to Report",
+      "heading_vi": "8. Đọc CPI và SPI để ra quyết định, không phải để báo cáo",
+      "content": "Indices are only useful when they trigger a decision. Read the pair, then the trend.\n\n- **CPI < 1 and SPI < 1** - over budget and behind. Re-plan scope or re-baseline; crashing and fast-tracking add cost, which this project cannot absorb.\n- **CPI < 1 and SPI > 1** - buying schedule with money (overtime, extra resources). Check burn rate, quality and team sustainability before continuing.\n- **CPI > 1 and SPI < 1** - cheap but slow: usually a bottleneck, under-staffing, or EV being under-claimed. Fix the constraint, not the budget.\n- **CPI > 1 and SPI > 1** - healthy, so verify EV discipline and the tail: TCPI shows whether the trend must hold to hit BAC.\n\nThen add judgement. One bad period is noise, three is a trend; SPI loses meaning near the end because most value is already earned; a favourable CPI with rising defect rates is borrowing from the future. Practical triggers: CPI below 0.95 for two consecutive periods -> escalate; TCPI above 1.10 -> re-plan instead of exhorting the team; VAC beyond tolerance -> formal change request.",
+      "content_vi": "Chỉ số chỉ có ích khi nó kích hoạt một quyết định. Hãy đọc cặp chỉ số, rồi đọc xu hướng.\n\n- **CPI < 1 và SPI < 1** - vượt chi và chậm tiến độ. Lập lại phạm vi hoặc đường cơ sở; crashing và fast-tracking đều làm tăng chi phí, thứ dự án này không còn chịu được.\n- **CPI < 1 và SPI > 1** - đang mua tiến độ bằng tiền (làm thêm giờ, thêm nguồn lực). Kiểm tra tốc độ đốt tiền, chất lượng và sức bền của đội trước khi tiếp tục.\n- **CPI > 1 và SPI < 1** - rẻ nhưng chậm: thường do điểm nghẽn, thiếu người, hoặc EV đang bị khai thấp. Sửa ràng buộc, đừng sửa ngân sách.\n- **CPI > 1 và SPI > 1** - khoẻ, nhưng phải kiểm tra kỷ luật ghi nhận EV và phần đuôi dự án: TCPI cho biết xu hướng này có phải giữ được để về đúng BAC.\n\nSau đó thêm phán đoán. Một kỳ xấu là nhiễu, ba kỳ là xu hướng; SPI mất ý nghĩa về cuối vì phần lớn giá trị đã kiếm xong; CPI đẹp mà tỷ lệ lỗi tăng là đang vay mượn từ tương lai. Ngưỡng thực dụng: CPI dưới 0,95 hai kỳ liên tiếp -> leo thang; TCPI trên 1,10 -> lập lại kế hoạch thay vì động viên đội; VAC vượt dung sai -> yêu cầu thay đổi chính thức."
+    },
+    {
+      "step_id": "PM-U14-L2--s9-9-ten-calculation-traps-that-cost-marks",
+      "step_type": "THEORY_CARD",
+      "heading": "9. Ten Calculation Traps That Cost Marks",
+      "heading_vi": "9. Mười lỗi tính toán thường mất điểm",
+      "content": "- **Using AC as EV** - a slip that quietly makes CPI look like 1.00. EV is earned value at planned rates.\n- **Dividing the wrong way** - CPI = EV / AC, never AC / EV; SPI = EV / PV, never PV / EV.\n- **Applying percentage complete to PV** instead of BAC when computing EV.\n- **Mixing EAC assumptions** - divide by CPI only while the variance is expected to continue.\n- **Using BAC in the TCPI denominator** - remaining work over remaining budget: (BAC - EV) / (BAC - AC).\n- **Charting SPI to the end** - near completion it drifts to 1.0 and hides a real delay; forecast dates instead.\n- **Adding variances across phases** with different baselines, or mixing currency units.\n- **EMV sign errors** - threats negative, opportunities positive; a decision tree sums branch EMV, not best and worst case.\n- **Discounting twice** in NPV, or comparing NPVs of different scales and lives without a portfolio view.\n- **Percent versus decimal** - 20% enters a formula as 0.20.\n\nBefore answering, label every input: planned, earned, actual. Half of these errors disappear at that step.",
+      "content_vi": "- **Dùng AC thay cho EV** - lỗi âm thầm làm CPI trông như 1,00. EV là giá trị kiếm được tính theo đơn giá kế hoạch.\n- **Chia sai chiều** - CPI = EV / AC, không bao giờ là AC / EV; SPI = EV / PV, không bao giờ là PV / EV.\n- **Lấy phần trăm hoàn thành nhân với PV** thay vì BAC khi tính EV.\n- **Trộn giả định EAC** - chỉ chia cho CPI khi sai lệch được dự kiến tiếp diễn.\n- **Dùng BAC ở mẫu số TCPI** - phần việc còn lại trên ngân sách còn lại: (BAC - EV) / (BAC - AC).\n- **Vẽ SPI đến tận cuối dự án** - gần hoàn thành SPI tiến về 1,0 và che mất chậm trễ thật; hãy dự báo ngày thay vì chỉ số.\n- **Cộng độ lệch giữa các giai đoạn** có đường cơ sở khác nhau, hoặc trộn đơn vị tiền tệ.\n- **Sai dấu EMV** - rủi ro âm, cơ hội dương; cây quyết định cộng EMV từng nhánh, không lấy tốt nhất và xấu nhất.\n- **Chiết khấu hai lần** trong NPV, hoặc so NPV của các quy mô và vòng đời khác nhau mà không nhìn ở góc danh mục.\n- **Phần trăm và số thập phân** - 20% phải nhập vào công thức là 0,20.\n\nTrước khi trả lời, hãy dán nhãn từng đầu vào: kế hoạch, đã kiếm, thực tế. Một nửa số lỗi trên biến mất ngay ở bước đó."
+    },
+    {
+      "step_id": "PM-U14-L2--s10-step-10",
+      "step_type": "DIAGRAM",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U14-L2--s11-step-11",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U14-L2--s12-step-12",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 12",
+      "heading_vi": "Phần 12",
+      "content": "**One exam question, four ways to be wrong**\n\n- **Context:** A trainee computes CPI as AC/EV and concludes the project is doing well. The numbers: BAC 1,000,000; PV 400,000; EV 360,000; AC 450,000.\n- **PM role:** Coach for the certification study group.\n- **What I did:** Walked through the same data four ways. CPI = 360/450 = 0.80 (cost overrun), SPI = 360/400 = 0.90 (behind schedule), EAC = 1,000,000/0.80 = 1,250,000, and TCPI = (1,000,000−360,000)/(1,000,000−450,000) = 1.16 — the team must be 16% more efficient. Then I asked which formula answers ‘will we finish within budget?’ — only EAC does.\n- **Outcome:** The group stopped mixing indices and variances, and the same four-step check became their revision routine.\n- **Lesson:** Memorise the formulas as questions, not symbols — variance answers ‘are we off?’, index ‘how badly?’, forecast ‘where will we land?’",
+      "content_vi": "**Một câu hỏi thi, bốn cách sai**\n\n- **Bối cảnh:** Một học viên tính CPI là AC/EV và kết luận dự án đang tốt. Số liệu: BAC 1.000.000; PV 400.000; EV 360.000; AC 450.000.\n- **Vai trò PM:** Người hướng dẫn nhóm ôn thi chứng chỉ.\n- **Tôi đã làm gì:** Đi qua cùng bộ số liệu theo bốn cách. CPI = 360/450 = 0,80 (vượt chi), SPI = 360/400 = 0,90 (chậm tiến độ), EAC = 1.000.000/0,80 = 1.250.000, và TCPI = (1.000.000−360.000)/(1.000.000−450.000) = 1,16 — đội phải hiệu quả hơn 16%. Sau đó tôi hỏi công thức nào trả lời câu “chúng ta có hoàn thành trong ngân sách không?” — chỉ EAC.\n- **Kết quả:** Nhóm thôi lẫn lộn giữa chỉ số và độ lệch, và bốn bước kiểm tra đó trở thành quy trình ôn tập của họ.\n- **Bài học:** Hãy nhớ các công thức như những câu hỏi, không phải ký hiệu — độ lệch trả lời “có lệch không?”, chỉ số “lệch bao nhiêu?”, dự báo “sẽ kết thúc ở đâu?”"
+    },
+    {
+      "step_id": "PM-U14-L2--s13-step-13",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 13",
+      "heading_vi": "Phần 13",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

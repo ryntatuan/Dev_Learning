@@ -1,0 +1,76 @@
+{
+  "lesson_id": "PM-U17-L2",
+  "unit_id": "PM-UNIT-17",
+  "unit_title": "PMBOK 8 — The Seven Performance Domains (2.1–2.7)",
+  "unit_title_vi": "PMBOK 8 — Bảy miền hiệu suất (2.1–2.7)",
+  "title": "Domain 2.2 Scope — architect versus explorer, one framework",
+  "title_vi": "Miền 2.2 Phạm vi — kiến trúc sư và nhà thám hiểm, cùng một khung",
+  "mermaid_diagram": "flowchart TD\n    A[\"Architect: predictive\"] --> SB[\"Scope baseline + WBS\"]\n    E[\"Explorer: adaptive\"] --> BL[\"Product backlog + definition of done\"]\n    SB --> P1[\"1 Plan scope management\"]\n    BL --> P1\n    P1 --> P2[\"2 Elicit and analyse requirements\"]\n    P2 --> P3[\"3 Define scope\"]\n    P3 --> P4[\"4 Develop scope structure\"]\n    P4 --> P5[\"5 Monitor and control\"]\n    P5 --> P6[\"6 Validate scope\"]",
+  "key_takeaways": [
+    "Scope ties effort to delivered value — it is the boundary of what you actually do.",
+    "The architect works from a scope baseline and WBS where change is an exception to control.",
+    "The explorer works from a living backlog and a definition of done where change is welcomed.",
+    "Both journeys run the same six processes, from planning scope to validating it with stakeholders.",
+    "Success is value, checked through stakeholder satisfaction and alignment with the business case.",
+    "Scope creep measures unplanned work; requirements stability measures how much of the original survived."
+  ],
+  "real_world_example": "**Context:** Two projects in the same bank: a regulatory capital-reporting build (predictive) and a customer-facing savings app (adaptive). Same PMO, same templates, very different realities.\n**PM role:** I consult on both and must stop the PMO from forcing one scope model on both.\n**What I did:** For the regulatory build, rebuilt the WBS to 5 levels and baseline it, then measured two numbers monthly: scope creep (came in at 7 %) and requirements stability (82 % — healthy). For the savings app, replaced the WBS with a product backlog of 118 items and introduced a written definition of done; success was measured as clarity of goals per increment plus stakeholder satisfaction, not change count.\n**Outcome:** The regulatory project delivered with 7 % creep instead of the 31 % of its predecessor; the app shipped three increments in the same period with no formal change requests at all, and adoption beat target by 22 %.\n**Lesson:** The six scope processes are the same in both worlds — but the metric that proves success must match the approach, or the team is measured on the wrong thing.",
+  "steps": [
+    {
+      "step_id": "PM-U17-L2--s1-two-valid-journeys-blueprint-or-map-you-draw-as-",
+      "step_type": "THEORY_CARD",
+      "heading": "Two valid journeys: blueprint or map you draw as you go",
+      "heading_vi": "Hai hành trình hợp lệ: bản vẽ sẵn hay bản đồ vẽ dần",
+      "content": "Scope defines the **boundaries of what you will actually do**, and it is the thing that ties effort to the **value delivered**. Two metaphors frame the whole domain:\n- **The architect** — building a house: a detailed blueprint from day one, every wall and nail planned. Predictive. The sacred document is the **scope baseline**: approved, locked, changed only through a formal process, the single source of truth. The tool is the **WBS**, breaking the project down layer by layer to individual tasks.\n- **The explorer** — charting a new continent: a general direction, with the map drawn as you learn. Adaptive. The primary tool is the **product backlog**, a living list of candidate features and jobs, re-ranked as new information arrives. The definition of \"done\" is a shared **definition of done** checklist.\n\nBoth are valid and both are essential. The difference in philosophy is sharp: in the WBS world change is an exception that must be controlled; in the backlog world change is **welcomed** because it is how you find the most valuable path.",
+      "content_vi": "Phạm vi định nghĩa **ranh giới của điều bạn thực sự làm**, và là thứ nối nỗ lực với **giá trị bàn giao**. Hai ẩn dụ khung cho cả miền:\n- **Kiến trúc sư** — xây nhà: bản vẽ chi tiết ngay từ ngày đầu, từng bức tường, từng cây đinh đều được lên kế hoạch. Dự báo được. Tài liệu thiêng là **đường cơ sở phạm vi**: đã duyệt, đã khoá, chỉ đổi qua quy trình chính thức, là nguồn sự thật duy nhất. Công cụ là **WBS**, chia dự án từng lớp tới từng công việc.\n- **Nhà thám hiểm** — vẽ bản đồ vùng đất mới: có hướng chung, bản đồ vẽ dần khi học được. Thích ứng. Công cụ chính là **product backlog**, danh sách sống gồm các tính năng và việc tiềm năng, được sắp lại khi có thông tin mới. Định nghĩa \"xong\" là **definition of done** dùng chung.\n\nCả hai đều hợp lệ và đều cần thiết. Khác biệt triết lý rất rõ: trong thế giới WBS, thay đổi là ngoại lệ phải kiểm soát; trong thế giới backlog, thay đổi được **chào đón** vì đó là cách tìm ra con đường giá trị nhất."
+    },
+    {
+      "step_id": "PM-U17-L2--s2-underneath-six-processes-are-identical",
+      "step_type": "THEORY_CARD",
+      "heading": "Underneath, six processes are identical",
+      "heading_vi": "Bên dưới, sáu quy trình giống nhau",
+      "content": "Whichever journey you are on, the same six processes run — this is the universal scope toolkit:\n1. **Plan scope management** — set how scope will be managed.\n2. **Elicit and analyse requirements** — from everybody involved.\n3. **Define scope** — draw the line between in and out.\n4. **Develop the scope structure** — the WBS or the backlog, depending on approach.\n5. **Monitor and control** — while work is happening.\n6. **Validate scope** — with stakeholders, to confirm you delivered what you promised.\n\nNote what this means for exam questions: a question about scope in an agile context still travels through the same six process names; only the artifact changes (backlog instead of WBS, definition of done instead of WBS dictionary). If you memorise the two artifacts and the six processes, you can answer across both approaches.",
+      "content_vi": "Dù đi hành trình nào, sáu quy trình vẫn chạy — đây là bộ công cụ phạm vi phổ quát:\n1. **Lập kế hoạch quản lý phạm vi** — đặt cách quản lý phạm vi.\n2. **Khai thác và phân tích yêu cầu** — từ mọi người liên quan.\n3. **Định nghĩa phạm vi** — vẽ ranh giới trong/ngoài.\n4. **Xây dựng cấu trúc phạm vi** — WBS hoặc backlog tuỳ cách tiếp cận.\n5. **Giám sát và kiểm soát** — trong khi công việc diễn ra.\n6. **Nghiệm thu phạm vi** — với bên liên quan, để xác nhận đã giao đúng điều đã hứa.\n\nHệ quả cho câu hỏi thi: câu hỏi về phạm vi trong bối cảnh agile vẫn đi qua sáu tên quy trình đó; chỉ hiện vật thay đổi (backlog thay WBS, definition of done thay từ điển WBS). Nhớ hai hiện vật và sáu quy trình là trả lời được cả hai cách tiếp cận."
+    },
+    {
+      "step_id": "PM-U17-L2--s3-did-we-deliver-value-two-metrics-that-make-scope",
+      "step_type": "THEORY_CARD",
+      "heading": "Did we deliver value? Two metrics that make scope measurable",
+      "heading_vi": "Ta có giao giá trị không? Hai chỉ số làm phạm vi đo được",
+      "content": "Success is not \"finished on time\"; the question that matters is **did we deliver value**. Three checks:\n- Are **stakeholders actually satisfied**? Ask them and collect feedback.\n- Is the project still **aligned with business goals**? Check it against the original **business case**.\n- On requirements: for the architect, success is **few changes**; for the explorer, success is **crystal-clear goals for each small increment**.\n\nFor predictive work you can put numbers on it:\n- **Scope creep** — the percentage of work that was never in the original blueprint. A high number is a red flag.\n- **Requirements stability** — the percentage of original requirements that reached the finish line unchanged or uncut. In a predictive project a high stability percentage is a good sign.\n\nRead together they explain a lot: low creep with low stability usually means the baseline was fiction to begin with.",
+      "content_vi": "Thành công không phải \"xong đúng hạn\"; câu hỏi quan trọng là **ta có giao giá trị không**. Ba điểm kiểm tra:\n- **Bên liên quan có thật sự hài lòng**? Hỏi họ và thu phản hồi.\n- Dự án còn **khớp mục tiêu kinh doanh**? Đối chiếu với **hồ sơ kinh doanh** ban đầu.\n- Về yêu cầu: với kiến trúc sư, thành công là **ít thay đổi**; với nhà thám hiểm, thành công là **mục tiêu từng phần nhỏ rõ ràng**.\n\nVới công việc dự báo được, có thể gắn con số:\n- **Phình phạm vi** — tỷ lệ phần việc chưa từng có trong bản vẽ ban đầu. Con số cao là cờ đỏ.\n- **Độ ổn định yêu cầu** — tỷ lệ yêu cầu ban đầu đi tới đích mà không bị đổi hay cắt. Với dự án dự báo được, tỷ lệ ổn định cao là dấu hiệu tốt.\n\nĐọc cùng nhau sẽ giải thích nhiều chuyện: phình phạm vi thấp mà độ ổn định cũng thấp thường nghĩa là đường cơ sở ban đầu chỉ là hư cấu."
+    },
+    {
+      "step_id": "PM-U17-L2--s4-step-4",
+      "step_type": "DIAGRAM",
+      "heading": "Section 4",
+      "heading_vi": "Phần 4",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L2--s5-step-5",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "**Context:** Two projects in the same bank: a regulatory capital-reporting build (predictive) and a customer-facing savings app (adaptive). Same PMO, same templates, very different realities.\n**PM role:** I consult on both and must stop the PMO from forcing one scope model on both.\n**What I did:** For the regulatory build, rebuilt the WBS to 5 levels and baseline it, then measured two numbers monthly: scope creep (came in at 7 %) and requirements stability (82 % — healthy). For the savings app, replaced the WBS with a product backlog of 118 items and introduced a written definition of done; success was measured as clarity of goals per increment plus stakeholder satisfaction, not change count.\n**Outcome:** The regulatory project delivered with 7 % creep instead of the 31 % of its predecessor; the app shipped three increments in the same period with no formal change requests at all, and adoption beat target by 22 %.\n**Lesson:** The six scope processes are the same in both worlds — but the metric that proves success must match the approach, or the team is measured on the wrong thing.",
+      "content_vi": "**Bối cảnh:** Hai dự án trong cùng một ngân hàng: xây báo cáo vốn tuân thủ (dự báo được) và ứng dụng tiết kiệm cho khách hàng (thích ứng). Cùng PMO, cùng biểu mẫu, thực tế rất khác.\n**Vai trò PM:** Tôi tư vấn cho cả hai và phải ngăn PMO áp một mô hình phạm vi cho cả hai.\n**Tôi đã làm gì:** Với dự án tuân thủ, dựng lại WBS 5 cấp và chốt đường cơ sở, rồi đo hai con số hằng tháng: phình phạm vi (7%) và độ ổn định yêu cầu (82% — lành mạnh). Với ứng dụng tiết kiệm, thay WBS bằng product backlog 118 mục và ban hành definition of done bằng văn bản; thành công đo bằng độ rõ của mục tiêu từng increment cộng hài lòng của bên liên quan, không phải số lần thay đổi.\n**Kết quả:** Dự án tuân thủ bàn giao với 7% phình phạm vi thay vì 31% của dự án trước; ứng dụng ra ba increment trong cùng thời gian mà không có yêu cầu thay đổi chính thức nào, tỷ lệ sử dụng vượt mục tiêu 22%.\n**Bài học:** Sáu quy trình phạm vi giống nhau ở cả hai thế giới — nhưng chỉ số chứng minh thành công phải khớp cách tiếp cận, nếu không đội ngũ bị đo bằng thứ sai."
+    },
+    {
+      "step_id": "PM-U17-L2--s6-step-6",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L2--s7-step-7",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

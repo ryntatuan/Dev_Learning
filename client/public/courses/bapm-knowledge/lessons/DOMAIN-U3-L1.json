@@ -1,0 +1,115 @@
+{
+  "lesson_id": "DOMAIN-U3-L1",
+  "unit_id": "DOMAIN-UNIT-3",
+  "unit_title": "E-Commerce (OMS/Inventory), Healthcare (EHR/HL7/FHIR/Claims) & Telecom (OSS/BSS/Billing)",
+  "unit_title_vi": "Domain Thương mại Điện tử (E-Commerce), Y tế (Healthcare IT) & Viễn thông (Telecom OSS/BSS)",
+  "title": "E-Commerce & Omnichannel Retail: PIM, Cart, OMS & ATP Inventory Management",
+  "title_vi": "Thương mại Điện tử (E-Commerce & Omnichannel Retail): PIM, Cart, OMS & Quản lý Tồn kho ATP",
+  "mermaid_diagram": "flowchart LR\n    A[\"Customer browses a product (PIM)<br/>& adds it to the cart\"] --> B[\"Checkout & soft reservation<br/>(ATP hold - TTL 15 min)\"]\n    B --> C{\"Payment Gateway<br/>(Card / Wallet / COD)\"}\n    C -->|Failed / expired| D[\"Release inventory<br/>(Release ATP Hold)\"]\n    C -->|Succeeded| E[\"OMS: optimal allocation<br/>(Order Routing & Allocation)\"]\n    E --> F[\"WMS: Pick, Pack & Ship<br/>(3PL Last-Mile Delivery)\"]\n    F --> G[\"COD reconciliation & returns<br/>(Reconciliation & RMA)\"]",
+  "key_takeaways": [
+    "E-commerce runs on a chain of systems: PIM for products, cart and checkout, payment gateway, OMS and WMS for fulfilment.",
+    "Overselling is prevented by ATP, available to promise, computed as on-hand minus reserved minus allocated minus safety stock.",
+    "A soft reservation with a TTL protects stock while the customer pays and releases it automatically on timeout.",
+    "The commercial metrics form a chain: GMV, AOV, conversion rate, CAC, LTV and cart abandonment measure different steps of the same funnel.",
+    "Cart abandonment is usually a checkout problem, not a demand problem — so it belongs to the checkout requirements."
+  ],
+  "real_world_example": "**Context:** A fashion retailer runs a flash sale and oversells 1.800 units in nine minutes, then spends three weeks apologising.\n**BA role:** I specify inventory reservation and the omnichannel rules.\n**What I did:** Defined ATP explicitly (`on-hand − reserved − allocated − safety stock`) and required the checkout to take a **soft reservation with a 15-minute TTL** before calling the payment gateway, releasing it on failure or timeout. Specified the OMS allocation rule across warehouse and store stock, and the metrics the business would watch — GMV, AOV, conversion, cart abandonment — so the effect of the change could be measured.\n**Outcome:** Overselling fell to zero across the next three flash sales; cart abandonment rose 1,2 points during peak (the reservation hold) but conversion recovered when the TTL was tuned to 10 minutes; the abandonment metric pointed to the address step as the next fix.\n**Lesson:** Inventory is a requirements problem before it is a technology problem — and a metric chain turns an argument about blame into a queue of fixes.",
+  "steps": [
+    {
+      "step_id": "DOMAIN-U3-L1--s1-e-commerce-architecture-and-atp-inventory-manage",
+      "step_type": "THEORY_CARD",
+      "heading": "E-commerce architecture and ATP inventory management",
+      "heading_vi": "Kiến trúc E-Commerce & Quản lý Tồn kho ATP (Available to Promise)",
+      "content": "The e-commerce ecosystem: **PIM** (product information: SKUs, variants, attributes), the **pricing and promotion engine**, **cart and checkout**, the **payment gateway**, **OMS** (order management) and **WMS** (warehouse management).\n\nTo prevent overselling, ATP (available to promise) is computed as:\n`ATP = on-hand − reserved (held while the customer pays) − allocated (already picked for an order) − safety stock`.",
+      "content_vi": "Hệ sinh thái E-Commerce gồm: `PIM (Product Information Management - Quản lý SKU/Variant/Attribute)`, `Pricing & Promotion Engine`, `Cart & Checkout`, `Payment Gateway`, `OMS (Order Management System)` và `WMS (Warehouse Management System)`. Để chống bán lố (Overselling), hệ thống tính `ATP = On-Hand (Tồn vật lý) - Reserved (Đang giữ chỗ chờ thanh toán) - Allocated (Đã xuất đơn) - Safety Stock`."
+    },
+    {
+      "step_id": "DOMAIN-U3-L1--s2-e-commerce-metrics",
+      "step_type": "THEORY_CARD",
+      "heading": "E-commerce metrics",
+      "heading_vi": "Chỉ số Đo lường E-Commerce (GMV, AOV, Conversion Rate, CAC, LTV, Cart Abandonment)",
+      "content": "- **GMV (gross merchandise value):** total value of goods transacted through the platform.\n- **AOV (average order value)** = total revenue / total orders.\n- **CR (conversion rate)** = orders / total sessions.\n- **Cart abandonment rate:** the share of customers who add to cart but leave before completing payment.\n- **CAC** (customer acquisition cost) and **LTV** (customer lifetime value) frame whether growth is profitable — with LTV/CAC ≥ 3 as the usual rule of thumb.",
+      "content_vi": "`GMV (Gross Merchandise Value)`: Tổng giá trị hàng hóa giao dịch qua sàn. `AOV (Average Order Value) = Total Revenue / Total Orders`. `CR (Conversion Rate) = Orders / Total Sessions`. `Cart Abandonment Rate`: Tỷ lệ khách thêm vào giỏ nhưng rời đi trước khi hoàn tất thanh toán."
+    },
+    {
+      "step_id": "DOMAIN-U3-L1--s3-order-to-cash-the-end-to-end-flow-from-cart-to-r",
+      "step_type": "THEORY_CARD",
+      "heading": "Order-to-cash: the end-to-end flow from cart to refund",
+      "heading_vi": "Order-to-cash: luồng đầu-cuối từ giỏ hàng đến hoàn tiền",
+      "content": "Retail requirements are easiest to understand as one flow with eight stations: browse → cart → checkout → payment authorisation → order capture → fulfilment → delivery → return and refund.\n\nEach station has its own system and its own failure mode. The cart holds a price snapshot and a soft reservation with a TTL. Checkout validates address, promotion and stock, then requests payment. The **OMS** creates the order, allocates inventory, chooses a warehouse and creates a pick task in the **WMS**. The carrier scan drives the tracking status, and the delivery event triggers invoicing.\n\nReturns reopen everything: the refund needs the payment reference, the inventory needs a disposition rule (resell, refurbish, scrap) and finance needs a credit note. The BA maps every station to an owner, an event and a data contract.",
+      "content_vi": "Yêu cầu bán lẻ dễ hiểu nhất khi nhìn như một luồng tám chặng: duyệt → giỏ hàng → thanh toán → uỷ quyền thanh toán → ghi nhận đơn → thực hiện → giao hàng → đổi trả và hoàn tiền.\n\nMỗi chặng có hệ thống riêng và kiểu lỗi riêng. Giỏ hàng giữ ảnh chụp giá và một lượt giữ tồn mềm có thời hạn. Bước thanh toán kiểm tra địa chỉ, khuyến mãi và tồn kho rồi gọi cổng thanh toán. **OMS** tạo đơn, phân bổ tồn, chọn kho và sinh nhiệm vụ lấy hàng trong **WMS**. Lần quét của đơn vị vận chuyển cập nhật trạng thái theo dõi, sự kiện giao hàng kích hoạt xuất hoá đơn.\n\nĐổi trả mở lại toàn bộ: hoàn tiền cần mã tham chiếu thanh toán, tồn kho cần quy tắc xử lý hàng (bán lại, tân trang, huỷ) và tài chính cần giấy báo có. BA ánh xạ mỗi chặng với người phụ trách, sự kiện và hợp đồng dữ liệu."
+    },
+    {
+      "step_id": "DOMAIN-U3-L1--s4-atp-that-can-be-trusted-allocation-channel-buffe",
+      "step_type": "THEORY_CARD",
+      "heading": "ATP that can be trusted: allocation, channel buffers and inbound stock",
+      "heading_vi": "ATP đáng tin: phân bổ, đệm tồn theo kênh và hàng đang về",
+      "content": "**ATP (available to promise)** answers one question: how much can I sell right now and still deliver? The formula is a starting point, the distribution rules make it real.\n\n`ATP = on-hand − reserved − allocated — safety stock + inbound confirmed for the promise window`\n\n- **On-hand** is physical stock at a location, not the number in the finance ledger.\n- **Reserved** is held by an unpaid cart with a TTL; **allocated** is committed to a released order.\n- **Safety stock** protects walk-in demand in a store that also ships online.\n- **Inbound** counts only if the purchase order has a confirmed date inside the delivery promise.\n- **Channel buffers** stop one channel (marketplace, retail, wholesale) from consuming all stock.\n\nRequirements must state the update latency the customer sees — near-real-time ATP is a different design from a nightly feed — and what happens when the promise cannot be met.",
+      "content_vi": "**ATP (lượng sẵn sàng bán)** trả lời một câu: hiện tại tôi bán được bao nhiêu mà vẫn giao kịp? Công thức chỉ là điểm khởi đầu, các quy tắc phân bổ mới làm nó đúng.\n\n`ATP = tồn thực tế − đang giữ − đã phân bổ − tồn an toàn + hàng đang về đã xác nhận trong cửa sổ cam kết`\n\n- **Tồn thực tế** là hàng vật lý tại một địa điểm, không phải con số trên sổ tài chính.\n- **Đang giữ** do giỏ hàng chưa thanh toán nắm giữ có thời hạn; **đã phân bổ** là cam kết cho đơn đã xác nhận.\n- **Tồn an toàn** bảo vệ nhu cầu mua tại cửa hàng khi cửa hàng đó vừa bán online.\n- **Hàng đang về** chỉ được tính khi đơn mua có ngày xác nhận nằm trong cam kết giao hàng.\n- **Đệm theo kênh** ngăn một kênh (sàn, bán lẻ, bán buôn) chiếm hết tồn.\n\nYêu cầu phải nêu độ trễ cập nhật mà khách nhìn thấy — ATP gần thời gian thực là một thiết kế khác hẳn so với file chạy hằng đêm — và điều gì xảy ra khi không giữ được cam kết."
+    },
+    {
+      "step_id": "DOMAIN-U3-L1--s5-order-state-machine-split-shipment-and-partial-f",
+      "step_type": "THEORY_CARD",
+      "heading": "Order state machine, split shipment and partial fulfilment",
+      "heading_vi": "Máy trạng thái đơn hàng, giao nhiều kiện và thực hiện một phần",
+      "content": "An order is not a row with a status column; it is a state machine with money at stake in every transition: `created → paid → allocated → picking → packed → shipped → delivered → completed`, with `partially shipped`, `cancelled` and `returned` as branches.\n\n- **Split shipment** happens when lines sit in different warehouses or a line is out of stock. Each parcel gets its own tracking number and its own delivery promise.\n- **Partial cancellation** must recompute promotions, shipping fees and tax, because a buy-two-get-one offer collapses when one line is cancelled.\n- **Multi-currency and tax** rules apply at the line level, not the order level.\n\nRequirements the BA must pin down: what the customer sees when one parcel arrives and another does not, who owns the order status when several parcels exist, and how the OMS reports a partially fulfilled order to finance so revenue is not recognised twice.",
+      "content_vi": "Một đơn hàng không phải một dòng dữ liệu có cột trạng thái; nó là máy trạng thái mà mỗi bước chuyển đều gắn với tiền: `tạo → đã thanh toán → phân bổ → lấy hàng → đóng gói → gửi → đã giao → hoàn tất`, với các nhánh `gửi một phần`, `huỷ`, `đổi trả`.\n\n- **Giao nhiều kiện** xảy ra khi các dòng hàng nằm ở kho khác nhau hoặc một dòng hết hàng. Mỗi kiện có mã vận đơn và cam kết giao riêng.\n- **Huỷ một phần** phải tính lại khuyến mãi, phí vận chuyển và thuế, vì chương trình mua hai tặng một sụp đổ khi một dòng bị huỷ.\n- **Đa tiền tệ và thuế** áp ở cấp dòng hàng, không phải cấp đơn.\n\nYêu cầu BA phải chốt: khách thấy gì khi một kiện đã đến còn kiện kia chưa, ai sở hữu trạng thái đơn khi có nhiều kiện, và OMS báo đơn thực hiện một phần cho tài chính thế nào để doanh thu không bị ghi nhận hai lần."
+    },
+    {
+      "step_id": "DOMAIN-U3-L1--s6-five-requirements-that-prevent-the-classic-e-com",
+      "step_type": "THEORY_CARD",
+      "heading": "Five requirements that prevent the classic e-commerce failures",
+      "heading_vi": "Năm yêu cầu ngăn những sự cố thương mại điện tử kinh điển",
+      "content": "Each of these requirements exists because the failure is common and expensive.\n\n1. **Oversell protection** — every sellable unit passes through an atomic reservation; the cart TTL releases it. *Accept:* two simultaneous checkouts for the last unit produce one order and one clear \"out of stock\" message.\n2. **Price consistency** — the price shown in the cart is the price charged is the price on the invoice; any repricing must be re-confirmed with the customer.\n3. **Payment idempotency** — the gateway may call the webhook twice; the order must be marked paid once.\n4. **Stock reconciliation** — daily comparison of OMS, WMS and ERP stock, with a break queue and an owner.\n5. **Refund completeness** — refund the payment method, reverse the loyalty points, restock or scrap, and issue the credit note, all from one return case.\n\nNotice the pattern: the requirement is not the happy path, it is the guard against the double effect.",
+      "content_vi": "Mỗi yêu cầu dưới đây tồn tại vì sự cố tương ứng vừa phổ biến vừa đắt.\n\n1. **Chống bán vượt tồn** — mọi đơn vị bán được đều đi qua một lượt giữ tồn nguyên tử; giỏ hàng hết hạn thì nhả tồn. *Chấp nhận:* hai lượt thanh toán đồng thời cho đơn vị cuối cùng chỉ tạo một đơn, lượt còn lại nhận thông báo \"hết hàng\" rõ ràng.\n2. **Nhất quán giá** — giá hiển thị trong giỏ, giá thu tiền và giá trên hoá đơn phải trùng nhau; mọi lần đổi giá phải xác nhận lại với khách.\n3. **Idempotent thanh toán** — cổng thanh toán có thể gọi webhook hai lần; đơn chỉ được đánh dấu đã thanh toán một lần.\n4. **Đối soát tồn kho** — so sánh hằng ngày giữa OMS, WMS và ERP, kèm hàng đợi chênh lệch và người phụ trách.\n5. **Hoàn tiền trọn vẹn** — hoàn về phương thức thanh toán, đảo điểm tích luỹ, nhập lại kho hoặc huỷ hàng, và phát hành giấy báo có, tất cả từ một hồ sơ đổi trả.\n\nHãy để ý khuôn mẫu: yêu cầu không phải luồng thuận mà là rào chắn chống hiệu ứng kép."
+    },
+    {
+      "step_id": "DOMAIN-U3-L1--s7-omnichannel-bopis-ship-from-store-and-returns-wi",
+      "step_type": "THEORY_CARD",
+      "heading": "Omnichannel: BOPIS, ship-from-store and returns without losing stock",
+      "heading_vi": "Bán hàng đa kênh: nhận tại cửa hàng, giao từ cửa hàng và đổi trả không mất tồn",
+      "content": "Omnichannel means one inventory and one customer view across channels, and it breaks the tidy separation between store stock and warehouse stock.\n\n- **BOPIS (buy online, pick up in store)** needs a store-level ATP, a pick task for staff, a hold period, and an identification check at collection. Uncollected orders must expire and restock automatically.\n- **Ship-from-store** turns the shop floor into a fulfilment node; requirements cover available-to-sell share, packing supplies, carrier pickup and the labour cost of picking during opening hours.\n- **Returns anywhere** — bought online, returned in store — require a return authorisation, a disposition decision and an immediate ATP update, or the item is resold twice.\n- **Clienteling** — the store sees the customer's online cart and history; consent and data-retention rules apply.\n\nEvery one of these is an inventory-visibility requirement before it is a channel feature.",
+      "content_vi": "Đa kênh nghĩa là một nguồn tồn và một góc nhìn khách hàng xuyên kênh, và nó phá vỡ ranh giới gọn gàng giữa tồn cửa hàng và tồn kho.\n\n- **Mua online nhận tại cửa hàng (BOPIS)** cần ATP ở cấp cửa hàng, nhiệm vụ lấy hàng cho nhân viên, thời hạn giữ đơn và kiểm tra giấy tờ khi nhận. Đơn không nhận phải tự hết hạn và nhập lại tồn.\n- **Giao từ cửa hàng** biến sàn bán thành một điểm thực hiện đơn; yêu cầu gồm tỷ lệ tồn được phép bán, vật tư đóng gói, việc lấy hàng của đơn vị vận chuyển và chi phí nhân công trong giờ mở cửa.\n- **Đổi trả ở bất kỳ đâu** — mua online, trả tại cửa hàng — cần phiếu nhận trả, quyết định xử lý hàng và cập nhật ATP ngay, nếu không món hàng sẽ bị bán hai lần.\n- **Clienteling** — cửa hàng nhìn thấy giỏ hàng và lịch sử online của khách; áp dụng quy tắc đồng ý và lưu trữ dữ liệu.\n\nTất cả những điều này là yêu cầu về khả năng nhìn thấy tồn kho trước khi là tính năng kênh bán."
+    },
+    {
+      "step_id": "DOMAIN-U3-L1--s8-checkout-payments-authorisation-capture-webhooks",
+      "step_type": "THEORY_CARD",
+      "heading": "Checkout payments: authorisation, capture, webhooks and idempotency",
+      "heading_vi": "Thanh toán ở bước checkout: uỷ quyền, ghi nợ, webhook và tính idempotent",
+      "content": "Checkout is where the money and the promise meet, and the requirement is a **payment state machine**: `initiated → authorised → captured → settled`, with `failed`, `expired`, `partially refunded` and `refunded` as the other ends.\n\n- **Authorisation** only reserves the amount on the card; **capture** claims it, and the two can be days apart. State which trigger captures — order release, shipment, or a scheduled job — because an uncaptured authorisation expires.\n- **Webhooks** are the only reliable notification, but they arrive late, twice, or out of order. Every handler must be idempotent on the provider reference and must reconcile against the provider's settlement file daily.\n- **3-D Secure and SCA** add a redirect and a timeout path: what happens if the customer abandons or the bank never answers.\n- **Failure taxonomy** matters: soft decline (retry later) versus hard decline (ask another method) versus fraud block (do not retry).\n\nThe BA writes these states and their messages, not just the button label.",
+      "content_vi": "Bước thanh toán là nơi tiền và cam kết gặp nhau, và yêu cầu ở đây là một **máy trạng thái thanh toán**: `khởi tạo → uỷ quyền → ghi nợ → quyết toán`, với `thất bại`, `hết hạn`, `hoàn một phần`, `đã hoàn` ở các đầu còn lại.\n\n- **Uỷ quyền** chỉ giữ số tiền trên thẻ; **ghi nợ** mới thực sự lấy tiền, và hai bước có thể cách nhau vài ngày. Phải nêu rõ sự kiện nào kích hoạt ghi nợ — xác nhận đơn, giao hàng hay một tiến trình theo lịch — vì uỷ quyền không ghi nợ sẽ hết hạn.\n- **Webhook** là cách thông báo đáng tin duy nhất, nhưng nó đến muộn, đến hai lần hoặc sai thứ tự. Mọi xử lý phải idempotent theo mã tham chiếu của nhà cung cấp và phải đối soát với file quyết toán hằng ngày.\n- **3-D Secure và SCA** thêm một lần chuyển hướng và một nhánh hết thời gian chờ: điều gì xảy ra nếu khách bỏ ngang hoặc ngân hàng không trả lời.\n- **Phân loại lỗi** rất quan trọng: từ chối mềm (thử lại sau) khác từ chối cứng (đổi phương thức) khác chặn vì gian lận (không thử lại).\n\nBA đặc tả các trạng thái và thông điệp này, không chỉ nhãn của nút bấm."
+    },
+    {
+      "step_id": "DOMAIN-U3-L1--s9-step-9",
+      "step_type": "DIAGRAM",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DOMAIN-U3-L1--s10-step-10",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DOMAIN-U3-L1--s11-step-11",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "**Context:** A fashion retailer runs a flash sale and oversells 1.800 units in nine minutes, then spends three weeks apologising.\n**BA role:** I specify inventory reservation and the omnichannel rules.\n**What I did:** Defined ATP explicitly (`on-hand − reserved − allocated − safety stock`) and required the checkout to take a **soft reservation with a 15-minute TTL** before calling the payment gateway, releasing it on failure or timeout. Specified the OMS allocation rule across warehouse and store stock, and the metrics the business would watch — GMV, AOV, conversion, cart abandonment — so the effect of the change could be measured.\n**Outcome:** Overselling fell to zero across the next three flash sales; cart abandonment rose 1,2 points during peak (the reservation hold) but conversion recovered when the TTL was tuned to 10 minutes; the abandonment metric pointed to the address step as the next fix.\n**Lesson:** Inventory is a requirements problem before it is a technology problem — and a metric chain turns an argument about blame into a queue of fixes.",
+      "content_vi": "**Bối cảnh:** Một nhà bán lẻ thời trang chạy flash sale và bán lố 1.800 sản phẩm trong chín phút, rồi mất ba tuần xin lỗi.\n**Vai trò BA:** Tôi đặc tả việc giữ chỗ tồn kho và quy tắc đa kênh.\n**Tôi đã làm gì:** Định nghĩa ATP rõ ràng (`tồn thực tế − đang giữ − đã xuất đơn − tồn an toàn`) và yêu cầu checkout phải **giữ kho mềm với TTL 15 phút** trước khi gọi cổng thanh toán, giải phóng khi lỗi hoặc hết hạn. Đặc tả quy tắc phân bổ của OMS giữa tồn kho và cửa hàng, cùng bộ chỉ số cần theo dõi — GMV, AOV, chuyển đổi, bỏ giỏ — để đo được tác động của thay đổi.\n**Kết quả:** Bán lố về 0 qua ba đợt flash sale tiếp theo; bỏ giỏ tăng 1,2 điểm trong giờ cao điểm (do giữ chỗ) nhưng chuyển đổi phục hồi khi TTL chỉnh về 10 phút; chỉ số bỏ giỏ chỉ ra bước nhập địa chỉ là việc sửa tiếp theo.\n**Bài học:** Tồn kho là bài toán yêu cầu trước khi là bài toán công nghệ — và chuỗi chỉ số biến tranh cãi đổ lỗi thành một hàng việc cần sửa."
+    },
+    {
+      "step_id": "DOMAIN-U3-L1--s12-step-12",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 12",
+      "heading_vi": "Phần 12",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

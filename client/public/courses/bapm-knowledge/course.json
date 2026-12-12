@@ -1,0 +1,2907 @@
+{
+  "id": "bapm-knowledge",
+  "title": "BA & PM Knowledge Hub",
+  "subtitle": "52 Units • 191 Lessons • BABOK, PMBOK, Agile & Tech",
+  "format": "structured-json",
+  "contentLang": "bilingual",
+  "runnerType": "none",
+  "hasExercises": false,
+  "hasQuizzes": true,
+  "hasDomStudio": false,
+  "hasCapstone": false,
+  "hasGlossary": true,
+  "attribution": {
+    "author": "BAPM Knowledge Base",
+    "license": "Educational Curriculum",
+    "sourceUrl": ""
+  },
+  "tracks": [
+    {
+      "id": "shared-agile-tech",
+      "title": "Shared Core: Agile, Scrum & Technical"
+    },
+    {
+      "id": "core-ba",
+      "title": "Core Business Analysis (BABOK)"
+    },
+    {
+      "id": "core-pm",
+      "title": "Core Project Management (PMBOK)"
+    },
+    {
+      "id": "domain-electives",
+      "title": "Domain Electives"
+    },
+    {
+      "id": "interview-studio",
+      "title": "BA & PM Interview Studio"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "AG-U1-L1",
+      "order": 1,
+      "trackId": "shared-agile-tech",
+      "unitId": "AGILE-UNIT-1",
+      "title": "The Agile Manifesto (4 Values & 12 Principles) & Mindset",
+      "titleVi": "4 Giá trị Cốt lõi & 12 Nguyên tắc của Tuyên ngôn Agile (Agile Manifesto)",
+      "sourcePath": "lessons/AG-U1-L1.json",
+      "tags": [
+        "AGILE-UNIT-1",
+        "shared-agile-tech",
+        "AGILE-FOUNDATIONS"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "AG-U1-L2",
+      "order": 2,
+      "trackId": "shared-agile-tech",
+      "unitId": "AGILE-UNIT-1",
+      "title": "Kanban Flow, WIP Limits, Lead Time vs. Cycle Time & Cumulative Flow Diagram",
+      "titleVi": "Quản trị Luồng với Kanban: Giới hạn WIP, Lead Time vs. Cycle Time & Luật Little",
+      "sourcePath": "lessons/AG-U1-L2.json",
+      "tags": [
+        "AGILE-UNIT-1",
+        "shared-agile-tech",
+        "AGILE-FOUNDATIONS"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "AG-U2-L1",
+      "order": 3,
+      "trackId": "shared-agile-tech",
+      "unitId": "AGILE-UNIT-2",
+      "title": "3 Empirical Pillars, 5 Scrum Values & 3 Accountabilities (PO, SM, Developers)",
+      "titleVi": "3 Trụ cột Thực nghiệm, 5 Giá trị Scrum & 3 Trách nhiệm trong Scrum Team",
+      "sourcePath": "lessons/AG-U2-L1.json",
+      "tags": [
+        "AGILE-UNIT-2",
+        "shared-agile-tech",
+        "SCRUM-FRAMEWORK"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "AG-U2-L2",
+      "order": 4,
+      "trackId": "shared-agile-tech",
+      "unitId": "AGILE-UNIT-2",
+      "title": "The 5 Scrum Events & Timeboxing Rules (Sprint 1 Month)",
+      "titleVi": "5 Sự kiện trong Scrum & Quy tắc Timebox Chuẩn Đề thi PSM / PSPO",
+      "sourcePath": "lessons/AG-U2-L2.json",
+      "tags": [
+        "AGILE-UNIT-2",
+        "shared-agile-tech",
+        "SCRUM-FRAMEWORK"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "AG-U2-L3",
+      "order": 5,
+      "trackId": "shared-agile-tech",
+      "unitId": "AGILE-UNIT-2",
+      "title": "The 3 Scrum Artifacts & Their 3 Commitments (2020 Scrum Guide Update)",
+      "titleVi": "3 Hiện vật (Artifacts) & 3 Cam kết (Commitments) trong Scrum Guide 2020",
+      "sourcePath": "lessons/AG-U2-L3.json",
+      "tags": [
+        "AGILE-UNIT-2",
+        "shared-agile-tech",
+        "SCRUM-FRAMEWORK"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "AG-U3-L1",
+      "order": 6,
+      "trackId": "shared-agile-tech",
+      "unitId": "AGILE-UNIT-3",
+      "title": "8 True Stances vs. 8 Misunderstood Stances of a Scrum Master",
+      "titleVi": "Phân biệt 8 Vai trò Đúng & 8 Vai trò Sai lầm của Scrum Master (Barry Overeem)",
+      "sourcePath": "lessons/AG-U3-L1.json",
+      "tags": [
+        "AGILE-UNIT-3",
+        "shared-agile-tech",
+        "SCRUM-MASTER-STANCES"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "AG-U3-L2",
+      "order": 7,
+      "trackId": "shared-agile-tech",
+      "unitId": "AGILE-UNIT-3",
+      "title": "Servant Leadership in Practice: Facilitation, Conflict Modes & Stakeholder Bypass",
+      "titleVi": "Lãnh đạo Phụng sự trong Thực tế: Điều hành, Kiểu Xử lý Xung đột & Stakeholder đi Vòng",
+      "sourcePath": "lessons/AG-U3-L2.json",
+      "tags": [
+        "AGILE-UNIT-3",
+        "shared-agile-tech",
+        "SCRUM-MASTER-STANCES"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "AG-U4-L1",
+      "order": 8,
+      "trackId": "shared-agile-tech",
+      "unitId": "AGILE-UNIT-4",
+      "title": "Epics -> Features -> User Stories (3Cs, INVEST) & 7 Story Splitting Patterns (ONWARDS)",
+      "titleVi": "Cấu trúc Epic -> User Story (3Cs, INVEST) & 7 Kỹ thuật Chia nhỏ Story (O-N-W-A-R-D-S)",
+      "sourcePath": "lessons/AG-U4-L1.json",
+      "tags": [
+        "AGILE-UNIT-4",
+        "shared-agile-tech",
+        "AGILE-BA-USER-STORIES"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "AG-U4-L2",
+      "order": 9,
+      "trackId": "shared-agile-tech",
+      "unitId": "AGILE-UNIT-4",
+      "title": "BDD Acceptance Criteria (Given-When-Then) & DoR vs. DoD vs. AC",
+      "titleVi": "Viết Acceptance Criteria theo chuẩn BDD (Given-When-Then) & Phân biệt DoR - DoD - AC",
+      "sourcePath": "lessons/AG-U4-L2.json",
+      "tags": [
+        "AGILE-UNIT-4",
+        "shared-agile-tech",
+        "AGILE-BA-USER-STORIES"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "AG-U5-L1",
+      "order": 10,
+      "trackId": "shared-agile-tech",
+      "unitId": "AGILE-UNIT-5",
+      "title": "Top Prioritization Frameworks: MoSCoW, Kano Model, RICE & WSJF (Cost of Delay)",
+      "titleVi": "Các Mô hình Sắp xếp Độ Ưu tiên Kinh điển: MoSCoW, Kano, RICE & WSJF",
+      "sourcePath": "lessons/AG-U5-L1.json",
+      "tags": [
+        "AGILE-UNIT-5",
+        "shared-agile-tech",
+        "PRODUCT-PRIORITIZATION-ESTIMATION"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "AG-U5-L2",
+      "order": 11,
+      "trackId": "shared-agile-tech",
+      "unitId": "AGILE-UNIT-5",
+      "title": "User Story Mapping (Jeff Patton), Story Points, Velocity & Burndown vs. Burnup",
+      "titleVi": "Bản đồ Câu chuyện Người dùng (User Story Mapping), Story Points, Velocity & Biểu đồ Burndown/Burnup",
+      "sourcePath": "lessons/AG-U5-L2.json",
+      "tags": [
+        "AGILE-UNIT-5",
+        "shared-agile-tech",
+        "PRODUCT-PRIORITIZATION-ESTIMATION"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "AG-U6-L1",
+      "order": 12,
+      "trackId": "shared-agile-tech",
+      "unitId": "AGILE-UNIT-6",
+      "title": "Product Strategy, Product Discovery vs. Delivery & Pirate Metrics (AARRR)",
+      "titleVi": "Chiến lược Sản phẩm, Khám phá (Discovery) vs. Thực thi (Delivery) & Phễu Chỉ số AARRR",
+      "sourcePath": "lessons/AG-U6-L1.json",
+      "tags": [
+        "AGILE-UNIT-6",
+        "shared-agile-tech",
+        "PRODUCT-MANAGEMENT-SCALING"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "AG-U6-L2",
+      "order": 13,
+      "trackId": "shared-agile-tech",
+      "unitId": "AGILE-UNIT-6",
+      "title": "Scaling Agile: Coordination Design, Distributed Teams & Hybrid Governance",
+      "titleVi": "Mở rộng Agile: Thiết kế Phối hợp, Đội phân tán & Quản trị Lai",
+      "sourcePath": "lessons/AG-U6-L2.json",
+      "tags": [
+        "AGILE-UNIT-6",
+        "shared-agile-tech",
+        "PRODUCT-MANAGEMENT-SCALING"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "TECH-U1-L1",
+      "order": 14,
+      "trackId": "shared-agile-tech",
+      "unitId": "TECH-UNIT-1",
+      "title": "3-Tier Architecture & Monolith vs. SOA vs. Microservices",
+      "titleVi": "Kiến trúc 3 Tầng (FE - BE - DB) & So sánh Monolith vs. SOA vs. Microservices",
+      "sourcePath": "lessons/TECH-U1-L1.json",
+      "tags": [
+        "TECH-UNIT-1",
+        "shared-agile-tech",
+        "TECH-ARCH-API-MICROSERVICES"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "TECH-U1-L2",
+      "order": 15,
+      "trackId": "shared-agile-tech",
+      "unitId": "TECH-UNIT-1",
+      "title": "How BAs Specify RESTful APIs (HTTP Methods, Status Codes, Headers, JSON Payload)",
+      "titleVi": "Cách BA Đặc tả RESTful API: HTTP Methods, Status Codes, JSON Payload & Idempotency",
+      "sourcePath": "lessons/TECH-U1-L2.json",
+      "tags": [
+        "TECH-UNIT-1",
+        "shared-agile-tech",
+        "TECH-ARCH-API-MICROSERVICES"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "TECH-U2-L1",
+      "order": 16,
+      "trackId": "shared-agile-tech",
+      "unitId": "TECH-UNIT-2",
+      "title": "SQL Joins Visualized & Logical Query Execution Order",
+      "titleVi": "Trực quan hóa 6 Loại SQL Joins & Thứ tự Thực thi Câu lệnh SQL trong Động cơ DB",
+      "sourcePath": "lessons/TECH-U2-L1.json",
+      "tags": [
+        "TECH-UNIT-2",
+        "shared-agile-tech",
+        "TECH-SQL-DATABASE"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "TECH-U2-L2",
+      "order": 17,
+      "trackId": "shared-agile-tech",
+      "unitId": "TECH-UNIT-2",
+      "title": "Interactive SQL Lab on `quizdata.db` (8 Live Business Analysis Challenges)",
+      "titleVi": "Thực hành 8 Bài toán Phân tích Dữ liệu bằng SQL trên Database `quizdata.db`",
+      "sourcePath": "lessons/TECH-U2-L2.json",
+      "tags": [
+        "TECH-UNIT-2",
+        "shared-agile-tech",
+        "TECH-SQL-DATABASE"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "TECH-U3-L1",
+      "order": 18,
+      "trackId": "shared-agile-tech",
+      "unitId": "TECH-UNIT-3",
+      "title": "Sketch vs. Wireframe vs. Mockup vs. Prototype & The 5 Screen States Every BA Must Specify",
+      "titleVi": "Phân biệt Wireframe - Mockup - Prototype & 5 Trạng thái Màn hình BA Không Được Quên",
+      "sourcePath": "lessons/TECH-U3-L1.json",
+      "tags": [
+        "TECH-UNIT-3",
+        "shared-agile-tech",
+        "TECH-UI-UX-WIREFRAMING"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "TECH-U4-L1",
+      "order": 19,
+      "trackId": "shared-agile-tech",
+      "unitId": "TECH-UNIT-4",
+      "title": "Black-Box Test Design (BVA & EP), Bug Severity vs. Priority & Leading UAT",
+      "titleVi": "Kỹ thuật Phân vùng Tương đương (EP), Giá trị Biên (BVA), Severity vs. Priority & Dẫn dắt UAT",
+      "sourcePath": "lessons/TECH-U4-L1.json",
+      "tags": [
+        "TECH-UNIT-4",
+        "shared-agile-tech",
+        "TECH-QA-TESTING-UAT"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "BA-U1-L1",
+      "order": 20,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-1",
+      "title": "What is Business Analysis & The Role of a BA",
+      "titleVi": "Bản chất Phân tích Nghiệp vụ & Chân dung BA chuẩn IIBA",
+      "sourcePath": "lessons/BA-U1-L1.json",
+      "tags": [
+        "BA-UNIT-1",
+        "core-ba",
+        "FOUNDATIONS"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "BA-U1-L2",
+      "order": 21,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-1",
+      "title": "The Business Analysis Core Concept Model (BACCM)",
+      "titleVi": "Mô hình 6 Khái niệm Cốt lõi (BACCM™)",
+      "sourcePath": "lessons/BA-U1-L2.json",
+      "tags": [
+        "BA-UNIT-1",
+        "core-ba",
+        "FOUNDATIONS"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "BA-U1-L3",
+      "order": 22,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-1",
+      "title": "Requirements Classification Schema",
+      "titleVi": "Hệ thống Phân loại 4 Cấp độ Yêu cầu chuẩn IIBA",
+      "sourcePath": "lessons/BA-U1-L3.json",
+      "tags": [
+        "BA-UNIT-1",
+        "core-ba",
+        "FOUNDATIONS"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "BA-U1-L4",
+      "order": 23,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-1",
+      "title": "The 11 Standard Stakeholder Roles & Requirements vs. Designs",
+      "titleVi": "11 Vai trò Stakeholder chuẩn & Ranh giới giữa Requirement - Design",
+      "sourcePath": "lessons/BA-U1-L4.json",
+      "tags": [
+        "BA-UNIT-1",
+        "core-ba",
+        "FOUNDATIONS"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "BA-U1-L5",
+      "order": 24,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-1",
+      "title": "How the BABOK Guide is organised: knowledge areas, tasks, techniques and perspectives",
+      "titleVi": "Cấu trúc BABOK v3: Knowledge Area, tác vụ, kỹ thuật và các góc nhìn",
+      "sourcePath": "lessons/BA-U1-L5.json",
+      "tags": [
+        "BA-UNIT-1",
+        "core-ba",
+        "FOUNDATIONS"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "BA-U1-L6",
+      "order": 25,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-1",
+      "title": "Anatomy of a BABOK task: purpose, inputs, elements, guidelines, stakeholders and outputs",
+      "titleVi": "Giải phẫu một tác vụ BABOK: mục đích, đầu vào, phần tử, hướng dẫn, stakeholder và đầu ra",
+      "sourcePath": "lessons/BA-U1-L6.json",
+      "tags": [
+        "BA-UNIT-1",
+        "core-ba",
+        "FOUNDATIONS"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U1-L7",
+      "order": 26,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-1",
+      "title": "From business need to transition: a worked traceability walkthrough",
+      "titleVi": "Từ nhu cầu nghiệp vụ đến chuyển đổi: bài thực hành truy vết bốn tầng yêu cầu",
+      "sourcePath": "lessons/BA-U1-L7.json",
+      "tags": [
+        "BA-UNIT-1",
+        "core-ba",
+        "FOUNDATIONS"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "BA-U1-L8",
+      "order": 27,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-1",
+      "title": "BABOK key terms, requirements vs designs and how the guide is built",
+      "titleVi": "Thuật ngữ cốt lõi, requirement và design, và cách BABOK được xây dựng",
+      "sourcePath": "lessons/BA-U1-L8.json",
+      "tags": [
+        "BA-UNIT-1",
+        "core-ba",
+        "FOUNDATIONS"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "BA-U2-L1",
+      "order": 28,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-2",
+      "title": "3.1 Plan Business Analysis Approach",
+      "titleVi": "Task 3.1: Plan Business Analysis Approach — Lựa chọn phương pháp BA cho dự án SuperApp Ngân hàng số",
+      "sourcePath": "lessons/BA-U2-L1.json",
+      "tags": [
+        "BA-UNIT-2",
+        "core-ba",
+        "KA-3"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "BA-U2-L2",
+      "order": 29,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-2",
+      "title": "3.2 Plan Stakeholder Engagement",
+      "titleVi": "Task 3.2: Plan Stakeholder Engagement — Lập bản đồ Stakeholder cho dự án ERP Đa quốc gia",
+      "sourcePath": "lessons/BA-U2-L2.json",
+      "tags": [
+        "BA-UNIT-2",
+        "core-ba",
+        "KA-3"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U2-L3",
+      "order": 30,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-2",
+      "title": "3.3 Plan Business Analysis Governance",
+      "titleVi": "Task 3.3: Plan Business Analysis Governance — Thiết lập quy trình phê duyệt thay đổi (Change Control) cho dự án E-commerce",
+      "sourcePath": "lessons/BA-U2-L3.json",
+      "tags": [
+        "BA-UNIT-2",
+        "core-ba",
+        "KA-3"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U2-L4",
+      "order": 31,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-2",
+      "title": "3.4 Plan Business Analysis Information Management",
+      "titleVi": "Task 3.4: Plan Business Analysis Information Management — Tổ chức kho lưu trữ Requirements trên Confluence & Jira",
+      "sourcePath": "lessons/BA-U2-L4.json",
+      "tags": [
+        "BA-UNIT-2",
+        "core-ba",
+        "KA-3"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "BA-U2-L5",
+      "order": 32,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-2",
+      "title": "3.5 Identify Business Analysis Performance",
+      "titleVi": "Task 3.5: Identify Business Analysis Performance — Cải tiến hiệu suất làm việc của nhóm BA sau Sprint Retrospective",
+      "sourcePath": "lessons/BA-U2-L5.json",
+      "tags": [
+        "BA-UNIT-2",
+        "core-ba",
+        "KA-3"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U3-L1",
+      "order": 33,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-3",
+      "title": "4.1 Prepare for Elicitation",
+      "titleVi": "Task 4.1: Prepare for Elicitation — Chuẩn bị Workshop khảo sát quy trình Phê duyệt Tín dụng",
+      "sourcePath": "lessons/BA-U3-L1.json",
+      "tags": [
+        "BA-UNIT-3",
+        "core-ba",
+        "KA-4"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "BA-U3-L2",
+      "order": 34,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-3",
+      "title": "4.2 Conduct Elicitation",
+      "titleVi": "Task 4.2: Conduct Elicitation — Thực hiện Khảo sát (Conduct Elicitation) tại Kho vận Logistics",
+      "sourcePath": "lessons/BA-U3-L2.json",
+      "tags": [
+        "BA-UNIT-3",
+        "core-ba",
+        "KA-4"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U3-L3",
+      "order": 35,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-3",
+      "title": "4.3 Confirm Elicitation Results",
+      "titleVi": "Task 4.3: Confirm Elicitation Results — Xác nhận kết quả khảo sát tránh hiểu sai ý khách hàng",
+      "sourcePath": "lessons/BA-U3-L3.json",
+      "tags": [
+        "BA-UNIT-3",
+        "core-ba",
+        "KA-4"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U3-L4",
+      "order": 36,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-3",
+      "title": "4.4 Communicate Business Analysis Information",
+      "titleVi": "Task 4.4: Communicate Business Analysis Information — Truyền thông yêu cầu phù hợp với từng nhóm đối tượng",
+      "sourcePath": "lessons/BA-U3-L4.json",
+      "tags": [
+        "BA-UNIT-3",
+        "core-ba",
+        "KA-4"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U3-L5",
+      "order": 37,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-3",
+      "title": "4.5 Manage Stakeholder Collaboration",
+      "titleVi": "Task 4.5: Manage Stakeholder Collaboration — Duy trì sự hợp tác khi Stakeholder bị quá tải giữa dự án",
+      "sourcePath": "lessons/BA-U3-L5.json",
+      "tags": [
+        "BA-UNIT-3",
+        "core-ba",
+        "KA-4"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U4-L1",
+      "order": 38,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-4",
+      "title": "5.1 Trace Requirements",
+      "titleVi": "Task 5.1: Trace Requirements — Truy vết yêu cầu (Traceability) trong hệ thống Thanh toán",
+      "sourcePath": "lessons/BA-U4-L1.json",
+      "tags": [
+        "BA-UNIT-4",
+        "core-ba",
+        "KA-5"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U4-L2",
+      "order": 39,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-4",
+      "title": "5.2 Maintain Requirements",
+      "titleVi": "Task 5.2: Maintain Requirements — Tái sử dụng yêu cầu (Maintain Requirements) cho các dự án tiếp theo",
+      "sourcePath": "lessons/BA-U4-L2.json",
+      "tags": [
+        "BA-UNIT-4",
+        "core-ba",
+        "KA-5"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U4-L3",
+      "order": 40,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-4",
+      "title": "5.3 Prioritize Requirements",
+      "titleVi": "Task 5.3: Prioritize Requirements — Sắp xếp độ ưu tiên (Prioritize) khi ngân sách và thời gian bị cắt giảm",
+      "sourcePath": "lessons/BA-U4-L3.json",
+      "tags": [
+        "BA-UNIT-4",
+        "core-ba",
+        "KA-5"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U4-L4",
+      "order": 41,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-4",
+      "title": "5.4 Assess Requirements Changes",
+      "titleVi": "Task 5.4: Assess Requirements Changes — Đánh giá tác động của yêu cầu thay đổi (Assess Requirements Changes)",
+      "sourcePath": "lessons/BA-U4-L4.json",
+      "tags": [
+        "BA-UNIT-4",
+        "core-ba",
+        "KA-5"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U4-L5",
+      "order": 42,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-4",
+      "title": "5.5 Approve Requirements",
+      "titleVi": "Task 5.5: Approve Requirements — Lấy phê duyệt chính thức (Approve Requirements) khi các bên xung đột",
+      "sourcePath": "lessons/BA-U4-L5.json",
+      "tags": [
+        "BA-UNIT-4",
+        "core-ba",
+        "KA-5"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U5-L1",
+      "order": 43,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-5",
+      "title": "6.1 Analyze Current State",
+      "titleVi": "Task 6.1: Analyze Current State — Phân tích hiện trạng (Analyze Current State) trước khi chuyển đổi số",
+      "sourcePath": "lessons/BA-U5-L1.json",
+      "tags": [
+        "BA-UNIT-5",
+        "core-ba",
+        "KA-6"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "BA-U5-L2",
+      "order": 44,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-5",
+      "title": "6.2 Define Future State",
+      "titleVi": "Task 6.2: Define Future State — Xác định trạng thái tương lai (Define Future State) bằng mục tiêu SMART",
+      "sourcePath": "lessons/BA-U5-L2.json",
+      "tags": [
+        "BA-UNIT-5",
+        "core-ba",
+        "KA-6"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "BA-U5-L3",
+      "order": 45,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-5",
+      "title": "6.3 Assess Risks",
+      "titleVi": "Task 6.3: Assess Risks — Đánh giá rủi ro (Assess Risks) khi thay thế hệ thống Kế toán cũ",
+      "sourcePath": "lessons/BA-U5-L3.json",
+      "tags": [
+        "BA-UNIT-5",
+        "core-ba",
+        "KA-6"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U5-L4",
+      "order": 46,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-5",
+      "title": "6.4 Define Change Strategy",
+      "titleVi": "Task 6.4: Define Change Strategy — Xây dựng chiến lược chuyển đổi (Define Change Strategy) từ Current sang Future State",
+      "sourcePath": "lessons/BA-U5-L4.json",
+      "tags": [
+        "BA-UNIT-5",
+        "core-ba",
+        "KA-6"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "BA-U6-L1",
+      "order": 47,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-6",
+      "title": "7.1 Specify and Model Requirements",
+      "titleVi": "Task 7.1: Specify and Model Requirements — Đặc tả và mô hình hóa yêu cầu (Specify and Model Requirements)",
+      "sourcePath": "lessons/BA-U6-L1.json",
+      "tags": [
+        "BA-UNIT-6",
+        "core-ba",
+        "KA-7"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U6-L2",
+      "order": 48,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-6",
+      "title": "7.2 Verify Requirements",
+      "titleVi": "Task 7.2: Verify Requirements — Kiểm tra chất lượng tài liệu (Verify Requirements) bằng tiêu chí CCC",
+      "sourcePath": "lessons/BA-U6-L2.json",
+      "tags": [
+        "BA-UNIT-6",
+        "core-ba",
+        "KA-7"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U6-L3",
+      "order": 49,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-6",
+      "title": "7.3 Validate Requirements",
+      "titleVi": "Task 7.3: Validate Requirements — Thẩm định yêu cầu (Validate Requirements) có mang lại giá trị kinh doanh không",
+      "sourcePath": "lessons/BA-U6-L3.json",
+      "tags": [
+        "BA-UNIT-6",
+        "core-ba",
+        "KA-7"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U6-L4",
+      "order": 50,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-6",
+      "title": "7.4 Define Requirements Architecture",
+      "titleVi": "Task 7.4: Define Requirements Architecture — Thiết kế kiến trúc yêu cầu (Define Requirements Architecture)",
+      "sourcePath": "lessons/BA-U6-L4.json",
+      "tags": [
+        "BA-UNIT-6",
+        "core-ba",
+        "KA-7"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U6-L5",
+      "order": 51,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-6",
+      "title": "7.5 Define Design Options",
+      "titleVi": "Task 7.5: Define Design Options — Đưa ra các phương án thiết kế giải pháp (Define Design Options)",
+      "sourcePath": "lessons/BA-U6-L5.json",
+      "tags": [
+        "BA-UNIT-6",
+        "core-ba",
+        "KA-7"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U6-L6",
+      "order": 52,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-6",
+      "title": "7.6 Analyze Potential Value and Recommend Solution",
+      "titleVi": "Task 7.6: Analyze Potential Value and Recommend Solution — Phân tích giá trị tiềm năng và khuyến nghị giải pháp tối ưu",
+      "sourcePath": "lessons/BA-U6-L6.json",
+      "tags": [
+        "BA-UNIT-6",
+        "core-ba",
+        "KA-7"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U7-L1",
+      "order": 53,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-7",
+      "title": "8.1 Measure Solution Performance",
+      "titleVi": "Task 8.1: Measure Solution Performance — Đo lường hiệu quả thực tế của giải pháp (Measure Solution Performance)",
+      "sourcePath": "lessons/BA-U7-L1.json",
+      "tags": [
+        "BA-UNIT-7",
+        "core-ba",
+        "KA-8"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U7-L2",
+      "order": 54,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-7",
+      "title": "8.2 Analyze Performance Measures",
+      "titleVi": "Task 8.2: Analyze Performance Measures — Phân tích số liệu đo lường hiệu suất giải pháp",
+      "sourcePath": "lessons/BA-U7-L2.json",
+      "tags": [
+        "BA-UNIT-7",
+        "core-ba",
+        "KA-8"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U7-L3",
+      "order": 55,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-7",
+      "title": "8.3 Assess Solution Limitations",
+      "titleVi": "Task 8.3: Assess Solution Limitations — Đánh giá giới hạn nội tại của giải pháp phần mềm (Assess Solution Limitations)",
+      "sourcePath": "lessons/BA-U7-L3.json",
+      "tags": [
+        "BA-UNIT-7",
+        "core-ba",
+        "KA-8"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U7-L4",
+      "order": 56,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-7",
+      "title": "8.4 Assess Enterprise Limitations",
+      "titleVi": "Task 8.4: Assess Enterprise Limitations — Đánh giá giới hạn từ phía tổ chức/doanh nghiệp (Assess Enterprise Limitations)",
+      "sourcePath": "lessons/BA-U7-L4.json",
+      "tags": [
+        "BA-UNIT-7",
+        "core-ba",
+        "KA-8"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U7-L5",
+      "order": 57,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-7",
+      "title": "8.5 Recommend Actions to Increase Solution Value",
+      "titleVi": "Task 8.5: Recommend Actions to Increase Solution Value — Đề xuất hành động tối ưu hóa hoặc thay thế giải pháp",
+      "sourcePath": "lessons/BA-U7-L5.json",
+      "tags": [
+        "BA-UNIT-7",
+        "core-ba",
+        "KA-8"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "BA-U8-L1",
+      "order": 58,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-8",
+      "title": "9.1 Analytical Thinking and Problem Solving",
+      "titleVi": "Năng lực nền tảng 9.1: Analytical Thinking and Problem Solving",
+      "sourcePath": "lessons/BA-U8-L1.json",
+      "tags": [
+        "BA-UNIT-8",
+        "core-ba",
+        "COMPETENCIES"
+      ],
+      "stepCount": 25
+    },
+    {
+      "id": "BA-U8-L2",
+      "order": 59,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-8",
+      "title": "9.2 Behavioural Characteristics",
+      "titleVi": "Năng lực nền tảng 9.2: Behavioural Characteristics",
+      "sourcePath": "lessons/BA-U8-L2.json",
+      "tags": [
+        "BA-UNIT-8",
+        "core-ba",
+        "COMPETENCIES"
+      ],
+      "stepCount": 19
+    },
+    {
+      "id": "BA-U8-L3",
+      "order": 60,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-8",
+      "title": "9.3 Business Knowledge",
+      "titleVi": "Năng lực nền tảng 9.3: Business Knowledge",
+      "sourcePath": "lessons/BA-U8-L3.json",
+      "tags": [
+        "BA-UNIT-8",
+        "core-ba",
+        "COMPETENCIES"
+      ],
+      "stepCount": 19
+    },
+    {
+      "id": "BA-U8-L4",
+      "order": 61,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-8",
+      "title": "9.4 Communication Skills",
+      "titleVi": "Năng lực nền tảng 9.4: Communication Skills",
+      "sourcePath": "lessons/BA-U8-L4.json",
+      "tags": [
+        "BA-UNIT-8",
+        "core-ba",
+        "COMPETENCIES"
+      ],
+      "stepCount": 16
+    },
+    {
+      "id": "BA-U8-L5",
+      "order": 62,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-8",
+      "title": "9.5 Interaction Skills",
+      "titleVi": "Năng lực nền tảng 9.5: Interaction Skills",
+      "sourcePath": "lessons/BA-U8-L5.json",
+      "tags": [
+        "BA-UNIT-8",
+        "core-ba",
+        "COMPETENCIES"
+      ],
+      "stepCount": 19
+    },
+    {
+      "id": "BA-U8-L6",
+      "order": 63,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-8",
+      "title": "9.6 Tools and Technology",
+      "titleVi": "Năng lực nền tảng 9.6: Tools and Technology",
+      "sourcePath": "lessons/BA-U8-L6.json",
+      "tags": [
+        "BA-UNIT-8",
+        "core-ba",
+        "COMPETENCIES"
+      ],
+      "stepCount": 13
+    },
+    {
+      "id": "BA-U9-L1",
+      "order": 64,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-9",
+      "title": "BABOK Techniques (10.1 to 10.10)",
+      "titleVi": "Bộ Kỹ thuật Phân tích Nghiệp vụ (10.1 đến 10.10)",
+      "sourcePath": "lessons/BA-U9-L1.json",
+      "tags": [
+        "BA-UNIT-9",
+        "core-ba",
+        "TECHNIQUES"
+      ],
+      "stepCount": 28
+    },
+    {
+      "id": "BA-U9-L2",
+      "order": 65,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-9",
+      "title": "BABOK Techniques (10.11 to 10.20)",
+      "titleVi": "Bộ Kỹ thuật Phân tích Nghiệp vụ (10.11 đến 10.20)",
+      "sourcePath": "lessons/BA-U9-L2.json",
+      "tags": [
+        "BA-UNIT-9",
+        "core-ba",
+        "TECHNIQUES"
+      ],
+      "stepCount": 37
+    },
+    {
+      "id": "BA-U9-L3",
+      "order": 66,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-9",
+      "title": "BABOK Techniques (10.21 to 10.30)",
+      "titleVi": "Bộ Kỹ thuật Phân tích Nghiệp vụ (10.21 đến 10.30)",
+      "sourcePath": "lessons/BA-U9-L3.json",
+      "tags": [
+        "BA-UNIT-9",
+        "core-ba",
+        "TECHNIQUES"
+      ],
+      "stepCount": 31
+    },
+    {
+      "id": "BA-U9-L4",
+      "order": 67,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-9",
+      "title": "BABOK Techniques (10.31 to 10.40)",
+      "titleVi": "Bộ Kỹ thuật Phân tích Nghiệp vụ (10.31 đến 10.40)",
+      "sourcePath": "lessons/BA-U9-L4.json",
+      "tags": [
+        "BA-UNIT-9",
+        "core-ba",
+        "TECHNIQUES"
+      ],
+      "stepCount": 32
+    },
+    {
+      "id": "BA-U9-L5",
+      "order": 68,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-9",
+      "title": "BABOK Techniques (10.41 to 10.50)",
+      "titleVi": "Bộ Kỹ thuật Phân tích Nghiệp vụ (10.41 đến 10.50)",
+      "sourcePath": "lessons/BA-U9-L5.json",
+      "tags": [
+        "BA-UNIT-9",
+        "core-ba",
+        "TECHNIQUES"
+      ],
+      "stepCount": 31
+    },
+    {
+      "id": "BA-U9-L6",
+      "order": 69,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-9",
+      "title": "Techniques to task map: reading BABOK Appendix B",
+      "titleVi": "Bản đồ kỹ thuật ↔ tác vụ: đọc Phụ lục B của BABOK",
+      "sourcePath": "lessons/BA-U9-L6.json",
+      "tags": [
+        "BA-UNIT-9",
+        "core-ba",
+        "TECHNIQUES"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "BA-U10-L1",
+      "order": 70,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-10",
+      "title": "11.1 The Agile Perspective",
+      "titleVi": "Góc nhìn Chuyên ngành 11.1: The Agile Perspective",
+      "sourcePath": "lessons/BA-U10-L1.json",
+      "tags": [
+        "BA-UNIT-10",
+        "core-ba",
+        "PERSPECTIVES"
+      ],
+      "stepCount": 24
+    },
+    {
+      "id": "BA-U10-L2",
+      "order": 71,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-10",
+      "title": "11.2 The Business Intelligence Perspective",
+      "titleVi": "Góc nhìn Chuyên ngành 11.2: The Business Intelligence Perspective",
+      "sourcePath": "lessons/BA-U10-L2.json",
+      "tags": [
+        "BA-UNIT-10",
+        "core-ba",
+        "PERSPECTIVES"
+      ],
+      "stepCount": 26
+    },
+    {
+      "id": "BA-U10-L3",
+      "order": 72,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-10",
+      "title": "11.3 The Information Technology Perspective",
+      "titleVi": "Góc nhìn Chuyên ngành 11.3: The Information Technology Perspective",
+      "sourcePath": "lessons/BA-U10-L3.json",
+      "tags": [
+        "BA-UNIT-10",
+        "core-ba",
+        "PERSPECTIVES"
+      ],
+      "stepCount": 24
+    },
+    {
+      "id": "BA-U10-L4",
+      "order": 73,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-10",
+      "title": "11.4 The Business Architecture Perspective",
+      "titleVi": "Góc nhìn Chuyên ngành 11.4: The Business Architecture Perspective",
+      "sourcePath": "lessons/BA-U10-L4.json",
+      "tags": [
+        "BA-UNIT-10",
+        "core-ba",
+        "PERSPECTIVES"
+      ],
+      "stepCount": 22
+    },
+    {
+      "id": "BA-U10-L5",
+      "order": 74,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-10",
+      "title": "11.5 The Business Process Management Perspective",
+      "titleVi": "Góc nhìn Chuyên ngành 11.5: The Business Process Management Perspective",
+      "sourcePath": "lessons/BA-U10-L5.json",
+      "tags": [
+        "BA-UNIT-10",
+        "core-ba",
+        "PERSPECTIVES"
+      ],
+      "stepCount": 24
+    },
+    {
+      "id": "BA-U11-L1",
+      "order": 75,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-11",
+      "title": "Process Mapping Fundamentals, SIPOC & Swimlane Flowcharts",
+      "titleVi": "Nền tảng Process Mapping, Mô hình SIPOC & Lưu đồ Liên chức năng (Swimlanes)",
+      "sourcePath": "lessons/BA-U11-L1.json",
+      "tags": [
+        "BA-UNIT-11",
+        "core-ba",
+        "BA-MODELING-BPMN"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "BA-U11-L2",
+      "order": 76,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-11",
+      "title": "BPMN 2.0 Core Elements: Events, Activities, Pools & Lanes",
+      "titleVi": "Các Phần tử Cốt lõi BPMN 2.0: Events, Activities, Pools & Lanes",
+      "sourcePath": "lessons/BA-U11-L2.json",
+      "tags": [
+        "BA-UNIT-11",
+        "core-ba",
+        "BA-MODELING-BPMN"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "BA-U11-L3",
+      "order": 77,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-11",
+      "title": "BPMN 2.0 Gateways & Common Deadlock Anti-Patterns",
+      "titleVi": "Làm chủ 4 Loại Gateways trong BPMN 2.0 & Cách Phòng tránh Lỗi Deadlock",
+      "sourcePath": "lessons/BA-U11-L3.json",
+      "tags": [
+        "BA-UNIT-11",
+        "core-ba",
+        "BA-MODELING-BPMN"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "BA-U12-L1",
+      "order": 78,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-12",
+      "title": "Use Case Diagrams & Writing Effective Use Case Specifications",
+      "titleVi": "Sơ đồ Use Case (<<include>> vs <<extend>>) & Đặc tả Use Case Chuẩn",
+      "sourcePath": "lessons/BA-U12-L1.json",
+      "tags": [
+        "BA-UNIT-12",
+        "core-ba",
+        "BA-MODELING-UML"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "BA-U12-L2",
+      "order": 79,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-12",
+      "title": "UML Sequence Diagrams for API & Microservices Interactions",
+      "titleVi": "Vẽ Sequence Diagram để Đặc tả Luồng Gọi API & Microservices",
+      "sourcePath": "lessons/BA-U12-L2.json",
+      "tags": [
+        "BA-UNIT-12",
+        "core-ba",
+        "BA-MODELING-UML"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "BA-U12-L3",
+      "order": 80,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-12",
+      "title": "UML State Machine & Class Diagrams for Business Objects",
+      "titleVi": "Sơ đồ Trạng thái (State Diagram) & Sơ đồ Lớp/Thực thể (Class Diagram)",
+      "sourcePath": "lessons/BA-U12-L3.json",
+      "tags": [
+        "BA-UNIT-12",
+        "core-ba",
+        "BA-MODELING-UML"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "BA-U13-L1",
+      "order": 81,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-13",
+      "title": "System Context Diagram & Data Flow Diagrams (DFD Level 0 & 1)",
+      "titleVi": "Sơ đồ Ngữ cảnh Hệ thống (Context Diagram) & Sơ đồ Luồng Dữ liệu (DFD)",
+      "sourcePath": "lessons/BA-U13-L1.json",
+      "tags": [
+        "BA-UNIT-13",
+        "core-ba",
+        "BA-MODELING-DATA"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "BA-U13-L2",
+      "order": 82,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-13",
+      "title": "Entity Relationship Diagrams (ERD) & Data Dictionary",
+      "titleVi": "Thiết kế Sơ đồ Thực thể Liên kết (ERD) & Đặc tả Từ điển Dữ liệu (Data Dictionary)",
+      "sourcePath": "lessons/BA-U13-L2.json",
+      "tags": [
+        "BA-UNIT-13",
+        "core-ba",
+        "BA-MODELING-DATA"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "BA-U14-L1",
+      "order": 83,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-14",
+      "title": "BRD vs. SRS vs. PRD & Real-World Case Studies (Fintech, E-Commerce, HRMS)",
+      "titleVi": "Phân biệt BRD, SRS, PRD & Mổ xẻ 6 Bộ Tài liệu Thực tế trong Kho Docs",
+      "sourcePath": "lessons/BA-U14-L1.json",
+      "tags": [
+        "BA-UNIT-14",
+        "core-ba",
+        "BA-DOCUMENTATION"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "BA-U15-L1",
+      "order": 84,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-15",
+      "title": "The Ultimate Requirements Elicitation Question Checklist",
+      "titleVi": "Bộ Câu hỏi Khảo sát Yêu cầu Thực chiến (Trích xuất từ Kho Tài liệu)",
+      "sourcePath": "lessons/BA-U15-L1.json",
+      "tags": [
+        "BA-UNIT-15",
+        "core-ba",
+        "BA-ELICITATION-RCA"
+      ],
+      "stepCount": 22
+    },
+    {
+      "id": "BA-U15-L2",
+      "order": 85,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-15",
+      "title": "Root Cause Analysis (Fishbone, 5 Whys) & Top 5 Causes of Scope Creep",
+      "titleVi": "Phân tích Nguyên nhân Gốc rễ (Ishikawa, 5 Whys) & Phòng chống 5 Nguyên nhân Scope Creep",
+      "sourcePath": "lessons/BA-U15-L2.json",
+      "tags": [
+        "BA-UNIT-15",
+        "core-ba",
+        "BA-ELICITATION-RCA"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "BA-U16-L1",
+      "order": 86,
+      "trackId": "core-ba",
+      "unitId": "BA-UNIT-16",
+      "title": "Master Catalog of 40 Practical BA/PM Templates & When to Use Each",
+      "titleVi": "Danh mục 40 Biểu mẫu Thực chiến trong Dự án & Hướng dẫn Sử dụng",
+      "sourcePath": "lessons/BA-U16-L1.json",
+      "tags": [
+        "BA-UNIT-16",
+        "core-ba",
+        "BA-TEMPLATES"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U1-L1",
+      "order": 87,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-1",
+      "title": "Projects, Programs, Portfolios & The Value Delivery System",
+      "titleVi": "Hệ thống Chuyển giao Giá trị: Project, Program, Portfolio & Operations",
+      "sourcePath": "lessons/PM-U1-L1.json",
+      "tags": [
+        "PM-UNIT-1",
+        "core-pm",
+        "PM-FOUNDATIONS"
+      ],
+      "stepCount": 13
+    },
+    {
+      "id": "PM-U1-L2",
+      "order": 88,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-1",
+      "title": "Project Environment (EEFs vs. OPAs) & Organizational Structures",
+      "titleVi": "Môi trường Dự án (EEFs vs. OPAs), Cấu trúc Tổ chức & PMO",
+      "sourcePath": "lessons/PM-U1-L2.json",
+      "tags": [
+        "PM-UNIT-1",
+        "core-pm",
+        "PM-FOUNDATIONS"
+      ],
+      "stepCount": 12
+    },
+    {
+      "id": "PM-U1-L3",
+      "order": 89,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-1",
+      "title": "The Role of the PM, PMI Talent Triangle & Leadership Styles",
+      "titleVi": "Tam giác Tài năng PMI (Talent Triangle) & Phong cách Lãnh đạo",
+      "sourcePath": "lessons/PM-U1-L3.json",
+      "tags": [
+        "PM-UNIT-1",
+        "core-pm",
+        "PM-FOUNDATIONS"
+      ],
+      "stepCount": 13
+    },
+    {
+      "id": "PM-U1-L4",
+      "order": 90,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-1",
+      "title": "Project Life Cycle, Development Approach & Phase Gates",
+      "titleVi": "Vòng đời Dự án, Cách tiếp cận Phát triển & Cổng Pha",
+      "sourcePath": "lessons/PM-U1-L4.json",
+      "tags": [
+        "PM-UNIT-1",
+        "core-pm",
+        "PM-FOUNDATIONS"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "PM-U1-L5",
+      "order": 91,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-1",
+      "title": "Business Documents: Business Case, Benefits Plan & Project Charter",
+      "titleVi": "Tài liệu Kinh doanh: Business Case, Kế hoạch Lợi ích & Điều lệ Dự án",
+      "sourcePath": "lessons/PM-U1-L5.json",
+      "tags": [
+        "PM-UNIT-1",
+        "core-pm",
+        "PM-FOUNDATIONS"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "PM-U1-L6",
+      "order": 92,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-1",
+      "title": "PMBOK 6 vs PMBOK 7/8: From Processes to Principles",
+      "titleVi": "PMBOK 6 và PMBOK 7/8: Từ Quy trình sang Nguyên tắc",
+      "sourcePath": "lessons/PM-U1-L6.json",
+      "tags": [
+        "PM-UNIT-1",
+        "core-pm",
+        "PM-FOUNDATIONS"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "PM-U1-L7",
+      "order": 93,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-1",
+      "title": "The Five Process Groups View of the 49 Processes (PMBOK 6 Part 2)",
+      "titleVi": "Góc nhìn Năm Nhóm Quy trình trên 49 Quy trình (PMBOK 6 Phần 2)",
+      "sourcePath": "lessons/PM-U1-L7.json",
+      "tags": [
+        "PM-UNIT-1",
+        "core-pm",
+        "PM-FOUNDATIONS"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U1-L8",
+      "order": 94,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-1",
+      "title": "Agile, Iterative, Adaptive and Hybrid Environments (PMBOK 6 Appendix X3)",
+      "titleVi": "Môi trường Agile, Lặp, Thích ứng và Kết hợp (PMBOK 6 Phụ lục X3)",
+      "sourcePath": "lessons/PM-U1-L8.json",
+      "tags": [
+        "PM-UNIT-1",
+        "core-pm",
+        "PM-FOUNDATIONS"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U2-L1",
+      "order": 95,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-2",
+      "title": "PMBOK 7 Principles #1 - 4",
+      "titleVi": "Nhóm Nguyên lý Quản trị Dự án #1 - 4 (PMBOK 7)",
+      "sourcePath": "lessons/PM-U2-L1.json",
+      "tags": [
+        "PM-UNIT-2",
+        "core-pm",
+        "PM7-PRINCIPLES"
+      ],
+      "stepCount": 17
+    },
+    {
+      "id": "PM-U2-L2",
+      "order": 96,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-2",
+      "title": "PMBOK 7 Principles #5 - 8",
+      "titleVi": "Nhóm Nguyên lý Quản trị Dự án #5 - 8 (PMBOK 7)",
+      "sourcePath": "lessons/PM-U2-L2.json",
+      "tags": [
+        "PM-UNIT-2",
+        "core-pm",
+        "PM7-PRINCIPLES"
+      ],
+      "stepCount": 18
+    },
+    {
+      "id": "PM-U2-L3",
+      "order": 97,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-2",
+      "title": "PMBOK 7 Principles #9 - 12",
+      "titleVi": "Nhóm Nguyên lý Quản trị Dự án #9 - 12 (PMBOK 7)",
+      "sourcePath": "lessons/PM-U2-L3.json",
+      "tags": [
+        "PM-UNIT-2",
+        "core-pm",
+        "PM7-PRINCIPLES"
+      ],
+      "stepCount": 14
+    },
+    {
+      "id": "PM-U3-L1",
+      "order": 98,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-3",
+      "title": "2.1 Stakeholder Performance Domain",
+      "titleVi": "Miền Hiệu suất #1: Stakeholder Performance Domain (PMBOK 7)",
+      "sourcePath": "lessons/PM-U3-L1.json",
+      "tags": [
+        "PM-UNIT-3",
+        "core-pm",
+        "PM7-DOMAINS"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "PM-U3-L2",
+      "order": 99,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-3",
+      "title": "2.2 Team Performance Domain",
+      "titleVi": "Miền Hiệu suất #2: Team Performance Domain (PMBOK 7)",
+      "sourcePath": "lessons/PM-U3-L2.json",
+      "tags": [
+        "PM-UNIT-3",
+        "core-pm",
+        "PM7-DOMAINS"
+      ],
+      "stepCount": 20
+    },
+    {
+      "id": "PM-U3-L3",
+      "order": 100,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-3",
+      "title": "2.3 Development Approach And Life Cycle Performance Domain",
+      "titleVi": "Miền Hiệu suất #3: Development Approach And Life Cycle Performance Domain (PMBOK 7)",
+      "sourcePath": "lessons/PM-U3-L3.json",
+      "tags": [
+        "PM-UNIT-3",
+        "core-pm",
+        "PM7-DOMAINS"
+      ],
+      "stepCount": 19
+    },
+    {
+      "id": "PM-U3-L4",
+      "order": 101,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-3",
+      "title": "2.4 Planning Performance Domain",
+      "titleVi": "Miền Hiệu suất #4: Planning Performance Domain (PMBOK 7)",
+      "sourcePath": "lessons/PM-U3-L4.json",
+      "tags": [
+        "PM-UNIT-3",
+        "core-pm",
+        "PM7-DOMAINS"
+      ],
+      "stepCount": 22
+    },
+    {
+      "id": "PM-U3-L5",
+      "order": 102,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-3",
+      "title": "2.5 Project Work Performance Domain",
+      "titleVi": "Miền Hiệu suất #5: Project Work Performance Domain (PMBOK 7)",
+      "sourcePath": "lessons/PM-U3-L5.json",
+      "tags": [
+        "PM-UNIT-3",
+        "core-pm",
+        "PM7-DOMAINS"
+      ],
+      "stepCount": 15
+    },
+    {
+      "id": "PM-U3-L6",
+      "order": 103,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-3",
+      "title": "2.6 Delivery Performance Domain",
+      "titleVi": "Miền Hiệu suất #6: Delivery Performance Domain (PMBOK 7)",
+      "sourcePath": "lessons/PM-U3-L6.json",
+      "tags": [
+        "PM-UNIT-3",
+        "core-pm",
+        "PM7-DOMAINS"
+      ],
+      "stepCount": 16
+    },
+    {
+      "id": "PM-U3-L7",
+      "order": 104,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-3",
+      "title": "2.7 Measurement Performance Domain",
+      "titleVi": "Miền Hiệu suất #7: Measurement Performance Domain (PMBOK 7)",
+      "sourcePath": "lessons/PM-U3-L7.json",
+      "tags": [
+        "PM-UNIT-3",
+        "core-pm",
+        "PM7-DOMAINS"
+      ],
+      "stepCount": 17
+    },
+    {
+      "id": "PM-U3-L8",
+      "order": 105,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-3",
+      "title": "2.8 Uncertainty Performance Domain",
+      "titleVi": "Miền Hiệu suất #8: Uncertainty Performance Domain (PMBOK 7)",
+      "sourcePath": "lessons/PM-U3-L8.json",
+      "tags": [
+        "PM-UNIT-3",
+        "core-pm",
+        "PM7-DOMAINS"
+      ],
+      "stepCount": 15
+    },
+    {
+      "id": "PM-U3-L9",
+      "order": 106,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-3",
+      "title": "3.0 Tailoring Process (4 Steps)",
+      "titleVi": "Quy trình 4 Bước Tùy biến Dự án (Tailoring trong PMBOK 7)",
+      "sourcePath": "lessons/PM-U3-L9.json",
+      "tags": [
+        "PM-UNIT-3",
+        "core-pm",
+        "PM7-DOMAINS"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "PM-U4-L1",
+      "order": 107,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-4",
+      "title": "4.1 Develop Project Charter (Initiating)",
+      "titleVi": "Quy trình 4.1: Develop Project Charter [Initiating]",
+      "sourcePath": "lessons/PM-U4-L1.json",
+      "tags": [
+        "PM-UNIT-4",
+        "core-pm",
+        "PM-KA-4"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "PM-U4-L2",
+      "order": 108,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-4",
+      "title": "4.2 Develop Project Management Plan (Planning)",
+      "titleVi": "Quy trình 4.2: Develop Project Management Plan [Planning]",
+      "sourcePath": "lessons/PM-U4-L2.json",
+      "tags": [
+        "PM-UNIT-4",
+        "core-pm",
+        "PM-KA-4"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "PM-U4-L3",
+      "order": 109,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-4",
+      "title": "4.3 Direct and Manage Project Work (Executing)",
+      "titleVi": "Quy trình 4.3: Direct and Manage Project Work [Executing]",
+      "sourcePath": "lessons/PM-U4-L3.json",
+      "tags": [
+        "PM-UNIT-4",
+        "core-pm",
+        "PM-KA-4"
+      ],
+      "stepCount": 12
+    },
+    {
+      "id": "PM-U4-L4",
+      "order": 110,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-4",
+      "title": "4.4 Manage Project Knowledge (Executing)",
+      "titleVi": "Quy trình 4.4: Manage Project Knowledge [Executing]",
+      "sourcePath": "lessons/PM-U4-L4.json",
+      "tags": [
+        "PM-UNIT-4",
+        "core-pm",
+        "PM-KA-4"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "PM-U4-L5",
+      "order": 111,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-4",
+      "title": "4.5 Monitor and Control Project Work (Monitoring and Controlling)",
+      "titleVi": "Quy trình 4.5: Monitor and Control Project Work [Monitoring and Controlling]",
+      "sourcePath": "lessons/PM-U4-L5.json",
+      "tags": [
+        "PM-UNIT-4",
+        "core-pm",
+        "PM-KA-4"
+      ],
+      "stepCount": 12
+    },
+    {
+      "id": "PM-U4-L6",
+      "order": 112,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-4",
+      "title": "4.6 Perform Integrated Change Control (Monitoring and Controlling)",
+      "titleVi": "Quy trình 4.6: Perform Integrated Change Control [Monitoring and Controlling]",
+      "sourcePath": "lessons/PM-U4-L6.json",
+      "tags": [
+        "PM-UNIT-4",
+        "core-pm",
+        "PM-KA-4"
+      ],
+      "stepCount": 12
+    },
+    {
+      "id": "PM-U4-L7",
+      "order": 113,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-4",
+      "title": "4.7 Close Project or Phase (Closing)",
+      "titleVi": "Quy trình 4.7: Close Project or Phase [Closing]",
+      "sourcePath": "lessons/PM-U4-L7.json",
+      "tags": [
+        "PM-UNIT-4",
+        "core-pm",
+        "PM-KA-4"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "PM-U5-L1",
+      "order": 114,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-5",
+      "title": "5.1 Plan Scope Management (Planning)",
+      "titleVi": "Quy trình 5.1: Plan Scope Management [Planning]",
+      "sourcePath": "lessons/PM-U5-L1.json",
+      "tags": [
+        "PM-UNIT-5",
+        "core-pm",
+        "PM-KA-5"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U5-L2",
+      "order": 115,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-5",
+      "title": "5.2 Collect Requirements (Planning)",
+      "titleVi": "Quy trình 5.2: Collect Requirements [Planning]",
+      "sourcePath": "lessons/PM-U5-L2.json",
+      "tags": [
+        "PM-UNIT-5",
+        "core-pm",
+        "PM-KA-5"
+      ],
+      "stepCount": 15
+    },
+    {
+      "id": "PM-U5-L3",
+      "order": 116,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-5",
+      "title": "5.3 Define Scope (Planning)",
+      "titleVi": "Quy trình 5.3: Define Scope [Planning]",
+      "sourcePath": "lessons/PM-U5-L3.json",
+      "tags": [
+        "PM-UNIT-5",
+        "core-pm",
+        "PM-KA-5"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U5-L4",
+      "order": 117,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-5",
+      "title": "5.4 Create WBS (Planning)",
+      "titleVi": "Quy trình 5.4: Create WBS [Planning]",
+      "sourcePath": "lessons/PM-U5-L4.json",
+      "tags": [
+        "PM-UNIT-5",
+        "core-pm",
+        "PM-KA-5"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U5-L5",
+      "order": 118,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-5",
+      "title": "5.5 Validate Scope (Monitoring and Controlling)",
+      "titleVi": "Quy trình 5.5: Validate Scope [Monitoring and Controlling]",
+      "sourcePath": "lessons/PM-U5-L5.json",
+      "tags": [
+        "PM-UNIT-5",
+        "core-pm",
+        "PM-KA-5"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U5-L6",
+      "order": 119,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-5",
+      "title": "5.6 Control Scope (Monitoring and Controlling)",
+      "titleVi": "Quy trình 5.6: Control Scope [Monitoring and Controlling]",
+      "sourcePath": "lessons/PM-U5-L6.json",
+      "tags": [
+        "PM-UNIT-5",
+        "core-pm",
+        "PM-KA-5"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U6-L1",
+      "order": 120,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-6",
+      "title": "6.1 Plan Schedule Management (Planning)",
+      "titleVi": "Quy trình 6.1: Plan Schedule Management [Planning]",
+      "sourcePath": "lessons/PM-U6-L1.json",
+      "tags": [
+        "PM-UNIT-6",
+        "core-pm",
+        "PM-KA-6"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U6-L2",
+      "order": 121,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-6",
+      "title": "6.2 Define Activities (Planning)",
+      "titleVi": "Quy trình 6.2: Define Activities [Planning]",
+      "sourcePath": "lessons/PM-U6-L2.json",
+      "tags": [
+        "PM-UNIT-6",
+        "core-pm",
+        "PM-KA-6"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U6-L3",
+      "order": 122,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-6",
+      "title": "6.3 Sequence Activities (Planning)",
+      "titleVi": "Quy trình 6.3: Sequence Activities [Planning]",
+      "sourcePath": "lessons/PM-U6-L3.json",
+      "tags": [
+        "PM-UNIT-6",
+        "core-pm",
+        "PM-KA-6"
+      ],
+      "stepCount": 12
+    },
+    {
+      "id": "PM-U6-L4",
+      "order": 123,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-6",
+      "title": "6.4 Estimate Activity Durations (Planning)",
+      "titleVi": "Quy trình 6.4: Estimate Activity Durations [Planning]",
+      "sourcePath": "lessons/PM-U6-L4.json",
+      "tags": [
+        "PM-UNIT-6",
+        "core-pm",
+        "PM-KA-6"
+      ],
+      "stepCount": 12
+    },
+    {
+      "id": "PM-U6-L5",
+      "order": 124,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-6",
+      "title": "6.5 Develop Schedule (Planning)",
+      "titleVi": "Quy trình 6.5: Develop Schedule [Planning]",
+      "sourcePath": "lessons/PM-U6-L5.json",
+      "tags": [
+        "PM-UNIT-6",
+        "core-pm",
+        "PM-KA-6"
+      ],
+      "stepCount": 16
+    },
+    {
+      "id": "PM-U6-L6",
+      "order": 125,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-6",
+      "title": "6.6 Control Schedule (Monitoring and Controlling)",
+      "titleVi": "Quy trình 6.6: Control Schedule [Monitoring and Controlling]",
+      "sourcePath": "lessons/PM-U6-L6.json",
+      "tags": [
+        "PM-UNIT-6",
+        "core-pm",
+        "PM-KA-6"
+      ],
+      "stepCount": 13
+    },
+    {
+      "id": "PM-U7-L1",
+      "order": 126,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-7",
+      "title": "7.1 Plan Cost Management (Planning)",
+      "titleVi": "Quy trình 7.1: Plan Cost Management [Planning]",
+      "sourcePath": "lessons/PM-U7-L1.json",
+      "tags": [
+        "PM-UNIT-7",
+        "core-pm",
+        "PM-KA-7"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U7-L2",
+      "order": 127,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-7",
+      "title": "7.2 Estimate Costs (Planning)",
+      "titleVi": "Quy trình 7.2: Estimate Costs [Planning]",
+      "sourcePath": "lessons/PM-U7-L2.json",
+      "tags": [
+        "PM-UNIT-7",
+        "core-pm",
+        "PM-KA-7"
+      ],
+      "stepCount": 12
+    },
+    {
+      "id": "PM-U7-L3",
+      "order": 128,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-7",
+      "title": "7.3 Determine Budget (Planning)",
+      "titleVi": "Quy trình 7.3: Determine Budget [Planning]",
+      "sourcePath": "lessons/PM-U7-L3.json",
+      "tags": [
+        "PM-UNIT-7",
+        "core-pm",
+        "PM-KA-7"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U7-L4",
+      "order": 129,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-7",
+      "title": "7.4 Control Costs (Monitoring and Controlling)",
+      "titleVi": "Quy trình 7.4: Control Costs [Monitoring and Controlling]",
+      "sourcePath": "lessons/PM-U7-L4.json",
+      "tags": [
+        "PM-UNIT-7",
+        "core-pm",
+        "PM-KA-7"
+      ],
+      "stepCount": 15
+    },
+    {
+      "id": "PM-U8-L1",
+      "order": 130,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-8",
+      "title": "8.1 Plan Quality Management (Planning)",
+      "titleVi": "Quy trình 8.1: Plan Quality Management [Planning]",
+      "sourcePath": "lessons/PM-U8-L1.json",
+      "tags": [
+        "PM-UNIT-8",
+        "core-pm",
+        "PM-KA-8"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "PM-U8-L2",
+      "order": 131,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-8",
+      "title": "8.2 Manage Quality (Executing)",
+      "titleVi": "Quy trình 8.2: Manage Quality [Executing]",
+      "sourcePath": "lessons/PM-U8-L2.json",
+      "tags": [
+        "PM-UNIT-8",
+        "core-pm",
+        "PM-KA-8"
+      ],
+      "stepCount": 12
+    },
+    {
+      "id": "PM-U8-L3",
+      "order": 132,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-8",
+      "title": "8.3 Control Quality (Monitoring and Controlling)",
+      "titleVi": "Quy trình 8.3: Control Quality [Monitoring and Controlling]",
+      "sourcePath": "lessons/PM-U8-L3.json",
+      "tags": [
+        "PM-UNIT-8",
+        "core-pm",
+        "PM-KA-8"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "PM-U9-L1",
+      "order": 133,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-9",
+      "title": "9.1 Plan Resource Management (Planning)",
+      "titleVi": "Quy trình 9.1: Plan Resource Management [Planning]",
+      "sourcePath": "lessons/PM-U9-L1.json",
+      "tags": [
+        "PM-UNIT-9",
+        "core-pm",
+        "PM-KA-9"
+      ],
+      "stepCount": 14
+    },
+    {
+      "id": "PM-U9-L2",
+      "order": 134,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-9",
+      "title": "9.2 Estimate Activity Resources (Planning)",
+      "titleVi": "Quy trình 9.2: Estimate Activity Resources [Planning]",
+      "sourcePath": "lessons/PM-U9-L2.json",
+      "tags": [
+        "PM-UNIT-9",
+        "core-pm",
+        "PM-KA-9"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U9-L3",
+      "order": 135,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-9",
+      "title": "9.3 Acquire Resources (Executing)",
+      "titleVi": "Quy trình 9.3: Acquire Resources [Executing]",
+      "sourcePath": "lessons/PM-U9-L3.json",
+      "tags": [
+        "PM-UNIT-9",
+        "core-pm",
+        "PM-KA-9"
+      ],
+      "stepCount": 12
+    },
+    {
+      "id": "PM-U9-L4",
+      "order": 136,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-9",
+      "title": "9.4 Develop Team (Executing)",
+      "titleVi": "Quy trình 9.4: Develop Team [Executing]",
+      "sourcePath": "lessons/PM-U9-L4.json",
+      "tags": [
+        "PM-UNIT-9",
+        "core-pm",
+        "PM-KA-9"
+      ],
+      "stepCount": 14
+    },
+    {
+      "id": "PM-U9-L5",
+      "order": 137,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-9",
+      "title": "9.5 Manage Team (Executing)",
+      "titleVi": "Quy trình 9.5: Manage Team [Executing]",
+      "sourcePath": "lessons/PM-U9-L5.json",
+      "tags": [
+        "PM-UNIT-9",
+        "core-pm",
+        "PM-KA-9"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "PM-U9-L6",
+      "order": 138,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-9",
+      "title": "9.6 Control Resources (Monitoring and Controlling)",
+      "titleVi": "Quy trình 9.6: Control Resources [Monitoring and Controlling]",
+      "sourcePath": "lessons/PM-U9-L6.json",
+      "tags": [
+        "PM-UNIT-9",
+        "core-pm",
+        "PM-KA-9"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U10-L1",
+      "order": 139,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-10",
+      "title": "10.1 Plan Communications Management (Planning)",
+      "titleVi": "Quy trình 10.1: Plan Communications Management [Planning]",
+      "sourcePath": "lessons/PM-U10-L1.json",
+      "tags": [
+        "PM-UNIT-10",
+        "core-pm",
+        "PM-KA-10"
+      ],
+      "stepCount": 15
+    },
+    {
+      "id": "PM-U10-L2",
+      "order": 140,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-10",
+      "title": "10.2 Manage Communications (Executing)",
+      "titleVi": "Quy trình 10.2: Manage Communications [Executing]",
+      "sourcePath": "lessons/PM-U10-L2.json",
+      "tags": [
+        "PM-UNIT-10",
+        "core-pm",
+        "PM-KA-10"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "PM-U10-L3",
+      "order": 141,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-10",
+      "title": "10.3 Monitor Communications (Monitoring and Controlling)",
+      "titleVi": "Quy trình 10.3: Monitor Communications [Monitoring and Controlling]",
+      "sourcePath": "lessons/PM-U10-L3.json",
+      "tags": [
+        "PM-UNIT-10",
+        "core-pm",
+        "PM-KA-10"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U11-L1",
+      "order": 142,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-11",
+      "title": "11.1 Plan Risk Management (Planning)",
+      "titleVi": "Quy trình 11.1: Plan Risk Management [Planning]",
+      "sourcePath": "lessons/PM-U11-L1.json",
+      "tags": [
+        "PM-UNIT-11",
+        "core-pm",
+        "PM-KA-11"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "PM-U11-L2",
+      "order": 143,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-11",
+      "title": "11.2 Identify Risks (Planning)",
+      "titleVi": "Quy trình 11.2: Identify Risks [Planning]",
+      "sourcePath": "lessons/PM-U11-L2.json",
+      "tags": [
+        "PM-UNIT-11",
+        "core-pm",
+        "PM-KA-11"
+      ],
+      "stepCount": 15
+    },
+    {
+      "id": "PM-U11-L3",
+      "order": 144,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-11",
+      "title": "11.3 Perform Qualitative Risk Analysis (Planning)",
+      "titleVi": "Quy trình 11.3: Perform Qualitative Risk Analysis [Planning]",
+      "sourcePath": "lessons/PM-U11-L3.json",
+      "tags": [
+        "PM-UNIT-11",
+        "core-pm",
+        "PM-KA-11"
+      ],
+      "stepCount": 13
+    },
+    {
+      "id": "PM-U11-L4",
+      "order": 145,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-11",
+      "title": "11.4 Perform Quantitative Risk Analysis (Planning)",
+      "titleVi": "Quy trình 11.4: Perform Quantitative Risk Analysis [Planning]",
+      "sourcePath": "lessons/PM-U11-L4.json",
+      "tags": [
+        "PM-UNIT-11",
+        "core-pm",
+        "PM-KA-11"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "PM-U11-L5",
+      "order": 146,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-11",
+      "title": "11.5 Plan Risk Responses (Planning)",
+      "titleVi": "Quy trình 11.5: Plan Risk Responses [Planning]",
+      "sourcePath": "lessons/PM-U11-L5.json",
+      "tags": [
+        "PM-UNIT-11",
+        "core-pm",
+        "PM-KA-11"
+      ],
+      "stepCount": 17
+    },
+    {
+      "id": "PM-U11-L6",
+      "order": 147,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-11",
+      "title": "11.6 Implement Risk Responses (Executing)",
+      "titleVi": "Quy trình 11.6: Implement Risk Responses [Executing]",
+      "sourcePath": "lessons/PM-U11-L6.json",
+      "tags": [
+        "PM-UNIT-11",
+        "core-pm",
+        "PM-KA-11"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U11-L7",
+      "order": 148,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-11",
+      "title": "11.7 Monitor Risks (Monitoring and Controlling)",
+      "titleVi": "Quy trình 11.7: Monitor Risks [Monitoring and Controlling]",
+      "sourcePath": "lessons/PM-U11-L7.json",
+      "tags": [
+        "PM-UNIT-11",
+        "core-pm",
+        "PM-KA-11"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U12-L1",
+      "order": 149,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-12",
+      "title": "12.1 Plan Procurement Management (Planning)",
+      "titleVi": "Quy trình 12.1: Plan Procurement Management [Planning]",
+      "sourcePath": "lessons/PM-U12-L1.json",
+      "tags": [
+        "PM-UNIT-12",
+        "core-pm",
+        "PM-KA-12"
+      ],
+      "stepCount": 20
+    },
+    {
+      "id": "PM-U12-L2",
+      "order": 150,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-12",
+      "title": "12.2 Conduct Procurements (Executing)",
+      "titleVi": "Quy trình 12.2: Conduct Procurements [Executing]",
+      "sourcePath": "lessons/PM-U12-L2.json",
+      "tags": [
+        "PM-UNIT-12",
+        "core-pm",
+        "PM-KA-12"
+      ],
+      "stepCount": 13
+    },
+    {
+      "id": "PM-U12-L3",
+      "order": 151,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-12",
+      "title": "12.3 Control Procurements (Monitoring and Controlling)",
+      "titleVi": "Quy trình 12.3: Control Procurements [Monitoring and Controlling]",
+      "sourcePath": "lessons/PM-U12-L3.json",
+      "tags": [
+        "PM-UNIT-12",
+        "core-pm",
+        "PM-KA-12"
+      ],
+      "stepCount": 13
+    },
+    {
+      "id": "PM-U13-L1",
+      "order": 152,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-13",
+      "title": "13.1 Identify Stakeholders (Initiating)",
+      "titleVi": "Quy trình 13.1: Identify Stakeholders [Initiating]",
+      "sourcePath": "lessons/PM-U13-L1.json",
+      "tags": [
+        "PM-UNIT-13",
+        "core-pm",
+        "PM-KA-13"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "PM-U13-L2",
+      "order": 153,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-13",
+      "title": "13.2 Plan Stakeholder Engagement (Planning)",
+      "titleVi": "Quy trình 13.2: Plan Stakeholder Engagement [Planning]",
+      "sourcePath": "lessons/PM-U13-L2.json",
+      "tags": [
+        "PM-UNIT-13",
+        "core-pm",
+        "PM-KA-13"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U13-L3",
+      "order": 154,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-13",
+      "title": "13.3 Manage Stakeholder Engagement (Executing)",
+      "titleVi": "Quy trình 13.3: Manage Stakeholder Engagement [Executing]",
+      "sourcePath": "lessons/PM-U13-L3.json",
+      "tags": [
+        "PM-UNIT-13",
+        "core-pm",
+        "PM-KA-13"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U13-L4",
+      "order": 155,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-13",
+      "title": "13.4 Monitor Stakeholder Engagement (Monitoring and Controlling)",
+      "titleVi": "Quy trình 13.4: Monitor Stakeholder Engagement [Monitoring and Controlling]",
+      "sourcePath": "lessons/PM-U13-L4.json",
+      "tags": [
+        "PM-UNIT-13",
+        "core-pm",
+        "PM-KA-13"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U14-L1",
+      "order": 156,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-14",
+      "title": "PMBOK 7 Models, Methods & Artifacts (Ch. 4)",
+      "titleVi": "Kho Mô hình, Phương pháp & Hiện vật Quản lý Dự án (PMBOK 7 Ch.4)",
+      "sourcePath": "lessons/PM-U14-L1.json",
+      "tags": [
+        "PM-UNIT-14",
+        "core-pm",
+        "PM-TOOLBOX"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "PM-U14-L2",
+      "order": 157,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-14",
+      "title": "Master PMP / CAPM Formulas Cheat Sheet (EVM, PERT, Channels, EMV, PTA)",
+      "titleVi": "Bảng Tổng hợp Công thức Tính toán Thi PMP / CAPM (EVM, PERT, EMV)",
+      "sourcePath": "lessons/PM-U14-L2.json",
+      "tags": [
+        "PM-UNIT-14",
+        "core-pm",
+        "PM-TOOLBOX"
+      ],
+      "stepCount": 13
+    },
+    {
+      "id": "PM-U15-L1",
+      "order": 158,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-15",
+      "title": "PMBOK 8 at a glance: process groups return, 40 processes",
+      "titleVi": "Toàn cảnh PMBOK 8: nhóm quy trình quay lại, 40 quy trình",
+      "sourcePath": "lessons/PM-U15-L1.json",
+      "tags": [
+        "PM-UNIT-15",
+        "core-pm",
+        "PM8-PROCESSES"
+      ],
+      "stepCount": 7
+    },
+    {
+      "id": "PM-U15-L2",
+      "order": 159,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-15",
+      "title": "Initiating (2) and Planning part 1: from charter to scope baseline",
+      "titleVi": "Khởi tạo (2) và Lập kế hoạch phần 1: từ hiến chương đến đường cơ sở phạm vi",
+      "sourcePath": "lessons/PM-U15-L2.json",
+      "tags": [
+        "PM-UNIT-15",
+        "core-pm",
+        "PM8-PROCESSES"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "PM-U15-L3",
+      "order": 160,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-15",
+      "title": "Planning part 2: resources, schedule, finance and risk",
+      "titleVi": "Lập kế hoạch phần 2: nguồn lực, tiến độ, tài chính và rủi ro",
+      "sourcePath": "lessons/PM-U15-L3.json",
+      "tags": [
+        "PM-UNIT-15",
+        "core-pm",
+        "PM8-PROCESSES"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "PM-U15-L4",
+      "order": 161,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-15",
+      "title": "Executing (8): delivering the work, assuring quality, growing knowledge",
+      "titleVi": "Thực hiện (8): làm ra sản phẩm, đảm bảo chất lượng, tích luỹ tri thức",
+      "sourcePath": "lessons/PM-U15-L4.json",
+      "tags": [
+        "PM-UNIT-15",
+        "core-pm",
+        "PM8-PROCESSES"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U15-L5",
+      "order": 162,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-15",
+      "title": "Monitoring and Controlling (10) and Closing (1)",
+      "titleVi": "Giám sát và Kiểm soát (10) và Kết thúc (1)",
+      "sourcePath": "lessons/PM-U15-L5.json",
+      "tags": [
+        "PM-UNIT-15",
+        "core-pm",
+        "PM8-PROCESSES"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U16-L1",
+      "order": 163,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-16",
+      "title": "PM Standard 1–2: projects turn strategy into value",
+      "titleVi": "Chuẩn PM 1–2: dự án biến chiến lược thành giá trị",
+      "sourcePath": "lessons/PM-U16-L1.json",
+      "tags": [
+        "PM-UNIT-16",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "PM-U16-L2",
+      "order": 164,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-16",
+      "title": "PM Standard: six principles in three mindsets, and how life cycles differ",
+      "titleVi": "Chuẩn PM: sáu nguyên lý trong ba tư duy, và các vòng đời khác nhau thế nào",
+      "sourcePath": "lessons/PM-U16-L2.json",
+      "tags": [
+        "PM-UNIT-16",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 8
+    },
+    {
+      "id": "PM-U16-L3",
+      "order": 165,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-16",
+      "title": "The eighth edition as a synthesis: principles inside performance domains",
+      "titleVi": "Ấn bản 8 như một bản tổng hợp: nguyên lý nằm trong các miền hiệu suất",
+      "sourcePath": "lessons/PM-U16-L3.json",
+      "tags": [
+        "PM-UNIT-16",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 7
+    },
+    {
+      "id": "PM-U16-L4",
+      "order": 166,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-16",
+      "title": "Tailoring — make the method fit the project, not the reverse",
+      "titleVi": "Tailoring — làm phương pháp vừa với dự án, không phải ngược lại",
+      "sourcePath": "lessons/PM-U16-L4.json",
+      "tags": [
+        "PM-UNIT-16",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U16-L5",
+      "order": 167,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-16",
+      "title": "The toolkit: techniques 4.1–4.6 and the artifact chain behind inputs and outputs",
+      "titleVi": "Bộ công cụ: kỹ thuật 4.1–4.6 và chuỗi hiện vật phía sau đầu vào — đầu ra",
+      "sourcePath": "lessons/PM-U16-L5.json",
+      "tags": [
+        "PM-UNIT-16",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 9
+    },
+    {
+      "id": "PM-U16-L6",
+      "order": 168,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-16",
+      "title": "Appendices X2 PMO, X3 AI, X4 Procurement — plus the PMP exam outline",
+      "titleVi": "Phụ lục X2 PMO, X3 AI, X4 Mua sắm — và đề cương thi PMP",
+      "sourcePath": "lessons/PM-U16-L6.json",
+      "tags": [
+        "PM-UNIT-16",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "PM-U16-L7",
+      "order": 169,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-16",
+      "title": "Sponsor, PMO and product: three organizational roles around delivery (PMBOK 7, Appendix X2-X4)",
+      "titleVi": "Sponsor, PMO và product: ba vai trò tổ chức quanh việc bàn giao (PMBOK 7, Phụ lục X2-X4)",
+      "sourcePath": "lessons/PM-U16-L7.json",
+      "tags": [
+        "PM-UNIT-16",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "PM-U17-L1",
+      "order": 170,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-17",
+      "title": "Domain 2.1 Governance — the navigation system for value",
+      "titleVi": "Miền 2.1 Quản trị — hệ thống định vị cho giá trị",
+      "sourcePath": "lessons/PM-U17-L1.json",
+      "tags": [
+        "PM-UNIT-17",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 7
+    },
+    {
+      "id": "PM-U17-L2",
+      "order": 171,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-17",
+      "title": "Domain 2.2 Scope — architect versus explorer, one framework",
+      "titleVi": "Miền 2.2 Phạm vi — kiến trúc sư và nhà thám hiểm, cùng một khung",
+      "sourcePath": "lessons/PM-U17-L2.json",
+      "tags": [
+        "PM-UNIT-17",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 7
+    },
+    {
+      "id": "PM-U17-L3",
+      "order": 172,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-17",
+      "title": "Domain 2.3 Schedule — the schedule is a model, not a list of dates",
+      "titleVi": "Miền 2.3 Tiến độ — tiến độ là một mô hình, không phải danh sách ngày",
+      "sourcePath": "lessons/PM-U17-L3.json",
+      "tags": [
+        "PM-UNIT-17",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 7
+    },
+    {
+      "id": "PM-U17-L4",
+      "order": 173,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-17",
+      "title": "Domain 2.4 Finance — from counting dollars to creating value",
+      "titleVi": "Miền 2.4 Tài chính — từ đếm đồng đô sang tạo giá trị",
+      "sourcePath": "lessons/PM-U17-L4.json",
+      "tags": [
+        "PM-UNIT-17",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 7
+    },
+    {
+      "id": "PM-U17-L5",
+      "order": 174,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-17",
+      "title": "Domain 2.5 Stakeholders — power comes from anywhere",
+      "titleVi": "Miền 2.5 Bên liên quan — quyền lực đến từ mọi phía",
+      "sourcePath": "lessons/PM-U17-L5.json",
+      "tags": [
+        "PM-UNIT-17",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 7
+    },
+    {
+      "id": "PM-U17-L6",
+      "order": 175,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-17",
+      "title": "Domain 2.6 Resources — plan, acquire, lead, monitor",
+      "titleVi": "Miền 2.6 Nguồn lực — lập kế hoạch, thu nhận, dẫn dắt, giám sát",
+      "sourcePath": "lessons/PM-U17-L6.json",
+      "tags": [
+        "PM-UNIT-17",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 7
+    },
+    {
+      "id": "PM-U17-L7",
+      "order": 176,
+      "trackId": "core-pm",
+      "unitId": "PM-UNIT-17",
+      "title": "Domain 2.7 Risk — from firefighter to fireproof architect",
+      "titleVi": "Miền 2.7 Rủi ro — từ người chữa cháy thành kiến trúc sư chống cháy",
+      "sourcePath": "lessons/PM-U17-L7.json",
+      "tags": [
+        "PM-UNIT-17",
+        "core-pm",
+        "PM8-STANDARD"
+      ],
+      "stepCount": 7
+    },
+    {
+      "id": "DOMAIN-U1-L1",
+      "order": 177,
+      "trackId": "domain-electives",
+      "unitId": "DOMAIN-UNIT-1",
+      "title": "Core Banking Architecture, CASA & Loan Lifecycle (LOS/LMS) with Credit Risk",
+      "titleVi": "Kiến trúc Core Banking, CASA, Tín dụng (LOS/LMS) & Quản trị Rủi ro Tín dụng (PD, LGD, EAD)",
+      "sourcePath": "lessons/DOMAIN-U1-L1.json",
+      "tags": [
+        "DOMAIN-UNIT-1",
+        "domain-electives",
+        "BANKING_PAYMENTS"
+      ],
+      "stepCount": 13
+    },
+    {
+      "id": "DOMAIN-U1-L2",
+      "order": 178,
+      "trackId": "domain-electives",
+      "unitId": "DOMAIN-UNIT-1",
+      "title": "Interbank Payment Systems (Clearing vs Settlement, ACH/SEPA, RTGS) & the ISO 20022 Standard",
+      "titleVi": "Hệ thống Thanh toán Liên ngân hàng (Clearing vs Settlement, ACH/SEPA, RTGS) & Chuẩn ISO 20022",
+      "sourcePath": "lessons/DOMAIN-U1-L2.json",
+      "tags": [
+        "DOMAIN-UNIT-1",
+        "domain-electives",
+        "BANKING_PAYMENTS"
+      ],
+      "stepCount": 13
+    },
+    {
+      "id": "DOMAIN-U2-L1",
+      "order": 179,
+      "trackId": "domain-electives",
+      "unitId": "DOMAIN-UNIT-2",
+      "title": "Capital Markets: Financial Instruments & the Securities Trade Lifecycle",
+      "titleVi": "Thị trường Vốn (Capital Markets): Công cụ Tài chính & Vòng đời Giao dịch Chứng khoán (Trade Lifecycle)",
+      "sourcePath": "lessons/DOMAIN-U2-L1.json",
+      "tags": [
+        "DOMAIN-UNIT-2",
+        "domain-electives",
+        "CAPITAL_MARKETS"
+      ],
+      "stepCount": 12
+    },
+    {
+      "id": "DOMAIN-U2-L2",
+      "order": 180,
+      "trackId": "domain-electives",
+      "unitId": "DOMAIN-UNIT-2",
+      "title": "Insurance (InsurTech): 7 Core Principles, Underwriting, Policy Administration (PAS) & Claims",
+      "titleVi": "Nghiệp vụ Bảo hiểm (InsurTech): 7 Nguyên tắc Cốt lõi, Underwriting, Quản lý Hợp đồng (PAS) & Bồi thường (Claims)",
+      "sourcePath": "lessons/DOMAIN-U2-L2.json",
+      "tags": [
+        "DOMAIN-UNIT-2",
+        "domain-electives",
+        "CAPITAL_MARKETS"
+      ],
+      "stepCount": 12
+    },
+    {
+      "id": "DOMAIN-U3-L1",
+      "order": 181,
+      "trackId": "domain-electives",
+      "unitId": "DOMAIN-UNIT-3",
+      "title": "E-Commerce & Omnichannel Retail: PIM, Cart, OMS & ATP Inventory Management",
+      "titleVi": "Thương mại Điện tử (E-Commerce & Omnichannel Retail): PIM, Cart, OMS & Quản lý Tồn kho ATP",
+      "sourcePath": "lessons/DOMAIN-U3-L1.json",
+      "tags": [
+        "DOMAIN-UNIT-3",
+        "domain-electives",
+        "HEALTHCARE_TELECOM"
+      ],
+      "stepCount": 12
+    },
+    {
+      "id": "DOMAIN-U3-L2",
+      "order": 182,
+      "trackId": "domain-electives",
+      "unitId": "DOMAIN-UNIT-3",
+      "title": "Digital Healthcare (EHR, HL7/FHIR, HIPAA, EDI Claims) & Telecom (OSS/BSS & Convergent Billing)",
+      "titleVi": "Y tế Số (Healthcare EHR, HL7/FHIR, HIPAA, EDI Claims) & Viễn thông (Telecom OSS/BSS & Convergent Billing)",
+      "sourcePath": "lessons/DOMAIN-U3-L2.json",
+      "tags": [
+        "DOMAIN-UNIT-3",
+        "domain-electives",
+        "HEALTHCARE_TELECOM"
+      ],
+      "stepCount": 12
+    },
+    {
+      "id": "DATA-U1-L1",
+      "order": 183,
+      "trackId": "domain-electives",
+      "unitId": "DATA-UNIT-1",
+      "title": "Four Levels of Data Analytics (Gartner Analytics Ascendancy) & the Data Cleaning Process",
+      "titleVi": "Bốn Cấp độ Phân tích Dữ liệu (Gartner Analytics Ascendancy) & Quy trình Làm sạch Dữ liệu (Data Cleaning)",
+      "sourcePath": "lessons/DATA-U1-L1.json",
+      "tags": [
+        "DATA-UNIT-1",
+        "domain-electives",
+        "DATA_ANALYTICS"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "DATA-U1-L2",
+      "order": 184,
+      "trackId": "domain-electives",
+      "unitId": "DATA-UNIT-1",
+      "title": "Advanced Excel & Project Sensitivity Analysis for BA/PM (XLOOKUP, INDEX/MATCH, Pivot, Power Query, What-If)",
+      "titleVi": "Excel Nâng cao & Phân tích Độ nhạy Dự án cho BA/PM (XLOOKUP, INDEX/MATCH, Pivot, Power Query, What-If)",
+      "sourcePath": "lessons/DATA-U1-L2.json",
+      "tags": [
+        "DATA-UNIT-1",
+        "domain-electives",
+        "DATA_ANALYTICS"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "DATA-U2-L1",
+      "order": 185,
+      "trackId": "domain-electives",
+      "unitId": "DATA-UNIT-2",
+      "title": "Choosing the Right Chart (Chart Selection Matrix) & Dashboard Design Principles (Power BI / Tableau)",
+      "titleVi": "Khung Chọn Đúng Loại Biểu đồ (Chart Selection Matrix) & Nguyên tắc Thiết kế Dashboard (Power BI / Tableau)",
+      "sourcePath": "lessons/DATA-U2-L1.json",
+      "tags": [
+        "DATA-UNIT-2",
+        "domain-electives",
+        "DATA_VISUALIZATION"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "DATA-U2-L2",
+      "order": 186,
+      "trackId": "domain-electives",
+      "unitId": "DATA-UNIT-2",
+      "title": "Big Data Architecture for BA/PM: OLTP vs OLAP, ETL vs ELT & the Medallion Lakehouse (Bronze to Silver to Gold)",
+      "titleVi": "Kiến trúc Big Data cho BA/PM: OLTP vs OLAP, ETL vs ELT & Medallion Lakehouse (Bronze -> Silver -> Gold)",
+      "sourcePath": "lessons/DATA-U2-L2.json",
+      "tags": [
+        "DATA-UNIT-2",
+        "domain-electives",
+        "DATA_VISUALIZATION"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "INT-U1-L1",
+      "order": 187,
+      "trackId": "interview-studio",
+      "unitId": "INTERVIEW-UNIT-1",
+      "title": "Mastering STAR (Behavioral) & CIRCLES (Product/BA Case Design) Frameworks",
+      "titleVi": "Làm chủ Khung STAR (Câu hỏi Tình huống Hành vi) & CIRCLES (Thiết kế Giải pháp Sản phẩm)",
+      "sourcePath": "lessons/INT-U1-L1.json",
+      "tags": [
+        "INTERVIEW-UNIT-1",
+        "interview-studio",
+        "INTERVIEW-FRAMEWORKS-RESUME"
+      ],
+      "stepCount": 11
+    },
+    {
+      "id": "INT-U1-L2",
+      "order": 188,
+      "trackId": "interview-studio",
+      "unitId": "INTERVIEW-UNIT-1",
+      "title": "Writing an ATS-Beating BA/PM Resume & Project Portfolio (With 5 Real Sample Resumes)",
+      "titleVi": "Cách Viết CV BA/PM Vượt Hệ thống Lọc Tự động ATS & 5 Mẫu CV Thực tế",
+      "sourcePath": "lessons/INT-U1-L2.json",
+      "tags": [
+        "INTERVIEW-UNIT-1",
+        "interview-studio",
+        "INTERVIEW-FRAMEWORKS-RESUME"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "INT-U2-L1",
+      "order": 189,
+      "trackId": "interview-studio",
+      "unitId": "INTERVIEW-UNIT-2",
+      "title": "BA & PO Interview Studio (Fresher -> Junior -> Middle -> Senior)",
+      "titleVi": "Phòng Luyện Phỏng vấn BA & Product Owner theo Cấp độ",
+      "sourcePath": "lessons/INT-U2-L1.json",
+      "tags": [
+        "INTERVIEW-UNIT-2",
+        "interview-studio",
+        "INTERVIEW-BA-PO"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "INT-U3-L1",
+      "order": 190,
+      "trackId": "interview-studio",
+      "unitId": "INTERVIEW-UNIT-3",
+      "title": "PM & Scrum Master Interview Studio (Governance, Risk, Conflict & Agile Delivery)",
+      "titleVi": "Phòng Luyện Phỏng vấn PM & Scrum Master Thực chiến",
+      "sourcePath": "lessons/INT-U3-L1.json",
+      "tags": [
+        "INTERVIEW-UNIT-3",
+        "interview-studio",
+        "INTERVIEW-PM-SM"
+      ],
+      "stepCount": 10
+    },
+    {
+      "id": "INT-U4-L1",
+      "order": 191,
+      "trackId": "interview-studio",
+      "unitId": "INTERVIEW-UNIT-4",
+      "title": "6 Real Company BA/PM Take-Home Assignments with Step-by-Step Model Solutions",
+      "titleVi": "Thực hành Giải 6 Bài Test Tuyển dụng Thực tế kèm Đáp án Mẫu, Sơ đồ & Rubric Chấm điểm",
+      "sourcePath": "lessons/INT-U4-L1.json",
+      "tags": [
+        "INTERVIEW-UNIT-4",
+        "interview-studio",
+        "INTERVIEW-CASE-STUDIES"
+      ],
+      "stepCount": 16
+    }
+  ]
+}

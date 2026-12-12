@@ -1,0 +1,115 @@
+{
+  "lesson_id": "PM-U1-L2",
+  "unit_id": "PM-UNIT-1",
+  "unit_title": "PM Foundations: Value Delivery, Environment, Life Cycle & Business Documents (PMBOK 6 & 7)",
+  "unit_title_vi": "Nền tảng Quản lý Dự án: Hệ thống Giá trị, Môi trường, Vòng đời & Tài liệu Kinh doanh (PMBOK 6 & 7)",
+  "title": "Project Environment (EEFs vs. OPAs) & Organizational Structures",
+  "title_vi": "Môi trường Dự án (EEFs vs. OPAs), Cấu trúc Tổ chức & PMO",
+  "mermaid_diagram": "flowchart LR\n    subgraph LOW[\"Low PM authority (functional manager holds power)\"]\n        F[\"Functional Org\"] --> WM[\"Weak Matrix\"]\n    end\n    subgraph MID[\"Shared authority\"]\n        BM[\"Balanced Matrix\"]\n    end\n    subgraph HIGH[\"High PM authority (PM controls budget & people)\"]\n        SM[\"Strong Matrix\"] --> PO[\"Project-Oriented (Projectized)\"]\n    end\n    LOW --> MID --> HIGH",
+  "key_takeaways": [
+    "EEFs are conditions outside the project team's direct control — culture, existing infrastructure, regulation, market volatility, the PMIS — and they constrain, influence, or enable the project.",
+    "OPAs are the organization's own assets in two groups: processes, policies and procedures (templates, forms) and the corporate knowledge base (lessons learned, historical data).",
+    "Exam rule of thumb: if the project team can change it, or the organization owns it as a template or knowledge, it is an OPA; if it is imposed from outside, it is an EEF.",
+    "PM authority increases along functional/organic → weak matrix → balanced matrix → strong matrix → project-oriented; the functional manager keeps the budget at the low end and the PM owns it at the high end.",
+    "PMO control increases along supportive (templates, low control) → controlling (compliance with standards, moderate) → directive (assigns project managers, high)."
+  ],
+  "real_world_example": "**Deciding whether a constraint is an EEF or an OPA**\n\n- **Context:** A bank is starting a payments project. The team argues about three constraints: the central bank's reporting rule, the bank's mandatory project-charter template, and the fact that the only available test environment is the vendor's shared sandbox.\n- **PM role:** Project manager responsible for the project management plan and the environment description.\n- **What I did:** Sorted each item by control, not by topic: the reporting rule is imposed from outside and cannot be changed → EEF; the charter template is an organization asset the team must use → OPA; the shared sandbox is an existing infrastructure constraint the team does not own → EEF. Then I asked one more question for the template: is it a procedure, or is it knowledge? It is a procedure, so it was logged under OPAs group 1.\n- **Outcome:** The project plan listed all three in the environment description with the correct owner, and the change log stopped carrying ‘template changes’ as project changes.\n- **Lesson:** Classify by who controls the item and whether it is process or knowledge — never by whether the item is ‘about the organization’.",
+  "steps": [
+    {
+      "step_id": "PM-U1-L2--s1-eefs-vs-opas-the-classic-capm-pmp-exam-question",
+      "step_type": "THEORY_CARD",
+      "heading": "EEFs vs. OPAs (the classic CAPM / PMP exam question)",
+      "heading_vi": "EEFs vs. OPAs (Câu hỏi kinh điển trong đề thi CAPM / PMP)",
+      "content": "- **EEFs (Enterprise Environmental Factors):** internal or external environment factors outside the direct control of the project team (corporate culture, existing infrastructure, government regulation, exchange-rate and market volatility, PMIS software).\n- **OPAs (Organizational Process Assets):** the organization's process assets that help the project, in two groups — (1) processes, policies, and procedures (standard processes, templates, forms) and (2) the corporate knowledge base (lessons learned, historical data from past projects).",
+      "content_vi": "- **EEFs (Enterprise Environmental Factors):** Các yếu tố môi trường nội bộ/bên ngoài nằm NGOÀI tầm kiểm soát trực tiếp của đội dự án (Văn hóa công ty, cơ sở hạ tầng sẵn có, luật pháp nhà nước, biến động tỷ giá/thị trường, phần mềm PMIS).\n- **OPAs (Organizational Process Assets):** Tài sản quy trình của tổ chức giúp ích cho dự án, chia làm 2 nhóm: (1) Processes, Policies & Procedures (Quy trình, biểu mẫu chuẩn, шаблоны), và (2) Corporate Knowledge Base (Kho bài học kinh nghiệm Lessons Learned, dữ liệu lịch sử các dự án cũ)."
+    },
+    {
+      "step_id": "PM-U1-L2--s2-pm-authority-by-organizational-structure-and-the",
+      "step_type": "THEORY_CARD",
+      "heading": "PM authority by organizational structure and the three PMO types",
+      "heading_vi": "Quyền lực của PM theo Cấu trúc Tổ chức & 3 loại PMO",
+      "content": "- **Increasing PM authority:** organic/functional (almost none — the functional manager holds the budget) → weak matrix → balanced matrix → strong matrix → project-oriented (the PM has full authority).\n- **Three PMO levels:** supportive (provides templates, low control) → controlling (requires compliance with standards, moderate control) → directive (assigns project managers directly, high control).",
+      "content_vi": "- **Quyền lực PM tăng dần:** Organic/Functional (Hầu như không có quyền, Functional Manager nắm ngân sách) -> Weak Matrix -> Balanced Matrix -> Strong Matrix -> Project-Oriented (PM toàn quyền).\n- **3 cấp độ PMO:** Supportive (Hỗ trợ biểu mẫu, kiểm soát thấp) -> Controlling (Yêu cầu tuân thủ quy chuẩn, kiểm soát trung bình) -> Directive (Trực tiếp cử PM quản lý dự án, kiểm soát cao)."
+    },
+    {
+      "step_id": "PM-U1-L2--s3-eef-vs-opa-side-by-side-with-real-examples",
+      "step_type": "THEORY_CARD",
+      "heading": "EEF vs OPA: Side-by-Side with Real Examples",
+      "heading_vi": "EEF và OPA: So sánh trực tiếp bằng ví dụ thật",
+      "content": "Three questions settle almost every classification argument: **can the project team change it?** (no → EEF), **does the organization own it as a process?** (yes → OPA), and **is it knowledge from past work?** (yes → OPA).\n\n- Company culture, risk appetite, tolerance for bad news — **EEF (internal)**: no single team changes it.\n- Mandatory charter template, change-control procedure, procurement policy — **OPA (processes, policies, procedures)**.\n- Lessons-learned register, historical cost data, past estimates — **OPA (corporate knowledge base)**.\n- Central bank reporting rule, labour law, data-protection regulation — **EEF (external)**.\n- The PMIS or scheduling tool the company already runs — **EEF (internal)**: existing infrastructure the team does not own.\n- Salary inflation, competitor releases, exchange rates — **EEF (external)**.\n\nThe distinction is behavioral, not academic: you plan around EEFs, and you are expected to use — and improve — OPAs. If the team can edit it inside this project, it is neither; it is project documentation.",
+      "content_vi": "Ba câu hỏi giải quyết gần như mọi tranh luận phân loại: **đội dự án có thể thay đổi nó không?** (không → EEF), **tổ chức có sở hữu nó như một quy trình không?** (có → OPA), và **nó có phải tri thức từ công việc trước đây không?** (có → OPA).\n\n- Văn hoá công ty, khẩu vị rủi ro, mức độ chấp nhận tin xấu — **EEF (nội bộ)**: không đội nào thay đổi được.\n- Mẫu điều lệ bắt buộc, quy trình kiểm soát thay đổi, chính sách mua sắm — **OPA (quy trình, chính sách, thủ tục)**.\n- Sổ bài học kinh nghiệm, dữ liệu chi phí lịch sử, ước lượng các dự án cũ — **OPA (kho tri thức của tổ chức)**.\n- Quy định báo cáo của ngân hàng trung ương, luật lao động, quy định bảo vệ dữ liệu — **EEF (bên ngoài)**.\n- PMIS hoặc công cụ lập tiến độ công ty đang dùng — **EEF (nội bộ)**: hạ tầng sẵn có mà đội không sở hữu.\n- Lạm phát tiền lương, sản phẩm đối thủ ra mắt, biến động tỷ giá — **EEF (bên ngoài)**.\n\nKhác biệt nằm ở hành vi chứ không ở học thuật: bạn lập kế hoạch để né EEF, và bạn được kỳ vọng sử dụng — rồi cải tiến — OPA. Nếu đội có thể sửa nó ngay trong dự án này thì nó không thuộc cả hai loại: đó là tài liệu của dự án."
+    },
+    {
+      "step_id": "PM-U1-L2--s4-organizational-structures-what-they-do-to-the-pm",
+      "step_type": "THEORY_CARD",
+      "heading": "Organizational Structures: What They Do to the PM",
+      "heading_vi": "Cơ cấu Tổ chức: Chúng tác động gì tới PM",
+      "content": "- **Functional:** the PM has little authority and works as coordinator or expediter; the functional manager owns budget and people. Deep expertise, slow projects, weak cross-unit delivery.\n- **Weak matrix:** the PM coordinates while the functional manager still controls budget and resources; the PM's influence rests on persuasion and expertise.\n- **Balanced matrix:** authority is genuinely shared — the PM manages scope, schedule and risk, the functional manager manages people and technical quality. The most common and the most ambiguous.\n- **Strong matrix:** the PM has considerable authority and controls the project budget; functional managers supply specialists; project work becomes a career path.\n- **Projectized:** the PM has full authority and a dedicated team; delivery is fast, and idle capacity between projects is expensive.\n- **Composite:** a real company mixes all of the above — a functional back office, a strong-matrix digital unit and a projectized PMO. Choose per project, not per slogan.\n\nNone of these is \"best\". There is only fit between the structure, the work and the culture — and a PM who does not know which one they are in will misjudge their own authority.",
+      "content_vi": "- **Chức năng (Functional):** PM gần như không có thẩm quyền, chỉ làm điều phối viên (coordinator/expediter); quản lý chức năng giữ ngân sách và nhân sự. Chuyên môn sâu, dự án chậm, bàn giao liên phòng yếu.\n- **Ma trận yếu (Weak matrix):** PM điều phối trong khi quản lý chức năng vẫn kiểm soát ngân sách và nguồn lực; ảnh hưởng của PM dựa vào thuyết phục và chuyên môn.\n- **Ma trận cân bằng (Balanced matrix):** thẩm quyền được chia sẻ thực sự — PM quản phạm vi, tiến độ, rủi ro; quản lý chức năng quản con người và chất lượng kỹ thuật. Phổ biến nhất và cũng mơ hồ nhất.\n- **Ma trận mạnh (Strong matrix):** PM có thẩm quyền đáng kể và kiểm soát ngân sách dự án; quản lý chức năng cung cấp chuyên gia; công việc dự án trở thành con đường sự nghiệp.\n- **Định hướng dự án (Projectized):** PM toàn quyền, đội chuyên trách; bàn giao nhanh nhưng năng lực nhàn rỗi giữa các dự án rất tốn kém.\n- **Hỗn hợp (Composite):** công ty thật trộn tất cả — khối back office theo chức năng, đơn vị số theo ma trận mạnh, PMO theo định hướng dự án. Chọn theo từng dự án, đừng chọn theo khẩu hiệu.\n\nKhông có cơ cấu nào \"tốt nhất\". Chỉ có sự phù hợp giữa cơ cấu, công việc và văn hoá — và một PM không biết mình đang ở cơ cấu nào sẽ đánh giá sai thẩm quyền của chính mình."
+    },
+    {
+      "step_id": "PM-U1-L2--s5-governance-decision-rights-and-the-pmo-mandate",
+      "step_type": "THEORY_CARD",
+      "heading": "Governance, Decision Rights and the PMO Mandate",
+      "heading_vi": "Quản trị, Quyền Quyết định và Nhiệm vụ của PMO",
+      "content": "**Governance** is the system of decision rights and accountability that keeps projects aligned with strategy: who approves the charter, who owns the budget, who can stop a project, which gates must be passed, and how exceptions escalate. A PM works inside those rules, not around them.\n\n- **Sponsor:** accountable for the business case and for unblocking the project at executive level.\n- **Steering committee or portfolio board:** prioritizes, funds, re-sequences and kills projects.\n- **PMO:** owns method, templates, assurance reviews and portfolio reporting; at directive level it also supplies the project managers.\n- **PM:** accountable for delivering the agreed scope, for honest reporting, and for escalating decisions that exceed their authority.\n\nWhen decision rights are unclear, decisions stall and the PM absorbs blame for a call they were never allowed to make. Writing them down — in the charter or a one-page governance section of the plan — is cheap insurance, and it is the first thing a new PM should ask for.",
+      "content_vi": "**Quản trị (governance)** là hệ thống quyền quyết định và trách nhiệm giải trình giữ cho dự án bám sát chiến lược: ai duyệt điều lệ, ai sở hữu ngân sách, ai có quyền dừng dự án, phải qua những cổng nào, và ngoại lệ leo thang ra sao. PM làm việc trong những quy tắc đó, không phải lách qua chúng.\n\n- **Nhà tài trợ (sponsor):** chịu trách nhiệm về business case và về việc gỡ chướng ngại ở cấp lãnh đạo.\n- **Ban chỉ đạo hoặc hội đồng danh mục:** ưu tiên, cấp vốn, sắp xếp lại thứ tự và dừng dự án.\n- **PMO:** sở hữu phương pháp, biểu mẫu, đánh giá bảo đảm và báo cáo danh mục; ở cấp chỉ đạo còn cung cấp cả quản lý dự án.\n- **PM:** chịu trách nhiệm bàn giao đúng phạm vi đã thoả thuận, báo cáo trung thực, và leo thang những quyết định vượt thẩm quyền.\n\nKhi quyền quyết định không rõ, quyết định bị treo và PM hứng chịu trách nhiệm cho một quyết định mà mình vốn không được phép đưa ra. Ghi chúng ra giấy — trong điều lệ hoặc một trang quản trị trong kế hoạch — là bảo hiểm rẻ tiền, và là việc đầu tiên một PM mới nên yêu cầu."
+    },
+    {
+      "step_id": "PM-U1-L2--s6-culture-compliance-and-the-politics-you-cannot-i",
+      "step_type": "THEORY_CARD",
+      "heading": "Culture, Compliance and the Politics You Cannot Ignore",
+      "heading_vi": "Văn hoá, Tuân thủ và Những Yếu tố Chính trị Không thể Bỏ qua",
+      "content": "Two enterprise environmental factors are routinely underestimated.\n\n- **Culture and politics:** whether bad news can travel upward, whether estimates are negotiated or dictated, whether the organization rewards heroics or predictability. A PM who reads this correctly escalates early with evidence; one who ignores it discovers the problem at the gate, in front of the sponsor.\n- **Compliance and standards:** industry regulation, contractual obligations, internal policies (security, procurement, data protection) and voluntary standards such as ISO 21500 or PRINCE2. Compliance work is rarely in the original baseline, so it must be planned as a requirement with cost and schedule — not discovered late as \"overhead\".\n\nVirtual, multi-time-zone and multi-vendor teams add a third: communication norms become a constraint, so the communication plan must be designed rather than assumed. Sensitivity to culture is not soft skill decoration; it decides whether your risk register is honest.",
+      "content_vi": "Hai yếu tố môi trường doanh nghiệp thường bị đánh giá thấp.\n\n- **Văn hoá và chính trị nội bộ:** tin xấu có được truyền lên trên không, ước lượng là kết quả đàm phán hay bị áp đặt, tổ chức thưởng cho \"anh hùng chữa cháy\" hay cho sự ổn định. PM đọc đúng điều này sẽ leo thang sớm kèm bằng chứng; người bỏ qua sẽ phát hiện vấn đề ngay tại cổng pha, trước mặt nhà tài trợ.\n- **Tuân thủ và tiêu chuẩn:** quy định ngành, nghĩa vụ hợp đồng, chính sách nội bộ (an ninh, mua sắm, bảo vệ dữ liệu) và các tiêu chuẩn tự nguyện như ISO 21500 hay PRINCE2. Công việc tuân thủ hiếm khi nằm trong đường cơ sở ban đầu, nên phải được lập kế hoạch như một yêu cầu có chi phí và thời gian — đừng để phát hiện muộn như \"chi phí phụ\".\n\nĐội ảo, khác múi giờ và nhiều nhà cung cấp thêm yếu tố thứ ba: chuẩn giao tiếp trở thành một ràng buộc, nên kế hoạch truyền thông phải được thiết kế chứ không thể mặc định. Nhạy cảm văn hoá không phải đồ trang trí kỹ năng mềm; nó quyết định sổ rủi ro của bạn có trung thực hay không."
+    },
+    {
+      "step_id": "PM-U1-L2--s7-reading-the-structure-table-like-a-decision-tabl",
+      "step_type": "THEORY_CARD",
+      "heading": "Reading the Structure Table Like a Decision Table",
+      "heading_vi": "Đọc bảng cấu trúc tổ chức như một bảng quyết định",
+      "content": "Read the structure table as columns: PM authority, resource availability, budget control.\n\n- **Functional** — authority little or none; the PM is a coordinator or expediter; the functional manager owns the budget.\n- **Weak matrix** — limited authority; the PM coordinates, the functional manager still owns resources and budget.\n- **Balanced matrix** — low to moderate authority; control is shared and constantly negotiated.\n- **Strong matrix** — moderate to high authority; the PM controls the project budget, and a PM career path exists.\n- **Project-oriented** — high to almost total authority; full-time colocated team, expensive when idle.\n\nChoosing a structure is a trade-off study: alignment with objectives, span of control, escalation paths, delegation, accountability and cost. The PMO built on it standardizes governance and shares method and reporting.",
+      "content_vi": "Hãy đọc bảng cơ cấu tổ chức như các cột: PM có bao nhiêu thẩm quyền, nguồn lực sẵn có đến đâu, ai kiểm soát ngân sách.\n\n- **Chức năng** — thẩm quyền ít hoặc không có; PM chỉ là điều phối viên; quản lý chức năng giữ ngân sách.\n- **Ma trận yếu** — thẩm quyền hạn chế; PM điều phối, quản lý chức năng vẫn sở hữu nguồn lực và ngân sách.\n- **Ma trận cân bằng** — thẩm quyền thấp đến trung bình; quyền kiểm soát chia sẻ và thương lượng liên tục.\n- **Ma trận mạnh** — thẩm quyền trung bình đến cao; PM kiểm soát ngân sách dự án và có lộ trình nghề PM.\n- **Định hướng dự án** — thẩm quyền cao đến gần như toàn bộ; đội toàn thời gian cùng địa điểm, nhưng tốn kém khi nhàn rỗi.\n\nChọn cơ cấu là bài toán đánh đổi: gắn với mục tiêu, tầm kiểm soát, đường leo thang, uỷ quyền, trách nhiệm giải trình và chi phí. PMO dựng trên đó sẽ chuẩn hoá quản trị, chia sẻ phương pháp, nguồn lực và báo cáo."
+    },
+    {
+      "step_id": "PM-U1-L2--s8-functions-associated-with-projects-who-really-en",
+      "step_type": "THEORY_CARD",
+      "heading": "Functions associated with projects: who really enables delivery (§2.3)",
+      "heading_vi": "Các bộ phận gắn với dự án: ai thực sự tạo điều kiện bàn giao (§2.3)",
+      "content": "Project work is enabled by organisational functions that sit outside the team: **finance** (funding gates, capex/opex classification, benefits tracking), **human resources** (staffing, competency, performance), **information technology** (tooling, data, security), **procurement and legal** (contracts, compliance), plus **quality/audit** and the **PMO**.\n\nEach function runs on its own cadence and metrics, so the integration must be designed rather than assumed: who releases the funding gate, who owns resource allocation when two projects compete, and what data the project must supply to finance every period. Most \"project delays\" that look like execution problems are actually unsynchronised support functions.",
+      "content_vi": "Công việc dự án được hỗ trợ bởi những bộ phận nằm ngoài đội dự án: **tài chính** (cổng cấp vốn, phân loại capex/opex, theo dõi lợi ích), **nhân sự** (bố trí người, năng lực, đánh giá), **công nghệ thông tin** (công cụ, dữ liệu, bảo mật), **mua sắm và pháp chế** (hợp đồng, tuân thủ), cùng **đảm bảo chất lượng/kiểm toán** và **PMO**.\n\nMỗi bộ phận chạy theo nhịp và chỉ số riêng, nên sự phối hợp phải được thiết kế chứ không thể mặc định: ai mở cổng cấp vốn, ai quyết phân bổ nguồn lực khi hai dự án tranh nhau, và dự án phải cung cấp dữ liệu gì cho tài chính mỗi kỳ. Phần lớn \"dự án chậm\" trông như vấn đề thực thi thực chất là do các bộ phận hỗ trợ không đồng bộ."
+    },
+    {
+      "step_id": "PM-U1-L2--s9-step-9",
+      "step_type": "DIAGRAM",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U1-L2--s10-step-10",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U1-L2--s11-step-11",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "**Deciding whether a constraint is an EEF or an OPA**\n\n- **Context:** A bank is starting a payments project. The team argues about three constraints: the central bank's reporting rule, the bank's mandatory project-charter template, and the fact that the only available test environment is the vendor's shared sandbox.\n- **PM role:** Project manager responsible for the project management plan and the environment description.\n- **What I did:** Sorted each item by control, not by topic: the reporting rule is imposed from outside and cannot be changed → EEF; the charter template is an organization asset the team must use → OPA; the shared sandbox is an existing infrastructure constraint the team does not own → EEF. Then I asked one more question for the template: is it a procedure, or is it knowledge? It is a procedure, so it was logged under OPAs group 1.\n- **Outcome:** The project plan listed all three in the environment description with the correct owner, and the change log stopped carrying ‘template changes’ as project changes.\n- **Lesson:** Classify by who controls the item and whether it is process or knowledge — never by whether the item is ‘about the organization’.",
+      "content_vi": "**Phân loại một ràng buộc là EEF hay OPA**\n\n- **Bối cảnh:** Một ngân hàng khởi động dự án thanh toán. Đội dự án tranh luận về ba ràng buộc: quy định báo cáo của ngân hàng trung ương, mẫu điều lệ dự án bắt buộc của ngân hàng, và việc môi trường kiểm thử duy nhất sẵn có là sandbox dùng chung của nhà cung cấp.\n- **Vai trò PM:** Quản lý dự án, chịu trách nhiệm kế hoạch quản lý dự án và phần mô tả môi trường.\n- **Tôi đã làm gì:** Phân loại từng hạng mục theo quyền kiểm soát chứ không theo chủ đề: quy định báo cáo bị áp đặt từ bên ngoài và không thể thay đổi → EEF; mẫu điều lệ là tài sản của tổ chức mà đội phải dùng → OPA; sandbox dùng chung là ràng buộc hạ tầng hiện có mà đội không sở hữu → EEF. Sau đó tôi hỏi thêm một câu cho mẫu điều lệ: đây là quy trình hay là tri thức? Đó là quy trình, nên được ghi vào nhóm 1 của OPA.\n- **Kết quả:** Kế hoạch dự án liệt kê cả ba hạng mục trong phần mô tả môi trường kèm đúng chủ sở hữu, và nhật ký thay đổi không còn coi ‘thay đổi mẫu tài liệu’ là thay đổi của dự án.\n- **Bài học:** Phân loại theo ai kiểm soát hạng mục và hạng mục đó là quy trình hay tri thức — đừng phân loại theo việc nó ‘nói về tổ chức’."
+    },
+    {
+      "step_id": "PM-U1-L2--s12-step-12",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 12",
+      "heading_vi": "Phần 12",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

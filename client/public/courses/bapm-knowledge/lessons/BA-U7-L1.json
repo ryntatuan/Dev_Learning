@@ -1,0 +1,84 @@
+{
+  "lesson_id": "BA-U7-L1",
+  "unit_id": "BA-UNIT-7",
+  "unit_title": "Solution Evaluation",
+  "unit_title_vi": "Đánh giá giải pháp (BABOK KA-8)",
+  "title": "8.1 Measure Solution Performance",
+  "title_vi": "Task 8.1: Measure Solution Performance — Đo lường hiệu quả thực tế của giải pháp (Measure Solution Performance)",
+  "mermaid_diagram": "flowchart LR\n    T[\"8.1 Measure Solution Performance\"]\n    subgraph IN[\"Inputs\"]\n        I0[\"Business Objectives\"]\n        I1[\"Implemented Solution (external)\"]\n    end\n    IN --> T\n    subgraph GT[\"Guidelines & Tools\"]\n        G0[\"Change Strategy\"]\n        G1[\"Future State Description\"]\n        G2[\"Requirements (validated)\"]\n        G3[\"Solution Scope\"]\n    end\n    GT -.-> T\n    subgraph EL[\"Elements\"]\n        E0[\".1 Define Solution Performance Measures\"]\n        E1[\".2 Validate Performance Measures\"]\n        E2[\".3 Collect Performance Measures\"]\n    end\n    T --- EL\n    subgraph OUT[\"Outputs\"]\n        O0[\"Solution Performance Measures\"]\n    end\n    T --> OUT",
+  "key_takeaways": [
+    "The BA's work does not end at go-live: the only way to know whether the solution delivers value is to measure it in operation.",
+    "Measure both dimensions: quantitative (first-contact resolution, response time) and qualitative (satisfaction, workload, trust).",
+    "Reuse existing measures before inventing new ones, but verify they are accurate, relevant and aligned with higher-level objectives.",
+    "Performance measures can be imposed from outside — vendor SLAs, regulators, group reporting — and those constraints must be built in, not discovered later.",
+    "A measure without a baseline cannot produce a variance, and a variance is the whole point of measuring.",
+    "Sponsor approves the measures; if the sponsor will not approve a measure, they will not accept the conclusion drawn from it."
+  ],
+  "real_world_example": "**The AI chatbot that answered in 0,5 seconds and resolved almost nothing**\n\n- **Context:** A telecom operator launched an AI support chatbot. After one month the delivery team reported success: 0,5 s average response time, 96 % technical availability, 41.000 conversations handled. The business sponsor saw no drop in call-centre volume and asked why 780.000 USD of investment had produced nothing measurable.\n- **BA role:** Business analyst for the customer-service transformation, responsible for Task 8.1.\n- **What I did:**\n  1. Defined solution performance measures (.1) against the business objective, not against the solution: first-contact resolution, containment rate (conversations not escalated), repeat contact within 72 h, and CSAT after chat — plus two qualitative measures, agent workload and customer trust in the answer.\n  2. Validated the measures (.2) with the sponsor and the contact-centre head: the sponsor approved containment and repeat contact as the decision measures, because they map directly to the cost objective.\n  3. Collected the measures (.3) with a proper sampling design: 30 days of data, all 41.000 conversations, plus a 400-response CSAT survey and a manual audit of 250 conversations to check that “resolved” meant resolved.\n- **Result:** The measured reality: containment 34 % (target 60 %), first-contact resolution 41 %, repeat contact within 72 h at 28 %, CSAT 3,1/5. Technically excellent, commercially disappointing — a finding that was only possible because the measures were defined before the launch date was celebrated.\n- **Lesson:** Availability and response time measure the machine. Value is measured by what happened to the customer afterwards, and that requires deciding the measures before go-live, not after.",
+  "steps": [
+    {
+      "step_id": "BA-U7-L1--s1-1-purpose-of-task-8-1-measure-solution-performan",
+      "step_type": "THEORY_CARD",
+      "heading": "1. Purpose of Task 8.1 — Measure Solution Performance",
+      "heading_vi": "1. Mục đích (Purpose) của Task 8.1 Measure Solution Performance",
+      "content": "The purpose of Measure Solution Performance is to define performance measures and use the data collected to evaluate the effectiveness of a solution in relation to the value it brings.",
+      "content_vi": "Mục đích của Measure Solution Performance là định nghĩa các chỉ số hiệu suất và dùng dữ liệu thu được để đánh giá hiệu quả của giải pháp trong tương quan với giá trị mà nó mang lại."
+    },
+    {
+      "step_id": "BA-U7-L1--s2-2-core-inputs-outputs",
+      "step_type": "THEORY_CARD",
+      "heading": "2. Core Inputs & Outputs",
+      "heading_vi": "2. Đầu vào (Inputs) & Đầu ra (Outputs) Cốt lõi",
+      "content": "**Inputs:**\n- **Business Objectives**: the measurable results that the enterprise wants to achieve. Provides a benchmark against which solution performance can be assessed.\n- **Implemented Solution (external)**: a solution (or component of a solution) that exists in some form. It may be an operating solution, a prototype, or a pilot or beta solution.\n\n**Outputs:**\n- **Solution Performance Measures**: measures that provide information on how well the solution is performing or potentially could perform.",
+      "content_vi": "**Inputs:**\n- **Business Objectives**: các kết quả đo lường được mà doanh nghiệp muốn đạt; cung cấp mốc chuẩn để đánh giá hiệu suất giải pháp.\n- **Implemented Solution (external)**: một giải pháp (hoặc thành phần giải pháp) đã tồn tại dưới một hình thức nào đó — có thể là giải pháp đang vận hành, một prototype, hoặc một bản pilot/beta.\n\n**Outputs:**\n- **Solution Performance Measures**: các chỉ số cung cấp thông tin về mức độ giải pháp đang vận hành tốt đến đâu, hoặc có thể vận hành tốt đến đâu."
+    },
+    {
+      "step_id": "BA-U7-L1--s3-3-core-elements",
+      "step_type": "THEORY_CARD",
+      "heading": "3. Core Elements",
+      "heading_vi": "3. Các Thành phần Chính (Core Elements)",
+      "content": "**.1 Define Solution Performance Measures**\nWhen measuring solution performance, business analysts determine if current measures exist, or if methods for capturing them are in place. Business analysts ensure that any existing performance measures are accurate, relevant and elicit any additional performance measures identified by stakeholders. Business goals, objectives, and business processes are common sources of measures. Performance measures may be influenced or imposed by third parties such as solution vendors, government bodies, or other regulatory organizations. The type and nature of the measurements are considered when choosing the elicitation method. Solution performance measures may be quantitative, qualitative, or both, depending on the value being measured.\n\n**.2 Validate Performance Measures**\nValidating performance measures helps to ensure that the assessment of solution performance is useful. Business analysts validate the performance measures and any influencing criteria with stakeholders. Specific performance measures should align with any higher-level measures that exist within the context affecting the solution. Decisions about which measures are used to evaluate solution performance often reside with the sponsor, but may be made by any stakeholder with decision-making authority.\n\n**.3 Collect Performance Measures**\nWhen defining performance measures, business analysts may employ basic statistical sampling concepts. When collecting performance measures, business analysts consider:\n- What data already exists in systems, and how reliable it is.\n- The sampling approach: how many observations, over what period, from which population.\n- The cost of collection against the value of the measure.\n- Who collects the data, and how the data is validated.\n- The baseline, so that a later variance can be computed.\n- Privacy, consent and regulatory constraints on collecting and using the data.",
+      "content_vi": "**.1 Define Solution Performance Measures**\nKhi đo hiệu suất giải pháp, BA xác định xem đã có chỉ số hiện hữu hay chưa, hoặc đã có cách thu thập chúng hay chưa. BA bảo đảm mọi chỉ số hiện có là chính xác, phù hợp, và khai thác thêm các chỉ số mà stakeholder nêu ra. Mục tiêu kinh doanh, mục tiêu cụ thể và quy trình nghiệp vụ là những nguồn chỉ số phổ biến. Chỉ số hiệu suất có thể bị ảnh hưởng hoặc bị áp đặt bởi bên thứ ba như nhà cung cấp giải pháp, cơ quan nhà nước hoặc tổ chức quản lý. Loại và bản chất của phép đo được xem xét khi chọn phương pháp elicitation. Chỉ số hiệu suất giải pháp có thể định lượng, định tính hoặc cả hai, tùy giá trị đang được đo.\n\n**.2 Validate Performance Measures**\nThẩm định chỉ số hiệu suất giúp bảo đảm việc đánh giá hiệu suất giải pháp là hữu ích. BA thẩm định các chỉ số và mọi tiêu chí ảnh hưởng cùng stakeholder. Các chỉ số cụ thể phải khớp với những chỉ số cấp cao hơn tồn tại trong bối cảnh ảnh hưởng tới giải pháp. Quyết định dùng chỉ số nào để đánh giá hiệu suất giải pháp thường thuộc về Sponsor, nhưng cũng có thể do bất kỳ stakeholder nào có thẩm quyền quyết định đưa ra.\n\n**.3 Collect Performance Measures**\nKhi định nghĩa chỉ số hiệu suất, BA có thể áp dụng các khái niệm lấy mẫu thống kê cơ bản. Khi thu thập chỉ số, BA xem xét:\n- Dữ liệu nào đã có trong hệ thống và độ tin cậy của nó.\n- Cách lấy mẫu: bao nhiêu quan sát, trong bao lâu, từ tổng thể nào.\n- Chi phí thu thập so với giá trị của chỉ số đó.\n- Ai thu thập dữ liệu và dữ liệu được kiểm chứng thế nào.\n- Đường cơ sở, để sau này tính được sai lệch.\n- Ràng buộc về quyền riêng tư, sự đồng ý và quy định pháp lý khi thu thập, sử dụng dữ liệu."
+    },
+    {
+      "step_id": "BA-U7-L1--s4-4-guidelines-tools-related-stakeholders",
+      "step_type": "THEORY_CARD",
+      "heading": "4. Guidelines, Tools & Related Stakeholders",
+      "heading_vi": "4. Guidelines/Tools & Stakeholders Liên quan",
+      "content": "**Guidelines & Tools:** Change Strategy, Future State Description, Requirements (validated), Solution Scope\n\n**Stakeholders:**\n- **Customer**: may be consulted to provide feedback on solution performance.\n- **Domain Subject Matter Expert**: a person familiar with the domain who can be consulted to provide potential measurements.\n- **End User**: contributes to the actual value realized by the solution in terms of solution performance. They may be consulted to provide reviews and feedback on areas such as workload and job satisfaction.\n- **Project Manager**: responsible for managing the schedule and tasks to perform the solution measurement. For solutions already in operation, this role may not be required.\n- **Sponsor**: responsible for approving the measures used to determine solution performance. May also provide performance expectations.\n- **Regulator**: an external or internal group that may dictate or prescribe constraints and guidelines that must be incorporated into solution performance measures.",
+      "content_vi": "**Guidelines & Tools:** Change Strategy, Future State Description, Requirements (validated), Solution Scope\n\n**Stakeholders:**\n- **Customer**: có thể được tham vấn để phản hồi về hiệu suất giải pháp.\n- **Domain Subject Matter Expert**: người quen với miền nghiệp vụ, có thể được tham vấn để đề xuất các phép đo tiềm năng.\n- **End User**: góp phần vào giá trị thực tế mà giải pháp tạo ra thông qua hiệu suất của nó; có thể được tham vấn để review và phản hồi về khối lượng công việc, mức hài lòng trong công việc.\n- **Project Manager**: chịu trách nhiệm quản lý lịch và các task thực hiện việc đo giải pháp; với giải pháp đã vận hành, vai trò này có thể không cần.\n- **Sponsor**: chịu trách nhiệm phê duyệt bộ chỉ số dùng để xác định hiệu suất giải pháp, và có thể đưa ra kỳ vọng về hiệu suất.\n- **Regulator**: nhóm bên ngoài hoặc nội bộ có thể áp đặt, quy định các ràng buộc và hướng dẫn phải được đưa vào chỉ số hiệu suất giải pháp."
+    },
+    {
+      "step_id": "BA-U7-L1--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U7-L1--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**The AI chatbot that answered in 0,5 seconds and resolved almost nothing**\n\n- **Context:** A telecom operator launched an AI support chatbot. After one month the delivery team reported success: 0,5 s average response time, 96 % technical availability, 41.000 conversations handled. The business sponsor saw no drop in call-centre volume and asked why 780.000 USD of investment had produced nothing measurable.\n- **BA role:** Business analyst for the customer-service transformation, responsible for Task 8.1.\n- **What I did:**\n  1. Defined solution performance measures (.1) against the business objective, not against the solution: first-contact resolution, containment rate (conversations not escalated), repeat contact within 72 h, and CSAT after chat — plus two qualitative measures, agent workload and customer trust in the answer.\n  2. Validated the measures (.2) with the sponsor and the contact-centre head: the sponsor approved containment and repeat contact as the decision measures, because they map directly to the cost objective.\n  3. Collected the measures (.3) with a proper sampling design: 30 days of data, all 41.000 conversations, plus a 400-response CSAT survey and a manual audit of 250 conversations to check that “resolved” meant resolved.\n- **Result:** The measured reality: containment 34 % (target 60 %), first-contact resolution 41 %, repeat contact within 72 h at 28 %, CSAT 3,1/5. Technically excellent, commercially disappointing — a finding that was only possible because the measures were defined before the launch date was celebrated.\n- **Lesson:** Availability and response time measure the machine. Value is measured by what happened to the customer afterwards, and that requires deciding the measures before go-live, not after.",
+      "content_vi": "**Chatbot AI trả lời trong 0,5 giây và gần như không giải quyết được gì**\n\n- **Bối cảnh:** Một nhà mạng viễn thông ra mắt chatbot AI hỗ trợ khách hàng. Sau một tháng, đội triển khai báo cáo thành công: thời gian phản hồi trung bình 0,5 giây, độ sẵn sàng kỹ thuật 96 %, xử lý 41.000 cuộc hội thoại. Sponsor nghiệp vụ không thấy lượng gọi vào tổng đài giảm và hỏi vì sao 780.000 USD đầu tư lại không tạo ra kết quả đo được nào.\n- **Vai trò BA:** BA của chương trình chuyển đổi dịch vụ khách hàng, phụ trách Task 8.1.\n- **Cách xử lý:**\n  1. Định nghĩa chỉ số hiệu suất giải pháp (.1) theo mục tiêu kinh doanh chứ không theo giải pháp: tỷ lệ giải quyết ngay lần đầu, tỷ lệ giữ được cuộc hội thoại (không chuyển lên tổng đài), tỷ lệ liên hệ lại trong 72 giờ, CSAT sau chat — cộng hai chỉ số định tính là khối lượng công việc của điện thoại viên và mức tin cậy của khách hàng vào câu trả lời.\n  2. Thẩm định bộ chỉ số (.2) với Sponsor và trưởng bộ phận tổng đài: Sponsor chấp thuận hai chỉ số quyết định là tỷ lệ giữ được hội thoại và tỷ lệ liên hệ lại, vì chúng ánh xạ trực tiếp vào mục tiêu chi phí.\n  3. Thu thập số liệu (.3) với thiết kế lấy mẫu đúng: 30 ngày dữ liệu, toàn bộ 41.000 hội thoại, cộng khảo sát CSAT 400 phản hồi và audit thủ công 250 hội thoại để kiểm tra “đã giải quyết” có thực sự là đã giải quyết.\n- **Kết quả:** Thực tế đo được: tỷ lệ giữ hội thoại 34 % (mục tiêu 60 %), giải quyết ngay lần đầu 41 %, liên hệ lại trong 72 giờ 28 %, CSAT 3,1/5. Kỹ thuật xuất sắc, thương mại thất vọng — phát hiện này chỉ có thể có được vì bộ chỉ số đã được định nghĩa trước khi ăn mừng ngày ra mắt.\n- **Bài học:** Độ sẵn sàng và thời gian phản hồi đo cái máy. Giá trị được đo bằng điều gì xảy ra với khách hàng sau đó, và điều đó đòi hỏi phải quyết định bộ chỉ số trước go-live, không phải sau."
+    },
+    {
+      "step_id": "BA-U7-L1--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U7-L1--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

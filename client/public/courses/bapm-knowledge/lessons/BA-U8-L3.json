@@ -1,0 +1,172 @@
+{
+  "lesson_id": "BA-U8-L3",
+  "unit_id": "BA-UNIT-8",
+  "unit_title": "Underlying Competencies (6 Categories, 29 Competencies)",
+  "unit_title_vi": "Năng lực nền tảng (Underlying Competencies) — 6 nhóm, 29 năng lực",
+  "title": "9.3 Business Knowledge",
+  "title_vi": "Năng lực nền tảng 9.3: Business Knowledge",
+  "mermaid_diagram": "flowchart TD\n    CAT[\"9.3 Business Knowledge\"]\n    SC0[\"9.3.1 Business Acumen\"]\n    CAT --> SC0\n    SC1[\"9.3.2 Industry Knowledge\"]\n    CAT --> SC1\n    SC2[\"9.3.3 Organization Knowledge\"]\n    CAT --> SC2\n    SC3[\"9.3.4 Solution Knowledge\"]\n    CAT --> SC3\n    SC4[\"9.3.5 Methodology Knowledge\"]\n    CAT --> SC4",
+  "key_takeaways": [
+    "9.3 is domain knowledge, not process knowledge: business acumen, industry, organisation, solution and methodology — five layers you must be able to speak about fluently.",
+    "Business acumen transfers across organisations: legal, regulatory, finance, logistics, sales, marketing, supply chain and HR constraints behave similarly everywhere.",
+    "Industry knowledge is market forces, competitors, regulators and customer segments — and the question list matters more than any fact you memorised.",
+    "Organisation knowledge includes the informal side: who really decides, which channel actually works, and where the internal politics will block the change.",
+    "Solution knowledge stops a BA from redesigning what already exists — check which licensed capability is installed but unused before buying anything new.",
+    "Methodology knowledge is portable currency: an analyst who can move between predictive, adaptive and hybrid approaches can be deployed on any initiative."
+  ],
+  "real_world_example": "**Entering motor insurance in a new province: the analyst who read the regulator first**\n\n- **Context:** A general insurer planned to launch a motor product in a new province within 6 months by copying a product that worked in two other provinces. Target: 14.000 policies in year 1. The product owner had already signed a vendor contract for the claims system, based on the sister-province configuration.\n- **BA role:** Lead BA for market entry, owning the business-case inputs and the requirements baseline for launch.\n- **What I did:**\n  1. **Industry knowledge:** Built a one-page industry profile before writing a single requirement — regulator, compulsory third-party tariff, two dominant competitors, distribution through brokers in 78 % of the market, and the claim spike after the rainy season.\n  2. **Business acumen:** Recognised that the sister-province configuration assumed a tariff regime this province does not use, because the constraint comes from the regulator and the finance function, not from the company.\n  3. **Organisation knowledge:** Through the informal channel (a regional underwriting manager, not the org chart) discovered the claims system requires a provincial loss-adjuster network we did not have — the real blocker was never the software.\n  4. **Solution + methodology knowledge:** Reused a policy-administration capability already licensed but unused in this province, and ran requirements in 2-week slices against the regulator's sandbox instead of a 5-month waterfall.\n- **Result:** Launch moved from month 6 to month 5, vendor scope cut by 31 %, and the configuration change avoided an estimated 220.000 USD of rework in year 1. The loss-adjuster network was contracted in month 2 — that, not the system, was the critical path.\n- **Lesson:** 9.3 competencies are what let a BA ask the questions the sponsor did not know to ask. Process skills tell you how to elicit; domain knowledge tells you what is worth eliciting.",
+  "steps": [
+    {
+      "step_id": "BA-U8-L3--s1-business-acumen-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Business Acumen — Purpose",
+      "heading_vi": "Business Acumen — Mục đích",
+      "content": "Business analysis requires an understanding of fundamental business principles and best practices in order to ensure they are considered as solutions are reviewed.",
+      "content_vi": "Phân tích nghiệp vụ đòi hỏi hiểu các nguyên lý kinh doanh nền tảng và thực hành tốt nhất để bảo đảm chúng được xem xét khi đánh giá giải pháp."
+    },
+    {
+      "step_id": "BA-U8-L3--s2-business-acumen-description",
+      "step_type": "THEORY_CARD",
+      "heading": "Business Acumen — Description",
+      "heading_vi": "Business Acumen — Mô tả",
+      "content": "Business acumen is the ability to understand business needs using experience and knowledge obtained from other situations. Organizations frequently share similar practices, such as legal and regulatory requirements, finance, logistics, sales, marketing, supply chain management, human resources, and technology. Business acumen is the ability to understand and apply the knowledge based on these commonalities within differing situations. Understanding how other organizations have solved challenges may be useful when seeking possible solutions. Being aware of the experiences or challenges encountered in the past may assist a business analyst in determining which information may be applicable to the current situation. Factors that may cause differences in practices can include industry, location, size of organization, culture, and the maturity of the organization.",
+      "content_vi": "Business acumen là khả năng hiểu nhu cầu kinh doanh dựa trên kinh nghiệm và kiến thức thu được từ các tình huống khác. Các tổ chức thường chia sẻ những thực hành tương tự nhau như yêu cầu pháp lý và quy định, tài chính, logistics, bán hàng, marketing, quản lý chuỗi cung ứng, nhân sự và công nghệ. Business acumen là khả năng hiểu và áp dụng kiến thức dựa trên những điểm tương đồng đó vào các tình huống khác nhau. Hiểu cách tổ chức khác đã giải quyết thách thức có thể hữu ích khi tìm phương án. Nhận biết những kinh nghiệm hay thách thức trong quá khứ có thể giúp BA xác định thông tin nào phù hợp với tình huống hiện tại. Các yếu tố có thể tạo ra khác biệt trong thực hành gồm ngành, vị trí địa lý, quy mô tổ chức, văn hóa và độ trưởng thành của tổ chức."
+    },
+    {
+      "step_id": "BA-U8-L3--s3-business-acumen-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Business Acumen — Effectiveness Measures",
+      "heading_vi": "Business Acumen — Thước đo hiệu quả",
+      "content": "Measures of effective business acumen include:\n- demonstrating the ability to recognize potential limitations and opportunities,\n- demonstrating the ability to recognize when changes to a situation may require a change in the direction of an initiative or effort,\n- understanding the risks involved and the ability to make decisions on managing risks,\n- demonstrating the ability to recognize an opportunity to decrease expenses and increase profits, and\n- understanding the options available to address emerging changes in the situation.",
+      "content_vi": "Thước đo của business acumen hiệu quả gồm:\n- thể hiện khả năng nhận diện giới hạn và cơ hội tiềm năng,\n- thể hiện khả năng nhận ra khi tình huống thay đổi có thể đòi hỏi phải đổi hướng sáng kiến hay nỗ lực,\n- hiểu các rủi ro liên quan và khả năng ra quyết định về quản lý rủi ro,\n- thể hiện khả năng nhận diện cơ hội giảm chi phí và tăng lợi nhuận, và\n- hiểu các phương án sẵn có để ứng phó với những thay đổi mới nổi của tình huống."
+    },
+    {
+      "step_id": "BA-U8-L3--s4-industry-knowledge-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Industry Knowledge — Purpose",
+      "heading_vi": "Industry Knowledge — Mục đích",
+      "content": "Industry knowledge provides the business analyst with an understanding of current practices and activities within an industry, and similar processes across industries.",
+      "content_vi": "Industry knowledge cho BA hiểu biết về các thực hành và hoạt động hiện hành trong một ngành, và những quy trình tương tự giữa các ngành."
+    },
+    {
+      "step_id": "BA-U8-L3--s5-industry-knowledge-description",
+      "step_type": "THEORY_CARD",
+      "heading": "Industry Knowledge — Description",
+      "heading_vi": "Industry Knowledge — Mô tả",
+      "content": "Industry knowledge is an understanding of:\n- current trends,\n- market forces,\n- market drivers,\n- key processes,\n- services,\n- products,\n- definitions,\n- customer segments,\n- suppliers,\n- practices,\n- regulations, and\n- other factors that impact or are impacted by the industry and related industries.\n\nIndustry knowledge is also an understanding of how a company is positioned within an industry, and its impacts and dependencies, in regards to the market and human resources. When developing knowledge about a particular industry, competitor, or company the following set of questions can provide guidance:\n- Who are the top leaders in the industry?\n- Which organizations promote or regulate the industry?\n- What are the benefits of being involved with these organizations?\n- Who is creating publicity releases, participating in conventions, and delivering marketing materials?\n- What are the comparisons of products and services?\n- What are the satisfaction indicators/benchmarking projects that are applicable?\n- What are the suppliers, practices, equipment and tools used by each company, and why do they use them?\n- What are the potential impacts of weather, political unrest, or natural disasters?\n- Who are the target customers and are they the same for the competition?\n- What impacts the seasonal cycles for production, marketing, and sales? Does it impact staffing or require changes in processes?",
+      "content_vi": "Industry knowledge là hiểu biết về:\n- xu hướng hiện hành,\n- lực lượng thị trường,\n- yếu tố thúc đẩy thị trường,\n- các quy trình then chốt,\n- dịch vụ,\n- sản phẩm,\n- các định nghĩa,\n- phân khúc khách hàng,\n- nhà cung cấp,\n- thực hành,\n- quy định, và\n- các yếu tố khác tác động tới hoặc chịu tác động từ ngành này và các ngành liên quan.\n\nIndustry knowledge cũng là hiểu biết về vị thế của một doanh nghiệp trong ngành, cùng các tác động và phụ thuộc của nó về thị trường và nguồn nhân lực. Khi xây dựng hiểu biết về một ngành, đối thủ hoặc doanh nghiệp cụ thể, bộ câu hỏi sau có thể định hướng:\n- Ai là những người dẫn dắt hàng đầu trong ngành?\n- Tổ chức nào thúc đẩy hoặc quản lý ngành này?\n- Lợi ích của việc tham gia các tổ chức đó là gì?\n- Ai là người phát hành thông cáo, tham dự hội nghị và cung cấp tài liệu marketing?\n- So sánh sản phẩm và dịch vụ giữa các bên như thế nào?\n- Các chỉ số hài lòng hoặc dự án benchmarking nào có thể áp dụng?\n- Mỗi doanh nghiệp dùng nhà cung cấp, thực hành, thiết bị và công cụ nào, và vì sao họ dùng chúng?\n- Tác động tiềm tàng của thời tiết, bất ổn chính trị hoặc thiên tai là gì?\n- Khách hàng mục tiêu là ai và có giống với đối thủ không?\n- Điều gì ảnh hưởng tới chu kỳ mùa vụ của sản xuất, marketing và bán hàng? Nó có ảnh hưởng tới nhân sự hoặc đòi hỏi thay đổi quy trình không?"
+    },
+    {
+      "step_id": "BA-U8-L3--s6-industry-knowledge-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Industry Knowledge — Effectiveness Measures",
+      "heading_vi": "Industry Knowledge — Thước đo hiệu quả",
+      "content": "Measures of effective industry knowledge include:\n- being aware of activities within both the enterprise and the broader industry,\n- having knowledge of major competitors and partners,\n- the ability to identify key trends shaping the industry,\n- being familiar with the largest customer segments,\n- having knowledge of common products and product types,\n- being knowledgeable of sources of information about the industry, including relevant trade organizations or journals, and\n- understanding of industry specific terms, standards, processes and methodologies, and understanding of the industry regulatory environment.",
+      "content_vi": "Thước đo của industry knowledge hiệu quả gồm:\n- nắm được hoạt động trong cả doanh nghiệp và toàn ngành,\n- có hiểu biết về các đối thủ và đối tác chính,\n- khả năng nhận diện các xu hướng then chốt đang định hình ngành,\n- quen thuộc với các phân khúc khách hàng lớn nhất,\n- có hiểu biết về các sản phẩm và loại sản phẩm phổ biến,\n- biết các nguồn thông tin về ngành, bao gồm hiệp hội thương mại hay tạp chí chuyên ngành liên quan, và\n- hiểu thuật ngữ, tiêu chuẩn, quy trình và phương pháp đặc thù của ngành, cùng môi trường quy định của ngành."
+    },
+    {
+      "step_id": "BA-U8-L3--s7-organization-knowledge-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Organization Knowledge — Purpose",
+      "heading_vi": "Organization Knowledge — Mục đích",
+      "content": "Organization knowledge provides an understanding of the management structure and business architecture of the enterprise.",
+      "content_vi": "Organization knowledge cho hiểu biết về cấu trúc quản trị và kiến trúc nghiệp vụ của doanh nghiệp."
+    },
+    {
+      "step_id": "BA-U8-L3--s8-organization-knowledge-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Organization Knowledge — Definition",
+      "heading_vi": "Organization Knowledge — Định nghĩa",
+      "content": "Organization knowledge includes an understanding of how the enterprise generates profits, accomplishes its goals, its organizational structure, the relationships that exist between business units, and the persons who occupy key stakeholder positions. Organization knowledge also includes understanding the organization's formal and informal communication channels as well as an awareness of the internal politics that influence decision making.",
+      "content_vi": "Organization knowledge bao gồm hiểu biết về cách doanh nghiệp tạo ra lợi nhuận, cách đạt mục tiêu, cơ cấu tổ chức, các quan hệ tồn tại giữa các đơn vị kinh doanh và những người nắm giữ các vị trí stakeholder then chốt. Organization knowledge cũng bao gồm hiểu biết về các kênh giao tiếp chính thức và phi chính thức của tổ chức, cùng nhận thức về chính trị nội bộ ảnh hưởng tới việc ra quyết định."
+    },
+    {
+      "step_id": "BA-U8-L3--s9-organization-knowledge-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Organization Knowledge — Effectiveness Measures",
+      "heading_vi": "Organization Knowledge — Thước đo hiệu quả",
+      "content": "Measures of effective organization knowledge include:\n- the ability to act according to informal and formal communications and authority channels,\n- understanding of terminology or jargon used in the organization,\n- understanding of the products or services offered by the organization,\n- the ability to identify subject matter experts (SMEs) in the organization, and\n- the ability to navigate organizational relationships and politics.",
+      "content_vi": "Thước đo của organization knowledge hiệu quả gồm:\n- khả năng hành động theo đúng các kênh giao tiếp và thẩm quyền chính thức lẫn phi chính thức,\n- hiểu thuật ngữ hoặc tiếng lóng dùng trong tổ chức,\n- hiểu các sản phẩm hoặc dịch vụ mà tổ chức cung cấp,\n- khả năng xác định các chuyên gia chủ đề (SME) trong tổ chức, và\n- khả năng đi lại trong mạng lưới quan hệ và chính trị của tổ chức."
+    },
+    {
+      "step_id": "BA-U8-L3--s10-solution-knowledge-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Solution Knowledge — Purpose",
+      "heading_vi": "Solution Knowledge — Mục đích",
+      "content": "Solution knowledge allows business analysts to leverage their understanding of existing departments, environments, or technology to efficiently identify the most effective means of implementing a change.",
+      "content_vi": "Solution knowledge cho phép BA tận dụng hiểu biết về các phòng ban, môi trường hoặc công nghệ sẵn có để xác định nhanh cách hiệu quả nhất nhằm triển khai một thay đổi."
+    },
+    {
+      "step_id": "BA-U8-L3--s11-solution-knowledge-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Solution Knowledge — Definition",
+      "heading_vi": "Solution Knowledge — Định nghĩa",
+      "content": "When the business analysis effort involves improving an existing solution, business analysts apply knowledge and experience from the previous work on the solution. Familiarity with the range of commercially available solutions or suppliers can assist with the identification of possible alternatives. The business analyst may leverage knowledge gained from prior experiences to expedite the discovery of potential changes through elicitation or in-depth analysis.",
+      "content_vi": "Khi công việc phân tích nghiệp vụ liên quan tới việc cải tiến một giải pháp sẵn có, BA áp dụng kiến thức và kinh nghiệm từ công việc trước đó trên giải pháp ấy. Quen thuộc với dải giải pháp hoặc nhà cung cấp có sẵn trên thị trường giúp xác định các phương án khả thi. BA có thể tận dụng kiến thức từ kinh nghiệm trước để rút ngắn việc phát hiện các thay đổi tiềm năng thông qua khai thác thông tin hoặc phân tích chuyên sâu."
+    },
+    {
+      "step_id": "BA-U8-L3--s12-solution-knowledge-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Solution Knowledge — Effectiveness Measures",
+      "heading_vi": "Solution Knowledge — Thước đo hiệu quả",
+      "content": "Measures of effective solution knowledge include:\n- reduced time or cost to implement a required change,\n- shortened time on requirements analysis and/or solution design,\n- understanding when a larger change is, or is not, justified based on business benefit, and\n- understanding how additional capabilities that are present, but not currently used, can be deployed to provide value.",
+      "content_vi": "Thước đo của solution knowledge hiệu quả gồm:\n- giảm thời gian hoặc chi phí triển khai một thay đổi cần thiết,\n- rút ngắn thời gian phân tích yêu cầu và/hoặc thiết kế giải pháp,\n- hiểu khi nào một thay đổi lớn hơn là hợp lý hoặc không hợp lý dựa trên lợi ích kinh doanh, và\n- hiểu cách triển khai những năng lực bổ sung đã có nhưng chưa được dùng để tạo ra giá trị."
+    },
+    {
+      "step_id": "BA-U8-L3--s13-methodology-knowledge-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Methodology Knowledge — Purpose",
+      "heading_vi": "Methodology Knowledge — Mục đích",
+      "content": "Understanding the methodologies used by the organization provides the business analyst with information regarding context, dependencies, opportunities, and constraints used when developing a business analysis approach.",
+      "content_vi": "Hiểu các phương pháp mà tổ chức sử dụng cung cấp cho BA thông tin về bối cảnh, sự phụ thuộc, cơ hội và ràng buộc khi xây dựng cách tiếp cận phân tích nghiệp vụ."
+    },
+    {
+      "step_id": "BA-U8-L3--s14-methodology-knowledge-description",
+      "step_type": "THEORY_CARD",
+      "heading": "Methodology Knowledge — Description",
+      "heading_vi": "Methodology Knowledge — Mô tả",
+      "content": "Methodologies determine the timing (big steps or small increments), the approach, the role of those involved, the accepted risk level, and other aspects of how a change is approached and managed. Organizations adopt or create their own methodologies to fit varying levels of culture, maturity, adaptability, risk, uncertainty, and governance. Knowledge regarding a variety of methodologies allows the business analyst to quickly adapt to, and perform in, new environments.",
+      "content_vi": "Phương pháp quyết định thời điểm (bước lớn hay gia tăng nhỏ), cách tiếp cận, vai trò của những người tham gia, mức rủi ro được chấp nhận và các khía cạnh khác của cách một thay đổi được tiếp cận và quản lý. Các tổ chức áp dụng hoặc tự xây dựng phương pháp của mình để phù hợp với các mức độ khác nhau về văn hóa, độ trưởng thành, khả năng thích nghi, rủi ro, bất định và quản trị. Hiểu biết về nhiều phương pháp khác nhau cho phép BA nhanh chóng thích nghi và làm việc hiệu quả trong môi trường mới."
+    },
+    {
+      "step_id": "BA-U8-L3--s15-methodology-knowledge-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Methodology Knowledge — Effectiveness Measures",
+      "heading_vi": "Methodology Knowledge — Thước đo hiệu quả",
+      "content": "Measures of effective methodology knowledge include:\n- the ability to adapt to changes in methodologies,\n- the willingness to use or learn a new methodology,\n- the successful integration of business analysis tasks and techniques to support the current methodology,\n- familiarity with the terms, tools, and techniques prescribed by a methodology, and\n- the ability to play multiple roles within activities prescribed by a methodology.",
+      "content_vi": "Thước đo của methodology knowledge hiệu quả gồm:\n- khả năng thích nghi khi phương pháp thay đổi,\n- sẵn lòng sử dụng hoặc học một phương pháp mới,\n- tích hợp thành công các nhiệm vụ và kỹ thuật phân tích nghiệp vụ để hỗ trợ phương pháp đang dùng,\n- quen thuộc với thuật ngữ, công cụ và kỹ thuật mà phương pháp quy định, và\n- khả năng đảm nhận nhiều vai trò trong các hoạt động do phương pháp quy định."
+    },
+    {
+      "step_id": "BA-U8-L3--s16-step-16",
+      "step_type": "DIAGRAM",
+      "heading": "Section 16",
+      "heading_vi": "Phần 16",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U8-L3--s17-step-17",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 17",
+      "heading_vi": "Phần 17",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U8-L3--s18-step-18",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 18",
+      "heading_vi": "Phần 18",
+      "content": "**Entering motor insurance in a new province: the analyst who read the regulator first**\n\n- **Context:** A general insurer planned to launch a motor product in a new province within 6 months by copying a product that worked in two other provinces. Target: 14.000 policies in year 1. The product owner had already signed a vendor contract for the claims system, based on the sister-province configuration.\n- **BA role:** Lead BA for market entry, owning the business-case inputs and the requirements baseline for launch.\n- **What I did:**\n  1. **Industry knowledge:** Built a one-page industry profile before writing a single requirement — regulator, compulsory third-party tariff, two dominant competitors, distribution through brokers in 78 % of the market, and the claim spike after the rainy season.\n  2. **Business acumen:** Recognised that the sister-province configuration assumed a tariff regime this province does not use, because the constraint comes from the regulator and the finance function, not from the company.\n  3. **Organisation knowledge:** Through the informal channel (a regional underwriting manager, not the org chart) discovered the claims system requires a provincial loss-adjuster network we did not have — the real blocker was never the software.\n  4. **Solution + methodology knowledge:** Reused a policy-administration capability already licensed but unused in this province, and ran requirements in 2-week slices against the regulator's sandbox instead of a 5-month waterfall.\n- **Result:** Launch moved from month 6 to month 5, vendor scope cut by 31 %, and the configuration change avoided an estimated 220.000 USD of rework in year 1. The loss-adjuster network was contracted in month 2 — that, not the system, was the critical path.\n- **Lesson:** 9.3 competencies are what let a BA ask the questions the sponsor did not know to ask. Process skills tell you how to elicit; domain knowledge tells you what is worth eliciting.",
+      "content_vi": "**Gia nhập thị trường bảo hiểm xe máy ở một tỉnh mới: BA đọc quy định trước**\n\n- **Bối cảnh:** Một doanh nghiệp bảo hiểm phi nhân thọ dự kiến ra mắt sản phẩm xe máy tại một tỉnh mới trong 6 tháng bằng cách sao chép sản phẩm đang chạy ở hai tỉnh khác. Mục tiêu: 14.000 hợp đồng trong năm đầu. Product Owner đã ký hợp đồng vendor cho hệ thống bồi thường, dựa trên cấu hình của tỉnh chị em.\n- **Vai trò BA:** BA chính cho việc gia nhập thị trường, phụ trách đầu vào của business case và baseline yêu cầu cho lần ra mắt.\n- **Cách xử lý:**\n  1. **Industry knowledge:** Lập hồ sơ ngành một trang trước khi viết bất kỳ yêu cầu nào — cơ quan quản lý, biểu phí bảo hiểm trách nhiệm dân sự bắt buộc, hai đối thủ chi phối, kênh phân phối qua broker chiếm 78 % thị trường, và đỉnh bồi thường sau mùa mưa.\n  2. **Business acumen:** Nhận ra cấu hình của tỉnh chị em giả định một cơ chế biểu phí mà tỉnh này không áp dụng, vì ràng buộc đến từ cơ quan quản lý và chức năng tài chính, không phải từ doanh nghiệp.\n  3. **Organisation knowledge:** Qua kênh phi chính thức (một trưởng phòng bảo hiểm khu vực, không có trên sơ đồ tổ chức), phát hiện hệ thống bồi thường cần một mạng lưới giám định viên cấp tỉnh mà chúng tôi không có — nút thắt thật sự chưa bao giờ là phần mềm.\n  4. **Solution + methodology knowledge:** Tái sử dụng năng lực quản trị hợp đồng đã có license nhưng chưa dùng ở tỉnh này, và chạy yêu cầu theo từng lát 2 tuần trên sandbox của cơ quan quản lý thay vì waterfall 5 tháng.\n- **Kết quả:** Ra mắt chuyển từ tháng 6 sang tháng 5, phạm vi vendor giảm 31 %, thay đổi cấu hình tránh được khoảng 220.000 USD làm lại trong năm đầu. Mạng lưới giám định viên được ký trong tháng 2 — đó mới là đường găng, không phải hệ thống.\n- **Bài học:** Năng lực 9.3 là thứ giúp BA đặt được những câu hỏi mà sponsor không biết là cần hỏi. Kỹ năng quy trình cho bạn cách khai thác; kiến thức lĩnh vực cho bạn biết điều gì đáng khai thác."
+    },
+    {
+      "step_id": "BA-U8-L3--s19-step-19",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 19",
+      "heading_vi": "Phần 19",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

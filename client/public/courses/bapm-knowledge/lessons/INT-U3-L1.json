@@ -1,0 +1,99 @@
+{
+  "lesson_id": "INT-U3-L1",
+  "unit_id": "INTERVIEW-UNIT-3",
+  "unit_title": "Complete Project Manager & Scrum Master Interview Question Bank",
+  "unit_title_vi": "Ngân hàng Câu hỏi & Đáp án Phỏng vấn Project Manager / Scrum Master",
+  "title": "PM & Scrum Master Interview Studio (Governance, Risk, Conflict & Agile Delivery)",
+  "title_vi": "Phòng Luyện Phỏng vấn PM & Scrum Master Thực chiến",
+  "mermaid_diagram": "flowchart TD\n    PM_INT[\"PM & Scrum Master Interview Focus\"] --> P1[\"1. Schedule, Budget & Risk Governance (EVM, Critical Path, Scope Creep)\"]\n    PM_INT --> P2[\"2. Team Conflict Resolution & Stakeholder Negotiation\"]\n    PM_INT --> P3[\"3. Agile/Scrum Coaching, Anti-patterns & Project Rescue\"]",
+  "key_takeaways": [
+    "PM and Scrum Master interviews probe four areas: delivery control, people, agile practice and organisational influence.",
+    "Delivery questions expect numbers: EVM indices, critical path and float, and how you handled a scope change.",
+    "People questions are conflict stories — the answer must show the process you used, not who was right.",
+    "Agile questions test the difference between doing ceremonies and changing the system, including what you would refuse to do.",
+    "Prepare one story per area with a measurable outcome; generic answers are the most common reason PM candidates fail."
+  ],
+  "real_world_example": "**Context:** A delivery manager with 8 years of experience fails PM interviews at the final stage twice despite running large programmes.\n**Coach role:** I rebuild his interview story bank around the four areas.\n**What I did:** Forced numbers into the delivery stories: CPI 0,86 with TCPI 1,12, a critical path with 6 days float, and the specific scope trade he negotiated. For the people question he had been answering \"I escalated\"; we replaced it with the process (separate positions, joint fact-finding, written decision log). For agile, we prepared an honest answer about a ceremony he removed and why.\n**Outcome:** He passed the next final round; the interviewer specifically praised the TCPI answer and the conflict story; his offer came with a 18 % salary increase.\n**Lesson:** Senior PM interviews are not knowledge tests but evidence tests — a number, a process and a trade-off per story is what separates candidates.",
+  "steps": [
+    {
+      "step_id": "INT-U3-L1--s1-how-to-use-this-studio-four-areas-one-loop-one-r",
+      "step_type": "THEORY_CARD",
+      "heading": "How to use this studio: four areas, one loop, one recording per day",
+      "heading_vi": "Cách dùng studio này: bốn vùng, một vòng lặp, mỗi ngày một bản ghi",
+      "content": "This studio drills the four areas PM and Scrum Master interviews probe: delivery control, people, agile practice and organisational influence.\n\nThe loop is short by design:\n\n1. **Pick one area**, not four. Take one question from that area.\n2. **Plan in keywords for 3 minutes** — situation, two options, decision criterion, evidence.\n3. **Answer out loud for 90 seconds** and record it.\n4. **Score against the rubric** below and note the single weakest criterion.\n5. **Re-answer once** with that criterion fixed.\n\nKeep a log: date, area, question, score, fix. After ten days the log shows which area is genuinely weak rather than which area feels uncomfortable. PM candidates usually discover their gap is people and influence, not scheduling — and that is where senior interviews spend their time.\n\nStop when three consecutive answers in an area score 16 or more out of 20.",
+      "content_vi": "Studio này luyện bốn vùng mà phỏng vấn PM và Scrum Master thường khai thác: kiểm soát bàn giao, con người, thực hành agile và ảnh hưởng tổ chức.\n\nVòng lặp được thiết kế ngắn:\n\n1. **Chọn một vùng**, không phải bốn. Lấy một câu hỏi thuộc vùng đó.\n2. **Phác từ khoá trong 3 phút** — tình huống, hai phương án, tiêu chí quyết định, bằng chứng.\n3. **Trả lời thành tiếng 90 giây** và ghi âm.\n4. **Chấm theo rubric** bên dưới và ghi lại tiêu chí yếu nhất.\n5. **Trả lời lại một lần** với tiêu chí đó đã được sửa.\n\nHãy giữ nhật ký: ngày, vùng, câu hỏi, điểm, điểm sửa. Sau mười ngày, nhật ký cho thấy vùng nào thật sự yếu thay vì vùng nào khiến bạn thấy không thoải mái. Ứng viên PM thường phát hiện lỗ hổng của mình nằm ở con người và ảnh hưởng, không phải lịch trình — và đó chính là nơi phỏng vấn senior dành thời gian.\n\nDừng lại khi ba câu trả lời liên tiếp trong một vùng đạt 16 trên 20 trở lên."
+    },
+    {
+      "step_id": "INT-U3-L1--s2-the-pm-ladder-and-the-sm-ladder-expectations-at-",
+      "step_type": "THEORY_CARD",
+      "heading": "The PM ladder and the SM ladder: expectations at each step",
+      "heading_vi": "Thang PM và thang SM: kỳ vọng ở từng bậc",
+      "content": "**Project manager ladder**\n\n- **Coordinator / junior PM (0–2 y):** runs schedules, minutes, RAID logs and status reports under supervision; the test is accuracy and follow-through.\n- **PM (2–5 y):** owns a project end to end — baseline, budget, vendor, risks — and can explain variances with numbers.\n- **Senior PM (5–9 y):** owns a programme-sized scope or a politically exposed project; the test is judgement about what not to do, and how you handle executives.\n- **Program / portfolio manager (9+ y):** balances a portfolio, defends and kills investments, and designs the delivery model itself.\n\n**Scrum Master ladder**\n\n- **SM (0–3 y):** facilitates the ceremonies well, protects the sprint, removes impediments, and can explain why each event exists.\n- **Senior SM (3–6 y):** coaches teams and Product Owners, uses metrics (flow, cycle time, escaped defects) without weaponising them, and works across several teams.\n- **Agile coach / RTE:** changes the system — structure, funding, governance — and can show adoption evidence.\n\nThe jump that fails most often is PM to senior PM: the question stops being \"did you deliver\" and becomes \"what did you decide, and what did it cost someone\".",
+      "content_vi": "**Thang quản lý dự án**\n\n- **Điều phối / PM junior (0–2 năm):** chạy lịch, biên bản, sổ RAID và báo cáo trạng thái dưới giám sát; phép thử là độ chính xác và mức độ theo đến cùng.\n- **PM (2–5 năm):** sở hữu dự án đầu-cuối — đường cơ sở, ngân sách, nhà cung cấp, rủi ro — và giải thích được chênh lệch bằng con số.\n- **Senior PM (5–9 năm):** sở hữu phạm vi cỡ chương trình hoặc dự án nhạy cảm về chính trị; phép thử là phán đoán về việc gì không làm, và cách bạn làm việc với ban điều hành.\n- **Quản lý chương trình / danh mục (9+ năm):** cân bằng danh mục, bảo vệ và chấm dứt các khoản đầu tư, và thiết kế chính mô hình bàn giao.\n\n**Thang Scrum Master**\n\n- **SM (0–3 năm):** điều phối các sự kiện tốt, bảo vệ sprint, gỡ cản trở, và giải thích được vì sao mỗi sự kiện tồn tại.\n- **Senior SM (3–6 năm):** huấn luyện đội và Product Owner, dùng chỉ số (luồng công việc, thời gian chu kỳ, lỗi lọt) mà không biến chúng thành vũ khí, làm việc xuyên nhiều đội.\n- **Agile coach / RTE:** thay đổi hệ thống — cấu trúc, cách phân bổ vốn, quản trị — và cho thấy bằng chứng về mức độ áp dụng.\n\nBước nhảy hay thất bại nhất là PM lên senior PM: câu hỏi không còn là \"bạn có bàn giao được không\" mà là \"bạn đã quyết định gì, và quyết định đó khiến ai phải trả giá\"."
+    },
+    {
+      "step_id": "INT-U3-L1--s3-pm-versus-sm-questions-what-each-interviewer-is-",
+      "step_type": "THEORY_CARD",
+      "heading": "PM versus SM questions: what each interviewer is really testing",
+      "heading_vi": "Câu hỏi PM so với SM: mỗi bên thực sự kiểm tra điều gì",
+      "content": "The two roles share vocabulary and are tested differently.\n\n| Theme | PM question | SM question |\n|---|---|---|\n| Schedule | \"The critical path slipped by three weeks — what now?\" | \"The team keeps carrying work over — what do you do?\" |\n| People | \"Two leads refuse to work together.\" | \"A senior developer dominates every retrospective.\" |\n| Metrics | EVM, forecast to complete, variance explanation | cycle time, throughput, WIP, escaped defects |\n| Authority | budget, vendor, contract, escalation | influence without authority, coaching |\n| Success | outcome delivered within constraints | team capability and predictability improved |\n\nThe PM is tested on **commitments and constraints**; the SM on **system and behaviour**. A PM answer that talks about team happiness without mentioning scope, cost or date reads as junior. An SM answer that promises to \"escalate to the PM\" for every impediment reads as a project coordinator in disguise.\n\nIn a hybrid role, say explicitly which hat you are wearing for each example.",
+      "content_vi": "Hai vai trò dùng chung từ vựng nhưng được kiểm tra khác nhau.\n\n| Chủ đề | Câu hỏi PM | Câu hỏi SM |\n|---|---|---|\n| Lịch trình | \"Đường găng trượt ba tuần — giờ làm gì?\" | \"Đội liên tục dồn việc sang sprint sau — bạn làm gì?\" |\n| Con người | \"Hai trưởng nhóm từ chối làm việc với nhau.\" | \"Một lập trình viên kỳ cựu lấn át mọi buổi retrospective.\" |\n| Chỉ số | EVM, dự báo hoàn thành, giải thích chênh lệch | thời gian chu kỳ, thông lượng, WIP, lỗi lọt |\n| Thẩm quyền | ngân sách, nhà cung cấp, hợp đồng, leo thang | gây ảnh hưởng không có quyền, huấn luyện |\n| Thành công | kết quả bàn giao trong ràng buộc | năng lực đội và độ dự đoán được cải thiện |\n\nPM được kiểm tra về **cam kết và ràng buộc**; SM về **hệ thống và hành vi**. Một câu trả lời PM chỉ nói về hạnh phúc của đội mà không nhắc phạm vi, chi phí hay ngày tháng nghe rất junior. Một câu trả lời SM hứa \"leo thang lên PM\" cho mọi cản trở nghe như điều phối dự án cải trang.\n\nVới vai trò lai, hãy nói rõ bạn đang đội chiếc mũ nào trong từng ví dụ."
+    },
+    {
+      "step_id": "INT-U3-L1--s4-answering-situational-questions-clarify-options-",
+      "step_type": "THEORY_CARD",
+      "heading": "Answering situational questions: clarify, options, decide, check",
+      "heading_vi": "Trả lời câu hỏi tình huống: làm rõ, phương án, quyết định, kiểm tra",
+      "content": "Situational questions (\"what would you do if…\") are not behavioural; there is no past event to recall. Use a four-step pattern.\n\n1. **Clarify (2–3 questions)** — scope, deadline, who has authority, what has already been tried. Asking two good questions scores higher than answering instantly.\n2. **Options (two or three)** — name each with its consequence: \"Option A protects the date and drops scope; Option B keeps scope and moves the date; Option C splits the release.\"\n3. **Decide with a stated criterion** — \"Given the regulatory date is fixed, I would take A and negotiate the scope with the business owner.\" A decision without a criterion sounds like a preference.\n4. **Check** — the metric you would watch, the escalation you would pre-agree, and when you would revisit the decision.\n\nThen stop talking. Situational answers are usually lost in the first step, where candidates start solving before they know what problem they are solving.\n\nFor a rescue scenario, add one line on what you would do in the first 48 hours; interviewers listen for triage instinct.",
+      "content_vi": "Câu hỏi tình huống (\"bạn sẽ làm gì nếu…\") không phải câu hành vi; không có sự việc quá khứ để nhớ lại. Hãy dùng mẫu bốn bước.\n\n1. **Làm rõ (2–3 câu hỏi)** — phạm vi, hạn chót, ai có thẩm quyền, đã thử gì rồi. Hỏi hai câu hỏi tốt được điểm cao hơn trả lời ngay lập tức.\n2. **Phương án (hai hoặc ba)** — nêu từng phương án kèm hệ quả: \"Phương án A giữ ngày và cắt phạm vi; B giữ phạm vi và dời ngày; C tách bản phát hành.\"\n3. **Quyết định kèm tiêu chí đã nêu** — \"Vì ngày theo quy định là cố định, tôi chọn A và đàm phán lại phạm vi với chủ nghiệp vụ.\" Quyết định không có tiêu chí chỉ là sở thích.\n4. **Kiểm tra** — chỉ số bạn sẽ theo dõi, việc leo thang bạn đã thống nhất trước, và khi nào bạn xem lại quyết định.\n\nSau đó hãy dừng nói. Câu trả lời tình huống thường mất điểm ngay ở bước đầu, khi ứng viên lao vào giải quyết trước khi biết mình đang giải quyết vấn đề gì.\n\nVới kịch bản cứu dự án, thêm một dòng về việc bạn làm trong 48 giờ đầu; người phỏng vấn lắng nghe bản năng phân loại ưu tiên."
+    },
+    {
+      "step_id": "INT-U3-L1--s5-governance-risk-and-conflict-the-three-themes-se",
+      "step_type": "THEORY_CARD",
+      "heading": "Governance, risk and conflict: the three themes senior PM rounds return to",
+      "heading_vi": "Quản trị, rủi ro và xung đột: ba chủ đề vòng PM senior luôn quay lại",
+      "content": "Senior PM interviews circle three themes, whatever the wording.\n\n**Governance** — who decides, with what evidence, at which gate. Prepare one example where you defined a decision right, changed a steering committee's agenda, or stopped a project that should not continue. Interviewers want the mechanism, not the meeting.\n\n**Risk** — not the RAID log, but how you quantified and responded. Be ready with one risk you accepted consciously (with the exposure), one you transferred by contract, and one that materialised and what the contingency actually bought.\n\n**Conflict** — between functions, vendors or executives. The answer they want has three parts: the interests behind each position, the process you used to reach a decision, and what you did to keep the relationship usable afterwards.\n\nFor each theme, have one story with a number and one counter-example you can describe in a sentence. Seniority shows in the counter-example: knowing what you would not repeat is stronger evidence than another success.",
+      "content_vi": "Phỏng vấn PM senior luôn xoay quanh ba chủ đề, bất kể cách hỏi.\n\n**Quản trị** — ai quyết định, dựa trên bằng chứng nào, ở cổng nào. Hãy chuẩn bị một ví dụ bạn đã định nghĩa quyền quyết định, thay đổi chương trình nghị sự của uỷ ban chỉ đạo, hoặc dừng một dự án không nên tiếp tục. Người phỏng vấn muốn nghe cơ chế, không phải cuộc họp.\n\n**Rủi ro** — không phải sổ RAID, mà cách bạn định lượng và phản ứng. Sẵn sàng một rủi ro bạn chấp nhận có ý thức (kèm mức phơi nhiễm), một rủi ro bạn chuyển qua hợp đồng, và một rủi ro đã xảy ra cùng việc khoản dự phòng thực sự mua được gì.\n\n**Xung đột** — giữa các phòng ban, nhà cung cấp hoặc lãnh đạo. Câu trả lời họ muốn có ba phần: lợi ích đằng sau mỗi lập trường, quy trình bạn dùng để đi đến quyết định, và việc bạn làm để giữ quan hệ còn dùng được về sau.\n\nVới mỗi chủ đề, hãy có một câu chuyện kèm con số và một phản ví dụ mô tả trong một câu. Độ chín thể hiện ở phản ví dụ: biết điều mình sẽ không lặp lại là bằng chứng mạnh hơn một thành công nữa."
+    },
+    {
+      "step_id": "INT-U3-L1--s6-rubric-and-self-scoring-for-pm-and-sm-answers",
+      "step_type": "THEORY_CARD",
+      "heading": "Rubric and self-scoring for PM and SM answers",
+      "heading_vi": "Rubric và cách tự chấm cho câu trả lời PM và SM",
+      "content": "Score each answer 1–5 on five criteria, then look at the shape.\n\n- **Situation clarity** — can the listener state the problem and the constraint in one sentence?\n- **Options and trade-offs** — were at least two credible options named, with cost, schedule or risk attached?\n- **Decision and ownership** — did you decide, state the criterion, and own the consequence?\n- **Evidence** — numbers, artifacts, and what actually happened after the decision.\n- **Stakeholder management** — how the affected people were informed, involved and kept aligned.\n\nReading the shape matters more than the total: a candidate scoring 5 on evidence but 2 on options is an excellent executor and a weak senior. A candidate scoring 5 on options but 2 on evidence talks well and has not delivered.\n\nSelf-score aloud in the recording, then keep it. Comparing your scores across five sessions is the most reliable signal of progress you will get without a coach.",
+      "content_vi": "Chấm mỗi câu trả lời 1–5 theo năm tiêu chí, rồi nhìn vào hình dạng điểm.\n\n- **Độ rõ tình huống** — người nghe có nêu được vấn đề và ràng buộc trong một câu?\n- **Phương án và đánh đổi** — có ít nhất hai phương án khả dĩ được nêu kèm chi phí, tiến độ hoặc rủi ro?\n- **Quyết định và trách nhiệm** — bạn có quyết định, nêu tiêu chí và nhận hệ quả?\n- **Bằng chứng** — con số, sản phẩm bàn giao, và điều thực sự xảy ra sau quyết định.\n- **Quản lý bên liên quan** — những người bị ảnh hưởng được thông báo, tham gia và giữ thẳng hàng thế nào.\n\nHình dạng điểm quan trọng hơn tổng: ứng viên 5 điểm bằng chứng nhưng 2 điểm phương án là người thực thi giỏi và còn yếu ở mức senior. Ứng viên 5 điểm phương án nhưng 2 điểm bằng chứng nói hay mà chưa từng bàn giao.\n\nHãy tự chấm thành tiếng trong bản ghi rồi giữ lại. So sánh điểm giữa năm buổi là tín hiệu tiến bộ đáng tin nhất khi bạn không có người kèm."
+    },
+    {
+      "step_id": "INT-U3-L1--s7-step-7",
+      "step_type": "DIAGRAM",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U3-L1--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U3-L1--s9-step-9",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "**Context:** A delivery manager with 8 years of experience fails PM interviews at the final stage twice despite running large programmes.\n**Coach role:** I rebuild his interview story bank around the four areas.\n**What I did:** Forced numbers into the delivery stories: CPI 0,86 with TCPI 1,12, a critical path with 6 days float, and the specific scope trade he negotiated. For the people question he had been answering \"I escalated\"; we replaced it with the process (separate positions, joint fact-finding, written decision log). For agile, we prepared an honest answer about a ceremony he removed and why.\n**Outcome:** He passed the next final round; the interviewer specifically praised the TCPI answer and the conflict story; his offer came with a 18 % salary increase.\n**Lesson:** Senior PM interviews are not knowledge tests but evidence tests — a number, a process and a trade-off per story is what separates candidates.",
+      "content_vi": "**Bối cảnh:** Một delivery manager 8 năm kinh nghiệm trượt vòng cuối phỏng vấn PM hai lần dù đã điều hành chương trình lớn.\n**Vai trò người kèm:** Tôi dựng lại kho câu chuyện phỏng vấn quanh bốn vùng.\n**Tôi đã làm gì:** Buộc phải có con số trong câu chuyện bàn giao: CPI 0,86 với TCPI 1,12, đường găng còn 6 ngày dự trữ, và đánh đổi phạm vi cụ thể anh đã thương lượng. Với câu hỏi con người, trước đây anh trả lời \"tôi báo cấp trên\"; chúng tôi thay bằng quy trình (tách quan điểm, tìm dữ kiện chung, sổ quyết định bằng văn bản). Với agile, chuẩn bị câu trả lời trung thực về một nghi thức anh đã bỏ và lý do.\n**Kết quả:** Anh đỗ vòng cuối tiếp theo; nhà tuyển dụng khen riêng câu trả lời TCPI và câu chuyện xung đột; đề nghị tăng lương 18%.\n**Bài học:** Phỏng vấn PM cấp cao không phải kiểm tra kiến thức mà kiểm tra bằng chứng — mỗi câu chuyện cần một con số, một quy trình và một đánh đổi."
+    },
+    {
+      "step_id": "INT-U3-L1--s10-step-10",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

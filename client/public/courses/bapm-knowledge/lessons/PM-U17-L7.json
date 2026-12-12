@@ -1,0 +1,76 @@
+{
+  "lesson_id": "PM-U17-L7",
+  "unit_id": "PM-UNIT-17",
+  "unit_title": "PMBOK 8 — The Seven Performance Domains (2.1–2.7)",
+  "unit_title_vi": "PMBOK 8 — Bảy miền hiệu suất (2.1–2.7)",
+  "title": "Domain 2.7 Risk — from firefighter to fireproof architect",
+  "title_vi": "Miền 2.7 Rủi ro — từ người chữa cháy thành kiến trúc sư chống cháy",
+  "mermaid_diagram": "flowchart LR\n    P[\"1 Plan risk\"] --> I[\"2 Identify\"]\n    I --> A[\"3 Analyse\"]\n    A --> R[\"4 Plan responses\"]\n    R --> IM[\"5 Implement\"]\n    IM --> M[\"6 Monitor\"]\n    M --> P\n    A --> QL[\"Qualitative: likelihood and impact\"]\n    A --> QN[\"Quantitative: simulation of combined risk\"]",
+  "key_takeaways": [
+    "A risk might happen in the future; an issue is happening now — the domain exists to handle smoke before fire.",
+    "Risk has two sides: threats and opportunities, so strong teams hunt upside as well as dodging downside.",
+    "Four kinds of uncertainty: known knowns, known unknowns, unknown knowns and unknown unknowns (black swans).",
+    "The six steps are a loop — plan, identify, analyse, respond, implement, monitor — with monitoring feeding planning.",
+    "Qualitative analysis is likelihood and impact; quantitative analysis simulates how risks combine into cost or schedule outcomes.",
+    "Tailor to scale, risk appetite and development approach: formal risk managers and simulation on mega projects, a per-sprint question on a small agile team."
+  ],
+  "real_world_example": "**Context:** A 14-month core-insurance replacement with a fixed deadline set by a regulator, and a risk register of 180 lines that nobody read.\n**PM role:** I inherit risk management and have to turn a document into a decision instrument.\n**What I did:** Split the register by the four uncertainty types — 140 were known unknowns, 26 were unknown knowns I had to chase inside the vendor, and only 3 were true black swans worth a contingency. Ran the loop monthly instead of quarterly: qualitative screening first, then quantitative simulation on the top 5, which showed a 62 % chance of missing the regulatory date if two migration risks hit together. Turned two threats into opportunities — reusing the vendor's test harness cut 3 weeks, and shifting a reporting module into sprint scope avoided a change request.\n**Outcome:** Delivered 11 days before the regulatory date; contingency consumed 41 % instead of the 90 % that the original plan implied.\n**Lesson:** Risk work pays off when it is a loop with numbers attached — and when you deliberately look for the upside instead of only insuring against the downside.",
+  "steps": [
+    {
+      "step_id": "PM-U17-L7--s1-risk-is-two-sided-and-it-is-not-an-issue",
+      "step_type": "THEORY_CARD",
+      "heading": "Risk is two-sided, and it is not an issue",
+      "heading_vi": "Rủi ro có hai mặt, và nó không phải vấn đề",
+      "content": "The domain is a **playbook for resilience**, and it starts with the definition everyone rushes. A **risk** is something that *might* happen in the future — smoke on the horizon. An **issue** is happening now — the fire already burning in the office. The whole point of the domain is to deal with smoke long before it becomes fire.\n\nThe part most people miss: a risk can have a **positive or a negative** effect. Uncertainty is a two-sided coin — **threats** (overruns, delays) on one side and **opportunities** (a cheaper route, a new market) on the other. A strong team does not only dodge threats, it actively hunts opportunities.\n\nFour kinds of uncertainty:\n- **Known knowns** — the facts and requirements of the project.\n- **Known unknowns** — classic risks you can plan for (\"the supplier might be late\").\n- **Unknown knowns** — the knowledge exists, just not with you yet (a hidden technical issue that another team already knows about).\n- **Unknown unknowns** — true black swans that nobody could have predicted and that simply emerge.",
+      "content_vi": "Miền này là một **cẩm nang về khả năng phục hồi**, và nó bắt đầu từ định nghĩa ai cũng vội bỏ qua. **Rủi ro** là thứ *có thể* xảy ra trong tương lai — khói ở chân trời. **Vấn đề** là thứ đang xảy ra bây giờ — đám cháy đã bùng trong phòng. Toàn bộ mục đích của miền là xử lý khói từ rất lâu trước khi nó thành lửa.\n\nPhần đa số bỏ sót: rủi ro có thể có tác động **tích cực hoặc tiêu cực**. Bất định là đồng xu hai mặt — một mặt là **mối đe doạ** (vượt chi, chậm tiến độ), mặt kia là **cơ hội** (tuyến rẻ hơn, thị trường mới). Đội mạnh không chỉ né đe doạ mà còn chủ động săn cơ hội.\n\nBốn loại bất định:\n- **Biết mà biết** — dữ kiện và yêu cầu của dự án.\n- **Biết mà chưa biết** — rủi ro kinh điển có thể lập kế hoạch (\"nhà cung cấp có thể giao muộn\").\n- **Không biết mà đã biết** — tri thức đã tồn tại, chỉ là chưa ở chỗ bạn (một lỗi kỹ thuật ẩn mà đội khác đã biết).\n- **Không biết mà không biết** — thiên nga đen thật sự, không ai dự đoán được, chỉ xuất hiện."
+    },
+    {
+      "step_id": "PM-U17-L7--s2-six-steps-that-form-a-loop-not-a-checklist",
+      "step_type": "THEORY_CARD",
+      "heading": "Six steps that form a loop, not a checklist",
+      "heading_vi": "Sáu bước tạo thành vòng lặp, không phải danh mục kiểm tra",
+      "content": "The domain runs on six steps — and they map one-to-one onto the risk processes of the guide:\n1. **Plan** how risk will be handled (risk management plan, appetite, thresholds).\n2. **Identify** risks into the register.\n3. **Analyse** them.\n4. **Plan responses** with owners.\n5. **Implement** those responses.\n6. **Monitor** what actually happens.\n\nThe critical property is that it is a **cycle, not a straight line**: monitoring feeds new information back into step one. Done as a one-off checklist at kickoff, risk management becomes paperwork; done as a living loop, it keeps the project on its toes.\n\nAnalysis comes in two flavours. **Qualitative** is the structured gut check — how likely is it, and how bad would it be. **Quantitative** is the numbers: simulation of how risks combine and hit budget or timeline. The stated objective is symmetrical: make the **good** more likely and bigger, and the **bad** less likely and smaller. Defence and offence at the same time.\n\nA practical threshold from the source: a risk whose probability is **above 70 %** counts as very high — you cannot cross your fingers, you must have a **response plan ready**. Ranking then comes from a **probability and impact matrix**: low chance and low impact (a vendor running out of napkins) sits low; high chance and high impact (a major storm on an outdoor event) goes straight to the top.",
+      "content_vi": "Miền này chạy trên sáu bước — và chúng ánh xạ một-một với các quy trình rủi ro của Guide:\n1. **Lập kế hoạch** cách xử lý rủi ro (kế hoạch quản lý rủi ro, khẩu vị, ngưỡng).\n2. **Nhận diện** rủi ro vào sổ đăng ký.\n3. **Phân tích** chúng.\n4. **Lập kế hoạch ứng phó** kèm chủ sở hữu.\n5. **Triển khai** các ứng phó đó.\n6. **Giám sát** điều thực sự xảy ra.\n\nTính chất quyết định là đây là một **chu trình, không phải đường thẳng**: giám sát đưa thông tin mới trở lại bước một. Làm như danh mục kiểm tra một lần lúc khởi động thì quản lý rủi ro chỉ là giấy tờ; làm như vòng lặp sống thì nó giữ dự án luôn tỉnh táo.\n\nPhân tích có hai loại. **Định tính** là kiểm tra bằng cảm nhận có cấu trúc — khả năng bao nhiêu, tác động tới đâu. **Định lượng** là các con số: mô phỏng cách các rủi ro kết hợp và đánh vào ngân sách hay tiến độ. Mục tiêu được nêu đối xứng: làm điều **tốt** dễ xảy ra hơn và lớn hơn, làm điều **xấu** khó xảy ra hơn và nhỏ hơn. Phòng thủ và tấn công cùng lúc.\n\nMột ngưỡng thực dụng từ nguồn: rủi ro có xác suất **trên 70%** được coi là rất cao — không thể cầu may, phải có **kế hoạch ứng phó sẵn sàng**. Việc xếp hạng đến từ **ma trận xác suất và tác động**: khả năng thấp và tác động thấp (nhà cung cấp hết khăn giấy) nằm thấp; khả năng cao và tác động lớn (bão lớn vào sự kiện ngoài trời) lên thẳng đầu danh sách."
+    },
+    {
+      "step_id": "PM-U17-L7--s3-tailor-the-risk-process-to-size-appetite-and-app",
+      "step_type": "THEORY_CARD",
+      "heading": "Tailor the risk process to size, appetite and approach",
+      "heading_vi": "Tailoring quy trình rủi ro theo quy mô, khẩu vị và cách tiếp cận",
+      "content": "A multi-billion construction project and a small software startup cannot share one risk process. Three tailoring questions: **what is the scale and complexity**, **what is the organisation's risk appetite**, and **what is the development approach**.\n\n**Predictive and huge** — a renewable-energy programme with a multi-year construction timeline and a global supply chain gets a formal, detailed risk process, dedicated risk managers and advanced simulation for everything from soil stability to geopolitical events.\n\n**Adaptive and small** — an app team whose market changes overnight would find a formal risk plan obsolete before the ink dries. Instead risk management is built into the rhythm of work: at the start of every two-week sprint the team asks one question — *what is the biggest thing that could stop us hitting this sprint's goal?* Lighter, faster, and it keeps them nimble.\n\nThe goal is not a project with zero problems — that does not exist. The goal is a project whose team sees smoke early and knows what to do with it.",
+      "content_vi": "Một dự án xây dựng hàng tỷ đô và một startup phần mềm nhỏ không thể dùng chung một quy trình rủi ro. Ba câu hỏi tailoring: **quy mô và độ phức tạp ra sao**, **khẩu vị rủi ro của tổ chức thế nào**, và **cách tiếp cận phát triển là gì**.\n\n**Dự báo được và rất lớn** — một chương trình năng lượng tái tạo với tiến độ xây dựng nhiều năm và chuỗi cung ứng toàn cầu cần quy trình rủi ro chính thức, chi tiết, có chuyên viên rủi ro riêng và mô phỏng cao cấp cho mọi thứ từ ổn định đất đến sự kiện địa chính trị.\n\n**Thích ứng và nhỏ** — đội làm ứng dụng có thị trường đổi qua một đêm sẽ thấy kế hoạch rủi ro chính thức lỗi thời trước khi ráo mực. Thay vào đó, quản lý rủi ro được đưa vào nhịp làm việc: đầu mỗi sprint hai tuần, đội hỏi một câu — *điều gì lớn nhất có thể chặn ta đạt mục tiêu sprint này?* Nhẹ hơn, nhanh hơn, và giữ đội linh hoạt.\n\nMục tiêu không phải dự án không có vấn đề — điều đó không tồn tại. Mục tiêu là dự án mà đội thấy khói từ sớm và biết phải làm gì với nó."
+    },
+    {
+      "step_id": "PM-U17-L7--s4-step-4",
+      "step_type": "DIAGRAM",
+      "heading": "Section 4",
+      "heading_vi": "Phần 4",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L7--s5-step-5",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "**Context:** A 14-month core-insurance replacement with a fixed deadline set by a regulator, and a risk register of 180 lines that nobody read.\n**PM role:** I inherit risk management and have to turn a document into a decision instrument.\n**What I did:** Split the register by the four uncertainty types — 140 were known unknowns, 26 were unknown knowns I had to chase inside the vendor, and only 3 were true black swans worth a contingency. Ran the loop monthly instead of quarterly: qualitative screening first, then quantitative simulation on the top 5, which showed a 62 % chance of missing the regulatory date if two migration risks hit together. Turned two threats into opportunities — reusing the vendor's test harness cut 3 weeks, and shifting a reporting module into sprint scope avoided a change request.\n**Outcome:** Delivered 11 days before the regulatory date; contingency consumed 41 % instead of the 90 % that the original plan implied.\n**Lesson:** Risk work pays off when it is a loop with numbers attached — and when you deliberately look for the upside instead of only insuring against the downside.",
+      "content_vi": "**Bối cảnh:** Dự án thay hệ thống lõi bảo hiểm 14 tháng với hạn chót do cơ quan quản lý đặt ra, và một sổ rủi ro 180 dòng không ai đọc.\n**Vai trò PM:** Tôi tiếp nhận quản lý rủi ro và phải biến tài liệu thành công cụ ra quyết định.\n**Tôi đã làm gì:** Chia sổ theo bốn loại bất định — 140 là biết mà chưa biết, 26 là không biết mà đã biết phải truy trong nội bộ nhà cung cấp, chỉ 3 là thiên nga đen thật sự đáng lập dự phòng. Chạy vòng lặp theo tháng thay vì theo quý: sàng lọc định tính trước, rồi mô phỏng định lượng 5 rủi ro hàng đầu, cho thấy 62% khả năng trượt hạn tuân thủ nếu hai rủi ro di trú cùng xảy ra. Biến hai mối đe doạ thành cơ hội — dùng lại bộ kiểm thử của nhà cung cấp tiết kiệm 3 tuần, và đưa một phân hệ báo cáo vào phạm vi sprint để tránh yêu cầu thay đổi.\n**Kết quả:** Bàn giao trước hạn tuân thủ 11 ngày; dự phòng chỉ dùng 41% thay vì 90% như kế hoạch ban đầu hàm ý.\n**Bài học:** Công việc rủi ro sinh lời khi nó là vòng lặp có con số đi kèm — và khi bạn chủ động tìm mặt tích cực thay vì chỉ mua bảo hiểm cho mặt tiêu cực."
+    },
+    {
+      "step_id": "PM-U17-L7--s6-step-6",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L7--s7-step-7",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

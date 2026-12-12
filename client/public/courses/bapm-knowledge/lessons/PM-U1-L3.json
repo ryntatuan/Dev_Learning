@@ -1,0 +1,123 @@
+{
+  "lesson_id": "PM-U1-L3",
+  "unit_id": "PM-UNIT-1",
+  "unit_title": "PM Foundations: Value Delivery, Environment, Life Cycle & Business Documents (PMBOK 6 & 7)",
+  "unit_title_vi": "Nền tảng Quản lý Dự án: Hệ thống Giá trị, Môi trường, Vòng đời & Tài liệu Kinh doanh (PMBOK 6 & 7)",
+  "title": "The Role of the PM, PMI Talent Triangle & Leadership Styles",
+  "title_vi": "Tam giác Tài năng PMI (Talent Triangle) & Phong cách Lãnh đạo",
+  "mermaid_diagram": "flowchart TD\n    TT[\"PMI Talent Triangle\"] --> WOW[\"Ways of Working\\n(Predictive, Agile, Hybrid, Tools)\"]\n    TT --> PS[\"Power Skills\\n(Servant Leadership, EQ, Conflict Mgmt)\"]\n    TT --> BA[\"Business Acumen\\n(Strategy, ROI/NPV, Value Delivery)\"]",
+  "key_takeaways": [
+    "A project is a temporary endeavour that creates a unique product, service, or result; the PM is assigned by the performing organization to achieve the project objectives.",
+    "The PMI Talent Triangle® has three sides: Ways of Working, Power Skills, and Business Acumen — certification exams and job interviews probe all three.",
+    "The three PMI talent areas are Ways of Working (predictive, agile, hybrid; scheduling, EVM, risk), Power Skills (leadership, negotiation, conflict, EQ) and Business Acumen (strategy, finance, ROI).",
+    "Leadership and authority are not the same: authority is delegated by charter or title, while leadership is the ability to influence, motivate, direct, and coach under any condition.",
+    "Effective leaders tailor their style to the situation — directive in chaos, empowering with highly competent teams, neutral facilitation when senior managers conflict over priorities."
+  ],
+  "real_world_example": "**Screening a PM candidate against the Talent Triangle**\n\n- **Context:** An insurance company is hiring a delivery PM for a hybrid programme: a fixed-scope policy-admin migration plus an evolving customer portal.\n- **PM role:** Hiring manager, interviewing the final three candidates.\n- **What I did:** Built three questions, one per side of the triangle. Ways of Working: “Show me the last time you chose between predictive and agile for the same deliverable.” Power Skills: “Tell me about a sponsor who kept adding scope — what did you actually say?” Business Acumen: “The portal will cost 1.2M and save 300K a year — how do you present that to the board?” One candidate was technically excellent but answered the business question purely with features.\n- **Outcome:** We hired the candidate who could argue the payback case and still protect the team from scope creep; the fixed-scope migration stayed on baseline while the portal shipped in increments.\n- **Lesson:** A PM who only answers the Ways-of-Working side is a scheduler, not a project manager — the other two sides are what the exam and the business actually test.",
+  "steps": [
+    {
+      "step_id": "PM-U1-L3--s1-the-pmi-talent-triangle",
+      "step_type": "THEORY_CARD",
+      "heading": "The PMI Talent Triangle®",
+      "heading_vi": "Tam giác Tài năng PMI (PMI Talent Triangle®)",
+      "content": "1. **Ways of Working** (formerly technical project management): command of predictive, agile, and hybrid approaches, scheduling, EVM, and risk management.\n2. **Power Skills** (formerly leadership): servant leadership, negotiation, conflict resolution, emotional intelligence (EQ), and motivation.\n3. **Business Acumen** (formerly strategic and business management): understanding business strategy, markets, and project finance (ROI, NPV, IRR, payback period) to optimize value.",
+      "content_vi": "1. **Ways of Working** (trước đây là Technical Project Management): Nắm vững các phương pháp Predictive, Agile, Hybrid, lập tiến độ, EVM, quản trị rủi ro.\n2. **Power Skills** (trước đây là Leadership): Kỹ năng lãnh đạo phục vụ (Servant Leadership), đàm phán, giải quyết xung đột, trí tuệ cảm xúc (EQ), tạo động lực.\n3. **Business Acumen** (trước đây là Strategic & Business Management): Hiểu chiến lược kinh doanh, thị trường, tài chính dự án (ROI, NPV, IRR, Payback Period) để tối ưu hóa giá trị."
+    },
+    {
+      "step_id": "PM-U1-L3--s2-manager-and-leader-two-different-jobs",
+      "step_type": "THEORY_CARD",
+      "heading": "Manager and Leader: Two Different Jobs",
+      "heading_vi": "Quản lý và Lãnh đạo: Hai công việc khác nhau",
+      "content": "- **Management** is about complexity: planning, budgeting, staffing, controlling, and producing predictable results through processes. It keeps the project inside its baselines.\n- **Leadership** is about change: setting direction, aligning people, motivating, and creating conditions where people commit rather than comply.\n\nA PM does both, and the mix shifts with the phase: leadership-heavy at initiation and during a crisis, management-heavy during execution control. Appointing a strong administrator gives you clean status reports and a team that never pushes back on a bad plan; appointing a visionary with no controls gives you an inspired team that misses the gate.\n\nThe useful diagnostic: when the project slips, does your instinct say \"tighten the controls\" or \"talk to the people\"? Good PMs alternate deliberately. Interviews and the exam look for evidence of both — a PM who talks only about plans sounds like a coordinator, one who talks only about vision sounds like a presenter.",
+      "content_vi": "- **Quản lý (management)** là về sự phức tạp: lập kế hoạch, lập ngân sách, bố trí người, kiểm soát và tạo ra kết quả dự đoán được thông qua quy trình. Nó giữ dự án trong đường cơ sở.\n- **Lãnh đạo (leadership)** là về sự thay đổi: định hướng, tạo đồng thuận, tạo động lực và tạo điều kiện để người ta cam kết chứ không chỉ tuân thủ.\n\nPM làm cả hai, và tỷ lệ thay đổi theo giai đoạn: nặng về lãnh đạo khi khởi động và khi khủng hoảng, nặng về quản lý khi kiểm soát thực thi. Bổ nhiệm một nhà hành chính giỏi sẽ có báo cáo đẹp và một đội không bao giờ phản biện kế hoạch tồi; bổ nhiệm một người có tầm nhìn mà không có kiểm soát sẽ có đội hào hứng nhưng trượt cổng pha.\n\nMột phép chẩn đoán hữu ích: khi dự án trượt, bản năng của bạn nói \"siết kiểm soát\" hay \"nói chuyện với con người\"? PM giỏi luân phiên một cách có chủ đích. Phỏng vấn và kỳ thi đều tìm bằng chứng của cả hai — PM chỉ nói về kế hoạch giống điều phối viên, người chỉ nói về tầm nhìn giống người thuyết trình."
+    },
+    {
+      "step_id": "PM-U1-L3--s3-five-types-of-power-and-how-a-pm-uses-them-witho",
+      "step_type": "THEORY_CARD",
+      "heading": "Five Types of Power and How a PM Uses Them Without Authority",
+      "heading_vi": "Năm loại Quyền lực và cách PM sử dụng khi không có thẩm quyền",
+      "content": "The classic five bases of power explain why some PMs are followed without a reporting line.\n\n- **Legitimate:** from position or the charter's delegated authority — good for process, weak in a matrix.\n- **Reward:** the ability to recognize, recommend and assign good work — must be real and seen as fair, or it becomes favoritism.\n- **Coercive:** the ability to punish or escalate — expensive; every use buys compliance and spends trust.\n- **Expert:** being the person who understands the problem — the most durable power for a new PM.\n- **Referent:** being trusted and respected as a person — built by consistency and by sharing credit.\n\nTwo more appear in practice: **informational** power (you know what is really happening) and **connection** power (access to the sponsor). A new PM usually arrives with legitimate power and little else, so the fastest route to influence is expert credibility plus referent trust. Leaning on coercive power in the first month is the classic first-project mistake: it works once.",
+      "content_vi": "Năm cơ sở quyền lực kinh điển giải thích vì sao có những PM không có quyền quản lý trực tiếp mà vẫn được theo.\n\n- **Chính danh (legitimate):** từ chức vụ hoặc thẩm quyền được điều lệ uỷ quyền — tốt cho quy trình, yếu trong ma trận.\n- **Thưởng (reward):** khả năng ghi nhận, đề xuất và phân công việc tốt — phải thật và được thấy là công bằng, nếu không sẽ thành thiên vị.\n- **Trừng phạt (coercive):** khả năng phạt hoặc leo thang — đắt; mỗi lần dùng mua được sự tuân thủ và tiêu mất niềm tin.\n- **Chuyên môn (expert):** là người hiểu vấn đề — quyền lực bền nhất với một PM mới.\n- **Tham chiếu (referent):** được tin và được nể như một con người — xây bằng sự nhất quán và biết chia sẻ công lao.\n\nThực tế còn hai loại nữa: quyền lực **thông tin** (bạn biết chuyện gì đang thực sự diễn ra) và quyền lực **quan hệ** (đường tới nhà tài trợ). PM mới thường chỉ có quyền chính danh, nên con đường nhanh nhất để có ảnh hưởng là uy tín chuyên môn cộng với niềm tin tham chiếu. Dựa vào quyền trừng phạt trong tháng đầu là lỗi kinh điển của dự án đầu tay: nó chỉ hiệu quả một lần."
+    },
+    {
+      "step_id": "PM-U1-L3--s4-conflict-management-sources-and-five-modes",
+      "step_type": "THEORY_CARD",
+      "heading": "Conflict Management: Sources and Five Modes",
+      "heading_vi": "Quản lý Xung đột: Nguồn gốc và Năm cách xử lý",
+      "content": "Conflict in projects is normal, because schedule, priority, resource and technical-opinion conflicts are structural — not personal. Handle the source, not the symptom.\n\n- **Forcing** — win the point now. Correct for safety or regulatory issues; corrosive if habitual.\n- **Avoiding** — postpone. Acceptable for trivia or to let emotions cool; damaging when the issue is a real risk.\n- **Accommodating** — give way to preserve the relationship. Fine when the other side is right, or the issue matters more to them.\n- **Compromising** — split the difference. Fast, but often leaves the root cause alive.\n- **Collaborating** — solve the problem together. Best for important issues when there is time to work, and the mode to aim for.\n\nSequence matters: cool the emotion, separate people from the problem, agree on facts and data, then choose the mode. The PM's own style sets the team's norm — a PM who avoids every escalation teaches the team that risks are not reportable.",
+      "content_vi": "Xung đột trong dự án là bình thường, vì xung đột về tiến độ, ưu tiên, nguồn lực và quan điểm kỹ thuật mang tính cấu trúc — không phải chuyện cá nhân. Hãy xử lý nguồn gốc, đừng xử lý triệu chứng.\n\n- **Áp đặt (forcing)** — thắng ngay lúc này. Đúng khi liên quan an toàn hoặc quy định; ăn mòn niềm tin nếu thành thói quen.\n- **Né tránh (avoiding)** — hoãn lại. Chấp nhận được với chuyện vặt hoặc để hạ nhiệt cảm xúc; có hại khi vấn đề là rủi ro thật.\n- **Nhượng bộ (accommodating)** — lùi để giữ quan hệ. Ổn khi bên kia đúng, hoặc khi vấn đề quan trọng hơn với họ.\n- **Thoả hiệp (compromising)** — chia đôi. Nhanh, nhưng thường để nguyên nhân gốc sống tiếp.\n- **Hợp tác (collaborating)** — cùng giải quyết vấn đề. Tốt nhất cho vấn đề quan trọng khi có thời gian, và là kiểu cần hướng tới.\n\nThứ tự rất quan trọng: hạ nhiệt cảm xúc, tách con người khỏi vấn đề, thống nhất dữ kiện, rồi mới chọn cách xử lý. Phong cách của chính PM đặt ra chuẩn cho cả đội — PM né mọi leo thang sẽ dạy đội rằng rủi ro không nên báo cáo."
+    },
+    {
+      "step_id": "PM-U1-L3--s5-servant-leadership-and-situational-leadership",
+      "step_type": "THEORY_CARD",
+      "heading": "Servant Leadership and Situational Leadership",
+      "heading_vi": "Lãnh đạo Phục vụ và Lãnh đạo Theo Tình huống",
+      "content": "**Servant leadership** inverts the org chart: the PM's job is to remove impediments, protect focus, grow people and share credit so the team can do its best work. It does not mean being passive — a servant leader still makes the call when the team cannot.\n\n**Situational leadership** says there is no single best style; match it to the person and the task.\n\n- **Directing** — high guidance, low support: new team member, safety-critical task, crisis.\n- **Coaching** — high guidance, high support: capable but inexperienced, needs explanation and feedback.\n- **Supporting** — low guidance, high support: competent, needs decisions unblocked and encouragement.\n- **Delegating** — low guidance, low support: expert and trusted, needs only the outcome stated.\n\nThe common error is using one style with everyone: directing experts creates resistance, delegating to novices creates rework. Diagnose competence and commitment first, then choose — and say out loud which mode you are in, so nobody reads direction as distrust.",
+      "content_vi": "**Lãnh đạo phục vụ (servant leadership)** đảo ngược sơ đồ tổ chức: việc của PM là dỡ chướng ngại, bảo vệ sự tập trung, phát triển con người và chia sẻ công lao để đội làm việc tốt nhất. Điều đó không có nghĩa là thụ động — người lãnh đạo phục vụ vẫn ra quyết định khi đội không thể.\n\n**Lãnh đạo theo tình huống (situational leadership)** nói rằng không có phong cách tốt nhất; hãy khớp với con người và công việc.\n\n- **Chỉ đạo (directing)** — hướng dẫn cao, hỗ trợ thấp: thành viên mới, việc liên quan an toàn, khủng hoảng.\n- **Huấn luyện (coaching)** — hướng dẫn cao, hỗ trợ cao: có năng lực nhưng chưa kinh nghiệm, cần giải thích và phản hồi.\n- **Hỗ trợ (supporting)** — hướng dẫn thấp, hỗ trợ cao: đủ năng lực, cần được gỡ quyết định và động viên.\n- **Trao quyền (delegating)** — hướng dẫn thấp, hỗ trợ thấp: chuyên gia đáng tin, chỉ cần nêu kết quả mong muốn.\n\nLỗi phổ biến là dùng một phong cách cho tất cả: chỉ đạo chuyên gia sinh ra kháng cự, trao quyền cho người mới sinh ra làm lại. Hãy chẩn đoán năng lực và mức độ cam kết trước, rồi chọn — và nói rõ mình đang ở chế độ nào để không ai hiểu sự chỉ đạo là thiếu tin tưởng."
+    },
+    {
+      "step_id": "PM-U1-L3--s6-definition-of-a-project-manager-and-the-project-",
+      "step_type": "THEORY_CARD",
+      "heading": "Definition of a project manager and the project manager's sphere of influence (§3.2–3.3)",
+      "heading_vi": "Định nghĩa project manager và vùng ảnh hưởng của PM (§3.2–3.3)",
+      "content": "The project manager is whoever the performing organization assigns to lead the team that must achieve the objectives. That separates the role from two neighbours — the functional manager, who oversees a business unit, and the operations manager, who keeps operations efficient. The PM owns neither; the PM owns the objective.\n\nTheir influence radiates:\n\n- **The project** — balancing constraints, communicating a vision of success, using interpersonal skills to reach consensus, meaning stakeholders support the decision without full agreement.\n- **The organization** — negotiating for shared resources, advocating for the project, transferring knowledge, working with the sponsor on political issues.\n- **The industry** — tracking standards, technology and market shifts.\n- **Professional and cross-disciplinary** — developing others, continuing education, acting as ambassador for the discipline.",
+      "content_vi": "Quản lý dự án là người được tổ chức thực hiện chỉ định để lãnh đạo đội ngũ phải đạt mục tiêu dự án. Điều này tách vai trò PM khỏi hai vai trò lân cận — quản lý chức năng, người giám sát một đơn vị kinh doanh, và quản lý vận hành, người giữ cho vận hành hiệu quả. PM không sở hữu cả hai; PM sở hữu mục tiêu.\n\nẢnh hưởng lan ra ngoài:\n\n- **Dự án** — cân bằng các ràng buộc cạnh tranh, truyền đạt viễn cảnh thành công, dùng kỹ năng giao tiếp để đạt đồng thuận, nghĩa là các bên ủng hộ quyết định dù không nhất trí hoàn toàn.\n- **Tổ chức** — thương lượng nguồn lực chia sẻ, vận động cho dự án, chuyển giao tri thức, phối hợp với nhà tài trợ về vấn đề chính trị.\n- **Ngành** — theo dõi chuẩn mực, công nghệ và thay đổi thị trường.\n- **Nghề nghiệp và liên ngành** — phát triển người khác, học liên tục, làm đại sứ cho nghề."
+    },
+    {
+      "step_id": "PM-U1-L3--s7-project-manager-competences-what-each-side-of-th",
+      "step_type": "THEORY_CARD",
+      "heading": "Project manager competences: what each side of the talent triangle really contains (§3.4)",
+      "heading_vi": "Năng lực của project manager: mỗi cạnh tam giác tài năng thật sự gồm những gì (§3.4)",
+      "content": "The talent triangle names three sides; the framework judges each through knowledge, performance and personal characteristics.\n\n- **Technical project management** — applying PM knowledge to deliver outcomes. Top performers focus on a few critical artifacts, tailor predictive and agile tools and protect planning time.\n- **Strategic and business management** — seeing the organization at high level and understanding finance, marketing, operations and the domain. A PM should explain the business side and shape a delivery strategy that maximizes value.\n- **Leadership** — guiding, motivating and directing: negotiation, resilience, communication, problem solving. Top PMs spend roughly ninety percent of project time communicating.\n\nPersonality counts too: authenticity, courtesy, emotional and cultural sensitivity, political intelligence. Competence is a portfolio, not a certificate.",
+      "content_vi": "Tam giác năng lực đặt tên ba cạnh; khung năng lực đánh giá mỗi cạnh qua kiến thức, thực thi và phẩm chất cá nhân.\n\n- **Quản lý dự án kỹ thuật** — áp dụng kiến thức quản lý dự án để tạo kết quả. Người giỏi tập trung vào vài sản phẩm then chốt, tuỳ biến công cụ truyền thống và agile, bảo vệ thời gian lập kế hoạch.\n- **Chiến lược và quản trị kinh doanh** — nhìn tổ chức ở tầng cao, hiểu tài chính, marketing, vận hành và kiến thức ngành. PM phải giải thích được khía cạnh kinh doanh và định hình chiến lược bàn giao tối đa hoá giá trị.\n- **Lãnh đạo** — dẫn dắt, tạo động lực và chỉ đạo con người: thương lượng, kiên cường, giao tiếp, giải quyết vấn đề. PM giỏi dành khoảng chín mươi phần trăm thời gian để giao tiếp.\n\nNhân cách cũng tính: chân thực, nhã nhặn, sáng tạo, nhạy cảm văn hoá và cảm xúc, trí tuệ chính trị. Năng lực là danh mục cần tái cân bằng, không phải tấm chứng chỉ."
+    },
+    {
+      "step_id": "PM-U1-L3--s8-performing-integration-at-three-levels",
+      "step_type": "THEORY_CARD",
+      "heading": "Performing Integration at Three Levels",
+      "heading_vi": "Thực hiện tích hợp ở ba cấp độ",
+      "content": "Integration is the one job a PM cannot delegate, and it runs at three levels.\n\n- **Process level** — most processes overlap and repeat. One requirement change touches scope, schedule and budget and travels through several processes plus integrated change control. Where the PM fails to integrate the points where processes touch, the project rarely meets its objective.\n- **Cognitive level** — the method follows size, complexity and culture. Proficiency in every knowledge area is the floor; experience, insight and leadership decide how the pieces combine.\n- **Context level** — virtual teams, multicultural stakeholders and new technology change how knowledge and people are integrated.\n\nComplexity is not a label for the project; it comes from three sources: system behaviour (interdependencies), human behaviour (diverse people and groups) and ambiguity (issues nobody understands yet).",
+      "content_vi": "Tích hợp là việc duy nhất quản lý dự án không thể uỷ thác, và nó diễn ra ở ba cấp độ.\n\n- **Cấp quy trình** — phần lớn quy trình chồng lấn và lặp lại. Một thay đổi yêu cầu chạm tới phạm vi, tiến độ, ngân sách và đi qua nhiều quy trình cùng kiểm soát thay đổi tích hợp. Nơi PM không tích hợp được các điểm giao nhau, dự án gần như không có cơ hội đạt mục tiêu.\n- **Cấp nhận thức** — phương pháp theo quy mô, độ phức tạp và văn hoá. Thành thạo mọi lĩnh vực kiến thức là mức sàn; kinh nghiệm, tầm nhìn và năng lực lãnh đạo quyết định cách ghép các mảnh.\n- **Cấp bối cảnh** — đội ảo, các bên liên quan đa văn hoá và công nghệ mới thay đổi cách tích hợp tri thức và con người.\n\nPhức tạp không phải nhãn dán cho dự án; nó đến từ ba nguồn: hành vi hệ thống (phụ thuộc lẫn nhau), hành vi con người (nhiều cá nhân và nhóm) và sự mơ hồ (vấn đề chưa ai hiểu)."
+    },
+    {
+      "step_id": "PM-U1-L3--s9-product-management-considerations-for-the-pm-2-5",
+      "step_type": "THEORY_CARD",
+      "heading": "Product management considerations for the PM (§2.5)",
+      "heading_vi": "Quản lý sản phẩm và vai trò của PM (§2.5)",
+      "content": "Product management owns the product's whole life cycle — discovery, roadmap, adoption and retirement — while project management owns a bounded delivery effort inside that life cycle. Confuse the two and the team optimises for on-time delivery of a scope that no longer serves the market.\n\nThree practical consequences: a **roadmap** (outcome plus horizon) is not a **schedule** (activities plus dates); funding that follows only projects starves the product between them; and the PM should know which product metric — adoption, retention, revenue, cost-to-serve — the next release is supposed to move.",
+      "content_vi": "Quản lý sản phẩm sở hữu toàn bộ vòng đời sản phẩm — khám phá, roadmap, mức độ chấp nhận và cả việc khai tử — trong khi quản lý dự án sở hữu một nỗ lực bàn giao có giới hạn nằm bên trong vòng đời đó. Nhầm lẫn hai thứ này khiến đội tối ưu cho việc giao đúng hạn một phạm vi không còn phục vụ thị trường.\n\nBa hệ quả thực dụng: **roadmap** (kết quả + tầm nhìn thời gian) không phải **schedule** (hoạt động + ngày tháng); chỉ cấp vốn theo dự án sẽ bỏ đói sản phẩm ở khoảng giữa các dự án; và PM cần biết bản phát hành tới đây phải làm dịch chuyển chỉ số sản phẩm nào — adoption, retention, doanh thu hay chi phí phục vụ."
+    },
+    {
+      "step_id": "PM-U1-L3--s10-step-10",
+      "step_type": "DIAGRAM",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U1-L3--s11-step-11",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U1-L3--s12-step-12",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 12",
+      "heading_vi": "Phần 12",
+      "content": "**Screening a PM candidate against the Talent Triangle**\n\n- **Context:** An insurance company is hiring a delivery PM for a hybrid programme: a fixed-scope policy-admin migration plus an evolving customer portal.\n- **PM role:** Hiring manager, interviewing the final three candidates.\n- **What I did:** Built three questions, one per side of the triangle. Ways of Working: “Show me the last time you chose between predictive and agile for the same deliverable.” Power Skills: “Tell me about a sponsor who kept adding scope — what did you actually say?” Business Acumen: “The portal will cost 1.2M and save 300K a year — how do you present that to the board?” One candidate was technically excellent but answered the business question purely with features.\n- **Outcome:** We hired the candidate who could argue the payback case and still protect the team from scope creep; the fixed-scope migration stayed on baseline while the portal shipped in increments.\n- **Lesson:** A PM who only answers the Ways-of-Working side is a scheduler, not a project manager — the other two sides are what the exam and the business actually test.",
+      "content_vi": "**Sàng lọc ứng viên PM theo Talent Triangle**\n\n- **Bối cảnh:** Một công ty bảo hiểm tuyển PM bàn giao cho một chương trình kết hợp: di trú hệ thống quản lý hợp đồng với phạm vi cố định, cộng thêm cổng thông tin khách hàng đang tiến hóa.\n- **Vai trò PM:** Quản lý tuyển dụng, phỏng vấn ba ứng viên cuối cùng.\n- **Tôi đã làm gì:** Soạn ba câu hỏi, mỗi cạnh tam giác một câu. Ways of Working: “Cho tôi ví dụ lần gần nhất bạn phải chọn giữa dự báo và agile cho cùng một sản phẩm bàn giao.” Power Skills: “Kể về một nhà tài trợ liên tục thêm phạm vi — bạn đã thực sự nói gì?” Business Acumen: “Cổng thông tin tốn 1,2 triệu và tiết kiệm 300 nghìn mỗi năm — bạn trình bày với hội đồng quản trị thế nào?” Một ứng viên rất giỏi kỹ thuật nhưng trả lời câu hỏi kinh doanh hoàn toàn bằng danh sách tính năng.\n- **Kết quả:** Chúng tôi chọn ứng viên biết lập luận bài toán hoàn vốn mà vẫn bảo vệ được đội khỏi phạm vi bị trôi; phần di trú phạm vi cố định giữ đúng đường cơ sở trong khi cổng thông tin phát hành theo từng phần tăng thêm.\n- **Bài học:** Một PM chỉ trả lời được cạnh Ways of Working là người lập lịch, không phải quản lý dự án — hai cạnh còn lại mới là thứ kỳ thi và doanh nghiệp thực sự kiểm tra."
+    },
+    {
+      "step_id": "PM-U1-L3--s13-step-13",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 13",
+      "heading_vi": "Phần 13",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

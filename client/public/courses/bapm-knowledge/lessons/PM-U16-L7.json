@@ -1,0 +1,100 @@
+{
+  "lesson_id": "PM-U16-L7",
+  "unit_id": "PM-UNIT-16",
+  "unit_title": "PMBOK 8 — PM Standard & Guide Framework (Principles, Value Delivery, Tailoring, Tools)",
+  "unit_title_vi": "PMBOK 8 — Chuẩn PM & khung Guide (Nguyên lý, Chuyển giao giá trị, Tailoring, Công cụ)",
+  "title": "Sponsor, PMO and product: three organizational roles around delivery (PMBOK 7, Appendix X2-X4)",
+  "title_vi": "Sponsor, PMO và product: ba vai trò tổ chức quanh việc bàn giao (PMBOK 7, Phụ lục X2-X4)",
+  "mermaid_diagram": "flowchart LR\n    ST[\"Strategy and business objectives\"] --> SP[\"Sponsor: vision, resources, executive decisions, outcome accountability\"]\n    SP --> PM[\"Project manager and team: delivery inside delegated authority\"]\n    PMO[\"PMO: governance, capability building, big picture, benefits tracking\"] -.-> SP\n    PMO -.-> PM\n    PM --> PR[\"Product: life cycle from concept to retirement\"]\n    PR --> BEN[\"Realized benefits and ongoing viability\"]\n    BEN --> ST",
+  "key_takeaways": [
+    "The sponsor supplies the authority a project manager structurally lacks: vision, resources, executive decisions and accountability for the outcome.",
+    "Sponsor behaviour is auditable - resource, guide, align, tailor, influence, partner, check, unblock - and an empty chair shows up as decision delay.",
+    "A PMO earns its cost only when schedule, cost, quality or risk visibly improves; collecting templates and status reports proves nothing.",
+    "Five PMO shapes run from template guidance to enterprise office, agile centre of excellence or value delivery office: choose by need, layer as required.",
+    "Product management keeps the outcome focus but stretches the horizon to concept-to-retirement, with stable teams and staged funding.",
+    "In product-centric organizations the PM mandate narrows to a bounded delivery while success shifts to continued funding and realized benefits."
+  ],
+  "real_world_example": "**Context:** A bank in Ho Chi Minh City is nine months into a core-banking replacement. The executive sponsor shows up once a quarter, the PMO publishes 40-page status packs nobody reads, and the customer app is treated as a project that ends at go-live.\n**PM role:** I run delivery and have to make three organizational roles do their job.\n**What I did:** Agreed a one-page sponsor contract with the CEO: decisions above 5 billion VND escalate within five working days, resources named by role, and a monthly 30-minute benefits checkpoint. Reshaped the PMO from report factory to shared services: templates only where regulation demands them, a quarterly review of the three strategic initiatives, and a lessons channel that cut repeated defects by a third. On the product side, kept the same squad after release and moved funding to quarterly tranches tied to adoption.\n**Outcome:** Decision lead time fell from 21 days to 4, two low-value features were defunded early, and adoption reached 62 % in the first quarter after launch.\n**Lesson:** The three roles are one system - sponsor decisions, PMO standards and product longevity each fail alone.",
+  "steps": [
+    {
+      "step_id": "PM-U16-L7--s1-the-sponsor-role-authority-that-sits-above-the-p",
+      "step_type": "THEORY_CARD",
+      "heading": "The sponsor role: authority that sits above the project manager (X2.2)",
+      "heading_vi": "Vai trò sponsor: thẩm quyền nằm trên project manager (X2.2)",
+      "content": "The sponsor exists because some decisions are structurally out of reach for a project manager. Their power comes from position in the organization: they supply **decision leadership** beyond the team's authority and connect the work to strategy.\n\nWhat the role is expected to do:\n- **Set direction:** communicate vision, goals and expectations; advocate for the project and the team.\n- **Unlock:** obtain people, money and physical resources; remove obstacles; settle conflicts the team cannot settle.\n- **Protect alignment:** keep work anchored to business objectives and carry opportunities upward, not only problems.\n- **Own the outcome:** be accountable within delegated authority, accept or reject deliverables, and track benefits after closure.\n\nSix support areas follow: vision, business value, customer focus, decisions, motivation, accountability.",
+      "content_vi": "Nhà tài trợ tồn tại vì có những quyết định mà quản lý dự án không thể với tới về mặt cấu trúc. Quyền lực của họ đến từ vị trí trong tổ chức: họ cung cấp **lãnh đạo quyết định** vượt thẩm quyền của đội và nối công việc với chiến lược.\n\nVai trò này được kỳ vọng làm gì:\n- **Định hướng:** truyền đạt tầm nhìn, mục tiêu, kỳ vọng; bênh vực cho dự án và đội ngũ.\n- **Mở khoá:** giành con người, tiền và nguồn lực vật chất; gỡ vật cản; xử lý xung đột mà đội không xử lý được.\n- **Giữ thẳng hàng:** neo công việc vào mục tiêu kinh doanh và mang cả cơ hội lên cấp trên, không chỉ vấn đề.\n- **Chịu kết quả:** chịu trách nhiệm trong phạm vi thẩm quyền được giao, chấp nhận hoặc từ chối sản phẩm bàn giao, theo dõi lợi ích sau khi đóng dự án.\n\nSáu vùng hỗ trợ suy ra từ đó: tầm nhìn, giá trị kinh doanh, trọng tâm khách hàng, quyết định, động viên, trách nhiệm giải trình."
+    },
+    {
+      "step_id": "PM-U16-L7--s2-sponsor-behaviors-that-work-and-the-cost-of-an-e",
+      "step_type": "THEORY_CARD",
+      "heading": "Sponsor behaviors that work, and the cost of an empty chair (X2.3–X2.4)",
+      "heading_vi": "Hành vi sponsor hiệu quả, và cái giá của chiếc ghế trống (X2.3–X2.4)",
+      "content": "The behaviour list is short enough to audit. Effective sponsors **resource** (negotiate skills and assets), **guide** (a motivating vision), **align** (re-pivot when markets or goals move), **tailor** (structure, culture, roles), **influence** (prepare operations for adoption), **partner** (coach, mentor, personal commitment), **check** (hard questions, challenged assumptions) and **unblock** (barriers outside team authority).\n\nA vacant or disengaged sponsor removes all of it at once: decision queues lengthen, priorities contradict each other, resource requests stall, people get swapped mid-flight. Scope, quality, schedule and budget absorb the damage, and the odds of the intended outcome and of stakeholder satisfaction fall. Engagement is not a personality trait here; it is a schedule and cost risk.",
+      "content_vi": "Danh sách hành vi đủ ngắn để kiểm tra. Nhà tài trợ hiệu quả **cấp nguồn lực** (đàm phán kỹ năng và tài sản), **dẫn dắt** (tầm nhìn tạo động lực), **giữ thẳng hàng** (xoay hướng khi thị trường hay mục tiêu đổi), **cắt may** (cấu trúc, văn hoá, vai trò), **gây ảnh hưởng** (chuẩn bị cho vận hành tiếp nhận), **đồng hành** (coach, mentor, cam kết cá nhân), **chất vấn** (câu hỏi khó, thách thức giả định) và **gỡ chặn** (rào cản ngoài thẩm quyền của đội).\n\nMột nhà tài trợ vắng mặt hoặc thiếu gắn kết xoá sạch tất cả cùng lúc: hàng đợi quyết định dài ra, ưu tiên mâu thuẫn nhau, yêu cầu nguồn lực bị treo, người bị đổi giữa chừng. Phạm vi, chất lượng, tiến độ và ngân sách hứng thiệt hại, xác suất đạt kết quả mong muốn và sự hài lòng của bên liên quan đều giảm. Ở đây gắn kết không phải chuyện tính cách mà là rủi ro tiến độ và chi phí."
+    },
+    {
+      "step_id": "PM-U16-L7--s3-pmo-project-management-office-what-an-office-of-",
+      "step_type": "THEORY_CARD",
+      "heading": "PMO (project management office): what an office of standards is actually worth (X3.2)",
+      "heading_vi": "PMO (project management office): một văn phòng tiêu chuẩn thực sự đáng giá bao nhiêu (X3.2)",
+      "content": "The PMO is a **management structure** that sets the governance rules for project work and makes resources, tools, methodologies and techniques shareable. Its character varies between organizations, and inside one organization, so the useful question is not what a PMO is but what it is for.\n\nThe value proposition is narrow and testable: better project management on schedule, cost, quality and risk. Everything else is mechanism. A PMO earns its budget when it aligns work with strategic goals, engages stakeholders, develops talent and turns project investment into value actually realized.\n\nThe same framing supplies the failure test. An office that only collects status reports improves reporting, not delivery. Value must appear concretely: faster decisions, better allocation, less duplicated work, benefits claimed after closure.",
+      "content_vi": "PMO là một **cấu trúc quản lý** chuẩn hoá quản trị liên quan dự án và làm cho nguồn lực, công cụ, phương pháp luận và kỹ thuật có thể chia sẻ. Tính cách của nó khác nhau giữa các tổ chức, và ngay trong một tổ chức, nên câu hỏi hữu ích không phải PMO là gì mà PMO để làm gì.\n\nTuyên bố giá trị hẹp và kiểm chứng được: quản lý dự án tốt hơn về tiến độ, chi phí, chất lượng và rủi ro. Phần còn lại chỉ là cơ chế. PMO xứng đáng với ngân sách khi nối công việc với mục tiêu chiến lược, gắn kết bên liên quan, phát triển nhân lực và biến đầu tư dự án thành giá trị thực sự được hiện thực hoá.\n\nChính cách đặt vấn đề đó cho phép thử thất bại. Văn phòng chỉ thu thập báo cáo trạng thái thì cải thiện việc báo cáo, không cải thiện việc bàn giao. Giá trị phải hiện ra cụ thể: quyết định nhanh hơn, phân bổ tốt hơn, ít việc trùng lặp, lợi ích được xác nhận sau khi đóng dự án."
+    },
+    {
+      "step_id": "PM-U16-L7--s4-pmo-capabilities-five-shapes-and-evolving-for-st",
+      "step_type": "THEORY_CARD",
+      "heading": "PMO capabilities, five shapes, and evolving for stronger benefits realization (X3.3–X3.4)",
+      "heading_vi": "Năng lực PMO, năm hình thái và cách tiến hoá để hiện thực lợi ích tốt hơn (X3.3–X3.4)",
+      "content": "Three contributions carry the value: **fostering delivery capability** (right-sized process and governance, shared skills), **holding the big picture** (catching scope creep and orphan priorities, judging projects by organizational success, not local optimization), and **continuous improvement** (spreading results and lessons, running change management).\n\nFive shapes: guidance and templates for organizations starting out; shared services for planning, risk and performance tracking; a departmental PMO gating business cases and scope changes; an enterprise PMO tying strategy to portfolio investment; an agile centre of excellence or value delivery office that coaches rather than polices. Layering is normal.\n\nEvolution: from watchdog to orchestrator of conversations about critical initiatives, just-enough process, proactive talent work, leadership of a change culture.",
+      "content_vi": "Ba đóng góp mang lại giá trị: **nuôi dưỡng năng lực bàn giao** (quy trình và quản trị vừa cỡ, kỹ năng chia sẻ chung), **giữ bức tranh lớn** (bắt phạm vi phình và ưu tiên lạc hướng, đánh giá dự án theo thành công của tổ chức thay vì tối ưu cục bộ), và **cải tiến liên tục** (lan truyền kết quả và bài học, dẫn dắt quản lý thay đổi).\n\nNăm hình thái: hướng dẫn và biểu mẫu cho tổ chức mới bắt đầu; dịch vụ dùng chung cho lập kế hoạch, rủi ro và theo dõi hiệu suất; PMO cấp phòng ban gác luận chứng kinh doanh và thay đổi phạm vi; PMO cấp doanh nghiệp nối chiến lược với đầu tư danh mục; trung tâm xuất sắc agile hoặc văn phòng bàn giao giá trị làm vai trò khai vấn thay vì cưỡng chế. Xếp lớp là bình thường.\n\nTiến hoá: từ cảnh sát dự án thành người điều phối trao đổi về sáng kiến then chốt, quy trình vừa đủ, chủ động lo nhân lực, dẫn dắt văn hoá thay đổi."
+    },
+    {
+      "step_id": "PM-U16-L7--s5-why-the-guide-added-product-outcome-over-output",
+      "step_type": "THEORY_CARD",
+      "heading": "Why the guide added product: outcome over output",
+      "heading_vi": "Vì sao chuẩn mực thêm phần product: kết quả thay vì sản phẩm giao",
+      "content": "Success moved from scope, schedule and budget to **value and outcomes**, and product management is the discipline built around that shift. It keeps the outcome focus and stretches the clock: a product runs from concept to retirement, while a project is a temporary vehicle inside that span.\n\nProject view: business value, temporary teams, deliver-and-exit. Product view: value metrics, stable teams, inception to retirement.\n\nThree market shifts pulled the topic in: **customer centricity** (organizations orbit customers instead of pushing products), **software-enhanced value** (products improve after sale, so work ends at retirement), **ongoing provision and payment** (subscriptions, microlending, gig start-ups).\n\nA product is a measurable artifact; product management integrates people, data, processes and systems to create, maintain and evolve it; its life cycle runs concept to retirement.",
+      "content_vi": "Thành công dịch từ phạm vi, tiến độ, ngân sách sang **giá trị và kết quả**, và quản lý sản phẩm là ngành được dựng quanh bước dịch đó. Nó giữ trọng tâm kết quả nhưng kéo dài thời lượng: sản phẩm chạy từ ý tưởng tới khi nghỉ hưu, còn dự án là phương tiện tạm thời trong khoảng đó.\n\nGóc nhìn dự án: giá trị, đội tạm thời, bàn giao rồi rút. Góc nhìn sản phẩm: chỉ số giá trị, đội ổn định, từ khởi đầu tới khi nghỉ hưu.\n\nBa dịch chuyển thị trường kéo chủ đề vào chuẩn mực: **lấy khách hàng làm trung tâm** (tổ chức xoay quanh khách hàng, không đẩy sản phẩm ra), **giá trị gia tăng bằng phần mềm** (sản phẩm tốt lên sau khi bán, nên việc chỉ kết thúc khi nghỉ hưu), **cung cấp và thanh toán liên tục** (thuê bao, tín dụng vi mô, gig).\n\nSản phẩm là hiện vật đo được; quản lý sản phẩm tích hợp người, dữ liệu, quy trình, hệ thống để tạo, duy trì và phát triển nó; vòng đời từ ý tưởng tới nghỉ hưu."
+    },
+    {
+      "step_id": "PM-U16-L7--s6-product-thinking-and-organizational-consideratio",
+      "step_type": "THEORY_CARD",
+      "heading": "Product thinking and organizational considerations for product management (X4.3–X4.4)",
+      "heading_vi": "Tư duy sản phẩm và các cân nhắc tổ chức cho quản lý sản phẩm (X4.3–X4.4)",
+      "content": "Once products, not projects, are the unit of value, the delivery construct changes: organizations want customer focus, room for rapid technology change, and alignment with ongoing revenue streams.\n\nThree levers appear:\n- **Stable teams.** Keep the team after first release, with a product owner holding the customer view. Knowledge transfer disappears, market awareness grows, and whoever maintains the product stops taking shortcuts, so quality improves.\n- **Incremental funding.** Quarterly reviews and staged money, closer to venture funding: fund what shows value, cut what does not.\n- **Program structures.** Programs accept up-front uncertainty, adapt as benefits appear, run longer - a natural step from project to product.\n\nThe product owner owns viability and the life cycle; the project manager owns a bounded delivery. The mandate narrows; success becomes continued funding and benefits.",
+      "content_vi": "Khi đơn vị giá trị là sản phẩm chứ không phải dự án, cấu trúc bàn giao thay đổi: tổ chức muốn trọng tâm khách hàng, chỗ cho công nghệ đổi nhanh, và thẳng hàng với dòng doanh thu liên tục.\n\nBa đòn bẩy xuất hiện:\n- **Đội ổn định.** Giữ đội sau lần phát hành đầu, với product owner nắm góc nhìn khách hàng. Chuyển giao tri thức biến mất, hiểu biết thị trường tăng, người bảo trì sản phẩm thôi đi đường tắt, nên chất lượng tốt lên.\n- **Cấp vốn theo nhịp.** Đánh giá hàng quý và tiền cấp theo chặng, gần đầu tư mạo hiểm: cấp cho thứ có giá trị, cắt thứ không.\n- **Cấu trúc chương trình.** Chương trình chấp nhận bất định từ đầu, điều chỉnh khi lợi ích xuất hiện, chạy dài hơn - bậc thang từ dự án sang sản phẩm.\n\nProduct owner sở hữu khả năng tồn tại và vòng đời; quản lý dự án sở hữu một lần bàn giao có điểm đầu và cuối. Phạm vi hẹp lại; thành công là vốn tiếp tục và lợi ích đã hiện thực."
+    },
+    {
+      "step_id": "PM-U16-L7--s7-step-7",
+      "step_type": "DIAGRAM",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U16-L7--s8-step-8",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "**Context:** A bank in Ho Chi Minh City is nine months into a core-banking replacement. The executive sponsor shows up once a quarter, the PMO publishes 40-page status packs nobody reads, and the customer app is treated as a project that ends at go-live.\n**PM role:** I run delivery and have to make three organizational roles do their job.\n**What I did:** Agreed a one-page sponsor contract with the CEO: decisions above 5 billion VND escalate within five working days, resources named by role, and a monthly 30-minute benefits checkpoint. Reshaped the PMO from report factory to shared services: templates only where regulation demands them, a quarterly review of the three strategic initiatives, and a lessons channel that cut repeated defects by a third. On the product side, kept the same squad after release and moved funding to quarterly tranches tied to adoption.\n**Outcome:** Decision lead time fell from 21 days to 4, two low-value features were defunded early, and adoption reached 62 % in the first quarter after launch.\n**Lesson:** The three roles are one system - sponsor decisions, PMO standards and product longevity each fail alone.",
+      "content_vi": "**Bối cảnh:** Một ngân hàng ở TP.HCM đang ở tháng thứ chín của dự án thay hệ thống ngân hàng lõi. Nhà tài trợ cấp điều hành xuất hiện mỗi quý một lần, PMO phát gói báo cáo 40 trang không ai đọc, và ứng dụng khách hàng bị coi là dự án kết thúc ở ngày go-live.\n**Vai trò PM:** Tôi điều hành bàn giao và phải làm cho ba vai trò tổ chức này hoạt động đúng chức năng.\n**Tôi đã làm gì:** Thống nhất với CEO một bản cam kết nhà tài trợ dài một trang: quyết định trên 5 tỷ đồng phải được đẩy lên trong năm ngày làm việc, nguồn lực ghi theo vai trò, và mỗi tháng 30 phút điểm danh lợi ích. Đổi PMO từ xưởng báo cáo thành dịch vụ dùng chung: biểu mẫu chỉ ở nơi quy định bắt buộc, mỗi quý rà ba sáng kiến chiến lược, và một kênh bài học cắt được một phần ba lỗi lặp lại. Về phía sản phẩm, giữ nguyên đội sau phát hành và chuyển vốn sang các chặng theo quý gắn với tỷ lệ sử dụng.\n**Kết quả:** Thời gian ra quyết định giảm từ 21 ngày còn 4, hai tính năng ít giá trị bị cắt vốn sớm, tỷ lệ sử dụng đạt 62% trong quý đầu sau ra mắt.\n**Bài học:** Ba vai trò là một hệ thống - quyết định của nhà tài trợ, tiêu chuẩn của PMO và tuổi thọ sản phẩm đều thất bại khi đứng riêng."
+    },
+    {
+      "step_id": "PM-U16-L7--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U16-L7--s10-step-10",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

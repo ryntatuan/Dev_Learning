@@ -1,0 +1,91 @@
+{
+  "lesson_id": "PM-U15-L5",
+  "unit_id": "PM-UNIT-15",
+  "unit_title": "PMBOK 8th Edition — 40 Processes in 5 Process Groups",
+  "unit_title_vi": "PMBOK 8 — 40 quy trình trong 5 nhóm quy trình",
+  "title": "Monitoring and Controlling (10) and Closing (1)",
+  "title_vi": "Giám sát và Kiểm soát (10) và Kết thúc (1)",
+  "mermaid_diagram": "flowchart TD\n    WPD[\"Work performance data\"] --> MCPP[\"Monitor and Control Project Performance\"]\n    MCPP --> CHG[\"Assess and Implement Changes\"]\n    MCPP --> MSC[\"Monitor and Control Scope\"]\n    MSC --> VS[\"Validate Scope\"]\n    MCPP --> MSCH[\"Monitor and Control Schedule\"]\n    MCPP --> MFIN[\"Monitor and Control Finance\"]\n    MCPP --> MRES[\"Monitor and Control Resourcing\"]\n    MCPP --> MRISK[\"Monitor Risks\"]\n    VS --> ACC[\"Accepted deliverables\"]\n    ACC --> CLOSE[\"Close Project or Phase\"]",
+  "key_takeaways": [
+    "Monitoring and Controlling holds 10 processes; only the performance process is fully integrated across baselines.",
+    "Assess and Implement Changes is integrated change control renamed — agile reprioritisation is its adaptive form.",
+    "Verification against requirements comes before formal acceptance in Validate Scope.",
+    "Resourcing, schedule and finance are monitored separately so a project cannot hide a failure in one behind another.",
+    "Closing is 1 process but a long checklist: acceptance, claims and payments, release, handover, archive, benefits, lessons learned."
+  ],
+  "real_world_example": "**Context:** Month 11 of a 12-month ERP rollout: CPI 0,86, SPI 1,04, and the steering committee celebrating an on-time project while the finance director quietly worried about the remaining 4,2 billion VND.\n**PM role:** I run the monitoring and controlling group and must break the illusion created by reading only one baseline.\n**What I did:** Produced a three-baseline view (schedule, finance, resourcing) in one report, showing that SPI 1,04 was bought by using 8 contractors who were not in the cost baseline. Ran Assess and Implement Changes for three scope reductions with documented impact, validated 2 deliverables with the business owner (one was rejected — technically correct, wrong acceptance criteria), and closed the phase with claims settled, 4 resources released and a lessons learned session that flagged the estimate at completion gap.\n**Outcome:** EAC landed 1,9 billion over budget instead of the feared 4,2 billion, and the rejected deliverable was reworked in 3 weeks rather than discovered at go-live.\n**Lesson:** A single index can make a failing project look healthy; the controlling processes only work when you read the baselines against each other and validate with the people who will accept the work.",
+  "steps": [
+    {
+      "step_id": "PM-U15-L5--s1-monitor-and-control-project-performance-plus-ass",
+      "step_type": "THEORY_CARD",
+      "heading": "Monitor and Control Project Performance plus Assess and Implement Changes",
+      "heading_vi": "Giám sát và Kiểm soát Hiệu suất Dự án cùng Đánh giá và Triển khai Thay đổi",
+      "content": "**Monitor and Control Project Performance** is the integrated performance process: compare actuals against the baselines using **earned value management** — PV, EV, AC, then CV, SV, CPI, SPI, and forecasts such as EAC, ETC, VAC and TCPI — supported by variance analysis, trend analysis and work performance reports.\n\n**Assess and Implement Changes** is integrated change control under a new name. Every change request gets a documented impact assessment across scope, schedule, finance, risk and quality, is approved, rejected or deferred by the change authority (often a CCB), and is logged in the change log. The lecture notes the agile path explicitly: in adaptive delivery the same decision can be expressed as reprioritisation of the backlog rather than a formal change request — the governance question is identical, only the artifact differs.",
+      "content_vi": "**Giám sát và Kiểm soát Hiệu suất Dự án** là quy trình hiệu suất tích hợp: so sánh thực tế với đường cơ sở bằng **quản lý giá trị thu được (EVM)** — PV, EV, AC, rồi CV, SV, CPI, SPI, cùng các dự báo như EAC, ETC, VAC, TCPI — hỗ trợ bởi phân tích phương sai, phân tích xu hướng và báo cáo hiệu suất công việc.\n\n**Đánh giá và Triển khai Thay đổi** là kiểm soát thay đổi tích hợp dưới tên mới. Mọi yêu cầu thay đổi đều có đánh giá tác động được ghi lại trên phạm vi, tiến độ, tài chính, rủi ro và chất lượng, được cấp có thẩm quyền (thường là hội đồng kiểm soát thay đổi) phê duyệt, từ chối hoặc hoãn, và được ghi vào sổ thay đổi. Bài giảng nêu rõ con đường agile: trong môi trường thích ứng, cùng một quyết định có thể được thể hiện bằng việc sắp xếp lại ưu tiên backlog thay vì một yêu cầu thay đổi chính thức — câu hỏi quản trị như nhau, chỉ khác hiện vật."
+    },
+    {
+      "step_id": "PM-U15-L5--s2-monitoring-stakeholders-and-communications",
+      "step_type": "THEORY_CARD",
+      "heading": "Monitoring stakeholders and communications",
+      "heading_vi": "Giám sát bên liên quan và truyền thông",
+      "content": "**Monitor Stakeholder Engagement** re-runs the analysis: are stakeholders where the engagement plan said they would be? If not, adjust the strategy rather than pushing the same message harder.\n\n**Monitor Communications** checks whether communication actually worked — was the information received, understood and acted on? — and adjusts method, channel, frequency and content. Both processes are cheap and both are skipped most often; the lecture treats them as the early-warning system for a project that is about to lose its sponsor.",
+      "content_vi": "**Giám sát Thu hút Bên liên quan** chạy lại phân tích: bên liên quan có ở đúng mức mà kế hoạch thu hút đã nói không? Nếu không, hãy điều chỉnh chiến lược thay vì đẩy cùng một thông điệp mạnh hơn.\n\n**Giám sát Truyền thông** kiểm tra xem truyền thông có thực sự hiệu quả — thông tin có được nhận, hiểu và dẫn tới hành động không? — rồi điều chỉnh phương thức, kênh, tần suất và nội dung. Cả hai quy trình đều rẻ và đều bị bỏ qua nhiều nhất; bài giảng coi chúng là hệ thống cảnh báo sớm cho một dự án sắp mất nhà tài trợ."
+    },
+    {
+      "step_id": "PM-U15-L5--s3-monitoring-scope-control-then-validate",
+      "step_type": "THEORY_CARD",
+      "heading": "Monitoring scope: control then validate",
+      "heading_vi": "Giám sát phạm vi: kiểm soát rồi nghiệm thu",
+      "content": "**Monitor and Control Scope** watches the scope baseline for creep and variance, and in this edition it also carries the quality-verification output — inspections, testing and **quality reports** — before deliverables are declared verified.\n\n**Validate Scope** is the formal acceptance step with the customer or sponsor: verified deliverables are inspected and either **accepted** or returned with change requests. Order matters in the exam: verification against requirements happens first, formal acceptance second. A deliverable can be correct and still be rejected — acceptance is a stakeholder decision, not a technical one.",
+      "content_vi": "**Giám sát và Kiểm soát Phạm vi** theo dõi đường cơ sở phạm vi về phình phạm vi và phương sai, và trong ấn bản này còn mang đầu ra xác minh chất lượng — kiểm tra, thử nghiệm và **báo cáo chất lượng** — trước khi sản phẩm bàn giao được coi là đã xác minh.\n\n**Nghiệm thu Phạm vi** là bước chấp nhận chính thức với khách hàng hoặc nhà tài trợ: sản phẩm đã xác minh được kiểm tra và hoặc là **được nghiệm thu**, hoặc bị trả lại kèm yêu cầu thay đổi. Thứ tự quan trọng khi thi: xác minh theo yêu cầu trước, chấp nhận chính thức sau. Một sản phẩm có thể đúng kỹ thuật mà vẫn bị từ chối — nghiệm thu là quyết định của bên liên quan, không phải quyết định kỹ thuật."
+    },
+    {
+      "step_id": "PM-U15-L5--s4-monitoring-resourcing-schedule-and-finance",
+      "step_type": "THEORY_CARD",
+      "heading": "Monitoring resourcing, schedule and finance",
+      "heading_vi": "Giám sát nguồn lực, tiến độ và tài chính",
+      "content": "Three parallel control processes track the three baselines built in Planning:\n- **Monitor and Control Resourcing** — resource utilisation, capacity, conflicts, overallocation and burnout signals; outputs feed reallocation and new resource requests.\n- **Monitor and Control Schedule** — schedule variance, SPI, critical path drift and forecast dates; outputs are schedule forecasts and change requests.\n- **Monitor and Control Finance** — cost variance, CPI, funding status and cash-flow position against the funding strategy, plus budget updates and financial reports.\nThe lecture keeps them separate on purpose: a project can be on schedule and out of money, or on budget because it quietly dropped scope. Reading the three together is the PM's job.",
+      "content_vi": "Ba quy trình kiểm soát song song theo dõi ba đường cơ sở đã dựng ở khâu Lập kế hoạch:\n- **Giám sát và Kiểm soát Nguồn lực** — mức sử dụng nguồn lực, năng lực, xung đột, phân bổ quá tải và dấu hiệu kiệt sức; đầu ra dẫn tới điều chuyển và yêu cầu nguồn lực mới.\n- **Giám sát và Kiểm soát Tiến độ** — phương sai tiến độ, SPI, lệch đường găng và ngày dự báo; đầu ra là dự báo tiến độ và yêu cầu thay đổi.\n- **Giám sát và Kiểm soát Tài chính** — phương sai chi phí, CPI, tình trạng nguồn vốn và vị thế dòng tiền so với chiến lược huy động vốn, kèm cập nhật ngân sách và báo cáo tài chính.\nBài giảng cố ý tách ba quy trình: một dự án có thể đúng tiến độ mà hết tiền, hoặc đúng ngân sách vì âm thầm cắt phạm vi. Đọc cả ba cùng lúc là việc của PM."
+    },
+    {
+      "step_id": "PM-U15-L5--s5-monitor-risks-then-close-project-or-phase",
+      "step_type": "THEORY_CARD",
+      "heading": "Monitor Risks, then Close Project or Phase",
+      "heading_vi": "Giám sát Rủi ro, rồi Kết thúc Dự án hoặc Giai đoạn",
+      "content": "**Monitor Risks** audits the risk process itself: risk audits, risk reassessment, reserve analysis, and technical performance measurement to spot a risk turning into an issue. Outputs: work performance information, change requests and an updated risk register.\n\n**Close Project or Phase** ends the work properly — and the lecture lists the checklist: confirm all deliverables are accepted, **finalise claims and payments** with vendors, release and reassign resources, hand over to operations with the documentation the receiving team needs, complete and **archive project records**, measure benefits against the benefits management plan, capture final lessons learned, and recognise the team. Closing is 1 of the 40 processes and it is where the organisation either keeps the value it paid for or loses it.",
+      "content_vi": "**Giám sát Rủi ro** đánh giá chính quy trình rủi ro: đánh giá rủi ro, tái đánh giá rủi ro, phân tích dự phòng, và đo hiệu suất kỹ thuật để phát hiện rủi ro đang biến thành vấn đề. Đầu ra: thông tin hiệu suất công việc, yêu cầu thay đổi và sổ đăng ký rủi ro được cập nhật.\n\n**Kết thúc Dự án hoặc Giai đoạn** khép công việc đúng cách — bài giảng liệt kê danh mục kiểm tra: xác nhận mọi sản phẩm bàn giao đã được nghiệm thu, **tất toán khiếu nại và thanh toán** với nhà cung cấp, giải phóng và điều chuyển nguồn lực, chuyển giao cho vận hành kèm tài liệu mà đội tiếp nhận cần, hoàn tất và **lưu trữ hồ sơ dự án**, đo lợi ích so với kế hoạch quản lý lợi ích, ghi lại bài học kinh nghiệm cuối cùng, và ghi nhận đóng góp của đội ngũ. Kết thúc là 1 trong 40 quy trình, và đây là chỗ tổ chức hoặc giữ được giá trị mình đã trả tiền, hoặc đánh mất nó."
+    },
+    {
+      "step_id": "PM-U15-L5--s6-step-6",
+      "step_type": "DIAGRAM",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U15-L5--s7-step-7",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "**Context:** Month 11 of a 12-month ERP rollout: CPI 0,86, SPI 1,04, and the steering committee celebrating an on-time project while the finance director quietly worried about the remaining 4,2 billion VND.\n**PM role:** I run the monitoring and controlling group and must break the illusion created by reading only one baseline.\n**What I did:** Produced a three-baseline view (schedule, finance, resourcing) in one report, showing that SPI 1,04 was bought by using 8 contractors who were not in the cost baseline. Ran Assess and Implement Changes for three scope reductions with documented impact, validated 2 deliverables with the business owner (one was rejected — technically correct, wrong acceptance criteria), and closed the phase with claims settled, 4 resources released and a lessons learned session that flagged the estimate at completion gap.\n**Outcome:** EAC landed 1,9 billion over budget instead of the feared 4,2 billion, and the rejected deliverable was reworked in 3 weeks rather than discovered at go-live.\n**Lesson:** A single index can make a failing project look healthy; the controlling processes only work when you read the baselines against each other and validate with the people who will accept the work.",
+      "content_vi": "**Bối cảnh:** Tháng 11 của dự án triển khai ERP 12 tháng: CPI 0,86, SPI 1,04, ban chỉ đạo ăn mừng vì dự án đúng tiến độ trong khi giám đốc tài chính lặng lẽ lo về 4,2 tỷ đồng còn lại.\n**Vai trò PM:** Tôi điều hành nhóm Giám sát và Kiểm soát và phải phá ảo giác do chỉ đọc một đường cơ sở.\n**Tôi đã làm gì:** Lập báo cáo ba đường cơ sở (tiến độ, tài chính, nguồn lực), cho thấy SPI 1,04 có được nhờ dùng 8 nhà thầu không nằm trong đường cơ sở chi phí. Chạy Đánh giá và Triển khai Thay đổi cho 3 lần cắt giảm phạm vi có ghi tác động, nghiệm thu 2 sản phẩm với chủ nghiệp vụ (1 bị từ chối — đúng kỹ thuật nhưng sai tiêu chí nghiệm thu), và kết thúc giai đoạn với khiếu nại đã tất toán, giải phóng 4 nguồn lực và một buổi bài học kinh nghiệm chỉ ra khoảng trống của ước lượng hoàn thành.\n**Kết quả:** EAC vượt ngân sách 1,9 tỷ thay vì 4,2 tỷ như lo ngại, và sản phẩm bị từ chối được làm lại trong 3 tuần thay vì phát hiện lúc go-live.\n**Bài học:** Một chỉ số duy nhất có thể làm dự án đang thất bại trông khoẻ mạnh; các quy trình kiểm soát chỉ có tác dụng khi bạn đọc các đường cơ sở đối chiếu nhau và nghiệm thu với đúng người sẽ chấp nhận sản phẩm."
+    },
+    {
+      "step_id": "PM-U15-L5--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U15-L5--s9-step-9",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

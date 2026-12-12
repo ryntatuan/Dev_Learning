@@ -1,0 +1,107 @@
+{
+  "lesson_id": "AG-U1-L1",
+  "unit_id": "AGILE-UNIT-1",
+  "unit_title": "Agile Manifesto, Empirical Process Control & Scrum vs. Kanban",
+  "unit_title_vi": "Tuyên ngôn Agile (4 Giá trị, 12 Nguyên lý), Chủ nghĩa Kinh nghiệm & Scrum vs. Kanban",
+  "title": "The Agile Manifesto (4 Values & 12 Principles) & Mindset",
+  "title_vi": "4 Giá trị Cốt lõi & 12 Nguyên tắc của Tuyên ngôn Agile (Agile Manifesto)",
+  "mermaid_diagram": "flowchart LR\n    subgraph WATERFALL[\"Predictive (Waterfall)\"]\n        W_FIX[\"Fixed: Scope (Features)\"] --> W_VAR[\"Variable (Estimated):\\nTime & Cost\"]\n    end\n    subgraph AGILE[\"Adaptive (Agile)\"]\n        A_FIX[\"Fixed: Time (Timebox) & Cost\"] --> A_VAR[\"Variable (Prioritized):\\nScope (Value-driven)\"]\n    end",
+  "key_takeaways": [
+    "The Agile Manifesto states four preferences: individuals and interactions, working software, customer collaboration, responding to change.",
+    "The right-hand items still have value — Agile is a shift of emphasis, not a rejection of process, documentation, contracts or plans.",
+    "The twelve principles turn the four values into daily behaviour, from early and continuous delivery to self-organising teams and regular reflection.",
+    "Agile inverts the constraints: predictive projects fix scope and vary time and cost; adaptive projects fix time and cost and vary scope.",
+    "That inversion is why an agile team can promise a date and a team size, but negotiates features at every sprint boundary."
+  ],
+  "real_world_example": "**Context:** A bank wants a loan pre-approval feature in 6 months. Two vendors bid: one promises a fixed feature list at a fixed price, the other asks for a fixed team for 12 sprints with a negotiable backlog.\n**BA role:** I shape the requirements approach before the contract is signed.\n**What I did:** Showed the steering committee the inverted triangle explicitly: with a fixed scope, every unknown becomes a change request, and after 4 months the first vendor would be negotiating instead of delivering. Wrote the evaluation criteria around collaboration and working software, and set up acceptance criteria as Gherkin scenarios reviewed every sprint.\n**Outcome:** The second model won; 9 of 12 sprints shipped usable features, the regulator-relevant scenarios were accepted first try, and the final scope differed from the initial backlog by 23 % with no change request disputes.\n**Lesson:** Choosing the constraint you fix is a requirements decision, so the BA should force that conversation before the contract, not after the first change request.",
+  "steps": [
+    {
+      "step_id": "AG-U1-L1--s1-the-four-core-values-of-the-agile-manifesto-left",
+      "step_type": "THEORY_CARD",
+      "heading": "The four core values of the Agile Manifesto (left side preferred)",
+      "heading_vi": "4 Giá trị Cốt lõi của Agile Manifesto (Ưu tiên vế trái hơn vế phải)",
+      "content": "1. **Individuals and interactions** over processes and tools.\n2. **Working software** over comprehensive documentation.\n3. **Customer collaboration** over contract negotiation.\n4. **Responding to change** over following a fixed plan.\n\n*Note: the right-hand items still have value — we simply value the left-hand ones more.*",
+      "content_vi": "1. **Individuals and interactions** over processes and tools (Cá nhân và sự tương tác hơn là quy trình và công cụ).\n2. **Working software** over comprehensive documentation (Phần mềm chạy tốt hơn là tài liệu đồ sộ).\n3. **Customer collaboration** over contract negotiation (Cộng tác với khách hàng hơn là đàm phán hợp đồng).\n4. **Responding to change** over following a plan (Phản hồi với sự thay đổi hơn là bám sát kế hoạch cố định).\n*(Lưu ý: Mặc dù vế phải vẫn có giá trị, nhưng chúng ta coi trọng vế trái hơn!).*"
+    },
+    {
+      "step_id": "AG-U1-L1--s2-the-inverted-iron-triangle-predictive-versus-agi",
+      "step_type": "THEORY_CARD",
+      "heading": "The inverted iron triangle: predictive versus agile",
+      "heading_vi": "Tam giác Ràng buộc Đảo ngược (Inverted Iron Triangle: Predictive vs. Agile)",
+      "content": "- **In predictive (waterfall):** scope is **fixed**, so time and cost vary as scope changes.\n- **In agile (adaptive):** **time (timebox/sprint) and cost (team size) are fixed**, so the feature scope is adjusted continuously in priority order — highest value first.",
+      "content_vi": "- **Trong Predictive (Waterfall):** Scope (Phạm vi) cố định -> Time (Thời gian) và Cost (Chi phí) biến thiên theo Scope.\n- **Trong Agile (Adaptive):** Time (Timebox/Sprint) và Cost (Team Size) cố định -> Scope (Phạm vi tính năng) được điều chỉnh linh hoạt theo độ ưu tiên giá trị cao nhất."
+    },
+    {
+      "step_id": "AG-U1-L1--s3-the-left-side-is-a-tie-breaker-using-the-four-va",
+      "step_type": "THEORY_CARD",
+      "heading": "The left side is a tie-breaker: using the four values in a real trade-off",
+      "heading_vi": "Vế trái là trọng tài khi phải chọn: dùng bốn giá trị trong một tình huống đánh đổi thật",
+      "content": "The closing line of the Manifesto matters more than the four bullets: *while there is value in the items on the right, we value the items on the left more.* Each value is therefore a **tie-breaker for a trade-off**, never a ban.\n\n- One more week of documentation versus shipping to real users: ship, then write the runbook operations actually needs.\n- Following the plan versus following new evidence from users: follow the evidence and record why the plan changed.\n- A fixed-price contract versus daily collaboration: keep the contract, but agree how scope will be renegotiated.\n\nWhen the trade-off is expensive or regulated, the right side wins on purpose: a medical device still needs a design history file. Agile changes the default, not the exceptions. Write down the reason for each exception, otherwise the team drifts into documentation theatre or Agile theatre.",
+      "content_vi": "Câu kết của Tuyên ngôn quan trọng hơn bốn gạch đầu dòng: *dù các mục bên phải vẫn có giá trị, chúng ta coi trọng các mục bên trái hơn.* Vì vậy mỗi giá trị là **trọng tài cho một tình huống đánh đổi**, không phải điều cấm.\n\n- Thêm một tuần viết tài liệu hay giao cho người dùng thật: hãy giao, rồi viết đúng cuốn runbook mà vận hành cần.\n- Theo kế hoạch hay theo bằng chứng mới từ người dùng: theo bằng chứng và ghi lại lý do kế hoạch đổi.\n- Hợp đồng giá cố định hay cộng tác hằng ngày: giữ hợp đồng, nhưng thống nhất trước cách thương lượng lại phạm vi.\n\nKhi đánh đổi đắt hoặc có yêu cầu tuân thủ, vế phải thắng một cách có chủ đích: thiết bị y tế vẫn phải có hồ sơ thiết kế. Agile đổi mặc định, không đổi ngoại lệ. Ghi lại lý do của từng ngoại lệ, nếu không đội sẽ trôi về sân khấu tài liệu hoặc sân khấu Agile."
+    },
+    {
+      "step_id": "AG-U1-L1--s4-the-twelve-principles-grouped-into-four-clusters",
+      "step_type": "THEORY_CARD",
+      "heading": "The twelve principles grouped into four clusters for recall",
+      "heading_vi": "Mười hai nguyên tắc nhóm theo bốn cụm để dễ nhớ",
+      "content": "Twelve principles read as a list are hard to remember; grouped by intent they become four clusters.\n\n**1. Deliver value early and often (principles 1-4):** satisfy the customer through early and continuous delivery of valuable software; welcome changing requirements, even late; deliver working software frequently, from a couple of weeks to a couple of months, preferring the shorter timescale; business people and developers work together daily.\n\n**2. Build the team (5, 6, 8):** build projects around motivated individuals, give them the environment and support they need and trust them; the most efficient way to convey information is face-to-face conversation; everyone should be able to maintain a constant pace indefinitely.\n\n**3. Keep the product healthy (7, 9, 10, 11):** working software is the primary measure of progress; continuous attention to technical excellence and good design; simplicity, the art of maximising the work not done; the best architectures, requirements and designs emerge from self-organising teams.\n\n**4. Improve constantly (12):** at regular intervals the team reflects on how to become more effective, then tunes and adjusts its behaviour.\n\nAn exam favourite: these are twelve *principles*, not twelve practices, and none of them prescribes a meeting or a tool.",
+      "content_vi": "Mười hai nguyên tắc đọc thành danh sách rất khó nhớ; nhóm theo ý định thì thành bốn cụm.\n\n**1. Giao giá trị sớm và liên tục (nguyên tắc 1-4):** làm hài lòng khách hàng bằng giao phần mềm có giá trị sớm và liên tục; chào đón yêu cầu thay đổi, kể cả muộn; giao phần mềm chạy được thường xuyên, từ vài tuần đến vài tháng, ưu tiên khoảng ngắn hơn; người làm kinh doanh và đội phát triển làm việc cùng nhau hằng ngày.\n\n**2. Xây đội ngũ (5, 6, 8):** xây dựng quanh những cá nhân có động lực, cho họ môi trường, hỗ trợ và tin tưởng; cách hiệu quả nhất để truyền đạt thông tin là trao đổi trực tiếp; mọi người duy trì được nhịp độ bền bỉ vô hạn định.\n\n**3. Giữ sản phẩm khỏe (7, 9, 10, 11):** phần mềm chạy được là thước đo tiến độ chính; chú trọng liên tục tới kỹ thuật tốt và thiết kế tốt; đơn giản — nghệ thuật tối đa hóa phần việc không phải làm; kiến trúc, yêu cầu và thiết kế tốt nhất nảy sinh từ đội tự tổ chức.\n\n**4. Cải tiến liên tục (12):** định kỳ đội nhìn lại cách mình làm việc để hiệu quả hơn, rồi điều chỉnh hành vi.\n\nBẫy thi hay gặp: đây là mười hai *nguyên tắc*, không phải mười hai thực hành, và không nguyên tắc nào quy định một cuộc họp hay một công cụ."
+    },
+    {
+      "step_id": "AG-U1-L1--s5-agile-or-waterfall-choose-by-uncertainty-not-by-",
+      "step_type": "THEORY_CARD",
+      "heading": "Agile or Waterfall? Choose by uncertainty, not by fashion",
+      "heading_vi": "Agile hay Waterfall? Chọn theo mức bất định, không theo mốt",
+      "content": "Both models are legitimate; the choice depends on where uncertainty sits.\n\n| Signal | Predictive (Waterfall) fits | Adaptive (Agile) fits |\n|---|---|---|\n| Requirements | stable, known, contractually fixed | expected to change as users learn |\n| Cost of late change | very high (hardware, certification) | moderate (software) |\n| Feedback loop | one acceptance at the end | every sprint, with real users |\n| Stakeholder availability | scarce, review by document | available weekly |\n| Compliance | phase gates with sign-off | evidence produced continuously |\n\nA useful rule: if you cannot name the five riskiest assumptions, you are not ready to fix scope. When the domain is regulated, hybrid is normal - keep the mandatory gates and run adaptive delivery inside them; the gate then reviews evidence the team produced along the way rather than a document written once.\n\nThe expensive mistake is not choosing Waterfall where it fits; it is choosing Waterfall to *look* in control while the requirements are still moving, then paying for every change twice.",
+      "content_vi": "Cả hai mô hình đều chính đáng; lựa chọn phụ thuộc bất định nằm ở đâu.\n\n| Dấu hiệu | Mô hình dự báo (Waterfall) phù hợp | Mô hình thích ứng (Agile) phù hợp |\n|---|---|---|\n| Yêu cầu | ổn định, đã biết, cố định theo hợp đồng | dự kiến đổi khi người dùng học hỏi |\n| Chi phí đổi muộn | rất cao (phần cứng, chứng nhận) | trung bình (phần mềm) |\n| Vòng phản hồi | nghiệm thu một lần ở cuối | mỗi sprint, với người dùng thật |\n| Khả năng có stakeholder | khan hiếm, duyệt qua tài liệu | sẵn sàng hằng tuần |\n| Tuân thủ | cổng pha có ký duyệt | bằng chứng tạo ra liên tục |\n\nMột quy tắc hữu ích: nếu bạn không kể được năm giả định rủi ro nhất, bạn chưa đủ điều kiện cố định phạm vi. Với lĩnh vực chịu quản lý, mô hình lai là bình thường — giữ các cổng bắt buộc và chạy giao hàng thích ứng bên trong; cổng khi đó xem bằng chứng đội tạo ra dọc đường thay vì một tài liệu viết một lần.\n\nSai lầm đắt nhất không phải chọn Waterfall khi nó phù hợp, mà là chọn Waterfall để *trông* kiểm soát được trong khi yêu cầu vẫn đang động, rồi trả giá cho mỗi thay đổi hai lần."
+    },
+    {
+      "step_id": "AG-U1-L1--s6-five-symptoms-of-agile-theatre-and-the-habit-tha",
+      "step_type": "THEORY_CARD",
+      "heading": "Five symptoms of Agile theatre and the habit that replaces each",
+      "heading_vi": "Năm dấu hiệu của Agile hình thức và thói quen thay thế",
+      "content": "Ceremonies alone do not make a team agile. Five symptoms tell you the change stopped at the vocabulary.\n\n1. **The backlog is never reordered.** Ordering is a weekly decision by the Product Owner, visible to the team, based on the newest evidence.\n2. **Scope is frozen at Sprint Planning and every change becomes a change request.** Changes are negotiated at the sprint boundary or through the Product Owner without endangering the Sprint Goal.\n3. **The Daily Scrum is a status report to the Scrum Master.** Developers walk the board themselves and replan the next 24 hours.\n4. **The Sprint Review has no stakeholders.** Invite three people who can actually decide or use the product, and ask what they would change.\n5. **The retrospective ends with a list nobody tracks.** Choose at most two improvements, each with an owner and a date, and put them in the next Sprint Backlog.\n\nIf only the meeting names changed while decisions are still made top-down, you kept Waterfall with new vocabulary. Fix the decision rights before adding another tool.",
+      "content_vi": "Chỉ có nghi lễ thì không làm đội trở nên agile. Năm dấu hiệu cho thấy thay đổi chỉ dừng ở mức từ vựng.\n\n1. **Backlog không bao giờ được sắp lại.** Thứ tự là quyết định hằng tuần của Product Owner, công khai với đội, dựa trên bằng chứng mới nhất.\n2. **Phạm vi bị đóng băng ở Sprint Planning và mọi thay đổi thành yêu cầu thay đổi.** Thay đổi được thương lượng ở ranh giới sprint hoặc qua Product Owner mà không đe dọa Sprint Goal.\n3. **Daily Scrum thành báo cáo tình hình cho Scrum Master.** Kỹ thuật viên tự đi qua bảng và lập lại kế hoạch 24 giờ tới.\n4. **Sprint Review không có stakeholder.** Mời ba người thật sự có quyền quyết định hoặc dùng sản phẩm, và hỏi họ muốn đổi gì.\n5. **Retrospective kết thúc bằng danh sách không ai theo dõi.** Chọn tối đa hai cải tiến, mỗi cải tiến có người phụ trách và hạn, đưa vào Sprint Backlog kế tiếp.\n\nNếu chỉ tên cuộc họp đổi còn quyết định vẫn từ trên xuống, bạn vẫn giữ Waterfall với từ vựng mới. Sửa quyền quyết định trước khi thêm một công cụ nữa."
+    },
+    {
+      "step_id": "AG-U1-L1--s7-manifesto-facts-and-exam-traps",
+      "step_type": "THEORY_CARD",
+      "heading": "Manifesto facts and exam traps",
+      "heading_vi": "Sự thật về Tuyên ngôn và các bẫy thi",
+      "content": "Questions about the Manifesto are usually about precision, not opinion.\n\n**Facts worth memorising.** Seventeen practitioners met at Snowbird, Utah, in February 2001; the document contains **four values** and **twelve principles**; the four values are written as comparisons (\"X over Y\"), and the closing sentence states that the right side still has value.\n\n**Traps that cost marks.**\n- *Agile means no documentation, no plan, no contract.* False - the values shift emphasis, they do not remove the right side.\n- *There are five values / ten principles.* False - four and twelve.\n- *The Manifesto is the Scrum Guide.* False - Scrum is one framework that implements the values; the Manifesto is framework-agnostic.\n- *Responding to change means you do not plan.* False - you plan, then you adapt when evidence arrives.\n- *A team is agile because it holds daily stand-ups.* False - agility is measured by working software, feedback frequency and the ability to change direction cheaply.\n\nWhen an exam statement uses an absolute word such as *never*, *no* or *always*, check it against the \"while there is value in the right side\" clause; that clause is what most distractors ignore.",
+      "content_vi": "Câu hỏi về Tuyên ngôn thường kiểm tra độ chính xác, không phải quan điểm.\n\n**Sự thật cần nhớ.** Mười bảy người hành nghề gặp nhau ở Snowbird, Utah, tháng 2 năm 2001; văn bản có **bốn giá trị** và **mười hai nguyên tắc**; bốn giá trị viết dưới dạng so sánh (\"X hơn Y\"), và câu kết khẳng định vế phải vẫn có giá trị.\n\n**Bẫy dễ mất điểm.**\n- *Agile nghĩa là không tài liệu, không kế hoạch, không hợp đồng.* Sai — các giá trị chỉ chuyển trọng tâm, không xóa bỏ vế phải.\n- *Có năm giá trị / mười nguyên tắc.* Sai — bốn và mười hai.\n- *Tuyên ngôn chính là Scrum Guide.* Sai — Scrum là một khung hiện thực hóa các giá trị; Tuyên ngôn không gắn với khung cụ thể.\n- *Phản hồi thay đổi nghĩa là không lập kế hoạch.* Sai — bạn vẫn lập kế hoạch, rồi điều chỉnh khi có bằng chứng.\n- *Đội có daily stand-up là đội agile.* Sai — tính agile đo bằng phần mềm chạy được, tần suất phản hồi và khả năng đổi hướng với chi phí thấp.\n\nKhi câu thi dùng từ tuyệt đối như *không bao giờ*, *không* hay *luôn luôn*, hãy đối chiếu với mệnh đề \"dù vế phải vẫn có giá trị\"; phần lớn phương án nhiễu bỏ qua chính mệnh đề đó."
+    },
+    {
+      "step_id": "AG-U1-L1--s8-step-8",
+      "step_type": "DIAGRAM",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "AG-U1-L1--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "AG-U1-L1--s10-step-10",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "**Context:** A bank wants a loan pre-approval feature in 6 months. Two vendors bid: one promises a fixed feature list at a fixed price, the other asks for a fixed team for 12 sprints with a negotiable backlog.\n**BA role:** I shape the requirements approach before the contract is signed.\n**What I did:** Showed the steering committee the inverted triangle explicitly: with a fixed scope, every unknown becomes a change request, and after 4 months the first vendor would be negotiating instead of delivering. Wrote the evaluation criteria around collaboration and working software, and set up acceptance criteria as Gherkin scenarios reviewed every sprint.\n**Outcome:** The second model won; 9 of 12 sprints shipped usable features, the regulator-relevant scenarios were accepted first try, and the final scope differed from the initial backlog by 23 % with no change request disputes.\n**Lesson:** Choosing the constraint you fix is a requirements decision, so the BA should force that conversation before the contract, not after the first change request.",
+      "content_vi": "**Bối cảnh:** Một ngân hàng muốn có tính năng phê duyệt trước khoản vay trong 6 tháng. Hai nhà cung cấp dự thầu: một bên hứa danh sách tính năng cố định với giá cố định, bên kia đề nghị một đội cố định cho 12 sprint với backlog thương lượng được.\n**Vai trò BA:** Tôi định hình cách tiếp cận yêu cầu trước khi ký hợp đồng.\n**Tôi đã làm gì:** Trình bày rõ tam giác đảo ngược cho ban chỉ đạo: khi phạm vi cố định, mọi ẩn số thành yêu cầu thay đổi, và sau 4 tháng nhà cung cấp thứ nhất sẽ ngồi đàm phán thay vì bàn giao. Tôi viết tiêu chí đánh giá xoay quanh cộng tác và phần mềm chạy được, đồng thời đặt tiêu chí nghiệm thu dưới dạng kịch bản Gherkin được rà mỗi sprint.\n**Kết quả:** Mô hình thứ hai thắng; 9 trong 12 sprint giao tính năng dùng được, các kịch bản liên quan tuân thủ được nghiệm thu ngay lần đầu, phạm vi cuối lệch 23% so với backlog ban đầu mà không có tranh chấp thay đổi.\n**Bài học:** Chọn cái gì để cố định là quyết định về yêu cầu, nên BA phải ép cuộc trao đổi đó diễn ra trước khi ký hợp đồng, không phải sau yêu cầu thay đổi đầu tiên."
+    },
+    {
+      "step_id": "AG-U1-L1--s11-step-11",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

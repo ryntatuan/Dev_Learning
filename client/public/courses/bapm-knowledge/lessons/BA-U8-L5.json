@@ -1,0 +1,172 @@
+{
+  "lesson_id": "BA-U8-L5",
+  "unit_id": "BA-UNIT-8",
+  "unit_title": "Underlying Competencies (6 Categories, 29 Competencies)",
+  "unit_title_vi": "Năng lực nền tảng (Underlying Competencies) — 6 nhóm, 29 năng lực",
+  "title": "9.5 Interaction Skills",
+  "title_vi": "Năng lực nền tảng 9.5: Interaction Skills",
+  "mermaid_diagram": "flowchart TD\n    CAT[\"9.5 Interaction Skills\"]\n    SC0[\"9.5.1 Facilitation\"]\n    CAT --> SC0\n    SC1[\"9.5.2 Leadership and Influencing\"]\n    CAT --> SC1\n    SC2[\"9.5.3 Teamwork\"]\n    CAT --> SC2\n    SC3[\"9.5.4 Negotiation and Conflict Resolution\"]\n    CAT --> SC3\n    SC4[\"9.5.5 Teaching\"]\n    CAT --> SC4",
+  "key_takeaways": [
+    "9.5 has five interaction competencies: Facilitation, Leadership and Influencing, Teamwork, Negotiation and Conflict Resolution, Teaching — they decide whether a meeting ends with a decision.",
+    "A facilitator is a third party to the content: not the decision maker, not the owner of the topic — neutral on the answer but accountable for the process.",
+    "Leadership without authority: a BA leads by defining the question, framing the options and keeping the group on the shared objective, not by issuing orders.",
+    "Negotiation starts by separating interests from positions — a stated position is rarely the underlying interest, and interests can often both be satisfied.",
+    "Conflict handled well strengthens a team; the work is to examine positions, assumptions, observations and expectations, not to smooth the disagreement away.",
+    "Teaching is the last step of elicitation: if the stakeholder cannot demonstrate the new knowledge, the requirement was never really communicated."
+  ],
+  "real_world_example": "**The prioritisation workshop between two directors who both owned \"must have\"**\n\n- **Context:** An insurance core-system replacement. The Claims director and the Distribution director each refused to move 14 \"must have\" requirements out of release 1. Release 1 capacity was 90 story points; the two lists together were 168. Three previous meetings had ended with \"we will escalate to the CEO\", which nobody actually did.\n- **BA role:** Business analyst facilitating the requirements prioritisation, with no authority over either director.\n- **What I did:**\n  1. **Facilitation:** Stated at minute one that I was a third party to the content — I would not decide what was must-have, and both directors were the decision makers. Set three ground rules: build on what is on the table, no dismissing ideas, nobody speaks twice before everyone speaks once.\n  2. **Leadership and influencing:** Reframed the question from \"whose requirements are more important\" to \"what must be true on day one for claims to be paid and policies to be sold\" — a shared objective neither director could own alone.\n  3. **Negotiation — interests before positions:** Interviewed both separately. The Claims position was \"all 14 are legal obligations\"; the interest behind it was avoiding a regulator finding. The Distribution position was \"we cannot lose the broker channel\"; the interest was commission calculation accuracy on day one.\n  4. **Teamwork + conflict resolution:** Ran a 2-hour session where each director presented the other's list — the positions collapsed into 3 genuine day-one obligations per side, 22 story points in total.\n- **Result:** Release 1 shipped on time with 6 of the original 28 must-haves plus 3 newly accepted ones. The remaining 22 went into a funded release 2 with named owners. Escalation to the CEO never happened, and both directors used the same framing in the following release.\n- **Lesson:** 9.5 is not soft skill decoration — the 78 story points of disagreement were not a capacity problem, they were an unstated-interest problem. Facilitation plus interest-based negotiation resolved in two hours what three escalations could not.",
+  "steps": [
+    {
+      "step_id": "BA-U8-L5--s1-facilitation-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Facilitation — Purpose",
+      "heading_vi": "Facilitation — Mục đích",
+      "content": "Business analysts facilitate interactions between stakeholders in order to help them make a decision, solve a problem, exchange ideas and information, or reach an agreement regarding the priority and the nature of requirements. The business analyst may also facilitate interactions between stakeholders for the purposes of negotiation and conflict resolution.",
+      "content_vi": "BA điều hành tương tác giữa các stakeholder nhằm giúp họ ra quyết định, giải quyết vấn đề, trao đổi ý tưởng và thông tin, hoặc đạt thỏa thuận về mức ưu tiên và bản chất của các yêu cầu. BA cũng có thể điều hành tương tác giữa các stakeholder cho mục đích đàm phán và giải quyết xung đột."
+    },
+    {
+      "step_id": "BA-U8-L5--s2-facilitation-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Facilitation — Definition",
+      "heading_vi": "Facilitation — Định nghĩa",
+      "content": "Facilitation is the skill of moderating discussions within a group in order to enable all participants to effectively articulate their views on a topic under discussion, and to ensure that participants in the discussion are able to recognize and appreciate the differing points of view that are articulated.",
+      "content_vi": "Facilitation là kỹ năng điều hành thảo luận trong một nhóm để mọi người tham gia có thể diễn đạt hiệu quả quan điểm của mình về chủ đề đang bàn, và để những người tham gia nhận ra và trân trọng các quan điểm khác nhau đang được nêu."
+    },
+    {
+      "step_id": "BA-U8-L5--s3-facilitation-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Facilitation — Effectiveness Measures",
+      "heading_vi": "Facilitation — Thước đo hiệu quả",
+      "content": "Measures of effective facilitation include:\n- making it clear to the participants that the facilitator is a third party to the process and not a decision maker nor the owner of the topic,\n- encouraging participation from all attendees,\n- remaining neutral and not taking sides, but at the same time being impartial and intervening when required in order to make suggestions and offer insights,\n- establishing ground rules such as being open to suggestions, building on what is there, not dismissing ideas, and allowing others to speak and express themselves,\n- ensuring that participants in a discussion correctly understand each other's positions,\n- using meeting management skills and tools to keep discussions focused and organized,\n- preventing discussions from being sidetracked onto irrelevant topics, and\n- understanding and considering all parties' interests, motivations, and objectives.",
+      "content_vi": "Thước đo của facilitation hiệu quả gồm:\n- làm rõ với người tham gia rằng facilitator là bên thứ ba với quy trình, không phải người ra quyết định và không phải chủ đề tài,\n- khuyến khích mọi người tham dự cùng tham gia,\n- giữ trung lập và không đứng về phe nào, nhưng đồng thời công tâm và can thiệp khi cần để nêu gợi ý và đưa góc nhìn,\n- thiết lập nguyên tắc như cởi mở với gợi ý, xây tiếp trên cái đang có, không bác bỏ ý tưởng, và để người khác nói và thể hiện mình,\n- bảo đảm những người tham gia thảo luận hiểu đúng lập trường của nhau,\n- dùng kỹ năng và công cụ điều hành cuộc họp để giữ thảo luận tập trung và có tổ chức,\n- ngăn thảo luận bị chệch sang chủ đề không liên quan, và\n- hiểu và xem xét lợi ích, động cơ, mục tiêu của mọi bên."
+    },
+    {
+      "step_id": "BA-U8-L5--s4-leadership-and-influencing-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Leadership and Influencing — Purpose",
+      "heading_vi": "Leadership and Influencing — Mục đích",
+      "content": "Business analysts use leadership and influencing skills when guiding stakeholders during the investigation of business analysis information and solution options. They build consensus and encourage stakeholder support and collaboration during change.",
+      "content_vi": "BA dùng kỹ năng lãnh đạo và tạo ảnh hưởng khi dẫn dắt stakeholder trong quá trình tìm hiểu thông tin phân tích nghiệp vụ và các phương án giải pháp. Họ xây dựng đồng thuận và khuyến khích stakeholder ủng hộ, phối hợp trong suốt quá trình thay đổi."
+    },
+    {
+      "step_id": "BA-U8-L5--s5-leadership-and-influencing-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Leadership and Influencing — Definition",
+      "heading_vi": "Leadership and Influencing — Định nghĩa",
+      "content": "Leadership and influencing involves motivating people to act in ways that enable them to work together to achieve shared goals and objectives. Understanding the individual motives, needs, and capabilities of each stakeholder and how those can be effectively channeled assists business analysts in meeting the shared objectives of the organization. The business analyst's responsibility for defining, analyzing, and communicating business analysis information provides opportunities for leadership and influencing, whether or not there are people formally reporting to the business analyst.",
+      "content_vi": "Lãnh đạo và tạo ảnh hưởng bao gồm việc tạo động lực để người khác hành động theo cách giúp họ cùng làm việc để đạt mục tiêu và chỉ tiêu chung. Hiểu động cơ, nhu cầu và năng lực riêng của từng stakeholder, và cách khơi thông những yếu tố đó một cách hiệu quả, giúp BA đạt được các mục tiêu chung của tổ chức. Trách nhiệm của BA trong việc xác định, phân tích và truyền đạt thông tin phân tích nghiệp vụ tạo ra cơ hội để lãnh đạo và tạo ảnh hưởng, bất kể có hay không có người báo cáo trực tiếp cho BA."
+    },
+    {
+      "step_id": "BA-U8-L5--s6-leadership-and-influencing-effectiveness-measure",
+      "step_type": "THEORY_CARD",
+      "heading": "Leadership and Influencing — Effectiveness Measures",
+      "heading_vi": "Leadership and Influencing — Thước đo hiệu quả",
+      "content": "Measures of effective leadership and influencing include:\n- reduced resistance to necessary changes,\n- articulation of a clear and inspiring vision of a desired future state,\n- success in inspiring others to turn vision into action,\n- influence on stakeholders to understand mutual interests,\n- effective use of collaboration techniques to influence others,\n- influence on stakeholders to consider broader objectives over personal motivations, and\n- re-framing issues so alternate perspectives can be understood and accommodated to influence stakeholders towards shared goals.",
+      "content_vi": "Thước đo của lãnh đạo và tạo ảnh hưởng hiệu quả gồm:\n- giảm sức cản đối với những thay đổi cần thiết,\n- diễn đạt được tầm nhìn rõ ràng và truyền cảm hứng về trạng thái tương lai mong muốn,\n- truyền cảm hứng thành công để người khác biến tầm nhìn thành hành động,\n- tạo ảnh hưởng để stakeholder hiểu được lợi ích chung,\n- sử dụng hiệu quả kỹ thuật cộng tác để tạo ảnh hưởng tới người khác,\n- tạo ảnh hưởng để stakeholder cân nhắc mục tiêu rộng hơn thay vì động cơ cá nhân, và\n- đóng khung lại vấn đề để các góc nhìn khác được hiểu và dung hòa, từ đó dẫn stakeholder tới mục tiêu chung."
+    },
+    {
+      "step_id": "BA-U8-L5--s7-teamwork-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Teamwork — Purpose",
+      "heading_vi": "Teamwork — Mục đích",
+      "content": "Teamwork skills allow business analysts to work productively with team members, stakeholders, and any other vested partners so that solutions can be effectively developed and implemented.",
+      "content_vi": "Kỹ năng làm việc nhóm giúp BA làm việc năng suất với thành viên đội, stakeholder và mọi bên liên quan khác để giải pháp được phát triển và triển khai hiệu quả."
+    },
+    {
+      "step_id": "BA-U8-L5--s8-teamwork-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Teamwork — Definition",
+      "heading_vi": "Teamwork — Định nghĩa",
+      "content": "Business analysts often work as part of a team with other business analysts, project managers, stakeholders, and subject matter experts (SMEs). Relationships with people in those roles are a critical part of the success of any project or enterprise. It is important for the business analyst to understand how a team is formed and how it functions. Recognizing team dynamics and how they play a part as the team progresses through various stages of a project is also crucial. Knowing and adapting to how and when a team is progressing through a project's life cycle can lower the negative influences that impact a team. Building and maintaining trust of teammates contributes to the integrity of the team as a whole and helps the team perform at its fullest capacity. When team members actively foster an environment for positive and trusting team dynamics, difficult decisions and challenges become less complicated. Team conflict is common. If handled well, the resolution of conflict can benefit the team. Resolving conflict requires the team to focus on examining the positions, assumptions, observations, and expectations of all team members. Working through such problems can have the beneficial effect of strengthening the team and improving its ability to solve problems together.",
+      "content_vi": "BA thường làm việc trong một đội cùng với các BA khác, quản lý dự án, stakeholder và chuyên gia chủ đề (SME). Quan hệ với những người ở các vai trò đó là phần thiết yếu tạo nên thành công của bất kỳ dự án hay doanh nghiệp nào. BA cần hiểu cách một đội được hình thành và vận hành. Nhận diện động lực đội và vai trò của nó khi đội đi qua các giai đoạn khác nhau của dự án cũng rất quan trọng. Biết và thích nghi với việc đội đang ở giai đoạn nào của vòng đời dự án có thể giảm các ảnh hưởng tiêu cực tới đội. Xây dựng và duy trì sự tin cậy của đồng đội góp phần vào tính chính trực của cả đội và giúp đội phát huy tối đa năng lực. Khi các thành viên chủ động tạo môi trường cho động lực đội tích cực và tin cậy, những quyết định khó và thách thức trở nên ít phức tạp hơn. Xung đột trong đội là chuyện thường gặp. Nếu xử lý tốt, việc giải quyết xung đột có thể có lợi cho đội. Giải quyết xung đột đòi hỏi đội tập trung soi xét lập trường, giả định, quan sát và kỳ vọng của mọi thành viên. Làm thông những vấn đề như vậy có thể mang lại tác dụng tích cực là làm đội mạnh hơn và cải thiện khả năng cùng nhau giải quyết vấn đề."
+    },
+    {
+      "step_id": "BA-U8-L5--s9-teamwork-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Teamwork — Effectiveness Measures",
+      "heading_vi": "Teamwork — Thước đo hiệu quả",
+      "content": "Measures of effective teamwork include:\n- fostering a collaborative working environment,\n- effectively resolving conflict,\n- developing trust among team members,\n- support among the team for shared high standards of achievement, and\n- promoting a shared sense of ownership of the team goals.",
+      "content_vi": "Thước đo của làm việc nhóm hiệu quả gồm:\n- nuôi dưỡng một môi trường làm việc cộng tác,\n- giải quyết xung đột hiệu quả,\n- xây dựng sự tin cậy giữa các thành viên trong đội,\n- đội cùng ủng hộ những tiêu chuẩn thành tích cao được chia sẻ, và\n- thúc đẩy cảm giác đồng sở hữu đối với mục tiêu của đội."
+    },
+    {
+      "step_id": "BA-U8-L5--s10-negotiation-and-conflict-resolution-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Negotiation and Conflict Resolution — Purpose",
+      "heading_vi": "Negotiation and Conflict Resolution — Mục đích",
+      "content": "Business analysts occasionally mediate negotiations between stakeholders in order to reach a common understanding or an agreement. During this process, business analysts help resolve conflicts and differences of opinion with the intent of maintaining and strengthening working relationships among stakeholders and team members.",
+      "content_vi": "BA đôi khi làm trung gian đàm phán giữa các stakeholder để đạt hiểu biết chung hoặc một thỏa thuận. Trong quá trình đó, BA giúp giải quyết xung đột và khác biệt quan điểm với mục đích duy trì và củng cố quan hệ làm việc giữa stakeholder và thành viên đội."
+    },
+    {
+      "step_id": "BA-U8-L5--s11-negotiation-and-conflict-resolution-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Negotiation and Conflict Resolution — Definition",
+      "heading_vi": "Negotiation and Conflict Resolution — Định nghĩa",
+      "content": "Negotiation and conflict resolution involves mediating discussions between participants in order to help them recognize that there are differing views on the topic, resolve differences, and reach conclusions that have the agreement of all participants. Successful negotiation and conflict resolution includes identifying the underlying interests of the parties, distinguishing those interests from their stated positions, and helping the parties identify solutions that satisfy those underlying interests. The business analyst accomplishes this while ensuring that the outcome of the resolution aligns with the overall solution and the business needs.",
+      "content_vi": "Đàm phán và giải quyết xung đột bao gồm việc làm trung gian các cuộc thảo luận giữa những người tham gia để giúp họ nhận ra rằng có những quan điểm khác nhau về chủ đề, giải quyết khác biệt và đi tới kết luận được mọi người tham gia đồng ý. Đàm phán và giải quyết xung đột thành công bao gồm xác định lợi ích nền tảng của các bên, phân biệt lợi ích đó với lập trường họ nêu ra, và giúp các bên tìm giải pháp thỏa mãn những lợi ích nền tảng ấy. BA làm được điều này trong khi bảo đảm kết quả của việc giải quyết vẫn khớp với giải pháp tổng thể và nhu cầu kinh doanh."
+    },
+    {
+      "step_id": "BA-U8-L5--s12-negotiation-and-conflict-resolution-effectivenes",
+      "step_type": "THEORY_CARD",
+      "heading": "Negotiation and Conflict Resolution — Effectiveness Measures",
+      "heading_vi": "Negotiation and Conflict Resolution — Thước đo hiệu quả",
+      "content": "Measures of effective negotiation and conflict resolution include:\n- a planned approach to ensure that the negotiation takes into account the tone of voice, the conveyed attitude, the methods used, and the concern for the other side's feelings and needs,\n- the ability to recognize that the needs of the parties are not always in opposition and that it is often possible to satisfy both parties without either side losing,\n- an objective approach to ensure the problem is separated from the person so that the real issues are debated without damaging working relationships, and\n- the ability to recognize that effective negotiation and conflict resolution are not always achieved in a single autonomous meeting, and that sometimes several meetings are required in order to achieve the stated goals.",
+      "content_vi": "Thước đo của đàm phán và giải quyết xung đột hiệu quả gồm:\n- cách tiếp cận có chuẩn bị để bảo đảm đàm phán tính đến giọng điệu, thái độ thể hiện, phương pháp sử dụng và sự quan tâm tới cảm xúc, nhu cầu của phía bên kia,\n- khả năng nhận ra nhu cầu của các bên không phải lúc nào cũng đối lập và thường có thể thỏa mãn cả hai bên mà không bên nào thua,\n- cách tiếp cận khách quan để tách vấn đề khỏi con người, nhờ đó các vấn đề thật được tranh luận mà không làm tổn hại quan hệ làm việc, và\n- khả năng nhận ra đàm phán và giải quyết xung đột hiệu quả không phải lúc nào cũng đạt được trong một cuộc họp duy nhất, và đôi khi cần nhiều cuộc họp để đạt mục tiêu đề ra."
+    },
+    {
+      "step_id": "BA-U8-L5--s13-teaching-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Teaching — Purpose",
+      "heading_vi": "Teaching — Mục đích",
+      "content": "Teaching skills help business analysts effectively communicate business analysis information, concepts, ideas, and issues. They also help ensure that information is understood and retained by stakeholders.",
+      "content_vi": "Kỹ năng giảng giải giúp BA truyền đạt hiệu quả thông tin phân tích nghiệp vụ, khái niệm, ý tưởng và vấn đề. Chúng cũng giúp bảo đảm thông tin được stakeholder hiểu và ghi nhớ."
+    },
+    {
+      "step_id": "BA-U8-L5--s14-teaching-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Teaching — Definition",
+      "heading_vi": "Teaching — Định nghĩa",
+      "content": "Teaching is the process of leading others to gain knowledge. Business analysts are responsible for confirming that the information communicated has been understood by stakeholders. Business analysts lead stakeholders to discover clarity in ambiguity by helping them learn about the contexts and value of the needs being investigated. This requires teaching skills in selecting the most appropriate visual, verbal, written, and kinesthetic teaching approaches according to the information or techniques being taught. The intent is to draw out stakeholder engagement and collaborative learning to gain clarity. Business analysts frequently elicit and learn new information, and then teach this information to stakeholders in a meaningful way.",
+      "content_vi": "Teaching là quá trình dẫn dắt người khác tiếp nhận kiến thức. BA chịu trách nhiệm xác nhận rằng thông tin đã truyền đạt được stakeholder hiểu. BA dẫn dắt stakeholder tìm ra sự rõ ràng trong mơ hồ bằng cách giúp họ hiểu bối cảnh và giá trị của những nhu cầu đang được tìm hiểu. Điều này đòi hỏi kỹ năng giảng giải để chọn cách tiếp cận phù hợp nhất — trực quan, lời nói, văn bản hay vận động — theo thông tin hoặc kỹ thuật đang được giảng. Mục đích là khơi ra sự tham gia và học tập cộng tác của stakeholder để đạt được sự rõ ràng. BA thường xuyên khai thác và học thông tin mới, rồi giảng lại thông tin đó cho stakeholder theo cách có ý nghĩa."
+    },
+    {
+      "step_id": "BA-U8-L5--s15-teaching-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Teaching — Effectiveness Measures",
+      "heading_vi": "Teaching — Thước đo hiệu quả",
+      "content": "Measures of effective teaching include:\n- utilizing different methods to communicate information to be learned by stakeholders,\n- discovering new information through high levels of stakeholder engagement,\n- validating that audiences have a clear understanding of the key messages that are intended to be learned, and\n- verifying that the stakeholders can demonstrate the new knowledge, facts, concepts, and ideas.",
+      "content_vi": "Thước đo của teaching hiệu quả gồm:\n- sử dụng nhiều phương pháp khác nhau để truyền đạt thông tin cần stakeholder học,\n- phát hiện thông tin mới nhờ mức độ tham gia cao của stakeholder,\n- xác nhận rằng người nghe hiểu rõ các thông điệp then chốt cần học, và\n- kiểm chứng rằng stakeholder có thể chứng minh kiến thức, sự kiện, khái niệm và ý tưởng mới."
+    },
+    {
+      "step_id": "BA-U8-L5--s16-step-16",
+      "step_type": "DIAGRAM",
+      "heading": "Section 16",
+      "heading_vi": "Phần 16",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U8-L5--s17-step-17",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 17",
+      "heading_vi": "Phần 17",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U8-L5--s18-step-18",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 18",
+      "heading_vi": "Phần 18",
+      "content": "**The prioritisation workshop between two directors who both owned \"must have\"**\n\n- **Context:** An insurance core-system replacement. The Claims director and the Distribution director each refused to move 14 \"must have\" requirements out of release 1. Release 1 capacity was 90 story points; the two lists together were 168. Three previous meetings had ended with \"we will escalate to the CEO\", which nobody actually did.\n- **BA role:** Business analyst facilitating the requirements prioritisation, with no authority over either director.\n- **What I did:**\n  1. **Facilitation:** Stated at minute one that I was a third party to the content — I would not decide what was must-have, and both directors were the decision makers. Set three ground rules: build on what is on the table, no dismissing ideas, nobody speaks twice before everyone speaks once.\n  2. **Leadership and influencing:** Reframed the question from \"whose requirements are more important\" to \"what must be true on day one for claims to be paid and policies to be sold\" — a shared objective neither director could own alone.\n  3. **Negotiation — interests before positions:** Interviewed both separately. The Claims position was \"all 14 are legal obligations\"; the interest behind it was avoiding a regulator finding. The Distribution position was \"we cannot lose the broker channel\"; the interest was commission calculation accuracy on day one.\n  4. **Teamwork + conflict resolution:** Ran a 2-hour session where each director presented the other's list — the positions collapsed into 3 genuine day-one obligations per side, 22 story points in total.\n- **Result:** Release 1 shipped on time with 6 of the original 28 must-haves plus 3 newly accepted ones. The remaining 22 went into a funded release 2 with named owners. Escalation to the CEO never happened, and both directors used the same framing in the following release.\n- **Lesson:** 9.5 is not soft skill decoration — the 78 story points of disagreement were not a capacity problem, they were an unstated-interest problem. Facilitation plus interest-based negotiation resolved in two hours what three escalations could not.",
+      "content_vi": "**Buổi workshop ưu tiên giữa hai giám đốc, mỗi người đều sở hữu danh sách \"bắt buộc phải có\"**\n\n- **Bối cảnh:** Một dự án thay hệ thống core bảo hiểm. Giám đốc Bồi thường và Giám đốc Phân phối đều từ chối bỏ 14 yêu cầu \"bắt buộc phải có\" khỏi release 1. Năng lực release 1 là 90 story point; hai danh sách cộng lại là 168. Ba cuộc họp trước đều kết thúc bằng \"sẽ escalate lên CEO\", mà không ai thực sự làm.\n- **Vai trò BA:** BA điều hành việc ưu tiên yêu cầu, không có thẩm quyền với cả hai giám đốc.\n- **Cách xử lý:**\n  1. **Facilitation:** Nói ngay từ phút đầu rằng tôi là bên thứ ba với nội dung — tôi không quyết định cái gì là bắt buộc, cả hai giám đốc là người quyết định. Đặt ba nguyên tắc: xây tiếp trên cái đang có, không bác bỏ ý tưởng, không ai nói hai lần trước khi mọi người nói một lần.\n  2. **Leadership and influencing:** Đổi câu hỏi từ \"yêu cầu của ai quan trọng hơn\" thành \"điều gì phải đúng ngay ngày đầu để bồi thường được chi trả và hợp đồng được bán\" — mục tiêu chung mà không giám đốc nào tự mình sở hữu.\n  3. **Negotiation — lợi ích trước lập trường:** Phỏng vấn riêng từng người. Lập trường của Bồi thường là \"cả 14 yêu cầu đều là nghĩa vụ pháp lý\"; lợi ích phía sau là tránh bị cơ quan quản lý kết luận vi phạm. Lập trường của Phân phối là \"không thể mất kênh broker\"; lợi ích là tính đúng hoa hồng ngay ngày đầu.\n  4. **Teamwork + conflict resolution:** Tổ chức buổi 2 giờ, trong đó mỗi giám đốc trình bày danh sách của người kia — các lập trường thu về 3 nghĩa vụ thật sự cho ngày đầu mỗi bên, tổng 22 story point.\n- **Kết quả:** Release 1 ra đúng hạn với 6 trong 28 yêu cầu bắt buộc ban đầu cộng 3 yêu cầu mới được chấp nhận. 22 yêu cầu còn lại chuyển sang release 2 có ngân sách và chủ sở hữu rõ ràng. Việc escalate lên CEO không bao giờ xảy ra, và cả hai giám đốc dùng lại đúng cách đóng khung đó ở release sau.\n- **Bài học:** 9.5 không phải kỹ năng mềm trang trí — 78 story point bất đồng không phải vấn đề năng lực mà là vấn đề lợi ích chưa được nói ra. Facilitation cộng đàm phán theo lợi ích giải quyết trong hai giờ điều mà ba lần escalate không làm được."
+    },
+    {
+      "step_id": "BA-U8-L5--s19-step-19",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 19",
+      "heading_vi": "Phần 19",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

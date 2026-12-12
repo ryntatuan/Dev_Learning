@@ -1,0 +1,99 @@
+{
+  "lesson_id": "INT-U2-L1",
+  "unit_id": "INTERVIEW-UNIT-2",
+  "unit_title": "Complete BA & Product Owner Interview Question Bank (155 Curated Questions & Answers)",
+  "unit_title_vi": "Ngân hàng 155 Câu hỏi & Đáp án Phỏng vấn Business Analyst / Product Owner",
+  "title": "BA & PO Interview Studio (Fresher -> Junior -> Middle -> Senior)",
+  "title_vi": "Phòng Luyện Phỏng vấn BA & Product Owner theo Cấp độ",
+  "mermaid_diagram": "flowchart TD\n    LV[\"BA / PO Interview Question Ladder\"] --> L1[\"Fresher / Junior:\\nSDLC, BRD vs SRS, Use Case, BPMN, INVEST, 3Cs\"]\n    LV --> L2[\"Middle BA / PO:\\nStakeholder conflict, Change Request, API/SQL, Backlog Prioritization\"]\n    LV --> L3[\"Senior / Lead BA:\\nEnterprise Architecture, Domain Strategy, Value/ROI, Product Discovery\"]",
+  "key_takeaways": [
+    "BA and PO interviews are levelled: fresher and junior questions test vocabulary and artifacts, middle tests judgement, senior tests strategy and influence.",
+    "Fresher rounds ask SDLC models, BRD versus SRS, use cases, BPMN, INVEST and the 3Cs — answer with definitions plus one example.",
+    "Middle rounds test stakeholder conflict, change requests and technical fluency (API, SQL, data mapping) with a worked story.",
+    "Senior rounds test prioritisation, trade-offs, metrics and how you changed an organisation, not how you completed tasks.",
+    "Practise out loud against a rubric: structure, evidence, trade-offs and self-awareness are scored separately from correctness."
+  ],
+  "real_world_example": "**Context:** A junior BA with 2 years of experience wants a middle role but keeps getting questions she \"never learned\".\n**Coach role:** I map the question bank to levels and build a practice plan.\n**What I did:** Classified the 25 questions by level and topic, then found her gap was not knowledge but structure: she answered \"what is BRD vs SRS\" well but had no worked story for stakeholder conflict or change requests. Built four STAR stories (conflict, scope change, defect triage, requirements elicitation) and rehearsed each in 2 minutes with a rubric scoring structure, evidence, trade-offs and self-awareness.\n**Outcome:** She answered 22 of 25 questions with a structured example; the interviewer's feedback moved from \"knows theory\" to \"can handle stakeholders\"; she moved to a middle role within the quarter.\n**Lesson:** Levelled question banks are a diagnostic, not a checklist — the gap is usually in the story, not in the definition.",
+  "steps": [
+    {
+      "step_id": "INT-U2-L1--s1-how-to-use-this-studio-five-stations-and-a-twent",
+      "step_type": "THEORY_CARD",
+      "heading": "How to use this studio: five stations and a twenty-minute daily loop",
+      "heading_vi": "Cách dùng studio này: năm trạm và vòng luyện hai mươi phút mỗi ngày",
+      "content": "This lesson is a practice studio, not a reading chapter. Work it in five stations:\n\n1. **Diagnose** — answer one question out loud without preparation and record it. Keep the recording; it becomes your baseline.\n2. **Read the frame** — the level ladder and the question families below tell you what the interviewer is actually testing.\n3. **Answer with a template** — use STAR for behavioural, a four-step pattern for situational, CIRCLES for design.\n4. **Score** — apply the 1–5 rubric, one score per criterion, and write one fix.\n5. **Re-answer** — same question, one minute later, applying the fix.\n\nThe daily loop is 20 minutes: 5 minutes reading a question and planning keywords, 10 minutes answering three questions out loud while recording, 5 minutes scoring and writing tomorrow's single fix. Do not skip the recording — self-assessment without evidence drifts into self-flattery.",
+      "content_vi": "Bài này là studio luyện tập, không phải chương đọc. Hãy làm theo năm trạm:\n\n1. **Chẩn đoán** — trả lời thành tiếng một câu hỏi không chuẩn bị và ghi âm. Giữ bản ghi; nó là đường cơ sở của bạn.\n2. **Đọc khung** — thang cấp và các nhóm câu hỏi bên dưới cho biết người phỏng vấn thực sự kiểm tra điều gì.\n3. **Trả lời theo mẫu** — STAR cho câu hành vi, mẫu bốn bước cho câu tình huống, CIRCLES cho câu thiết kế.\n4. **Chấm điểm** — dùng rubric 1–5, mỗi tiêu chí một điểm, và ghi ra một điểm cần sửa.\n5. **Trả lời lại** — cùng câu hỏi, một phút sau, áp dụng điểm sửa đó.\n\nVòng luyện hằng ngày là 20 phút: 5 phút đọc câu hỏi và phác từ khoá, 10 phút trả lời ba câu thành tiếng trong lúc ghi âm, 5 phút chấm điểm và ghi điểm sửa duy nhất cho ngày mai. Đừng bỏ phần ghi âm — tự đánh giá không có bằng chứng sẽ trôi dần thành tự khen."
+    },
+    {
+      "step_id": "INT-U2-L1--s2-the-ladder-what-fresher-junior-middle-and-senior",
+      "step_type": "THEORY_CARD",
+      "heading": "The ladder: what fresher, junior, middle and senior interviews expect",
+      "heading_vi": "Thang cấp: fresher, junior, middle và senior được kỳ vọng điều gì",
+      "content": "The same question is graded at a different bar depending on the level.\n\n- **Fresher (0–1 year):** vocabulary and willingness to learn. Expected: correct definitions with one example, awareness of SDLC, ability to write a clear user story. Answers may be textbook if they are accurate and illustrated.\n- **Junior (1–3 years):** artifact ownership. Expected: you produced a BRD, a process model or a backlog and can explain one trade-off you made. Evidence starts to matter more than definitions.\n- **Middle (3–6 years):** judgement under ambiguity. Expected: you resolved a stakeholder conflict, handled a change request, and can discuss API contracts, data mapping and metrics with engineers.\n- **Senior / lead (6+ years):** leverage. Expected: you changed how a portfolio, a domain or an organisation works — standards, prioritisation models, benefits tracking — and you can defend a decision that lost someone money.\n\nCalibrate the answer, not the ambition. A middle candidate giving senior answers on process redesign and no middle-level conflict story is scored as evasive.",
+      "content_vi": "Cùng một câu hỏi được chấm ở mức khác nhau tuỳ cấp.\n\n- **Fresher (0–1 năm):** từ vựng và tinh thần học. Kỳ vọng: định nghĩa đúng kèm một ví dụ, biết các mô hình SDLC, viết được câu chuyện người dùng rõ ràng. Trả lời theo sách vẫn được nếu chính xác và có ví dụ.\n- **Junior (1–3 năm):** làm chủ sản phẩm bàn giao. Kỳ vọng: bạn từng tạo BRD, mô hình quy trình hoặc backlog và giải thích được một đánh đổi.\n- **Middle (3–6 năm):** phán đoán trong mơ hồ. Kỳ vọng: bạn đã xử lý xung đột bên liên quan, xử lý yêu cầu thay đổi, và trao đổi được về hợp đồng API, ánh xạ dữ liệu, chỉ số với kỹ sư.\n- **Senior / lead (6+ năm):** đòn bẩy. Kỳ vọng: bạn đã thay đổi cách một danh mục, một lĩnh vực hay một tổ chức vận hành — chuẩn mực, mô hình ưu tiên, theo dõi lợi ích — và bảo vệ được quyết định từng làm ai đó mất tiền.\n\nHãy hiệu chỉnh câu trả lời, không hiệu chỉnh tham vọng. Một ứng viên middle trả lời toàn chuyện tái thiết kế quy trình như senior mà không có câu chuyện xung đột nào ở mức middle sẽ bị chấm là né tránh."
+    },
+    {
+      "step_id": "INT-U2-L1--s3-the-five-question-families-in-ba-and-po-intervie",
+      "step_type": "THEORY_CARD",
+      "heading": "The five question families in BA and PO interviews",
+      "heading_vi": "Năm nhóm câu hỏi trong phỏng vấn BA và PO",
+      "content": "Almost every question belongs to one of five families, and each family has a different scoring target.\n\n1. **Knowledge and vocabulary** — \"What is the difference between BRD and SRS?\", \"What is INVEST?\" Target: a definition in one sentence plus one concrete example.\n2. **Artifact and method** — \"Walk me through your last user-story map.\" Target: name the artifact, the notation, the audience and one quality check you applied.\n3. **Situational judgement** — \"Two directors demand different priorities.\" Target: clarify, generate options, decide with a stated criterion, then check the outcome.\n4. **Technical fluency** — \"How would you specify this API?\" Target: request/response, error states, idempotency, authentication — enough to be credible with engineers, not to code.\n5. **Product and outcome** — \"How would you improve our onboarding?\" Target: customer segment, pain, hypothesis, metric, smallest test.\n\nDiagnose your last interview by family. Candidates usually fail in one family, not everywhere — and it is almost always family 3, because it cannot be memorised.",
+      "content_vi": "Gần như mọi câu hỏi đều thuộc một trong năm nhóm, và mỗi nhóm có đích chấm khác nhau.\n\n1. **Kiến thức và từ vựng** — \"BRD khác SRS thế nào?\", \"INVEST là gì?\" Đích: định nghĩa một câu cộng một ví dụ cụ thể.\n2. **Sản phẩm bàn giao và phương pháp** — \"Kể lại bản đồ câu chuyện người dùng gần nhất của bạn.\" Đích: gọi tên sản phẩm, ký pháp, người đọc và một kiểm tra chất lượng bạn đã áp dụng.\n3. **Phán đoán tình huống** — \"Hai giám đốc yêu cầu hai ưu tiên khác nhau.\" Đích: làm rõ, tạo phương án, quyết định theo một tiêu chí đã nêu, rồi kiểm tra kết quả.\n4. **Độ vững kỹ thuật** — \"Bạn sẽ đặc tả API này thế nào?\" Đích: yêu cầu/phản hồi, trạng thái lỗi, idempotency, xác thực — đủ để nói chuyện ngang với kỹ sư, không cần viết code.\n5. **Sản phẩm và kết quả** — \"Bạn sẽ cải thiện luồng đăng ký của chúng tôi thế nào?\" Đích: phân khúc khách, nỗi đau, giả thuyết, chỉ số, phép thử nhỏ nhất.\n\nHãy chẩn đoán buổi phỏng vấn vừa rồi theo nhóm. Ứng viên thường hỏng ở một nhóm chứ không phải mọi chỗ — và hầu như luôn là nhóm 3, vì nó không thể học thuộc."
+    },
+    {
+      "step_id": "INT-U2-L1--s4-the-1-5-rubric-what-each-score-looks-like",
+      "step_type": "THEORY_CARD",
+      "heading": "The 1–5 rubric: what each score looks like",
+      "heading_vi": "Rubric 1–5: mỗi mức điểm trông như thế nào",
+      "content": "Score every answer on four criteria, each 1–5, then read the pattern rather than the total.\n\n**Structure** — 1: no shape, the listener is lost. 3: recognisable STAR but the action is thin. 5: crisp STAR, action dominates, the story can be retold.\n\n**Evidence** — 1: adjectives only. 3: one concrete action, no number. 5: named artifact, named decision, measured result.\n\n**Trade-offs** — 1: one option, presented as obvious. 3: alternatives mentioned after prompting. 5: alternatives and the criterion for rejecting them, volunteered.\n\n**Self-awareness** — 1: blames others. 3: admits a difficulty. 5: names a mistake and the change it produced.\n\nTotal 16–20: ready. 11–15: fix the lowest criterion only, one round. Under 11: the story is missing, not the delivery — go and build content before practising again. Chasing delivery on an empty story just makes a confident wrong answer.",
+      "content_vi": "Chấm mỗi câu trả lời theo bốn tiêu chí, mỗi tiêu chí 1–5, rồi đọc hình dạng điểm thay vì tổng điểm.\n\n**Cấu trúc** — 1: không có hình khối, người nghe lạc. 3: nhận ra STAR nhưng phần hành động mỏng. 5: STAR gọn, hành động chiếm ưu thế, câu chuyện kể lại được.\n\n**Bằng chứng** — 1: chỉ có tính từ. 3: một hành động cụ thể, không có số. 5: sản phẩm được gọi tên, quyết định được gọi tên, kết quả đo được.\n\n**Đánh đổi** — 1: một phương án, trình bày như hiển nhiên. 3: phương án khác chỉ nêu khi được hỏi. 5: nêu phương án và tiêu chí loại bỏ mà không cần nhắc.\n\n**Tự nhận thức** — 1: đổ lỗi cho người khác. 3: thừa nhận có khó khăn. 5: gọi tên sai lầm và thay đổi nó tạo ra.\n\nTổng 16–20: sẵn sàng. 11–15: chỉ sửa tiêu chí thấp nhất, một vòng. Dưới 11: thiếu câu chuyện chứ không phải kém trình bày — hãy đi xây nội dung trước khi luyện lại. Chasing phần trình bày trên một câu chuyện rỗng chỉ tạo ra câu trả lời sai một cách tự tin."
+    },
+    {
+      "step_id": "INT-U2-L1--s5-self-scoring-checklist-ten-yes-or-no-questions-t",
+      "step_type": "THEORY_CARD",
+      "heading": "Self-scoring checklist: ten yes-or-no questions to run after every answer",
+      "heading_vi": "Checklist tự chấm: mười câu đúng/sai sau mỗi câu trả lời",
+      "content": "Use this checklist immediately after recording. Each \"no\" is a specific fix for the next round.\n\n1. Did the situation take fewer than three sentences?\n2. Did I state my own role explicitly, without hedging?\n3. Did the action contain at least three things I personally did?\n4. Did I name the artifact or technique, not just the activity?\n5. Was there a number in the result?\n6. Did I mention an option I rejected and why?\n7. Did I avoid blaming a named person or team?\n8. Did I end with a lesson or a change I made afterwards?\n9. Was the whole answer under two and a half minutes?\n10. Would a non-specialist understand the business impact?\n\nEight or more \"yes\": move to the next question. Five to seven: repeat the same question once. Below five: the story needs rebuilding, so open the artifact and find the missing detail rather than rehearsing again.",
+      "content_vi": "Dùng checklist này ngay sau khi ghi âm. Mỗi câu \"không\" là một điểm sửa cụ thể cho vòng sau.\n\n1. Phần bối cảnh có dưới ba câu không?\n2. Tôi có nêu rõ vai trò của chính mình, không rào đón?\n3. Phần hành động có ít nhất ba việc tôi trực tiếp làm?\n4. Tôi có gọi tên sản phẩm hoặc kỹ thuật, không chỉ nói hoạt động?\n5. Kết quả có con số không?\n6. Tôi có nêu một phương án đã loại và lý do?\n7. Tôi có tránh quy trách nhiệm cho một người hay một nhóm cụ thể?\n8. Tôi có kết thúc bằng bài học hoặc thay đổi sau đó?\n9. Cả câu trả lời có dưới hai phút rưỡi?\n10. Người không chuyên có hiểu tác động kinh doanh không?\n\nTám câu \"có\" trở lên: chuyển câu tiếp theo. Năm đến bảy: lặp lại đúng câu đó một lần. Dưới năm: câu chuyện cần dựng lại, hãy mở sản phẩm thật để tìm chi tiết còn thiếu thay vì luyện lại."
+    },
+    {
+      "step_id": "INT-U2-L1--s6-answer-templates-by-level-from-definition-plus-e",
+      "step_type": "THEORY_CARD",
+      "heading": "Answer templates by level: from definition-plus-example to trade-off-plus-impact",
+      "heading_vi": "Mẫu trả lời theo cấp: từ định nghĩa kèm ví dụ đến đánh đổi kèm tác động",
+      "content": "A template is not a script; it is the shape of a complete answer.\n\n- **Fresher template (40–60 s):** define in one sentence → give one example from a course or internship → name the artifact it produces. Example: \"A use case describes an actor achieving a goal through the system; in my capstone I wrote five for a booking app, and they became the basis of the test cases.\"\n- **Junior template (60–90 s):** context → artifact you produced → one quality check → what changed.\n- **Middle template (90–120 s):** situation → options considered → decision criterion → action → result with a metric → what you would repeat.\n- **Senior template (120–150 s):** systemic problem → the model or standard you introduced → resistance and how you handled it → measured outcome across teams → what you would institutionalise next.\n\nSame content, different altitude. Rehearsing one story at all four altitudes is the single most efficient preparation for a levelled interview loop.",
+      "content_vi": "Mẫu trả lời không phải kịch bản; nó là hình dạng của một câu trả lời đầy đủ.\n\n- **Mẫu fresher (40–60 giây):** định nghĩa một câu → nêu một ví dụ từ đồ án hoặc kỳ thực tập → gọi tên sản phẩm nó tạo ra. Ví dụ: \"Use case mô tả một tác nhân đạt mục tiêu qua hệ thống; trong đồ án tôi viết năm use case cho ứng dụng đặt chỗ, và chúng trở thành cơ sở cho các ca kiểm thử.\"\n- **Mẫu junior (60–90 giây):** bối cảnh → sản phẩm bạn tạo → một kiểm tra chất lượng → điều gì đã thay đổi.\n- **Mẫu middle (90–120 giây):** tình huống → các phương án đã cân nhắc → tiêu chí quyết định → hành động → kết quả có chỉ số → điều bạn sẽ lặp lại.\n- **Mẫu senior (120–150 giây):** vấn đề mang tính hệ thống → mô hình hoặc chuẩn mực bạn đưa vào → sức cản và cách bạn xử lý → kết quả đo được xuyên đội → điều bạn sẽ thể chế hoá tiếp.\n\nCùng nội dung, độ cao khác nhau. Luyện một câu chuyện ở cả bốn độ cao là cách chuẩn bị hiệu quả nhất cho một quy trình phỏng vấn phân cấp."
+    },
+    {
+      "step_id": "INT-U2-L1--s7-step-7",
+      "step_type": "DIAGRAM",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U2-L1--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U2-L1--s9-step-9",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "**Context:** A junior BA with 2 years of experience wants a middle role but keeps getting questions she \"never learned\".\n**Coach role:** I map the question bank to levels and build a practice plan.\n**What I did:** Classified the 25 questions by level and topic, then found her gap was not knowledge but structure: she answered \"what is BRD vs SRS\" well but had no worked story for stakeholder conflict or change requests. Built four STAR stories (conflict, scope change, defect triage, requirements elicitation) and rehearsed each in 2 minutes with a rubric scoring structure, evidence, trade-offs and self-awareness.\n**Outcome:** She answered 22 of 25 questions with a structured example; the interviewer's feedback moved from \"knows theory\" to \"can handle stakeholders\"; she moved to a middle role within the quarter.\n**Lesson:** Levelled question banks are a diagnostic, not a checklist — the gap is usually in the story, not in the definition.",
+      "content_vi": "**Bối cảnh:** Một BA junior 2 năm kinh nghiệm muốn lên middle nhưng liên tục gặp câu hỏi mà cô \"chưa từng học\".\n**Vai trò người kèm:** Tôi phân loại kho câu hỏi theo cấp và lập kế hoạch luyện.\n**Tôi đã làm gì:** Phân loại 25 câu theo cấp và chủ đề, rồi phát hiện lỗ hổng không phải kiến thức mà là cấu trúc: cô trả lời \"BRD khác SRS thế nào\" tốt nhưng không có câu chuyện thật cho xung đột bên liên quan hay yêu cầu thay đổi. Dựng bốn câu chuyện STAR (xung đột, thay đổi phạm vi, phân loại lỗi, khai thác yêu cầu) và luyện mỗi câu 2 phút với rubric chấm cấu trúc, bằng chứng, đánh đổi và tự nhận thức.\n**Kết quả:** Cô trả lời 22/25 câu kèm ví dụ có cấu trúc; phản hồi của nhà tuyển dụng đổi từ \"biết lý thuyết\" sang \"xử lý được bên liên quan\"; cô chuyển sang vai trò middle trong quý đó.\n**Bài học:** Kho câu hỏi phân cấp là công cụ chẩn đoán, không phải danh mục kiểm tra — lỗ hổng thường nằm ở câu chuyện, không nằm ở định nghĩa."
+    },
+    {
+      "step_id": "INT-U2-L1--s10-step-10",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

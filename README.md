@@ -1,53 +1,42 @@
-# JS Learning Hub
+# Dev Learning Hub
 
-Interactive 30-day JavaScript learning platform built with zero-build Vanilla HTML/CSS/ES Modules on top of the *30 Days Of JavaScript* curriculum.
+Multi-course interactive developer learning platform built with **React 19, Vite 6, Zustand 5, Recharts, Mermaid, Pyodide WASM**, and **Supabase** (Auth, PostgreSQL Cloud Sync, Server-Authoritative XP Ledger, Daily Quests, Credits Shop, Weekly Leagues & Spaced Repetition Mistake Notebook).
 
-## Features
-- **Step-by-Step Focus & Full Page Mode**: Cleanly parsed 30-day lessons with segmented progress, accordions, and table of contents.
-- **Live JS Playground**: Isolated Web Worker execution with infinite-loop protection, auto-synced per step/task.
-- **Auto-Graded Challenges & Quick Quizzes**: 35 unit-tested challenges (Days 01–20) with progressive hints and 90 quiz questions (Days 01–30).
-- **DOM Live Studio**: 3-tab (`HTML` | `CSS` | `JS`) live `<iframe>` preview for Days 21–30.
-- **Study Tools**: Capstone tracker, per-day notes, bookmarks, dark/light mode, and JSON export/import backup (`localStorage`).
+## Included Courses (`client/public/courses/`)
 
-## Run Locally
+| Course ID | Format | Runner | Content |
+| :--- | :--- | :--- | :--- |
+| `js-30-days` | `markdown` | `js-worker` | 30 Days Of JavaScript, 35 auto-graded challenges, 90 quizzes, 10 DOM live projects |
+| `bapm-knowledge` | `structured-json` | `none` | 52 units / 191 bilingual EN/VI lessons (BABOK, PMBOK, Agile, Tech BA), Mermaid diagrams, 984 exam questions, 2,016 glossary terms |
+| `python-basics` | `markdown` | `pyodide` | 3 starter Python lessons, in-browser WebAssembly runner, 3 auto-graded Python checks, 3 quizzes |
+| `golang-basics` | `markdown` | `go-external` | 3 starter Go backend lessons, 3 quizzes, link to official Go Playground |
 
-Requires Node.js >= 18 (or any static HTTP server):
+## Local Development
 
 ```bash
-npm start
+npm --prefix client install
+npm run dev
 ```
 
-Or on Windows, double-click `start.bat`, then open `http://localhost:5500/`.
+To enable cloud sync, leaderboards, and daily quests, configure `client/.env`:
 
-## Structure
-
-```text
-.
-├── .github/workflows/deploy.yml  # GitHub Pages auto-deploy
-├── .nojekyll                     # Serve .md & static assets directly
-├── index.html                    # App shell
-├── package.json                  # Local dev scripts (zero dependencies)
-├── start.bat                     # Windows quick launcher
-├── scripts/serve.mjs             # Local HTTP server with proper MIME types
-├── content/
-│   ├── lessons/                  # day-01.md .. day-30.md
-│   ├── data/                     # countries.js, countries_data.js
-│   └── images/                   # Lesson illustrations & banners
-├── styles/                       # Design tokens & UI CSS
-├── vendor/                       # Offline marked & Prism.js
-└── src/                          # ES Modules (config, core, data, ui)
+```env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
 ```
 
-## Deploy to GitHub Pages
+Without Supabase env vars, the app runs seamlessly in **Local Guest Mode** (`localStorage` isolated under `devHub_guest_v2`, with legacy `jsLearningHub_v1` backup import support).
 
-1. Push this folder to a GitHub repository (`main` branch):
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: initial JS Learning Hub"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<repo-name>.git
-   git push -u origin main
-   ```
-2. On GitHub, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. The included `.github/workflows/deploy.yml` workflow deploys automatically on every push to `main`.
+## Verification & Build
+
+```bash
+npm run validate:content   # Validate manifests, markdown images, quizzes, JS challenges
+npm run lint               # oxlint check
+npm test                   # Vitest unit & challenge suite
+npm run build              # Vite production bundle
+npm run etl:bapm           # Regenerate bapm-knowledge course data from BAPM_Knowledge
+```
+
+## Deployment (Vercel)
+
+Configured via [`vercel.json`](./vercel.json) (`rootDirectory` stays repo root; build command runs `npm --prefix client run build`, outputs `client/dist`, with SPA rewrite excluding `/assets/*` and `/courses/*`).

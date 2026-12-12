@@ -1,0 +1,99 @@
+{
+  "lesson_id": "BA-U1-L1",
+  "unit_id": "BA-UNIT-1",
+  "unit_title": "BABOK Foundations & Core Concepts (Ch. 1 & 2)",
+  "unit_title_vi": "Nền tảng BABOK & Các khái niệm cốt lõi (Chương 1 & 2)",
+  "title": "What is Business Analysis & The Role of a BA",
+  "title_vi": "Bản chất Phân tích Nghiệp vụ & Chân dung BA chuẩn IIBA",
+  "mermaid_diagram": "flowchart LR\n    A[\"Need (Problem / Opportunity)\"] --> B[\"Business Analysis (Enabling Change)\"]\n    B --> C[\"Recommended Solution\"]\n    C --> D[\"Value Delivered to Stakeholders\"]",
+  "key_takeaways": [
+    "Business Analysis is the practice of enabling change in an enterprise by defining needs and recommending solutions that deliver value to stakeholders.",
+    "Anyone who performs business analysis tasks is a business analyst — the contract title (IT BA, Product Owner, Systems Analyst, Consultant) does not matter.",
+    "The chain that matters is Need → Change → Solution → Value; a stakeholder request is an input, never the requirement itself.",
+    "A BA's value comes from discovering the underlying need, not from transcribing the solution a stakeholder already imagined.",
+    "IIBA does not tie the role to a department: BA work happens in IT, in business units and in consulting alike."
+  ],
+  "real_world_example": "**The difference between an order taker and a real business analyst**\n\n- **Context:** A stakeholder asks: “Add an Export-to-Excel button on the Orders screen.” This is a solution already chosen for you.\n- **BA role:** Business analyst on the order-management product, working with the Sales Operations manager.\n- **What I did:** An order taker writes the user story and ships the button. A BABOK-aligned BA first asks “What will you do with that Excel file?” The answer: the manager copies the numbers into a revenue report and emails it to the CEO every morning at 8am.\n- **Outcome:** Instead of the button we built a scheduled revenue dashboard emailed at 08:00 with the same figures — no manual export, no formatting errors, and the CEO can open it on mobile. Effort dropped from 5 days to 2; the daily email stopped being a manual task.\n- **Lesson:** A BA never records only the solution a stakeholder invented — the job is to uncover the root Need and propose the Solution that delivers more Value.",
+  "steps": [
+    {
+      "step_id": "BA-U1-L1--s1-the-babok-v3-definition-of-business-analysis",
+      "step_type": "THEORY_CARD",
+      "heading": "The BABOK v3 definition of Business Analysis",
+      "heading_vi": "Định nghĩa chuẩn BABOK v3 về Business Analysis",
+      "content": "Business Analysis is the practice of enabling change in an enterprise by defining needs and recommending solutions that deliver value to stakeholders.",
+      "content_vi": "Business Analysis là hoạt động tạo ra sự thay đổi (enabling change) trong doanh nghiệp bằng cách xác định nhu cầu (defining needs) và đề xuất các giải pháp (recommending solutions) mang lại giá trị (delivering value) cho các bên liên quan (stakeholders)."
+    },
+    {
+      "step_id": "BA-U1-L1--s2-who-counts-as-a-business-analyst",
+      "step_type": "THEORY_CARD",
+      "heading": "Who counts as a Business Analyst?",
+      "heading_vi": "Ai được gọi là Business Analyst?",
+      "content": "Per IIBA, anyone who performs business analysis tasks defined in the BABOK is a business analyst — whatever the contract title says: IT BA, Product Owner, Product Manager, Systems Analyst, Process Analyst or Management Consultant.",
+      "content_vi": "Theo IIBA, bất kỳ ai thực hiện các tác vụ phân tích nghiệp vụ trong BABOK đều là Business Analyst, bất kể chức danh trên hợp đồng là IT BA, Product Owner, Product Manager, Systems Analyst, Process Analyst hay Management Consultant."
+    },
+    {
+      "step_id": "BA-U1-L1--s3-step-3",
+      "step_type": "DIAGRAM",
+      "heading": "Section 3",
+      "heading_vi": "Phần 3",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L1--s4-step-4",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 4",
+      "heading_vi": "Phần 4",
+      "content": "**The difference between an order taker and a real business analyst**\n\n- **Context:** A stakeholder asks: “Add an Export-to-Excel button on the Orders screen.” This is a solution already chosen for you.\n- **BA role:** Business analyst on the order-management product, working with the Sales Operations manager.\n- **What I did:** An order taker writes the user story and ships the button. A BABOK-aligned BA first asks “What will you do with that Excel file?” The answer: the manager copies the numbers into a revenue report and emails it to the CEO every morning at 8am.\n- **Outcome:** Instead of the button we built a scheduled revenue dashboard emailed at 08:00 with the same figures — no manual export, no formatting errors, and the CEO can open it on mobile. Effort dropped from 5 days to 2; the daily email stopped being a manual task.\n- **Lesson:** A BA never records only the solution a stakeholder invented — the job is to uncover the root Need and propose the Solution that delivers more Value.",
+      "content_vi": "**Phân biệt “người ghi chép yêu cầu” và “Business Analyst thực thụ”**\n\n- **Bối cảnh:** Khách hàng yêu cầu: “Hãy làm cho tôi nút xuất file Excel trên màn hình Đơn hàng.” Đây là một giải pháp đã được chọn sẵn.\n- **Vai trò BA:** BA của sản phẩm quản lý đơn hàng, làm việc với Trưởng phòng Vận hành Kinh doanh.\n- **Cách xử lý:** Người chỉ ghi chép (Order Taker) viết ngay User Story và làm nút xuất Excel. BA theo chuẩn BABOK hỏi trước: “Anh/chị xuất file Excel để làm gì?” — câu trả lời: họ copy số liệu vào báo cáo doanh thu và gửi Giám đốc mỗi sáng 8h.\n- **Kết quả:** Thay vì làm nút, nhóm xây dashboard doanh thu tự động gửi email 08:00 với đúng số liệu đó — không còn xuất tay, không còn lỗi định dạng, Giám đốc mở được trên mobile. Công sức giảm từ 5 ngày xuống 2 ngày.\n- **Bài học:** BA không chỉ ghi lại giải pháp khách hàng tự nghĩ ra, mà phải tìm hiểu Nhu cầu gốc rễ (Need) để đề xuất Giải pháp tối ưu (Solution)."
+    },
+    {
+      "step_id": "BA-U1-L1--s5-business-analysis-vs-project-management",
+      "step_type": "THEORY_CARD",
+      "heading": "Business analysis vs. project management",
+      "heading_vi": "Phân tích nghiệp vụ và quản lý dự án: hai công việc khác nhau",
+      "content": "A business analyst owns **what must change and why**: the need, the value it creates, and the requirements a solution must satisfy. A project manager owns **how the work is delivered**: scope baseline, schedule, cost, risk, quality and stakeholder communication.\n\nOn small initiatives one person may wear both hats, but the questions stay different: *\"Are these the right requirements, complete and verifiable?\"* versus *\"Will we deliver within the constraints we agreed?\"*. Mixing the two roles is how teams deliver the wrong solution on time and on budget — with nobody accountable for the fact that it was the wrong solution.",
+      "content_vi": "Business Analyst chịu trách nhiệm **cần thay đổi cái gì và vì sao**: nhu cầu, giá trị mà thay đổi đó tạo ra, và các yêu cầu mà giải pháp phải thoả mãn. Project Manager chịu trách nhiệm **công việc được thực hiện như thế nào**: baseline phạm vi, tiến độ, chi phí, rủi ro, chất lượng và truyền thông với stakeholder.\n\nỞ dự án nhỏ, một người có thể kiêm cả hai vai, nhưng câu hỏi vẫn khác nhau: *\"Đây có phải là những yêu cầu đúng, đầy đủ và kiểm chứng được?\"* so với *\"Chúng ta có hoàn thành trong ràng buộc đã cam kết không?\"*. Nhầm lẫn hai vai trò là cách các đội bàn giao đúng hạn, đúng ngân sách nhưng sai giải pháp — và không ai chịu trách nhiệm về việc đó."
+    },
+    {
+      "step_id": "BA-U1-L1--s6-where-business-analysis-work-happens",
+      "step_type": "THEORY_CARD",
+      "heading": "Where business analysis work happens",
+      "heading_vi": "Công việc phân tích nghiệp vụ diễn ra ở đâu",
+      "content": "BABOK v3 does not tie business analysis to projects. The work happens at three levels:\n\n- **Strategic** — should the enterprise change direction at all? (portfolio, capability, market positioning)\n- **Initiative / tactical** — which project, product or process change delivers that direction?\n- **Operational** — how do we improve the work people do every day?\n\nThe same six core concepts apply at every level; only the time horizon, the stakeholders and the acceptable cost of being wrong change. A BA who can only think in projects usually arrives one decision too late.",
+      "content_vi": "BABOK v3 không gắn phân tích nghiệp vụ với dự án. Công việc này diễn ra ở ba tầng:\n\n- **Chiến lược** — doanh nghiệp có nên đổi hướng hay không? (danh mục đầu tư, năng lực, định vị thị trường)\n- **Sáng kiến / chiến thuật** — dự án, sản phẩm hay thay đổi quy trình nào hiện thực hoá hướng đó?\n- **Vận hành** — làm sao cải thiện công việc hằng ngày của nhân viên?\n\nSáu khái niệm cốt lõi đúng ở mọi tầng; chỉ khác nhau về tầm nhìn thời gian, stakeholder và mức chi phí chấp nhận được khi sai. Một BA chỉ biết tư duy theo dự án thường ra quyết định muộn hơn một nhịp."
+    },
+    {
+      "step_id": "BA-U1-L1--s7-what-a-ba-does-not-own",
+      "step_type": "THEORY_CARD",
+      "heading": "What a BA does not own",
+      "heading_vi": "BA không sở hữu những gì",
+      "content": "A BA does not own the architecture, the code, the test plan or the delivery schedule — and saying so protects the role rather than shrinking it.\n\nWhat the BA owns is the **quality of the decision**: is the problem real, is the need understood, are the requirements complete and verifiable, is the recommended solution justified by value? When a BA starts owning the code or the Gantt chart, the requirements nobody is guarding quietly degrade — and the defect is found by users, not by tests.",
+      "content_vi": "BA không sở hữu kiến trúc hệ thống, code, kế hoạch kiểm thử hay tiến độ bàn giao — nói rõ điều này để bảo vệ vai trò, không phải để thu nhỏ vai trò.\n\nThứ BA sở hữu là **chất lượng của quyết định**: vấn đề có thật không, nhu cầu đã hiểu đúng chưa, yêu cầu có đầy đủ và kiểm chứng được không, giải pháp đề xuất có được chứng minh bằng giá trị không? Khi BA bắt đầu sở hữu code hay biểu đồ Gantt, phần yêu cầu không còn ai canh sẽ lặng lẽ xuống cấp — và lỗi do người dùng phát hiện, không phải do kiểm thử."
+    },
+    {
+      "step_id": "BA-U1-L1--s8-job-titles-and-the-certification-ladder",
+      "step_type": "THEORY_CARD",
+      "heading": "Job titles and the certification ladder",
+      "heading_vi": "Chức danh và lộ trình chứng chỉ",
+      "content": "The same work is sold under many names: Business Analyst, IT Business Analyst, Systems Analyst, Process Analyst, Product Owner, Product Manager, Functional Consultant, Data/Business Analyst. The title predicts the tools you use, not the tasks you perform — BABOK's definition is behavioural: whoever performs business analysis tasks is a business analyst.\n\nIIBA's ladder maps experience to credentials: **ECBA** (entry certificate), **CCBA** (2–3 years), **CBAP** (5+ years), plus the **AAC** for agile contexts. Certifications test the same six knowledge areas and 50 techniques you practise daily; they open interviews, they do not replace having shipped a change.",
+      "content_vi": "Cùng một công việc được bán dưới nhiều tên: Business Analyst, IT Business Analyst, Systems Analyst, Process Analyst, Product Owner, Product Manager, Functional Consultant, Data/Business Analyst. Chức danh dự báo công cụ bạn dùng, không dự báo tác vụ bạn làm — định nghĩa của BABOK mang tính hành vi: ai thực hiện tác vụ phân tích nghiệp vụ thì người đó là business analyst.\n\nLộ trình chứng chỉ IIBA gắn kinh nghiệm với chứng chỉ: **ECBA** (chứng chỉ đầu vào), **CCBA** (2–3 năm), **CBAP** (5+ năm), thêm **AAC** cho bối cảnh agile. Chứng chỉ kiểm tra đúng 6 knowledge area và 50 kỹ thuật bạn dùng hằng ngày; nó mở cửa phỏng vấn, nhưng không thay thế việc đã từng bàn giao một thay đổi thật."
+    },
+    {
+      "step_id": "BA-U1-L1--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L1--s10-step-10",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

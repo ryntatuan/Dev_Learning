@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "id": "js-30-days",
+  "title": "30 Days Of JavaScript",
+  "format": "markdown",
+  "contentLang": "en",
+  "runnerType": "js-worker",
+  "hasAutoGrader": true,
+  "hasDomStudio": true,
+  "hasCapstone": true,
+  "sharedDatasets": {
+    "countries": "data/countries_data.js"
+  },
+  "markdownConventions": {
+    "stripBeforeHeadingPattern": "^#\\s+(?:📔\\s*)?Day\\s+\\d+.*$",
+    "exerciseHeadingPattern": "^#{1,2}\\s*(?:💻\\s*)?(?:Day\\s+\\d+\\s*:\\s*)?Exercises?\\b.*$",
+    "stripNavPattern": "^\\[(?:<<\\s*)?Day\\s+\\d+.*?\\)\\s*(?:\\|\\s*\\[Day\\s+\\d+.*?\\))?$"
+  },
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Track 1: Foundations (Day 01–08)"
+    },
+    {
+      "id": "data",
+      "title": "Track 2: Data & FP (Day 09–14)"
+    },
+    {
+      "id": "architecture",
+      "title": "Track 3: OOP, Storage & Async (Day 15–20)"
+    },
+    {
+      "id": "dom",
+      "title": "Track 4: DOM & Mini-Projects (Day 21–30)"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "day-01",
+      "order": 1,
+      "trackId": "foundations",
+      "title": "Introduction",
+      "keywords": [
+        "setup",
+        "node",
+        "console",
+        "variables",
+        "comments"
+      ],
+      "sourcePath": "lessons/day-01.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-02",
+      "order": 2,
+      "trackId": "foundations",
+      "title": "Data Types",
+      "keywords": [
+        "primitive",
+        "string",
+        "math",
+        "random",
+        "casting"
+      ],
+      "sourcePath": "lessons/day-02.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-03",
+      "order": 3,
+      "trackId": "foundations",
+      "title": "Booleans, Operators, Date",
+      "keywords": [
+        "truthy",
+        "falsy",
+        "operators",
+        "ternary",
+        "date",
+        "prompt"
+      ],
+      "sourcePath": "lessons/day-03.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-04",
+      "order": 4,
+      "trackId": "foundations",
+      "title": "Conditionals",
+      "keywords": [
+        "if",
+        "else",
+        "switch",
+        "ternary"
+      ],
+      "sourcePath": "lessons/day-04.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-05",
+      "order": 5,
+      "trackId": "foundations",
+      "title": "Arrays",
+      "keywords": [
+        "array",
+        "push",
+        "pop",
+        "shift",
+        "unshift",
+        "slice",
+        "splice",
+        "sort"
+      ],
+      "sourcePath": "lessons/day-05.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-06",
+      "order": 6,
+      "trackId": "foundations",
+      "title": "Loops",
+      "keywords": [
+        "for",
+        "while",
+        "do-while",
+        "for-of",
+        "break",
+        "continue"
+      ],
+      "sourcePath": "lessons/day-06.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-07",
+      "order": 7,
+      "trackId": "foundations",
+      "title": "Functions",
+      "keywords": [
+        "declaration",
+        "expression",
+        "arrow",
+        "parameters",
+        "default",
+        "rest"
+      ],
+      "sourcePath": "lessons/day-07.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-08",
+      "order": 8,
+      "trackId": "foundations",
+      "title": "Objects",
+      "keywords": [
+        "scope",
+        "object",
+        "keys",
+        "values",
+        "entries",
+        "assign",
+        "hasOwnProperty"
+      ],
+      "sourcePath": "lessons/day-08.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-09",
+      "order": 9,
+      "trackId": "data",
+      "title": "Higher Order Functions",
+      "keywords": [
+        "callback",
+        "map",
+        "filter",
+        "reduce",
+        "find",
+        "some",
+        "every",
+        "sort",
+        "setInterval"
+      ],
+      "sourcePath": "lessons/day-09.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-10",
+      "order": 10,
+      "trackId": "data",
+      "title": "Sets and Maps",
+      "keywords": [
+        "set",
+        "map",
+        "unique",
+        "union",
+        "intersection",
+        "difference"
+      ],
+      "sourcePath": "lessons/day-10.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-11",
+      "order": 11,
+      "trackId": "data",
+      "title": "Destructuring and Spreading",
+      "keywords": [
+        "destructuring",
+        "spread",
+        "rest",
+        "operator"
+      ],
+      "sourcePath": "lessons/day-11.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-12",
+      "order": 12,
+      "trackId": "data",
+      "title": "Regular Expressions",
+      "keywords": [
+        "regex",
+        "regexp",
+        "match",
+        "test",
+        "replace",
+        "search",
+        "flags"
+      ],
+      "sourcePath": "lessons/day-12.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-13",
+      "order": 13,
+      "trackId": "data",
+      "title": "Console Object Methods",
+      "keywords": [
+        "console",
+        "log",
+        "table",
+        "warn",
+        "error",
+        "time",
+        "group",
+        "count"
+      ],
+      "sourcePath": "lessons/day-13.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-14",
+      "order": 14,
+      "trackId": "data",
+      "title": "Error Handling",
+      "keywords": [
+        "try",
+        "catch",
+        "finally",
+        "throw",
+        "referenceerror",
+        "syntaxerror",
+        "typeerror"
+      ],
+      "sourcePath": "lessons/day-14.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-15",
+      "order": 15,
+      "trackId": "architecture",
+      "title": "Classes",
+      "keywords": [
+        "oop",
+        "class",
+        "constructor",
+        "getter",
+        "setter",
+        "static",
+        "inheritance",
+        "super"
+      ],
+      "sourcePath": "lessons/day-15.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-16",
+      "order": 16,
+      "trackId": "architecture",
+      "title": "JSON",
+      "keywords": [
+        "json",
+        "parse",
+        "stringify",
+        "reviver",
+        "replacer"
+      ],
+      "sourcePath": "lessons/day-16.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-17",
+      "order": 17,
+      "trackId": "architecture",
+      "title": "Web Storages",
+      "keywords": [
+        "localStorage",
+        "sessionStorage",
+        "setItem",
+        "getItem",
+        "clear"
+      ],
+      "sourcePath": "lessons/day-17.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-18",
+      "order": 18,
+      "trackId": "architecture",
+      "title": "Promises",
+      "keywords": [
+        "callback",
+        "promise",
+        "fetch",
+        "async",
+        "await",
+        "then",
+        "catch"
+      ],
+      "sourcePath": "lessons/day-18.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-19",
+      "order": 19,
+      "trackId": "architecture",
+      "title": "Closures",
+      "keywords": [
+        "closure",
+        "lexical",
+        "scope",
+        "inner",
+        "function"
+      ],
+      "sourcePath": "lessons/day-19.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-20",
+      "order": 20,
+      "trackId": "architecture",
+      "title": "Writing Clean Codes",
+      "keywords": [
+        "style",
+        "guide",
+        "airbnb",
+        "standard",
+        "clean",
+        "code",
+        "conventions"
+      ],
+      "sourcePath": "lessons/day-20.md",
+      "domStudio": false
+    },
+    {
+      "id": "day-21",
+      "order": 21,
+      "trackId": "dom",
+      "title": "DOM",
+      "keywords": [
+        "querySelector",
+        "getElementById",
+        "classList",
+        "textContent",
+        "innerHTML"
+      ],
+      "sourcePath": "lessons/day-21.md",
+      "domStudio": true
+    },
+    {
+      "id": "day-22",
+      "order": 22,
+      "trackId": "dom",
+      "title": "Manipulating DOM Object",
+      "keywords": [
+        "createElement",
+        "appendChild",
+        "removeChild"
+      ],
+      "sourcePath": "lessons/day-22.md",
+      "domStudio": true
+    },
+    {
+      "id": "day-23",
+      "order": 23,
+      "trackId": "dom",
+      "title": "Event Listeners",
+      "keywords": [
+        "addEventListener",
+        "click",
+        "input",
+        "change",
+        "keypress"
+      ],
+      "sourcePath": "lessons/day-23.md",
+      "domStudio": true
+    },
+    {
+      "id": "day-24",
+      "order": 24,
+      "trackId": "dom",
+      "title": "Mini Project: Solar System",
+      "keywords": [
+        "project",
+        "gravity",
+        "weight",
+        "planet",
+        "dom"
+      ],
+      "sourcePath": "lessons/day-24.md",
+      "domStudio": true
+    },
+    {
+      "id": "day-25",
+      "order": 25,
+      "trackId": "dom",
+      "title": "World Countries Data Vis 1",
+      "keywords": [
+        "project",
+        "chart",
+        "bar",
+        "population",
+        "languages",
+        "countries"
+      ],
+      "sourcePath": "lessons/day-25.md",
+      "domStudio": true
+    },
+    {
+      "id": "day-26",
+      "order": 26,
+      "trackId": "dom",
+      "title": "World Countries Data Vis 2",
+      "keywords": [
+        "project",
+        "filter",
+        "search",
+        "startsWith",
+        "countries"
+      ],
+      "sourcePath": "lessons/day-26.md",
+      "domStudio": true
+    },
+    {
+      "id": "day-27",
+      "order": 27,
+      "trackId": "dom",
+      "title": "Mini Project: Portfolio",
+      "keywords": [
+        "project",
+        "portfolio",
+        "animation",
+        "dom"
+      ],
+      "sourcePath": "lessons/day-27.md",
+      "domStudio": true
+    },
+    {
+      "id": "day-28",
+      "order": 28,
+      "trackId": "dom",
+      "title": "Mini Project: Leaderboard",
+      "keywords": [
+        "project",
+        "leaderboard",
+        "sort",
+        "add",
+        "delete",
+        "score"
+      ],
+      "sourcePath": "lessons/day-28.md",
+      "domStudio": true
+    },
+    {
+      "id": "day-29",
+      "order": 29,
+      "trackId": "dom",
+      "title": "Mini Project: Animating Characters",
+      "keywords": [
+        "project",
+        "animation",
+        "fonts",
+        "colors",
+        "setInterval"
+      ],
+      "sourcePath": "lessons/day-29.md",
+      "domStudio": true
+    },
+    {
+      "id": "day-30",
+      "order": 30,
+      "trackId": "dom",
+      "title": "Final Projects",
+      "keywords": [
+        "final",
+        "project",
+        "countries",
+        "search",
+        "form",
+        "validation",
+        "regex"
+      ],
+      "sourcePath": "lessons/day-30.md",
+      "domStudio": true
+    }
+  ]
+}

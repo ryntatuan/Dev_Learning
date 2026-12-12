@@ -1,0 +1,107 @@
+{
+  "lesson_id": "DATA-U1-L2",
+  "unit_id": "DATA-UNIT-1",
+  "unit_title": "Data Analytics (4 Maturity Levels, Data Cleaning) & Advanced Excel Modeling for BA/PM",
+  "unit_title_vi": "Phân tích Dữ liệu (Data Analytics), Làm sạch Dữ liệu & Mô hình hóa Excel Nâng cao cho BA/PM",
+  "title": "Advanced Excel & Project Sensitivity Analysis for BA/PM (XLOOKUP, INDEX/MATCH, Pivot, Power Query, What-If)",
+  "title_vi": "Excel Nâng cao & Phân tích Độ nhạy Dự án cho BA/PM (XLOOKUP, INDEX/MATCH, Pivot, Power Query, What-If)",
+  "mermaid_diagram": "flowchart LR\n    A[\"Raw data from many sources<br/>(CSV, DB, wide reports)\"] --> B[\"Power Query:<br/>Clean, Merge & Unpivot\"]\n    B --> C[\"Data Model & formulas:<br/>XLOOKUP, SUMIFS, DAX\"]\n    C --> D[\"PivotTable &<br/>What-If Analysis (Goal Seek)\"]\n    D --> E[\"Interactive Excel Dashboard<br/>(Slicers & Charts)\"]",
+  "key_takeaways": [
+    "XLOOKUP or INDEX/MATCH replaces VLOOKUP because it can look leftwards and fails visibly with an if_not_found argument.",
+    "SUMIFS, COUNTIFS and AVERAGEIFS are how a BA answers multi-condition business questions without a database.",
+    "Power Query automates the repeatable part of analysis: merge many files, clean, and unpivot a report into a normalised table without VBA.",
+    "Unpivoting is the single most useful transform for analysts, because reports arrive wide and analysis needs them long.",
+    "What-If analysis answers decision questions: Goal Seek for a target, Data Table for sensitivity, Scenario Manager to compare best, base and worst case."
+  ],
+  "real_world_example": "**Context:** A PMO spends two days every month merging 14 branch files into a report, and the result still contains errors from copy-paste.\n**BA role:** I rebuild the monthly reporting model so it runs in minutes and is auditable.\n**What I did:** Moved the merge into Power Query: folder connector, remove duplicates, trim inconsistent branch names, then **unprompt the wide month columns** into a normalised table. Replaced VLOOKUP with XLOOKUP for the product master, added SUMIFS/COUNTIFS for the KPIs, and built a two-variable Data Table for sensitivity of revenue to price and volume. Added Scenario Manager for best, base and worst case.\n**Outcome:** Monthly reporting went from 2 days to 25 minutes; the unpivoted model cut reconciliation errors to zero; the sensitivity table became the input the steering committee actually uses to choose a price.\n**Lesson:** The value of Excel modelling is repeatability — moving the logic into Power Query turns an artisan task into a controlled process.",
+  "steps": [
+    {
+      "step_id": "DATA-U1-L2--s1-the-core-excel-formula-set-for-bas-and-pms",
+      "step_type": "THEORY_CARD",
+      "heading": "The core Excel formula set for BAs and PMs",
+      "heading_vi": "Bộ Công thức Excel Cốt lõi cho BA/PM",
+      "content": "1. **Multi-dimensional lookup:** `XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found])` or `INDEX(return_range, MATCH(lookup_value, lookup_range, 0))` — both fix the left-to-right-only limitation of `VLOOKUP`.\n2. **Multi-condition statistics:** `SUMIFS`, `COUNTIFS`, `AVERAGEIFS`.\n3. **Text handling and cleaning:** `TRIM`, `TEXT`, `LEFT/MID/RIGHT`, `IFERROR`.",
+      "content_vi": "1) Tra cứu đa chiều: `XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found])` hoặc kết hợp `INDEX(return_range, MATCH(lookup_val, lookup_range, 0))` (khắc phục nhược điểm chỉ tra từ trái sang phải của `VLOOKUP`). 2) Thống kê nhiều điều kiện: `SUMIFS`, `COUNTIFS`, `AVERAGEIFS`. 3) Xử lý chuỗi & làm sạch: `TRIM`, `TEXT`, `LEFT/MID/RIGHT`, `IFERROR`."
+    },
+    {
+      "step_id": "DATA-U1-L2--s2-power-query-etl-inside-excel-and-what-if-analysi",
+      "step_type": "THEORY_CARD",
+      "heading": "Power Query (ETL inside Excel) and What-If analysis for PMs and BAs",
+      "heading_vi": "Power Query (ETL trong Excel) & What-If Analysis cho PM/BA",
+      "content": "- **Power Query (Get & Transform):** automates merging many CSV/Excel files and **unpivoting columns** — turning a wide report into a normalised (1NF) long table — without writing VBA.\n- **What-If analysis:** **Goal Seek** (find the input that reaches a target, e.g. how many orders are needed for NPV = 0), **Data Table** (a one- or two-variable sensitivity matrix) and **Scenario Manager** (compare best case, base case and worst case).",
+      "content_vi": "`Power Query (Get & Transform)`: Tự động hóa việc nối nhiều file CSV/Excel, `Unpivot Columns` (chuyển bảng báo cáo ngang thành bảng dữ liệu dọc chuẩn hóa 1NF) mà không cần viết VBA. `What-If Analysis`: Gồm `Goal Seek` (Tìm giá trị đầu vào để đạt mục tiêu đầu ra, VD: cần bán bao nhiêu đơn để đạt điểm hòa vốn `NPV = 0`), `Data Table` (Ma trận độ nhạy 1 hoặc 2 biến) và `Scenario Manager` (So sánh 3 kịch bản Best Case / Base Case / Worst Case)."
+    },
+    {
+      "step_id": "DATA-U1-L2--s3-pivottable-mechanics-a-ba-has-to-specify",
+      "step_type": "THEORY_CARD",
+      "heading": "PivotTable mechanics a BA has to specify",
+      "heading_vi": "Cơ chế PivotTable mà BA phải đặc tả",
+      "content": "- **Four drop zones do four different jobs:** Rows and Columns are dimensions, Values are measures, Filters restrict the population. A field in the wrong zone is the most common pivot bug.\n- **Value settings matter:** `Sum` vs `Count` vs `Distinct Count` produce different business answers; `% of Grand Total` and `% of Parent Row` answer share questions without extra formulas.\n- **Dates group into years, quarters and months** only if the column is a real date; text dates give 300 distinct labels and a pivot nobody can read.\n- **A calculated field works on the sum of fields**, not row by row, so `Profit %` must be `SUM(profit)/SUM(revenue)`; a row-level ratio needs a helper column in the source.\n- **Refresh is manual by default.** On a shared file, state who refreshes and when, or people will read last week's numbers with today's confidence.\n- **Cardinality is a design limit:** a pivot with 4 000 rows of customer names is a table, not an analysis — filter to the top 20 plus \"Other\".",
+      "content_vi": "- **Bốn vùng thả làm bốn việc khác nhau:** Rows và Columns là chiều, Values là trường đo, Filters giới hạn tổng thể. Đặt trường sai vùng là lỗi pivot phổ biến nhất.\n- **Thiết lập giá trị rất quan trọng:** `Sum` khác `Count` khác `Distinct Count` và cho ra câu trả lời nghiệp vụ khác nhau; `% of Grand Total` và `% of Parent Row` trả lời câu hỏi tỷ trọng mà không cần thêm công thức.\n- **Ngày chỉ nhóm được theo năm, quý, tháng** khi cột đúng kiểu ngày; ngày dạng text tạo ra 300 nhãn riêng biệt và một bảng pivot không ai đọc nổi.\n- **Calculated field tính trên tổng của các trường**, không tính từng dòng, nên `Profit %` phải là `SUM(profit)/SUM(revenue)`; muốn tỷ lệ theo dòng thì phải thêm cột phụ ở nguồn.\n- **Làm mới dữ liệu mặc định là thao tác tay.** Với file dùng chung, phải nêu ai làm mới và khi nào, nếu không người ta sẽ đọc số của tuần trước với niềm tin của hôm nay.\n- **Số lượng phần tử là giới hạn thiết kế:** pivot có 4 000 dòng tên khách hàng là một cái bảng, không phải phân tích — hãy lọc top 20 và nhóm \"Khác\"."
+    },
+    {
+      "step_id": "DATA-U1-L2--s4-sensitivity-analysis-which-assumption-actually-d",
+      "step_type": "THEORY_CARD",
+      "heading": "Sensitivity analysis: which assumption actually decides the outcome",
+      "heading_vi": "Phân tích độ nhạy: giả định nào thực sự quyết định kết quả",
+      "content": "Base case: a 3-year project, NPV = 1 200 million VND, discount rate 12 %.\n\n**One-way sensitivity** (change one driver at a time by ±10 %):\n\n| Driver | -10 % | Base | +10 % | Swing |\n|---|---|---|---|---|\n| Price | 640 | 1 200 | 1 760 | 1 120 |\n| Volume | 720 | 1 200 | 1 680 | 960 |\n| Unit cost | 1 640 | 1 200 | 760 | 880 |\n| Discount rate | 1 385 | 1 200 | 1 030 | 355 |\n\n- **A tornado chart sorts by swing:** price and volume matter most, the discount rate barely moves the answer. That ranking is the message for the steering committee.\n- **Break-even point:** with all else fixed, volume can fall 32 % before NPV turns negative — that number is the risk statement, not the base case.\n- **Two-way Data Table** (price × volume) shows the combinations that keep NPV positive and the combinations that do not.\n- **State the assumption log with the chart:** every sensitivity number is only as good as the base-case assumptions behind it.",
+      "content_vi": "Kịch bản cơ sở: dự án 3 năm, NPV = 1 200 triệu VND, suất chiết khấu 12 %.\n\n**Độ nhạy một chiều** (đổi từng yếu tố ±10 %):\n\n| Yếu tố | -10 % | Cơ sở | +10 % | Biên dao động |\n|---|---|---|---|---|\n| Giá | 640 | 1 200 | 1 760 | 1 120 |\n| Sản lượng | 720 | 1 200 | 1 680 | 960 |\n| Chi phí đơn vị | 1 640 | 1 200 | 760 | 880 |\n| Suất chiết khấu | 1 385 | 1 200 | 1 030 | 355 |\n\n- **Biểu đồ tornado sắp theo biên dao động:** giá và sản lượng quan trọng nhất, suất chiết khấu gần như không làm đổi kết quả. Chính thứ hạng đó là thông điệp cho ban chỉ đạo.\n- **Điểm hoà vốn:** giữ nguyên các yếu tố khác, sản lượng có thể giảm 32 % trước khi NPV âm — con số đó mới là phát biểu về rủi ro, không phải kịch bản cơ sở.\n- **Data Table hai chiều** (giá × sản lượng) cho thấy tổ hợp nào giữ NPV dương và tổ hợp nào không.\n- **Ghi nhật ký giả định kèm biểu đồ:** mọi con số độ nhạy chỉ đáng tin bằng các giả định của kịch bản cơ sở đứng sau nó."
+    },
+    {
+      "step_id": "DATA-U1-L2--s5-scenario-analysis-best-base-and-worst-with-proba",
+      "step_type": "THEORY_CARD",
+      "heading": "Scenario analysis: best, base and worst with probabilities",
+      "heading_vi": "Phân tích kịch bản: tốt nhất, cơ sở, xấu nhất kèm xác suất",
+      "content": "| Scenario | Probability | NPV (million VND) | Weighted |\n|---|---|---|---|\n| Best — price +8 %, volume +15 % | 20 % | 2 150 | 430 |\n| Base — plan as approved | 55 % | 1 200 | 660 |\n| Worst — launch delayed 6 months, volume -20 % | 25 % | -310 | -78 |\n| **Expected value** | 100 % | | **1 012** |\n\n- **Expected value is not the recommendation**, it is a way to compare options that carry different risk. A project with EMV 1 012 and a 25 % chance of losing money is a different decision from a project with EMV 1 000 and no downside.\n- **Name the trigger for each scenario:** \"worst case is defined as launch after 1 September\", so everyone knows when the project has entered it.\n- **Agree the response in advance:** if the worst case starts, the pre-approved action is to cut scope item 4 and 5, not to hold another meeting.\n- **Keep the number of scenarios at three or four.** Fifteen scenarios produce a spreadsheet nobody trusts and a decision nobody owns.",
+      "content_vi": "| Kịch bản | Xác suất | NPV (triệu VND) | Gia quyền |\n|---|---|---|---|\n| Tốt nhất — giá +8 %, sản lượng +15 % | 20 % | 2 150 | 430 |\n| Cơ sở — đúng kế hoạch đã duyệt | 55 % | 1 200 | 660 |\n| Xấu nhất — ra mắt trễ 6 tháng, sản lượng -20 % | 25 % | -310 | -78 |\n| **Giá trị kỳ vọng** | 100 % | | **1 012** |\n\n- **Giá trị kỳ vọng không phải khuyến nghị**, nó là cách so sánh các phương án có mức rủi ro khác nhau. Một dự án EMV 1 012 nhưng có 25 % khả năng lỗ là quyết định khác với dự án EMV 1 000 và không có khả năng lỗ.\n- **Nêu rõ điều kiện kích hoạt từng kịch bản:** \"xấu nhất được định nghĩa là ra mắt sau ngày 1/9\", để mọi người biết khi nào dự án đã rơi vào kịch bản đó.\n- **Thống nhất trước phương án phản ứng:** nếu kịch bản xấu xảy ra, hành động đã được duyệt là cắt hạng mục 4 và 5, không phải họp thêm một cuộc nữa.\n- **Giữ số kịch bản ở mức ba hoặc bốn.** Mười lăm kịch bản tạo ra một file tính không ai tin và một quyết định không ai chịu trách nhiệm."
+    },
+    {
+      "step_id": "DATA-U1-L2--s6-npv-and-irr-in-the-language-a-stakeholder-uses",
+      "step_type": "THEORY_CARD",
+      "heading": "NPV and IRR in the language a stakeholder uses",
+      "heading_vi": "NPV và IRR bằng ngôn ngữ nhà đầu tư hiểu",
+      "content": "- **NPV answers \"is this worth more than the money costs?\"** Discount every future cash flow at the company's cost of capital (say 12 %) and subtract the investment. NPV above zero means the project earns more than the alternative use of the same money.\n- **IRR is the discount rate at which NPV becomes zero** — the project's own return. Compare it with the hurdle rate: IRR 18 % against a 12 % hurdle is a 6-point margin; IRR 13 % is a thin bet.\n- **Excel, exactly:** `=NPV(rate, range_of_period_cash_flows) + initial_investment` (the initial outflow is *not* inside `NPV`), or `=XNPV(rate, values, dates)` when dates are irregular, and `=IRR(range)` / `=XIRR(values, dates)`.\n- **Common traps:** mixing monthly cash flows with an annual rate, forgetting working capital, forgetting tax, and comparing an IRR of a 3-year project with one of a 10-year project as if they were equal.\n- **Payback period** is what operational stakeholders actually ask for: \"we recover the 4.5 billion in 26 months\". Report NPV, IRR and payback together — each answers a different question.",
+      "content_vi": "- **NPV trả lời \"dự án này có đáng hơn chi phí của đồng tiền không?\"** Chiết khấu mọi dòng tiền tương lai theo chi phí vốn của công ty (giả sử 12 %) rồi trừ khoản đầu tư. NPV dương nghĩa là dự án sinh lời hơn phương án dùng tiền khác.\n- **IRR là suất chiết khấu làm NPV bằng 0** — chính là tỷ suất sinh lời của dự án. Hãy so với ngưỡng yêu cầu: IRR 18 % so với ngưỡng 12 % là biên 6 điểm; IRR 13 % là một canh bạc mỏng.\n- **Công thức Excel chính xác:** `=NPV(rate, vùng dòng tiền các kỳ) + vốn đầu tư ban đầu` (khoản chi ban đầu *không* nằm trong `NPV`), hoặc `=XNPV(rate, values, dates)` khi ngày không đều, và `=IRR(vùng)` / `=XIRR(values, dates)`.\n- **Bẫy thường gặp:** trộn dòng tiền theo tháng với lãi suất theo năm, quên vốn lưu động, quên thuế, và so IRR của dự án 3 năm với dự án 10 năm như thể chúng ngang nhau.\n- **Thời gian hoàn vốn** mới là thứ nhà điều hành thật sự hỏi: \"thu hồi 4,5 tỷ trong 26 tháng\". Hãy báo cáo NPV, IRR và thời gian hoàn vốn cùng nhau — mỗi con số trả lời một câu hỏi khác."
+    },
+    {
+      "step_id": "DATA-U1-L2--s7-model-hygiene-assumptions-log-no-hard-codes-audi",
+      "step_type": "THEORY_CARD",
+      "heading": "Model hygiene: assumptions log, no hard-codes, audit trail",
+      "heading_vi": "Vệ sinh mô hình: nhật ký giả định, không hard-code, dấu vết kiểm toán",
+      "content": "- **Separate the three layers:** `Inputs` (one cell per assumption, blue font), `Calculations` (formulas only, black font), `Outputs` (the tables and charts stakeholders read). One tab mixing all three cannot be reviewed.\n- **No hard-coded numbers inside formulas.** `=B5*0.12` hides a tax rate; `=B5*TaxRate` with a named range makes it visible, changeable and auditable in one place.\n- **Assumptions log:** every assumption with value, unit, source, owner and date. \"Growth 8 % — source: board plan v3, owner: CFO, 12/02/2026\" survives a change of analyst; a bare 8 % does not.\n- **Consistency checks at the top of the output tab:** cross-foot totals, row counts, and a reconciliation line against the source system (for example variance under 1 %).\n- **One formula per column, filled down.** Visually identical but differently written formulas are how a total quietly loses three rows.\n- **Colour and protection:** inputs coloured and unlocked, formulas black and protected, errors listed in a red panel. A model is done when a colleague can change one input, refresh, and trust the output without asking you.",
+      "content_vi": "- **Tách ba lớp:** `Inputs` (mỗi giả định một ô, chữ xanh), `Calculations` (chỉ công thức, chữ đen), `Outputs` (bảng và biểu đồ người ra quyết định đọc). Một sheet trộn cả ba thì không thể review.\n- **Không hard-code số trong công thức.** `=B5*0.12` giấu mất thuế suất; `=B5*TaxRate` với named range làm nó hiện ra, sửa được và kiểm toán được ở một chỗ.\n- **Nhật ký giả định:** mỗi giả định kèm giá trị, đơn vị, nguồn, người chịu trách nhiệm và ngày. \"Tăng trưởng 8 % — nguồn: kế hoạch HĐQT v3, chủ: CFO, 12/02/2026\" vẫn sống khi đổi người phân tích; con số 8 % trơ trọi thì không.\n- **Kiểm tra nhất quán đặt đầu tab kết quả:** cộng chéo tổng, đếm số dòng, và một dòng đối soát về hệ thống nguồn (ví dụ lệch dưới 1 %).\n- **Mỗi cột một công thức, kéo xuống.** Công thức trông giống nhau nhưng viết khác nhau chính là cách một tổng số âm thầm mất ba dòng.\n- **Màu và khoá bảo vệ:** ô nhập có màu và mở khoá, ô công thức chữ đen và khoá, lỗi liệt kê ở panel đỏ. Mô hình hoàn thành khi đồng nghiệp đổi một ô nhập, làm mới, và tin được kết quả mà không cần hỏi bạn."
+    },
+    {
+      "step_id": "DATA-U1-L2--s8-step-8",
+      "step_type": "DIAGRAM",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DATA-U1-L2--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DATA-U1-L2--s10-step-10",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "**Context:** A PMO spends two days every month merging 14 branch files into a report, and the result still contains errors from copy-paste.\n**BA role:** I rebuild the monthly reporting model so it runs in minutes and is auditable.\n**What I did:** Moved the merge into Power Query: folder connector, remove duplicates, trim inconsistent branch names, then **unprompt the wide month columns** into a normalised table. Replaced VLOOKUP with XLOOKUP for the product master, added SUMIFS/COUNTIFS for the KPIs, and built a two-variable Data Table for sensitivity of revenue to price and volume. Added Scenario Manager for best, base and worst case.\n**Outcome:** Monthly reporting went from 2 days to 25 minutes; the unpivoted model cut reconciliation errors to zero; the sensitivity table became the input the steering committee actually uses to choose a price.\n**Lesson:** The value of Excel modelling is repeatability — moving the logic into Power Query turns an artisan task into a controlled process.",
+      "content_vi": "**Bối cảnh:** PMO mất hai ngày mỗi tháng để gộp 14 tệp chi nhánh thành một báo cáo, và kết quả vẫn còn lỗi do copy-paste.\n**Vai trò BA:** Tôi dựng lại mô hình báo cáo tháng để chạy trong vài phút và kiểm toán được.\n**Tôi đã làm gì:** Chuyển phần gộp vào Power Query: kết nối thư mục, loại trùng, cắt khoảng trắng và chuẩn hoá tên chi nhánh, rồi **unpivot các cột tháng** thành bảng chuẩn hoá. Thay VLOOKUP bằng XLOOKUP cho bảng sản phẩm, thêm SUMIFS/COUNTIFS cho các KPI, và dựng Data Table hai biến cho độ nhạy doanh thu theo giá và sản lượng. Thêm Scenario Manager cho tốt nhất, cơ sở và xấu nhất.\n**Kết quả:** Báo cáo tháng từ 2 ngày xuống 25 phút; mô hình unpivot đưa lỗi đối chiếu về 0; bảng độ nhạy trở thành đầu vào mà ban chỉ đạo thực sự dùng để chọn giá.\n**Bài học:** Giá trị của mô hình Excel là tính lặp lại — đưa logic vào Power Query biến việc thủ công thành quy trình có kiểm soát."
+    },
+    {
+      "step_id": "DATA-U1-L2--s11-step-11",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

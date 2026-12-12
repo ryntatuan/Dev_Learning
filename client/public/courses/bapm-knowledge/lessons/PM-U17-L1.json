@@ -1,0 +1,76 @@
+{
+  "lesson_id": "PM-U17-L1",
+  "unit_id": "PM-UNIT-17",
+  "unit_title": "PMBOK 8 — The Seven Performance Domains (2.1–2.7)",
+  "unit_title_vi": "PMBOK 8 — Bảy miền hiệu suất (2.1–2.7)",
+  "title": "Domain 2.1 Governance — the navigation system for value",
+  "title_vi": "Miền 2.1 Quản trị — hệ thống định vị cho giá trị",
+  "mermaid_diagram": "flowchart TD\n    G[\"Governance\"] --> M1[\"Target metrics\"]\n    M1 --> M2[\"Signalling mechanisms\"]\n    M2 --> M3[\"Feedback mechanisms\"]\n    M3 --> M1\n    G --> S[\"Structured: PMO or board\"]\n    G --> SG[\"Self-governance: empowered team\"]\n    M2 --> LAG[\"Lagging: rear-view mirror\"]\n    M2 --> LEAD[\"Leading: predictive signals\"]",
+  "key_takeaways": [
+    "A finished project is not necessarily a successful one; governance is what separates the two.",
+    "Plans, schedules and reports are tools — the goal they serve is positive value that justifies the investment.",
+    "Governance has five functions: align with strategy, guide decisions and change, integrate risk and opportunity, unify processes, build feedback loops.",
+    "Structured governance fits predictable work; self-governance fits adaptive work but risks fragmented decisions without clear communication.",
+    "Leading indicators (stakeholders cancelling meetings) beat lagging indicators (final budget variance) because they arrive in time to act.",
+    "Aim for just enough governance — tailored to regulation, culture and complexity, never process for its own sake."
+  ],
+  "real_world_example": "**Context:** A 30-person digital-lending programme reporting green every month while three business stakeholders had quietly stopped attending steering meetings.\n**PM role:** I take over delivery and find a governance framework that is all checkboxes and no signals.\n**What I did:** Rebuilt governance around the three components. Target metrics: 6 outcome measures instead of 48 status fields. Signalling: added three leading indicators (stakeholder meeting attendance, decision cycle time, defect escape rate) with red/amber/green thresholds, alongside the existing lagging ones. Feedback: a monthly 30-minute review whose only agenda was what the signals changed. Kept structured oversight for regulatory gates and let the delivery squads self-govern everything else.\n**Outcome:** The attendance signal went red two weeks before the sponsor formally escalated, giving time to fix a real scope disagreement; decision cycle time fell from 11 days to 3; the programme finished without the compliance findings its predecessor collected.\n**Lesson:** Governance earns its keep the moment a leading indicator turns amber while every lagging indicator still looks green.",
+  "steps": [
+    {
+      "step_id": "PM-U17-L1--s1-finished-is-not-the-same-as-successful",
+      "step_type": "THEORY_CARD",
+      "heading": "Finished is not the same as successful",
+      "heading_vi": "Xong không giống thành công",
+      "content": "Every experienced PM has seen it: the project is marked done, the team moves on, and nobody can say whether it **delivered on its promise**. The difference between a finished project and a successful one is **effective governance** — a guiding framework that turns a tangled effort into a clear path.\n\nThe goal it protects: a project exists to create **positive value that justifies the investment**. Schedules, detailed plans and endless reports are **tools, not the goal**; their job is to point everyone in the same direction at the thing that matters — delivering value.\n\nGovernance is therefore the ship's **navigation system**: the framework that keeps the course, makes adjustments when the sea gets rough, and prevents the project from getting lost. It is explicitly **not** red tape or micromanagement; it is an intentional system in which every decision answers one question — *how do we get the most value out of this project?*\n\n**What governance actually owns, concretely.** The edition's editor calls governance the **glue** that adds everything together. Its processes are the *integrating* ones: authorising the project, integrating and aligning the plan, and — inside the executing focus area — the three governance processes **Manage Project Execution**, **Manage Quality Assurance** and **Manage Project Knowledge** (named as the sixth governance process, which tells you the domain is a set of six integrating processes rather than a single control gate).",
+      "content_vi": "PM nào có kinh nghiệm cũng từng thấy: dự án được đánh dấu hoàn thành, đội ngũ chuyển sang việc khác, và không ai nói được nó **có giao đúng lời hứa** hay không. Khác biệt giữa dự án xong và dự án thành công là **quản trị hiệu quả** — khung dẫn đường biến một nỗ lực rối rắm thành con đường rõ ràng.\n\nMục tiêu mà nó bảo vệ: dự án tồn tại để tạo **giá trị dương đủ biện minh cho khoản đầu tư**. Tiến độ, kế hoạch chi tiết và vô số báo cáo là **công cụ, không phải đích**; việc của chúng là hướng mọi người về cùng một phía, vào đúng thứ quan trọng — bàn giao giá trị.\n\nVì vậy quản trị là **hệ thống định vị** của con tàu: khung giữ hướng đi, điều chỉnh khi biển động, và ngăn dự án lạc đường. Nó **không** phải giấy tờ rườm rà hay quản lý vi mô; đó là một hệ thống có chủ đích, nơi mọi quyết định trả lời một câu — *làm sao lấy được nhiều giá trị nhất từ dự án này?*\n\n**Quản trị thực sự sở hữu những gì, cụ thể.** Biên tập viên ấn bản gọi quản trị là **keo dính** gắn mọi thứ lại. Các quy trình của nó là những quy trình *tích hợp*: cho phép dự án tồn tại, tích hợp và căn chỉnh kế hoạch, và — trong vùng trọng tâm thực hiện — ba quy trình quản trị **Quản lý Thực thi Dự án**, **Quản lý Đảm bảo Chất lượng** và **Quản lý Tri thức Dự án** (được gọi là quy trình quản trị thứ sáu, cho thấy miền này là một bộ sáu quy trình tích hợp chứ không phải một cổng kiểm soát duy nhất)."
+    },
+    {
+      "step_id": "PM-U17-L1--s2-five-functions-two-models",
+      "step_type": "THEORY_CARD",
+      "heading": "Five functions, two models",
+      "heading_vi": "Năm chức năng, hai mô hình",
+      "content": "What governance actually does:\n1. **Aligns** the project with the organisation's broader strategy.\n2. **Guides** decision-making and how change is handled.\n3. **Integrates** risk and **opportunity** management.\n4. **Unifies** processes so everyone works from the same playbook.\n5. Builds in **feedback loops** so the organisation keeps learning.\n\nTwo models, chosen by project type:\n- **Structured governance** — traditional, top-down, with a formal body (PMO or governance board) providing oversight. Right for **predictable** projects where control is essential, like a skyscraper.\n- **Self-governance** — the team itself is empowered and collectively accountable, common in agile. Right for fast, adaptive work, with one real risk: without crystal-clear communication it produces **fragmented decisions**, where one part of the team has no idea what another is doing.\n\nA hybrid of the two is normal. Whichever is used, effective governance rests on the same three components forming a cycle: **target metrics** (what does success look like, measurably) → **signalling mechanisms** (are we on track?) → **feedback mechanisms** (what do the signals teach us, and what do we adjust?).",
+      "content_vi": "Quản trị thực sự làm gì:\n1. **Căn chỉnh** dự án với chiến lược rộng hơn của tổ chức.\n2. **Dẫn dắt** việc ra quyết định và cách xử lý thay đổi.\n3. **Tích hợp** quản lý rủi ro và **cơ hội**.\n4. **Hợp nhất** quy trình để mọi người làm theo cùng một cẩm nang.\n5. Xây **vòng phản hồi** để tổ chức không ngừng học.\n\nHai mô hình, chọn theo loại dự án:\n- **Quản trị có cấu trúc** — truyền thống, từ trên xuống, có cơ quan chính thức (PMO hoặc hội đồng quản trị) giám sát. Phù hợp dự án **dự báo được** nơi kiểm soát là thiết yếu, như toà nhà cao tầng.\n- **Tự quản trị** — đội ngũ được trao quyền và cùng chịu trách nhiệm, phổ biến trong agile. Phù hợp công việc nhanh, thích ứng, với một rủi ro thật: thiếu truyền thông rõ ràng sẽ tạo **quyết định phân mảnh**, một phần đội không biết phần khác đang làm gì.\n\nMô hình lai giữa hai loại là bình thường. Dùng mô hình nào thì quản trị hiệu quả vẫn dựa trên ba thành phần tạo thành chu trình: **chỉ số mục tiêu** (thành công đo được trông thế nào) → **cơ chế tín hiệu** (ta có đúng hướng không?) → **cơ chế phản hồi** (tín hiệu dạy ta điều gì, và ta điều chỉnh gì?)."
+    },
+    {
+      "step_id": "PM-U17-L1--s3-leading-indicators-and-just-enough-governance",
+      "step_type": "THEORY_CARD",
+      "heading": "Leading indicators, and just enough governance",
+      "heading_vi": "Chỉ số dẫn dắt, và vừa đủ quản trị",
+      "content": "Signalling is where governance becomes a superpower, because it is **proactive**: a telescope that shows the road ahead with red, amber and green signals long before a problem arrives.\n- **Lagging indicators** — final budget variance, for example. They tell you what already happened: the rear-view mirror. Useful, but history.\n- **Leading indicators** — predictive. If key stakeholders suddenly cancel meetings or stop answering email, that is a strong leading indicator that something is going wrong, and it gives you a chance to fix it before the project goes off the rails.\n\n**Tailoring is mandatory.** You cannot download a generic governance template: regulation intensity, culture and project complexity all shape the design. The aim is never to pile on process — it is the **sweet spot of just enough governance**: enough to guide decisions, not enough to bog the project down.\n\nThe closing test is a good self-check: is your governance a set of **checkboxes proving compliance**, or a living system designed to guide every decision toward maximum value?",
+      "content_vi": "Tín hiệu là nơi quản trị thành siêu năng lực, vì nó **chủ động**: một ống nhòm cho thấy con đường phía trước với đèn đỏ, vàng, xanh rất lâu trước khi vấn đề tới.\n- **Chỉ số trễ** — ví dụ phương sai ngân sách cuối kỳ. Chúng cho biết điều đã xảy ra: gương chiếu hậu. Hữu ích, nhưng là lịch sử.\n- **Chỉ số dẫn dắt** — có tính dự báo. Nếu bên liên quan chủ chốt bỗng huỷ họp hoặc ngừng trả lời email, đó là tín hiệu dẫn dắt mạnh cho thấy có gì đó sai, và nó cho bạn cơ hội sửa trước khi dự án trật bánh.\n\n**Tailoring là bắt buộc.** Không thể tải một mẫu quản trị chung về dùng: mức độ quản chặt của ngành, văn hoá và độ phức tạp của dự án đều định hình thiết kế. Mục tiêu không bao giờ là chất thêm quy trình — mà là **điểm ngọt của vừa đủ quản trị**: đủ để dẫn dắt quyết định, không nhiều tới mức làm dự án ì ạch.\n\nCâu hỏi tự kiểm tra cuối cùng rất hữu ích: quản trị của bạn là một bộ **ô đánh dấu để chứng minh tuân thủ**, hay là hệ thống sống được thiết kế để dẫn mọi quyết định tới giá trị tối đa?"
+    },
+    {
+      "step_id": "PM-U17-L1--s4-step-4",
+      "step_type": "DIAGRAM",
+      "heading": "Section 4",
+      "heading_vi": "Phần 4",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L1--s5-step-5",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "**Context:** A 30-person digital-lending programme reporting green every month while three business stakeholders had quietly stopped attending steering meetings.\n**PM role:** I take over delivery and find a governance framework that is all checkboxes and no signals.\n**What I did:** Rebuilt governance around the three components. Target metrics: 6 outcome measures instead of 48 status fields. Signalling: added three leading indicators (stakeholder meeting attendance, decision cycle time, defect escape rate) with red/amber/green thresholds, alongside the existing lagging ones. Feedback: a monthly 30-minute review whose only agenda was what the signals changed. Kept structured oversight for regulatory gates and let the delivery squads self-govern everything else.\n**Outcome:** The attendance signal went red two weeks before the sponsor formally escalated, giving time to fix a real scope disagreement; decision cycle time fell from 11 days to 3; the programme finished without the compliance findings its predecessor collected.\n**Lesson:** Governance earns its keep the moment a leading indicator turns amber while every lagging indicator still looks green.",
+      "content_vi": "**Bối cảnh:** Một chương trình cho vay số 30 người báo cáo xanh mỗi tháng trong khi ba bên liên quan nghiệp vụ đã lặng lẽ thôi dự họp chỉ đạo.\n**Vai trò PM:** Tôi tiếp nhận bàn giao và thấy một khung quản trị toàn ô đánh dấu, không có tín hiệu.\n**Tôi đã làm gì:** Dựng lại quản trị quanh ba thành phần. Chỉ số mục tiêu: 6 thước đo kết quả thay cho 48 trường trạng thái. Tín hiệu: thêm ba chỉ số dẫn dắt (tỷ lệ dự họp của bên liên quan, thời gian chu kỳ quyết định, tỷ lệ lỗi lọt ra) với ngưỡng đỏ/vàng/xanh, bên cạnh các chỉ số trễ sẵn có. Phản hồi: buổi đánh giá 30 phút hằng tháng với chương trình duy nhất là tín hiệu đã làm thay đổi điều gì. Giữ giám sát có cấu trúc cho các cổng tuân thủ và để squad tự quản trị phần còn lại.\n**Kết quả:** Tín hiệu dự họp chuyển đỏ hai tuần trước khi nhà tài trợ chính thức báo động, đủ thời gian xử lý một bất đồng phạm vi thật; chu kỳ quyết định giảm từ 11 ngày xuống 3; chương trình kết thúc mà không có phát hiện tuân thủ như dự án trước.\n**Bài học:** Quản trị chứng minh giá trị đúng vào lúc một chỉ số dẫn dắt chuyển vàng trong khi mọi chỉ số trễ vẫn xanh."
+    },
+    {
+      "step_id": "PM-U17-L1--s6-step-6",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L1--s7-step-7",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

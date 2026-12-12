@@ -1,0 +1,99 @@
+{
+  "lesson_id": "PM-U14-L1",
+  "unit_id": "PM-UNIT-14",
+  "unit_title": "PMBOK 7 Models, Methods, Artifacts & Master PMP Formulas",
+  "unit_title_vi": "Kho Mô hình, Hiện vật PMBOK 7 & Công thức Tính toán PMP (EVM, PERT, EMV)",
+  "title": "PMBOK 7 Models, Methods & Artifacts (Ch. 4)",
+  "title_vi": "Kho Mô hình, Phương pháp & Hiện vật Quản lý Dự án (PMBOK 7 Ch.4)",
+  "mermaid_diagram": "flowchart TD\n    MMA[\"PMBOK 7 Ch.4 Toolbox\"] --> MOD[\"Models (Situational Leadership, Tuckman, Cynefin, ADKAR)\"]\n    MMA --> METH[\"Methods (Estimating, Data Gathering, EVM, Meetings)\"]\n    MMA --> ART[\"Artifacts (Charters, Logs/Registers, Baselines, Burndown/Gantt)\"]",
+  "key_takeaways": [
+    "PMBOK 7 Chapter 4 groups the toolkit into models (explain or describe), methods (how to do the work), and artifacts (templates, documents, and deliverables).",
+    "Key models include situational leadership, Tuckman's team stages, Cynefin for problem types, and ADKAR for change.",
+    "Methods cover estimating, data gathering, earned value management, and meetings; artifacts cover charters, logs and registers, baselines, and burndown or Gantt charts.",
+    "Choosing a model, method, or artifact is a tailoring decision — pick what fits the context, not what is familiar.",
+    "Exam note: a model explains, a method prescribes how, an artifact records or delivers."
+  ],
+  "real_world_example": "**Choosing between a familiar artifact and a useful one**\n\n- **Context:** A team in a fast-changing security product keeps producing 40-page requirements documents because that is the template the organization always used.\n- **PM role:** Project manager tailoring the artifact set.\n- **What I did:** Classified the need first: the team was not lacking documentation, it was lacking a shared decision record. I replaced the requirements template with a one-page decision log plus a living specification, kept the charter and register as they were, and added a burndown chart for the release. Then I explained the change using Cynefin — this problem is complex, so the artifact must support learning, not freezing requirements.\n- **Outcome:** Document volume fell by two thirds, and the decision log ended the recurring argument about what had been agreed.\n- **Lesson:** Models explain, methods prescribe, artifacts record — choose artifacts that serve the actual decision, not the template library.",
+  "steps": [
+    {
+      "step_id": "PM-U14-L1--s1-the-most-important-models-in-pmbok-7",
+      "step_type": "THEORY_CARD",
+      "heading": "The most important models in PMBOK 7",
+      "heading_vi": "Các Mô hình (Models) Quan trọng Nhất trong PMBOK 7",
+      "content": "- **Situational Leadership:** adapt the leadership style (directing, coaching, supporting, delegating) to the person's maturity level.\n- **Tuckman Ladder:** five stages of team development (forming → storming → norming → performing → adjourning).\n- **Cynefin Framework and Stacey Matrix:** classify complexity (clear, complicated, complex, chaotic) to choose predictive or agile delivery.\n- **ADKAR and Kotter's 8-Step Model:** organizational change management models.",
+      "content_vi": "- **Situational Leadership (Lãnh đạo theo tình huống):** Điều chỉnh phong cách lãnh đạo (Directing, Coaching, Supporting, Delegating) theo mức độ trưởng thành của nhân sự.\n- **Tuckman Ladder:** 5 giai đoạn phát triển nhóm (Forming -> Storming -> Norming -> Performing -> Adjourning).\n- **Cynefin Framework & Stacey Matrix:** Phân loại mức độ phức tạp (Simple/Clear, Complicated, Complex, Chaotic) để chọn Predictive hay Agile.\n- **ADKAR & Kotter 8-Step Model:** Mô hình quản trị sự thay đổi trong tổ chức (Change Management)."
+    },
+    {
+      "step_id": "PM-U14-L1--s2-model-method-artifact-three-labels-three-differe",
+      "step_type": "THEORY_CARD",
+      "heading": "Model, Method, Artifact: Three Labels, Three Different Jobs",
+      "heading_vi": "Model, Method, Artifact: ba nhãn, ba chức năng khác nhau",
+      "content": "The distinction is a verb test, not a taxonomy exercise.\n\n- **Model - explains.** A simplified picture of how people, teams, problems or change behave. It helps you diagnose and predict, but never tells you what to do next. Examples: Situational Leadership, Tuckman's stages, Cynefin, ADKAR.\n- **Method - prescribes.** A repeatable way of doing work: a technique, procedure or process you actually run. Examples: three-point estimating, Monte Carlo simulation, facilitated workshops, daily stand-up, earned value analysis.\n- **Artifact - records.** Something produced and kept: template, document, register or deliverable. Examples: charter, risk register, RACI chart, burndown chart, product increment.\n\nThe same name can sit on more than one shelf: **RACI** is an artifact, building it is a method, and the accountability principle behind it is a model. So test the question being asked: *why is this happening?* -> model; *how will we do this?* -> method; *where is it written down?* -> artifact.\n\nExam trap: to **understand** a situation use a model, to **perform** an activity use a method, to **produce or maintain** something use an artifact.",
+      "content_vi": "Điểm khác biệt nằm ở động từ, không phải ở việc học thuộc danh mục.\n\n- **Model - giải thích.** Bức tranh giản lược về cách con người, đội ngũ, vấn đề hoặc thay đổi vận hành, giúp bạn chẩn đoán và dự đoán nhưng không nói bạn phải làm gì tiếp. Ví dụ: Situational Leadership, các giai đoạn Tuckman, Cynefin, ADKAR.\n- **Method - quy định cách làm.** Cách làm lặp lại được: kỹ thuật, thủ tục hoặc quy trình bạn thực sự chạy. Ví dụ: ước lượng ba điểm, mô phỏng Monte Carlo, hội thảo có điều phối, họp đứng hằng ngày, phân tích giá trị thu được.\n- **Artifact - ghi lại.** Thứ được tạo ra và lưu giữ: mẫu, tài liệu, sổ đăng ký hoặc sản phẩm bàn giao. Ví dụ: hiến chương, sổ đăng ký rủi ro, bảng RACI, biểu đồ đốt xuống, phần sản phẩm tăng dần.\n\nCùng một cái tên có thể nằm ở nhiều ngăn: **RACI** là artifact, xây dựng nó là method, còn nguyên lý trách nhiệm phía sau là model. Vì vậy hãy xét câu hỏi đang được đặt ra: *vì sao chuyện này xảy ra?* -> model; *chúng ta làm việc này thế nào?* -> method; *nó được ghi ở đâu?* -> artifact.\n\nBẫy thi: để **hiểu** tình huống dùng model, để **thực hiện** hoạt động dùng method, để **tạo ra hoặc duy trì** thứ gì đó dùng artifact."
+    },
+    {
+      "step_id": "PM-U14-L1--s3-four-families-of-models-and-the-question-each-on",
+      "step_type": "THEORY_CARD",
+      "heading": "Four Families of Models and the Question Each One Answers",
+      "heading_vi": "Bốn nhóm mô hình và câu hỏi mà mỗi nhóm trả lời",
+      "content": "- **Leadership and team models** answer *how should I lead this person or team right now?* Situational Leadership (style follows competence and commitment), Tuckman's ladder (forming, storming, norming, performing, adjourning), Maslow and Herzberg for motivation, Thomas-Kilmann for conflict handling.\n- **Communication models** answer *how does the message actually land?* The sender-receiver loop with noise and feedback, communication channels (richness versus reach), Hofstede's cultural dimensions for distributed teams.\n- **Stakeholder models** answer *who matters and how much?* Power-interest grid, the salience model (power, legitimacy, urgency), stakeholder engagement assessment (unaware, resistant, neutral, supportive, leading).\n- **Delivery and change models** answer *how should the work be structured?* Cynefin and the Stacey matrix to choose predictive, hybrid or adaptive delivery; ADKAR and Kotter for organisational change; the project life cycle itself.\n\nTwo practical rules. First, a family answers one question - do not use a leadership model to justify a schedule decision. Second, pick the **thinnest** model that still changes a decision: a power-interest grid with forty names and no action is decoration, not analysis.",
+      "content_vi": "- **Nhóm mô hình lãnh đạo và đội ngũ** trả lời *lúc này tôi nên lãnh đạo người này hay đội này thế nào?* Situational Leadership (phong cách theo năng lực và mức cam kết), Tuckman (forming, storming, norming, performing, adjourning), Maslow và Herzberg cho động lực, Thomas-Kilmann cho xử lý xung đột.\n- **Nhóm mô hình giao tiếp** trả lời *thông điệp có thực sự đến được người nhận?* Vòng lặp người gửi - người nhận với nhiễu và phản hồi, số kênh giao tiếp (độ giàu thông tin so với độ phủ), chiều văn hoá Hofstede cho đội phân tán.\n- **Nhóm mô hình các bên liên quan** trả lời *ai quan trọng và quan trọng đến đâu?* Ma trận quyền lực - quan tâm, mô hình salience (quyền lực, tính chính danh, tính khẩn cấp), đánh giá mức độ tham gia (không biết, phản đối, trung lập, ủng hộ, dẫn dắt).\n- **Nhóm mô hình phân phối và thay đổi** trả lời *công việc nên được tổ chức thế nào?* Cynefin và ma trận Stacey để chọn cách làm dự báo, lai hay thích ứng; ADKAR và Kotter cho thay đổi tổ chức; chính vòng đời dự án.\n\nHai nguyên tắc thực dụng. Thứ nhất, mỗi nhóm trả lời một câu hỏi - đừng dùng mô hình lãnh đạo để biện minh cho quyết định tiến độ. Thứ hai, chọn mô hình **mỏng nhất** mà vẫn làm thay đổi được quyết định: ma trận quyền lực - quan tâm với bốn mươi cái tên mà không có hành động nào chỉ là trang trí, không phải phân tích."
+    },
+    {
+      "step_id": "PM-U14-L1--s4-choosing-a-model-from-context-signals",
+      "step_type": "THEORY_CARD",
+      "heading": "Choosing a Model From Context Signals",
+      "heading_vi": "Chọn mô hình từ các tín hiệu bối cảnh",
+      "content": "Model choice is diagnosis before prescription. Read six signals:\n\n1. **Problem type.** Clear and repeatable -> best practice and a predictive plan. Technically complicated -> expert analysis, still plannable. Complex -> probe, sense, respond with iterative delivery. Chaotic -> act, stabilise, then re-plan.\n2. **Team maturity.** New team with low skill -> directing style and a tighter cadence. Experienced, self-managing -> delegating style and looser control.\n3. **Stakeholder volatility.** Competing interests and a shifting sponsor -> salience model plus frequent engagement loops.\n4. **Change magnitude.** A new tool only -> training plan. New roles and incentives -> ADKAR, active sponsorship, resistance plan.\n5. **Constraints.** Fixed-price contract, regulated audit, safety-critical product -> keep predictive baselines and mandated artifacts even in an agile team.\n6. **Distribution and cadence.** Virtual and multi-time-zone -> explicit communication model and written artifacts; co-located -> richer, cheaper conversation.\n\nRule of thumb: name the decision the model must improve. If no decision would change, the model is not needed - that is tailoring, not laziness.",
+      "content_vi": "Chọn mô hình là chẩn đoán trước khi kê đơn. Hãy đọc sáu tín hiệu:\n\n1. **Loại vấn đề.** Rõ ràng và lặp lại -> thực hành tốt nhất và kế hoạch dự báo. Phức tạp về kỹ thuật -> chuyên gia phân tích, vẫn lập kế hoạch được. Phức tạp (complex) -> thử, cảm nhận, phản hồi và bàn giao theo vòng lặp. Hỗn loạn -> hành động, ổn định, rồi lập lại kế hoạch.\n2. **Độ trưởng thành của đội.** Đội mới, kỹ năng thấp -> phong cách chỉ dẫn và nhịp kiểm soát dày hơn. Đội giàu kinh nghiệm, tự quản -> phong cách trao quyền và kiểm soát lỏng hơn.\n3. **Mức biến động của các bên liên quan.** Nhiều lợi ích xung đột, nhà bảo trợ thay đổi liên tục -> dùng mô hình salience kèm vòng tương tác thường xuyên.\n4. **Quy mô thay đổi.** Chỉ đổi công cụ -> kế hoạch đào tạo. Đổi vai trò và cơ chế khuyến khích -> ADKAR, bảo trợ tích cực, kế hoạch xử lý phản đối.\n5. **Ràng buộc.** Hợp đồng giá cố định, kiểm toán theo quy định, sản phẩm ảnh hưởng an toàn -> vẫn giữ đường cơ sở dự báo và các tài sản bắt buộc dù đội làm agile.\n6. **Phân tán và nhịp làm việc.** Đội ảo, nhiều múi giờ -> mô hình giao tiếp rõ ràng và tài sản bằng văn bản; đội cùng địa điểm -> trao đổi trực tiếp giàu thông tin và rẻ hơn.\n\nNguyên tắc: gọi tên quyết định mà mô hình phải cải thiện. Nếu không có quyết định nào thay đổi thì không cần mô hình - đó là điều chỉnh (tailoring), không phải lười."
+    },
+    {
+      "step_id": "PM-U14-L1--s5-tailoring-a-model-into-a-real-project",
+      "step_type": "THEORY_CARD",
+      "heading": "Tailoring a Model Into a Real Project",
+      "heading_vi": "Điều chỉnh mô hình vào dự án thật",
+      "content": "Copying a model from the guide is not tailoring; adapting it to the project is. A workable sequence:\n\n1. **State the question** the model must answer (\"why is the vendor team disengaging?\"), not the model name.\n2. **Adapt vocabulary and scales** to the context: five engagement levels may become three; a four-quadrant grid may become a two-by-two with your own axis labels.\n3. **Assign an owner and a cadence** - who updates it and when it is reviewed. Unowned models die within two weeks.\n4. **Pilot for one cycle** before institutionalising: one sprint, one phase, one steering committee.\n5. **Measure the effect** - fewer escalations, faster decisions, clearer accountability.\n6. **Record the tailoring decision** in the tailoring statement or project management plan: what you adopted, what you dropped, and why (contract type, size, culture, compliance).\n7. **Revisit at phase gates.** Tailoring is continuous; what fitted at initiation rarely fits at closure.\n\nCompliance sets the boundary: some artifacts are mandated by governance or regulation - tailor the depth and format, not the existence.",
+      "content_vi": "Sao chép mô hình từ tài liệu hướng dẫn chưa phải là điều chỉnh; điều chỉnh là làm nó khớp với dự án. Trình tự khả thi:\n\n1. **Nêu câu hỏi** mà mô hình phải trả lời (\"vì sao đội nhà cung cấp đang rời xa?\"), không phải tên mô hình.\n2. **Chỉnh từ vựng và thang đo** theo bối cảnh: năm mức độ tham gia có thể rút thành ba; ma trận bốn ô có thể thành hai nhân hai với nhãn trục do bạn đặt.\n3. **Giao người sở hữu và nhịp cập nhật** - ai cập nhật, khi nào rà soát. Mô hình không có chủ sẽ chết trong hai tuần.\n4. **Chạy thử một chu kỳ** trước khi thể chế hoá: một sprint, một giai đoạn, một cuộc họp ban chỉ đạo.\n5. **Đo hiệu quả** - ít leo thang hơn, quyết định nhanh hơn, trách nhiệm rõ hơn.\n6. **Ghi lại quyết định điều chỉnh** trong tailoring statement hoặc kế hoạch quản lý dự án: giữ gì, bỏ gì và vì sao (loại hợp đồng, quy mô, văn hoá, tuân thủ).\n7. **Rà soát lại ở cổng giai đoạn.** Điều chỉnh là liên tục; cái vừa vặn lúc khởi động hiếm khi vừa vặn lúc kết thúc.\n\nTuân thủ là ranh giới: một số tài sản bị bắt buộc bởi quản trị hoặc quy định - hãy điều chỉnh độ sâu và định dạng, không điều chỉnh sự tồn tại."
+    },
+    {
+      "step_id": "PM-U14-L1--s6-when-a-model-becomes-a-checklist-seven-anti-patt",
+      "step_type": "THEORY_CARD",
+      "heading": "When a Model Becomes a Checklist: Seven Anti-Patterns",
+      "heading_vi": "Khi mô hình biến thành danh mục tick: bảy lỗi thường gặp",
+      "content": "- **Checklist thinking.** Tuckman's five stages get a status column and no behaviour changes. A stage is a diagnosis, not a milestone.\n- **Cargo cult.** Copying another team's artifacts because they looked mature - same templates, different problem.\n- **Model soup.** Five frameworks in the plan and no rule for which one decides. Add a model only when it beats the current one.\n- **Orphan artifact.** A register nobody owns and nobody reads. Test: who consumes this, and what did it change last month?\n- **Score theatre.** RACI filled in, accountability unchanged - everyone consulted, nobody accountable.\n- **Frozen tailoring.** A tailoring statement written at kick-off and never revisited after the context shifted.\n- **Model as verdict.** Using Cynefin or a personality profile to label a person or team and stop thinking.\n\nThe counter-test is simple: for every model or artifact in use, ask *what decision did this change in the last month?* No answer means remove it or redesign it.",
+      "content_vi": "- **Tư duy danh mục tick.** Năm giai đoạn Tuckman chỉ có thêm một cột trạng thái và không hành vi nào thay đổi. Giai đoạn là chẩn đoán, không phải cột mốc.\n- **Sùng bái hình thức (cargo cult).** Sao chép tài sản của đội khác vì trông có vẻ chuyên nghiệp - cùng mẫu nhưng khác vấn đề.\n- **Mô hình lộn xộn.** Năm khung trong kế hoạch mà không có quy tắc nào quyết định dùng cái nào. Chỉ thêm mô hình khi nó tốt hơn cái đang dùng.\n- **Tài sản mồ côi.** Sổ đăng ký không ai sở hữu, không ai đọc. Câu hỏi kiểm tra: ai dùng nó, và tháng trước nó làm thay đổi điều gì?\n- **Diễn trò điểm số.** RACI điền đầy đủ nhưng trách nhiệm không đổi - ai cũng được hỏi ý, không ai chịu trách nhiệm.\n- **Điều chỉnh đóng băng.** Tailoring statement viết lúc khởi động và không bao giờ rà soát lại dù bối cảnh đã đổi.\n- **Mô hình thành phán quyết.** Dùng Cynefin hay một hồ sơ tính cách để dán nhãn một người hoặc một đội rồi thôi suy nghĩ.\n\nPhép thử ngược rất đơn giản: với mỗi mô hình hay tài sản đang dùng, hỏi *tháng trước nó làm thay đổi quyết định nào?* Không có câu trả lời thì bỏ đi hoặc thiết kế lại."
+    },
+    {
+      "step_id": "PM-U14-L1--s7-step-7",
+      "step_type": "DIAGRAM",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U14-L1--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U14-L1--s9-step-9",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "**Choosing between a familiar artifact and a useful one**\n\n- **Context:** A team in a fast-changing security product keeps producing 40-page requirements documents because that is the template the organization always used.\n- **PM role:** Project manager tailoring the artifact set.\n- **What I did:** Classified the need first: the team was not lacking documentation, it was lacking a shared decision record. I replaced the requirements template with a one-page decision log plus a living specification, kept the charter and register as they were, and added a burndown chart for the release. Then I explained the change using Cynefin — this problem is complex, so the artifact must support learning, not freezing requirements.\n- **Outcome:** Document volume fell by two thirds, and the decision log ended the recurring argument about what had been agreed.\n- **Lesson:** Models explain, methods prescribe, artifacts record — choose artifacts that serve the actual decision, not the template library.",
+      "content_vi": "**Chọn giữa một tài sản quen thuộc và một tài sản hữu ích**\n\n- **Bối cảnh:** Một đội làm sản phẩm an ninh thay đổi nhanh vẫn tạo ra tài liệu yêu cầu dày 40 trang vì đó là mẫu mà tổ chức luôn dùng.\n- **Vai trò PM:** Quản lý dự án điều chỉnh bộ tài sản.\n- **Tôi đã làm gì:** Phân loại nhu cầu trước: đội không thiếu tài liệu, đội thiếu một bản ghi quyết định chung. Tôi thay mẫu yêu cầu bằng một nhật ký quyết định một trang cộng một đặc tả sống, giữ nguyên hiến chương và sổ đăng ký, và thêm biểu đồ đốt xuống cho bản phát hành. Sau đó tôi giải thích thay đổi bằng Cynefin — vấn đề này là phức tạp, nên tài sản phải hỗ trợ việc học hỏi chứ không đóng băng yêu cầu.\n- **Kết quả:** Khối lượng tài liệu giảm hai phần ba, và nhật ký quyết định chấm dứt tranh cãi lặp lại về việc đã thống nhất điều gì.\n- **Bài học:** Mô hình giải thích, phương pháp quy định, tài sản ghi lại — hãy chọn tài sản phục vụ đúng quyết định thực tế, không phải thư viện mẫu."
+    },
+    {
+      "step_id": "PM-U14-L1--s10-step-10",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

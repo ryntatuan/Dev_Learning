@@ -1,0 +1,47 @@
+{
+  "id": "golang-basics",
+  "title": "Go Lang Essentials",
+  "subtitle": "3 Core Starter Lessons • Packages, Structs/Interfaces & Goroutines",
+  "format": "markdown",
+  "contentLang": "en",
+  "runnerType": "go-external",
+  "hasExercises": false,
+  "hasQuizzes": true,
+  "hasDomStudio": false,
+  "hasCapstone": false,
+  "hasGlossary": false,
+  "attribution": {
+    "author": "Dev Learning Hub",
+    "license": "MIT",
+    "sourceUrl": "https://go.dev/play/"
+  },
+  "tracks": [
+    { "id": "go-foundations", "title": "Go Backend Foundations" }
+  ],
+  "lessons": [
+    {
+      "id": "go-01-packages-types",
+      "order": 1,
+      "trackId": "go-foundations",
+      "title": "Packages, Variables & Zero Values",
+      "sourcePath": "lessons/01_packages_types.md",
+      "tags": ["packages", "types", "zero-values"]
+    },
+    {
+      "id": "go-02-structs-interfaces",
+      "order": 2,
+      "trackId": "go-foundations",
+      "title": "Structs, Methods & Implicit Interfaces",
+      "sourcePath": "lessons/02_structs_interfaces.md",
+      "tags": ["structs", "interfaces", "oop"]
+    },
+    {
+      "id": "go-03-goroutines-channels",
+      "order": 3,
+      "trackId": "go-foundations",
+      "title": "Goroutines, Channels & Concurrency",
+      "sourcePath": "lessons/03_goroutines_channels.md",
+      "tags": ["goroutines", "channels", "concurrency"]
+    }
+  ]
+}

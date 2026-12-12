@@ -1,0 +1,76 @@
+{
+  "lesson_id": "PM-U17-L4",
+  "unit_id": "PM-UNIT-17",
+  "unit_title": "PMBOK 8 — The Seven Performance Domains (2.1–2.7)",
+  "unit_title_vi": "PMBOK 8 — Bảy miền hiệu suất (2.1–2.7)",
+  "title": "Domain 2.4 Finance — from counting dollars to creating value",
+  "title_vi": "Miền 2.4 Tài chính — từ đếm đồng đô sang tạo giá trị",
+  "mermaid_diagram": "flowchart TD\n    EST[\"Detailed cost estimates\"] --> CR[\"Plus contingency reserve\"]\n    CR --> CB[\"Cost baseline\"]\n    CB --> MR[\"Plus management reserve\"]\n    MR --> TB[\"Total initial budget\"]\n    P[\"1 Plan rules\"] --> E[\"2 Estimate\"]\n    E --> B[\"3 Build budget\"]\n    B --> MC[\"4 Monitor and control\"]\n    MC --> F[\"Forecast\"]\n    F --> E",
+  "key_takeaways": [
+    "The finance domain shifts the focus from controlling expenses to creating and maximising value.",
+    "Value has a tangible side (ROI, profitability) and an intangible side (customer satisfaction) — success needs both.",
+    "Cost baseline equals detailed estimates plus contingency reserve; management reserve sits above the baseline in the total budget.",
+    "Contingency covers known unknowns and the PM controls it; management reserve covers unknown unknowns and needs senior approval.",
+    "Know whether the project spends CapEx or OpEx — the wrong pot of money boxes the project in.",
+    "Success is not finishing under budget; the goal is targeted outcomes such as contributing to business strategy."
+  ],
+  "real_world_example": "**Context:** A retail bank's mobile-app programme has a 62 billion VND cost baseline and a sponsor who asks one question every month: \"are we under budget?\".\n**PM role:** I run the finance domain and must defend a decision that looks expensive and is actually cheaper in value terms.\n**What I did:** Split the reserves properly — 3,1 billion contingency for 7 identified risks under PM control, 2,4 billion management reserve ring-fenced for the steering committee. Rejected a 900 million saving proposal that would have shipped a degraded onboarding flow, showing the intangible-value impact (predicted 14-point drop in satisfaction against a 3 % cost saving). Moved the budget check-ins to fortnightly because the delivery was iterative, and used forecasting instead of variance reporting alone.\n**Outcome:** Finished 1,8 % under baseline, used 41 % of contingency, and the satisfaction metric rose 6 points — the sponsor stopped asking about budget alone and started asking about value.\n**Lesson:** The reserve structure is a governance tool: if contingency and management reserve are mixed, nobody can tell which decisions belong to the PM and which to the sponsor.",
+  "steps": [
+    {
+      "step_id": "PM-U17-L4--s1-the-mindset-shift-value-not-just-expense-control",
+      "step_type": "THEORY_CARD",
+      "heading": "The mindset shift: value, not just expense control",
+      "heading_vi": "Chuyển dịch tư duy: giá trị, không chỉ kiểm soát chi phí",
+      "content": "The domain turns on one shift: stop merely **controlling expenses** and start **creating and maximising value**. That mindset is what separates projects that soar from projects that struggle.\n\nValue itself is broader than money:\n- **Tangible** — return on investment, profitability, hard numbers.\n- **Intangible** — for example customer satisfaction. An app that hits its ROI target but is painful to use has failed on intangible value, and that can sink the product in the long run.\n\nA successful project delivers **both**. This is why the finance domain is not the accounting domain: the question is not only \"did we spend what we said?\" but \"did the money turn into value?\".",
+      "content_vi": "Miền này xoay quanh một chuyển dịch: đừng chỉ **kiểm soát chi phí**, hãy **tạo và tối đa hoá giá trị**. Chính tư duy đó phân biệt dự án cất cánh với dự án chật vật.\n\nBản thân giá trị rộng hơn tiền:\n- **Hữu hình** — lợi tức đầu tư, khả năng sinh lời, các con số cứng.\n- **Vô hình** — ví dụ mức độ hài lòng của khách hàng. Một ứng dụng đạt chỉ tiêu ROI nhưng dùng rất khó chịu là đã thất bại ở giá trị vô hình, và điều đó có thể nhấn chìm sản phẩm về dài hạn.\n\nDự án thành công tạo ra **cả hai**. Đây là lý do miền tài chính không phải miền kế toán: câu hỏi không chỉ là \"ta có tiêu đúng như đã nói?\" mà là \"tiền đó có thành giá trị không?\"."
+    },
+    {
+      "step_id": "PM-U17-L4--s2-anatomy-of-a-budget-baseline-two-reserves-capex-",
+      "step_type": "THEORY_CARD",
+      "heading": "Anatomy of a budget: baseline, two reserves, CapEx and OpEx",
+      "heading_vi": "Giải phẫu ngân sách: đường cơ sở, hai loại dự phòng, CapEx và OpEx",
+      "content": "**Cost baseline** — the officially signed-off budget, the financial yardstick every dollar is measured against. It is a plan **phased over time**, and it cannot be changed on a whim: changing it takes a formal process.\n\n**Two reserves, stacked in a specific order:**\n- **Contingency reserve** covers **known unknowns** — risks already identified and planned for (the supplier may be late). It sits **on top of the detailed estimates** and the **project manager** usually controls it.\n- **Management reserve** covers **unknown unknowns** — surprises still inside project scope. It is kept **separate from the baseline** and usually needs **senior management approval**.\n\nRead the stack bottom-up: detailed cost estimates of the work → plus contingency reserve = **cost baseline** → plus management reserve = **total initial budget**.\n\n**CapEx versus OpEx** decides the money you are allowed to spend: **capital expenditure** is one-time investment in physical things (equipment, a building) — an investment in the business; **operational expenditure** is the day-to-day cost of keeping the lights on (wages, rent, utilities). Getting the wrong pot boxes the project in.",
+      "content_vi": "**Đường cơ sở chi phí** — ngân sách được ký duyệt chính thức, thước đo tài chính để mọi đồng chi so vào. Đây là kế hoạch **phân theo thời gian**, và không thể đổi tuỳ tiện: đổi nó phải qua quy trình chính thức.\n\n**Hai loại dự phòng, xếp theo thứ tự nhất định:**\n- **Dự phòng rủi ro** cho **điều đã biết là chưa biết** — rủi ro đã nhận diện và có kế hoạch (nhà cung cấp có thể giao muộn). Nó nằm **trên phần ước lượng chi tiết** và **quản lý dự án** thường kiểm soát khoản này.\n- **Dự phòng quản lý** cho **điều không biết là không biết** — bất ngờ vẫn nằm trong phạm vi dự án. Khoản này **tách khỏi đường cơ sở** và thường cần **cấp lãnh đạo phê duyệt**.\n\nĐọc chồng từ dưới lên: ước lượng chi phí chi tiết của công việc → cộng dự phòng rủi ro = **đường cơ sở chi phí** → cộng dự phòng quản lý = **tổng ngân sách ban đầu**.\n\n**CapEx so với OpEx** quyết định bạn được tiêu loại tiền nào: **chi đầu tư** là khoản một lần vào tài sản vật chất (thiết bị, nhà xưởng) — đầu tư vào doanh nghiệp; **chi vận hành** là chi phí hằng ngày để guồng máy chạy (lương, thuê, điện nước). Dùng sai loại tiền sẽ đóng khung dự án."
+    },
+    {
+      "step_id": "PM-U17-L4--s3-four-steps-then-tailor-and-success-is-not-under-",
+      "step_type": "THEORY_CARD",
+      "heading": "Four steps, then tailor — and success is not 'under budget'",
+      "heading_vi": "Bốn bước, rồi tailoring — và thành công không phải \"dưới ngân sách\"",
+      "content": "**1. Plan.** Before numbers: the **rules of the game** — how will we estimate costs, who approves spending, which processes apply. This plan is the financial rulebook.\n**2. Estimate.** A good approximation of what the resources will cost — for instance **bottom-up**, pricing every small task for an accurate total.\n**3. Build the budget.** Roll the estimates up; aggregation creates the **authorised cost baseline**, the official benchmark.\n**4. Monitor and control.** The step that never stops: track spending against the baseline, manage changes and **forecast** where you are heading.\n\n**Tailoring.** An iterative agile software project needs more flexible and **more frequent** budget check-ins than a traditional construction project; a heavily regulated industry (finance, pharma) needs **stricter controls**; make-or-buy decisions and resource availability change how the work is handled.\n\n**Success is not finishing under budget.** The source frames it as hitting a set of targeted outcomes instead — the first it names is contributing to **business strategy**, measured with defined metrics. Treating the budget as the goal is exactly the trap this domain warns about.",
+      "content_vi": "**1. Lập kế hoạch.** Trước khi nói tới con số: **luật chơi** — ước lượng chi phí thế nào, ai duyệt chi, áp dụng quy trình nào. Kế hoạch này là sổ luật tài chính.\n**2. Ước lượng.** Xấp xỉ tốt cho chi phí nguồn lực — ví dụ **từ dưới lên**, định giá từng việc nhỏ để có tổng chính xác.\n**3. Xây dựng ngân sách.** Cuộn các ước lượng lại; việc tổng hợp tạo ra **đường cơ sở chi phí được phép**, tức chuẩn chính thức.\n**4. Giám sát và kiểm soát.** Bước không bao giờ dừng: theo dõi chi tiêu so với đường cơ sở, quản lý thay đổi và **dự báo** hướng đi.\n\n**Tailoring.** Một dự án phần mềm agile lặp lại cần các lần kiểm tra ngân sách linh hoạt và **dày hơn** so với dự án xây dựng truyền thống; ngành bị quản chặt (tài chính, dược) cần **kiểm soát chặt hơn**; quyết định make-or-buy và mức sẵn có của nguồn lực thay đổi cách xử lý công việc.\n\n**Thành công không phải là tiêu dưới ngân sách.** Nguồn diễn đạt thành việc đạt một tập kết quả mục tiêu — điều đầu tiên được nêu là đóng góp vào **chiến lược kinh doanh**, đo bằng các chỉ số xác định. Coi ngân sách là đích đến chính là cái bẫy mà miền này cảnh báo."
+    },
+    {
+      "step_id": "PM-U17-L4--s4-step-4",
+      "step_type": "DIAGRAM",
+      "heading": "Section 4",
+      "heading_vi": "Phần 4",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L4--s5-step-5",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "**Context:** A retail bank's mobile-app programme has a 62 billion VND cost baseline and a sponsor who asks one question every month: \"are we under budget?\".\n**PM role:** I run the finance domain and must defend a decision that looks expensive and is actually cheaper in value terms.\n**What I did:** Split the reserves properly — 3,1 billion contingency for 7 identified risks under PM control, 2,4 billion management reserve ring-fenced for the steering committee. Rejected a 900 million saving proposal that would have shipped a degraded onboarding flow, showing the intangible-value impact (predicted 14-point drop in satisfaction against a 3 % cost saving). Moved the budget check-ins to fortnightly because the delivery was iterative, and used forecasting instead of variance reporting alone.\n**Outcome:** Finished 1,8 % under baseline, used 41 % of contingency, and the satisfaction metric rose 6 points — the sponsor stopped asking about budget alone and started asking about value.\n**Lesson:** The reserve structure is a governance tool: if contingency and management reserve are mixed, nobody can tell which decisions belong to the PM and which to the sponsor.",
+      "content_vi": "**Bối cảnh:** Chương trình ứng dụng di động của một ngân hàng bán lẻ có đường cơ sở chi phí 62 tỷ đồng và một nhà tài trợ tháng nào cũng hỏi đúng một câu: \"có dưới ngân sách không?\".\n**Vai trò PM:** Tôi điều hành miền tài chính và phải bảo vệ một quyết định trông đắt nhưng thực ra rẻ hơn nếu tính theo giá trị.\n**Tôi đã làm gì:** Tách dự phòng đúng cách — 3,1 tỷ cho 7 rủi ro đã nhận diện dưới quyền PM, 2,4 tỷ dự phòng quản lý khoanh riêng cho ban chỉ đạo. Bác bỏ đề xuất tiết kiệm 900 triệu vì nó bàn giao luồng onboarding bị cắt bớt, chỉ ra tác động lên giá trị vô hình (dự báo giảm 14 điểm hài lòng để đổi lấy 3% chi phí). Chuyển việc kiểm tra ngân sách sang hai tuần một lần vì cách làm là lặp lại, và dùng dự báo thay vì chỉ báo cáo phương sai.\n**Kết quả:** Kết thúc dưới đường cơ sở 1,8%, chỉ dùng 41% dự phòng, và chỉ số hài lòng tăng 6 điểm — nhà tài trợ thôi chỉ hỏi ngân sách mà bắt đầu hỏi về giá trị.\n**Bài học:** Cấu trúc dự phòng là công cụ quản trị: nếu trộn dự phòng rủi ro với dự phòng quản lý, không ai còn phân biệt được quyết định nào thuộc PM, quyết định nào thuộc nhà tài trợ."
+    },
+    {
+      "step_id": "PM-U17-L4--s6-step-6",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L4--s7-step-7",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

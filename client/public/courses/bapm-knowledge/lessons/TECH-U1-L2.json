@@ -1,0 +1,107 @@
+{
+  "lesson_id": "TECH-U1-L2",
+  "unit_id": "TECH-UNIT-1",
+  "unit_title": "Web Architecture, RESTful APIs, JSON & Microservices for Technical BAs",
+  "unit_title_vi": "Kiến trúc Hệ thống, Đặc tả RESTful API, JSON & Microservices cho BA/PM",
+  "title": "How BAs Specify RESTful APIs (HTTP Methods, Status Codes, Headers, JSON Payload)",
+  "title_vi": "Cách BA Đặc tả RESTful API: HTTP Methods, Status Codes, JSON Payload & Idempotency",
+  "mermaid_diagram": "flowchart TD\n    REQ[\"API Request Specification\\n(Endpoint + Method + Headers + Body)\"] --> H[\"1. Headers:\\nAuthorization: Bearer <JWT>\\nContent-Type: application/json\\nIdempotency-Key: <UUID>\"]\n    REQ --> B[\"2. Request JSON Body:\\nField Name, Data Type, Mandatory (Y/N), Validation Rule\"]\n    REQ --> RES[\"3. Response Mapping:\\n200/201 Success Payload vs 400/401/403/404/500 Error Codes\"]",
+  "key_takeaways": [
+    "HTTP method choice encodes intent: GET reads, POST creates or triggers, PUT replaces, PATCH partially updates, DELETE removes.",
+    "Idempotency is the property a BA must demand for payment APIs: repeating the call must not create a second transaction.",
+    "POST is not idempotent, so payment and order APIs need an `Idempotency-Key` header specified in the SRS.",
+    "Status codes are requirement content: 400 input error, 401 not authenticated, 403 not authorised, 409 duplicate, 429 rate limited, 5xx server side.",
+    "Every endpoint in an SRS needs its method, headers, request fields with types and mandatory flags, response schema and error cases."
+  ],
+  "real_world_example": "**Context:** A wallet integration double-charged 340 customers because the mobile app retried the payment call on a timeout.\n**BA role:** I rewrite the API specification for the payment partner.\n**What I did:** Specified `POST /payments` with a mandatory `Idempotency-Key` (UUID generated per payment intent), defined the retry semantics (same key within 24 h returns the original result, 409 on conflicting payload), and wrote the error contract: 400 validation, 401 expired token, 403 merchant not enabled, 409 duplicate, 429 rate limited, 5xx ambiguous with a defined reconciliation job. Added the field-level table the client team asked for: name, type, mandatory Y/N, validation rule.\n**Outcome:** Duplicate charges went to zero over the next quarter; support tickets about \"money taken twice\" disappeared; the partner's integration took 3 days instead of the 3 weeks the previous spec caused.\n**Lesson:** Idempotency and error contracts are requirement text, not developer choices — and a spec without them is a defect waiting for a network timeout.",
+  "steps": [
+    {
+      "step_id": "TECH-U1-L2--s1-the-five-http-methods-and-idempotency-preventing",
+      "step_type": "THEORY_CARD",
+      "heading": "The five HTTP methods and idempotency (preventing duplicate transactions)",
+      "heading_vi": "5 HTTP Methods & Tính chất Idempotent (Chống trùng lặp giao dịch)",
+      "content": "- **`GET`** (read): safe and idempotent — calling it N times returns the same result, e.g. `GET /api/v1/orders/123`.\n- **`POST`** (create a record, trigger processing): **not idempotent** — an uncontrolled double click creates two orders or charges twice, so payment APIs must require an `Idempotency-Key` header.\n- **`PUT`** (replace the whole object): idempotent.\n- **`PATCH`** (update a few fields, e.g. only `status`): commonly used for state transitions.\n- **`DELETE`** (remove a record): idempotent.",
+      "content_vi": "- **`GET`** (Đọc dữ liệu): An toàn, Idempotent (Gọi N lần kết quả như 1 lần). VD: `GET /api/v1/orders/123`.\n- **`POST`** (Tạo mới bản ghi / Kích hoạt xử lý): **KHÔNG Idempotent** (Bấm đúp 2 lần không kiểm soát sẽ tạo 2 đơn hàng hoặc trừ tiền 2 lần! Do đó với API Thanh toán, BA phải yêu cầu thêm `Idempotency-Key` trên Header).\n- **`PUT`** (Cập nhật thay thế toàn bộ đối tượng): Idempotent.\n- **`PATCH`** (Cập nhật một vài trường của đối tượng, VD: chỉ đổi `status`): Thường dùng để cập nhật trạng thái.\n- **`DELETE`** (Xóa bản ghi): Idempotent."
+    },
+    {
+      "step_id": "TECH-U1-L2--s2-http-status-codes-a-ba-must-write-into-the-srs",
+      "step_type": "THEORY_CARD",
+      "heading": "HTTP status codes a BA must write into the SRS",
+      "heading_vi": "Bảng Mã Trạng thái HTTP (HTTP Status Codes) BA Cần Ghi vào SRS",
+      "content": "- **`200 OK`:** success.\n- **`201 Created`:** a record was created (typically the response to `POST`).\n- **`400 Bad Request`:** invalid input from the client (bad email format, missing mandatory field).\n- **`401 Unauthorized`:** not signed in or token expired (**authentication**).\n- **`403 Forbidden`:** signed in but not allowed to access that resource (**authorisation / RBAC**).\n- **`404 Not Found`:** no record with that ID.\n- **`409 Conflict`:** duplicate data (email or phone number already exists).\n- **`429 Too Many Requests`:** rate limit exceeded.\n- **`500` / `502` / `504`:** server-side failure or gateway timeout.",
+      "content_vi": "- **`200 OK`:** Thành công.\n- **`201 Created`:** Tạo mới thành công (thường trả về sau lệnh `POST`).\n- **`400 Bad Request`:** Lỗi dữ liệu đầu vào từ phía Client (sai định dạng email, thiếu trường bắt buộc).\n- **`401 Unauthorized`:** Chưa đăng nhập hoặc Token hết hạn (**Authentication**).\n- **`403 Forbidden`:** Đã đăng nhập nhưng KHÔNG đủ quyền truy cập tài nguyên đó (**Authorization / RBAC**).\n- **`404 Not Found`:** Không tìm thấy bản ghi theo ID.\n- **`409 Conflict`:** Trùng lặp dữ liệu (VD: Email/Số ĐT đã tồn tại).\n- **`429 Too Many Requests`:** Vượt quá giới hạn gọi API (Rate Limiting).\n- **`500 Internal Server Error` / `502 Bad Gateway` / `504 Gateway Timeout`:** Lỗi phía Server hoặc hệ thống tích hợp phản hồi quá hạn."
+    },
+    {
+      "step_id": "TECH-U1-L2--s3-resources-uris-and-what-a-rest-contract-actually",
+      "step_type": "THEORY_CARD",
+      "heading": "Resources, URIs and what a REST contract actually contains",
+      "heading_vi": "Tài nguyên, URI và nội dung thực của một hợp đồng REST",
+      "content": "- **Nouns, not verbs:** `POST /orders`, `GET /orders/{id}`, `PATCH /orders/{id}/status` — never `/getOrder` or `/createOrder`.\n- **Plural collections and stable identifiers:** `/customers/{customerId}/orders` expresses the relationship; nesting deeper than two levels is a smell, so return links instead.\n- **Query strings carry search, not identity:** `/orders?status=open&created_from=2026-01-01&sort=-created_at&limit=50`.\n- **A complete contract has seven parts:** path and method, auth scope, request schema, response schema, error catalogue with codes, rate limit and timeout, and at least one example request/response pair.\n- **Richardson maturity level 2** (HTTP verbs plus status codes, no hypermedia) is what most enterprises mean by REST. Say that explicitly so nobody spends a sprint arguing about HATEOAS.",
+      "content_vi": "- **Dùng danh từ, không dùng động từ:** `POST /orders`, `GET /orders/{id}`, `PATCH /orders/{id}/status` — tuyệt đối không dùng `/getOrder` hay `/createOrder`.\n- **Collection dùng số nhiều, định danh ổn định:** `/customers/{customerId}/orders` thể hiện quan hệ; lồng quá hai cấp là mùi thiết kế, hãy trả về link thay vì lồng tiếp.\n- **Query string dùng cho tìm kiếm, không dùng cho định danh:** `/orders?status=open&created_from=2026-01-01&sort=-created_at&limit=50`.\n- **Một hợp đồng đầy đủ có bảy phần:** đường dẫn và method, scope xác thực, schema request, schema response, danh mục lỗi kèm mã, giới hạn tần suất và timeout, cùng ít nhất một cặp ví dụ request/response.\n- **Richardson maturity level 2** (dùng đúng động từ HTTP và mã trạng thái, không hypermedia) chính là REST mà phần lớn doanh nghiệp muốn nói. Hãy ghi rõ điều đó để không mất cả sprint tranh luận về HATEOAS."
+    },
+    {
+      "step_id": "TECH-U1-L2--s4-pagination-filtering-and-sorting-without-breakin",
+      "step_type": "THEORY_CARD",
+      "heading": "Pagination, filtering and sorting without breaking the client",
+      "heading_vi": "Phân trang, lọc và sắp xếp mà không làm hỏng phía client",
+      "content": "- **Default and maximum page size are requirements:** default 20, maximum 100. A client asking for 5 000 rows must get `400`, not a slow success that blocks the connection pool.\n- **Offset pagination** (`page=3&size=50`) is easy to read but drifts when rows are inserted, and costs O(offset) in the database.\n- **Cursor pagination** (`limit=50&cursor=eyJpZCI6MTIzfQ`) is stable for infinite scroll and feeds; the response returns `next_cursor` and `has_more`.\n- **Total count is expensive** on large tables. If the UI needs \"of 12 480 results\", make it an explicit `include_total=true` with a documented freshness caveat.\n- **Sorting needs a unique tiebreaker** (`ORDER BY created_at DESC, id DESC`); without it, paging repeats and skips rows.\n- **Unknown filters return `400`**, not everything — silently ignoring a misspelled parameter is how a report ships the wrong numbers.",
+      "content_vi": "- **Kích thước trang mặc định và tối đa là yêu cầu:** mặc định 20, tối đa 100. Client xin 5 000 dòng phải nhận `400`, không phải một lần thành công chậm làm nghẽn connection pool.\n- **Phân trang theo offset** (`page=3&size=50`) dễ đọc nhưng bị lệch khi có dòng mới chèn vào, và tốn O(offset) trong database.\n- **Phân trang theo cursor** (`limit=50&cursor=eyJpZCI6MTIzfQ`) ổn định cho infinite scroll và feed; response trả `next_cursor` và `has_more`.\n- **Đếm tổng rất đắt** trên bảng lớn. Nếu giao diện cần câu \"trong 12 480 kết quả\", hãy biến nó thành tham số rõ ràng `include_total=true` kèm ghi chú về độ tươi của số liệu.\n- **Sắp xếp cần khoá phụ duy nhất** (`ORDER BY created_at DESC, id DESC`); thiếu nó, phân trang sẽ lặp và bỏ sót dòng.\n- **Tham số lọc không hợp lệ trả `400`**, không trả toàn bộ dữ liệu — bỏ qua im lặng một tham số gõ sai chính là cách một báo cáo ra số sai."
+    },
+    {
+      "step_id": "TECH-U1-L2--s5-versioning-and-backward-compatibility-in-practic",
+      "step_type": "THEORY_CARD",
+      "heading": "Versioning and backward compatibility in practice",
+      "heading_vi": "Quản lý phiên bản và tương thích ngược trong thực tế",
+      "content": "- **Additive changes are safe:** a new optional response field or a new optional request field does not break a client. Removing, renaming, retyping or newly requiring a field always does.\n- **Enums are a trap:** adding a value to a response enum breaks strict clients. Document that clients must tolerate unknown values and ignore fields they do not know.\n- **Path versioning** (`/api/v1/...`) is the most common enterprise choice because support engineers can see the version in logs; header or media-type versioning is cleaner but invisible during an incident.\n- **Deprecation is requirement text:** announce it, run both versions for 6-12 months, return `Deprecation` and `Sunset` headers, publish a changelog, then remove with a named owner and a date.\n- **Never reuse a version number** after a breaking change — partner integrations cache documentation and will call the old shape anyway.",
+      "content_vi": "- **Thay đổi kiểu bổ sung thì an toàn:** thêm trường response tuỳ chọn hoặc trường request tuỳ chọn không phá client. Xoá, đổi tên, đổi kiểu hoặc đột ngột bắt buộc một trường thì luôn phá.\n- **Enum là cái bẫy:** thêm một giá trị vào enum response sẽ phá client kiểm tra chặt. Hãy ghi rõ client phải chịu được giá trị lạ và bỏ qua trường không biết.\n- **Đặt phiên bản trên đường dẫn** (`/api/v1/...`) là lựa chọn phổ biến ở doanh nghiệp vì đội hỗ trợ nhìn thấy phiên bản trong log; đặt ở header sạch hơn nhưng vô hình khi có sự cố.\n- **Ngừng hỗ trợ cũng là nội dung yêu cầu:** thông báo, chạy song song 6-12 tháng, trả header `Deprecation` và `Sunset`, công bố changelog, rồi xoá với người chịu trách nhiệm và ngày cụ thể.\n- **Không bao giờ dùng lại số phiên bản** sau một thay đổi phá vỡ — đối tác đã cache tài liệu và vẫn sẽ gọi theo hình dạng cũ."
+    },
+    {
+      "step_id": "TECH-U1-L2--s6-the-endpoint-specification-table-a-ba-owns",
+      "step_type": "THEORY_CARD",
+      "heading": "The endpoint specification table a BA owns",
+      "heading_vi": "Bảng đặc tả endpoint do BA sở hữu",
+      "content": "A developer cannot build from prose, so every endpoint needs a field-level table:\n\n| Field | Type | Mandatory | Validation | Example |\n|---|---|---|---|---|\n| `order_id` | string (UUID v4) | Y (path) | RFC 4122 | `9f1c2e7a-...` |\n| `amount` | integer (minor units) | Y | 1 to 50 000 000 | `249900` |\n| `currency` | string (ISO 4217) | Y | allow-list | `VND` |\n| `idempotency_key` | string (header) | Y | 16-64 chars | `8b2f...` |\n\nThen add the three things the table cannot carry: an error catalogue (`code`, HTTP status, message, retryable Y/N, user-facing copy), the non-functional clauses (timeout 5 s, 3 retries with exponential backoff, 200 requests/second per client, 1 MB body limit) and one complete JSON request/response pair so the client team can start without a meeting.",
+      "content_vi": "Lập trình viên không thể làm việc từ văn xuôi, nên mỗi endpoint cần một bảng ở mức trường:\n\n| Trường | Kiểu | Bắt buộc | Kiểm tra hợp lệ | Ví dụ |\n|---|---|---|---|---|\n| `order_id` | chuỗi (UUID v4) | Có (path) | RFC 4122 | `9f1c2e7a-...` |\n| `amount` | số nguyên (đơn vị nhỏ) | Có | 1 đến 50 000 000 | `249900` |\n| `currency` | chuỗi (ISO 4217) | Có | danh sách cho phép | `VND` |\n| `idempotency_key` | chuỗi (header) | Có | 16-64 ký tự | `8b2f...` |\n\nSau đó bổ sung ba thứ bảng không chở được: danh mục lỗi (`code`, mã HTTP, thông điệp, có retry được không, câu chữ hiển thị cho người dùng), các điều khoản phi chức năng (timeout 5 giây, 3 lần retry với backoff luỹ thừa, 200 request/giây mỗi client, giới hạn body 1 MB) và một cặp ví dụ JSON request/response đầy đủ để team client bắt tay làm ngay không cần họp."
+    },
+    {
+      "step_id": "TECH-U1-L2--s7-specification-mistakes-that-turn-into-production",
+      "step_type": "THEORY_CARD",
+      "heading": "Specification mistakes that turn into production incidents",
+      "heading_vi": "Lỗi đặc tả biến thành sự cố production",
+      "content": "- **`200 OK` with `\"success\": false`.** Gateways, monitoring and retry logic all treat it as a success; use the status code for the protocol result and the body for business detail.\n- **Conflating 401 and 403.** 401 means sign in again; 403 means you are authenticated but not allowed, so retrying will never help.\n- **`GET` with side effects** such as sending an email or creating a record — proxies, crawlers and prefetchers will call it again.\n- **Unbounded payloads:** no page limit, no body size limit, no upload size limit.\n- **No `429` and no rate-limit headers**, so even well-behaved clients hammer the service during an incident.\n- **Free-text error messages** instead of a stable `code` the client can branch on and localise.\n- **Ambiguous null** in `PATCH`: state whether an absent field means unchanged or explicitly cleared; this is the classic silent data-loss bug.",
+      "content_vi": "- **Trả `200 OK` kèm `\"success\": false`.** Gateway, giám sát và logic retry đều coi đó là thành công; hãy dùng mã trạng thái cho kết quả giao thức và body cho chi tiết nghiệp vụ.\n- **Nhầm lẫn 401 và 403.** 401 nghĩa là đăng nhập lại; 403 nghĩa là đã xác thực nhưng không có quyền, thử lại không bao giờ giải quyết được.\n- **Dùng `GET` gây tác dụng phụ** như gửi email hay tạo bản ghi — proxy, crawler và trình tải trước sẽ gọi lại lần nữa.\n- **Payload không giới hạn:** không giới hạn số trang, không giới hạn kích thước body, không giới hạn dung lượng upload.\n- **Thiếu `429` và thiếu header giới hạn tần suất**, khiến cả client ngoan ngoãn cũng dồn dập gọi service khi có sự cố.\n- **Thông điệp lỗi dạng văn xuôi** thay vì `code` ổn định để client phân nhánh và bản địa hoá.\n- **Null mơ hồ** trong `PATCH`: phải nói rõ trường vắng mặt nghĩa là giữ nguyên hay xoá trắng; đây là lỗi mất dữ liệu âm thầm kinh điển."
+    },
+    {
+      "step_id": "TECH-U1-L2--s8-step-8",
+      "step_type": "DIAGRAM",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "TECH-U1-L2--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "TECH-U1-L2--s10-step-10",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "**Context:** A wallet integration double-charged 340 customers because the mobile app retried the payment call on a timeout.\n**BA role:** I rewrite the API specification for the payment partner.\n**What I did:** Specified `POST /payments` with a mandatory `Idempotency-Key` (UUID generated per payment intent), defined the retry semantics (same key within 24 h returns the original result, 409 on conflicting payload), and wrote the error contract: 400 validation, 401 expired token, 403 merchant not enabled, 409 duplicate, 429 rate limited, 5xx ambiguous with a defined reconciliation job. Added the field-level table the client team asked for: name, type, mandatory Y/N, validation rule.\n**Outcome:** Duplicate charges went to zero over the next quarter; support tickets about \"money taken twice\" disappeared; the partner's integration took 3 days instead of the 3 weeks the previous spec caused.\n**Lesson:** Idempotency and error contracts are requirement text, not developer choices — and a spec without them is a defect waiting for a network timeout.",
+      "content_vi": "**Bối cảnh:** Một tích hợp ví điện tử trừ tiền hai lần 340 khách hàng vì ứng dụng mobile gọi lại API thanh toán khi timeout.\n**Vai trò BA:** Tôi viết lại đặc tả API cho đối tác thanh toán.\n**Tôi đã làm gì:** Đặc tả `POST /payments` với `Idempotency-Key` bắt buộc (UUID sinh theo từng ý định thanh toán), định nghĩa ngữ nghĩa gọi lại (cùng key trong 24 giờ trả về kết quả gốc, 409 khi payload xung đột), và viết hợp đồng lỗi: 400 kiểm tra dữ liệu, 401 token hết hạn, 403 merchant chưa bật, 409 trùng lặp, 429 vượt giới hạn, 5xx chưa xác định kèm job đối soát. Thêm bảng trường mà đội khách hàng yêu cầu: tên, kiểu, bắt buộc Y/N, quy tắc kiểm tra.\n**Kết quả:** Trừ tiền trùng về 0 trong quý tiếp theo; ticket \"bị trừ tiền hai lần\" biến mất; tích hợp của đối tác mất 3 ngày thay vì 3 tuần như đặc tả trước gây ra.\n**Bài học:** Idempotency và hợp đồng lỗi là nội dung yêu cầu, không phải lựa chọn của lập trình viên — đặc tả thiếu chúng là khuyết điểm chờ một lần timeout mạng."
+    },
+    {
+      "step_id": "TECH-U1-L2--s11-step-11",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

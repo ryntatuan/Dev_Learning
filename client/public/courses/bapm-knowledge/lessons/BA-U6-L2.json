@@ -1,0 +1,84 @@
+{
+  "lesson_id": "BA-U6-L2",
+  "unit_id": "BA-UNIT-6",
+  "unit_title": "Requirements Analysis and Design Definition",
+  "unit_title_vi": "Phân tích yêu cầu và Định nghĩa thiết kế (BABOK KA-7)",
+  "title": "7.2 Verify Requirements",
+  "title_vi": "Task 7.2: Verify Requirements — Kiểm tra chất lượng tài liệu (Verify Requirements) bằng tiêu chí CCC",
+  "mermaid_diagram": "flowchart LR\n    T[\"7.2 Verify Requirements\"]\n    subgraph IN[\"Inputs\"]\n        I0[\"Requirements (specified and modelled)\"]\n    end\n    IN --> T\n    subgraph GT[\"Guidelines & Tools\"]\n        G0[\"Requirements Life Cycle Management Tools\"]\n    end\n    GT -.-> T\n    subgraph EL[\"Elements\"]\n        E0[\".1 Characteristics of Requirements and Designs Quality\"]\n        E1[\".2 Verification Activities\"]\n        E2[\".3 Checklists\"]\n    end\n    T --- EL\n    subgraph OUT[\"Outputs\"]\n        O0[\"Requirements (verified)\"]\n    end\n    T --> OUT",
+  "key_takeaways": [
+    "Verify answers one question: “is the requirement written correctly?” — it judges the artefact, not the business value.",
+    "The nine quality characteristics are a checklist, not a theory: atomic, complete, consistent, concise, feasible, unambiguous, testable, prioritized, understandable.",
+    "“The system must respond quickly and be user friendly” fails four of the nine at once — and no amount of testing will fix a requirement like that.",
+    "Verification happens iteratively inside requirements analysis, not in one gate at the end when the document is already signed.",
+    "Notation correctness matters: a BPMN model with a missing end event is a defect, exactly like a wrong number.",
+    "Verification is the BA's own quality control; validation (7.3) is the stakeholder's value check. Confusing the two produces documents that are clean and useless."
+  ],
+  "real_world_example": "**One sentence, nine criteria, and a 1,5-second specification**\n\n- **Context:** A product-search requirement in an SRS read: “The system must respond quickly and be user friendly when the customer searches for a product.” It had been approved in a 60-page document by four reviewers, and it produced 14 defects and 3 arguments between development and QA in one release.\n- **BA role:** Business analyst for the e-commerce search capability, running verification before the sprint started.\n- **What I did:**\n  1. Applied the nine quality characteristics (.1) to the single sentence: not atomic (two qualities in one statement), not complete (no load, no data volume), not concise (adjectives carry no information), not feasible to judge (what is “quickly”?), ambiguous, not testable, not prioritized, and only partly understandable.\n  2. Ran the verification activities (.2): rebuilt the sentence, checked the notation of the two models attached to it, and confirmed that the requirement was uniquely identified and versioned.\n  3. Used a checklist (.3) agreed with QA, so the same nine criteria were applied to every requirement in the module, not just to the ones that looked suspicious.\n  4. Rewrote it as: “95 % of product-search queries return the first page of results in ≤ 1,5 s at 1.000 concurrent users; the p99 must stay ≤ 3 s; zero-result queries must show the 5 closest category suggestions.”\n- **Result:** The rewritten requirement produced 4 test cases instead of an argument. The performance target changed one architectural decision (an index rebuild) that would otherwise have been discovered in production. Applied across the module, the checklist reduced requirements-related defects from 22 to 6 in the next release.\n- **Lesson:** The original sentence was not “wrong”; it was unverifiable, and an unverifiable requirement silently transfers the decision to whoever writes the code.",
+  "steps": [
+    {
+      "step_id": "BA-U6-L2--s1-1-purpose-of-task-7-2-verify-requirements",
+      "step_type": "THEORY_CARD",
+      "heading": "1. Purpose of Task 7.2 — Verify Requirements",
+      "heading_vi": "1. Mục đích (Purpose) của Task 7.2 Verify Requirements",
+      "content": "The purpose of Verify Requirements is to ensure that requirements and designs specifications and models meet quality standards and are usable for the purpose they serve.",
+      "content_vi": "Mục đích của Verify Requirements là bảo đảm đặc tả và mô hình yêu cầu, thiết kế đạt chuẩn chất lượng và dùng được cho mục đích của chúng."
+    },
+    {
+      "step_id": "BA-U6-L2--s2-2-core-inputs-outputs",
+      "step_type": "THEORY_CARD",
+      "heading": "2. Core Inputs & Outputs",
+      "heading_vi": "2. Đầu vào (Inputs) & Đầu ra (Outputs) Cốt lõi",
+      "content": "**Inputs:**\n- **Requirements (specified and modelled)**: any requirement, design, or set of those may be verified to ensure that text is well structured and that matrices and modelling notation are used correctly.\n\n**Outputs:**\n- **Requirements (verified)**: a set of requirements or designs that is of sufficient quality to be used as a basis for further work.",
+      "content_vi": "**Inputs:**\n- **Requirements (specified and modelled)**: mọi yêu cầu, thiết kế hoặc tập hợp của chúng đều có thể được kiểm chứng để bảo đảm văn bản có cấu trúc tốt và ma trận, ký pháp mô hình được dùng đúng.\n\n**Outputs:**\n- **Requirements (verified)**: tập yêu cầu hoặc thiết kế đã được kiểm chứng là có chất lượng đủ để dùng làm cơ sở đặc tả và phát triển tiếp."
+    },
+    {
+      "step_id": "BA-U6-L2--s3-3-core-elements",
+      "step_type": "THEORY_CARD",
+      "heading": "3. Core Elements",
+      "heading_vi": "3. Các Thành phần Chính (Core Elements)",
+      "content": "**.1 Characteristics of Requirements and Designs Quality**\nWhile quality is ultimately determined by the needs of the stakeholders who will use the requirements or the designs, acceptable quality requirements exhibit many of the following characteristics:\n- **Atomic**: it states one thing, and only one thing.\n- **Complete**: it contains everything needed to understand and implement it.\n- **Consistent**: it does not contradict another requirement, rule or policy.\n- **Concise**: it contains no more words than needed to convey the meaning.\n- **Feasible**: it can be realised within known constraints.\n- **Unambiguous**: it can be read in one way only.\n- **Testable**: it can be verified objectively, with a stated result.\n- **Prioritized**: its relative importance is stated.\n- **Understandable**: the audience it is written for can understand it.\n\n**.2 Verification Activities**\nVerification activities are typically performed iteratively throughout the requirements analysis process. Verification activities include:\n- Checking that requirements are well structured and follow the agreed template.\n- Checking that matrices and models use the notation correctly.\n- Checking that models are internally consistent and consistent with one another.\n- Checking that each requirement exhibits the quality characteristics.\n- Checking that requirements are uniquely identified, versioned and traceable.\n\n**.3 Checklists**\nChecklists are used for quality control when verifying requirements and designs. Checklists may include a standard set of quality elements that business analysts use to verify the requirements, or they may be specifically developed to capture issues of concern. The purpose of a checklist is to ensure that items determined to be important are included in the final requirements deliverables, or that steps required for the verification process are followed.",
+      "content_vi": "**.1 Characteristics of Requirements and Designs Quality**\nChất lượng cuối cùng do nhu cầu của stakeholder sử dụng yêu cầu/thiết kế quyết định, nhưng một yêu cầu đạt chất lượng chấp nhận được thường thể hiện nhiều đặc tính sau:\n- **Atomic**: chỉ phát biểu một điều, và chỉ một điều.\n- **Complete**: chứa đủ mọi thứ cần thiết để hiểu và triển khai.\n- **Consistent**: không mâu thuẫn với yêu cầu, quy tắc hoặc chính sách khác.\n- **Concise**: không dùng nhiều từ hơn mức cần để truyền đạt ý.\n- **Feasible**: có thể hiện thực trong các ràng buộc đã biết.\n- **Unambiguous**: chỉ có thể được hiểu theo một cách.\n- **Testable**: có thể kiểm chứng khách quan, với kết quả được nêu rõ.\n- **Prioritized**: có nêu mức quan trọng tương đối.\n- **Understandable**: đối tượng mà yêu cầu hướng tới hiểu được nó.\n\n**.2 Verification Activities**\nHoạt động verification thường được thực hiện lặp đi lặp lại trong suốt quá trình phân tích yêu cầu. Các hoạt động này gồm:\n- Kiểm tra yêu cầu có cấu trúc tốt và theo đúng template đã thống nhất.\n- Kiểm tra ma trận và mô hình dùng đúng ký pháp.\n- Kiểm tra mô hình nhất quán nội tại và nhất quán với nhau.\n- Kiểm tra từng yêu cầu có thể hiện các đặc tính chất lượng.\n- Kiểm tra yêu cầu có định danh duy nhất, có phiên bản và có truy vết.\n\n**.3 Checklists**\nChecklist được dùng để kiểm soát chất lượng khi verification yêu cầu và thiết kế. Checklist có thể chứa bộ thành phần chất lượng chuẩn mà BA dùng để kiểm tra, hoặc được xây riêng để bắt các vấn đề đang lo ngại. Mục đích của checklist là bảo đảm những hạng mục được xác định là quan trọng có mặt trong sản phẩm bàn giao cuối cùng, hoặc các bước của quá trình verification được thực hiện đúng."
+    },
+    {
+      "step_id": "BA-U6-L2--s4-4-guidelines-tools-related-stakeholders",
+      "step_type": "THEORY_CARD",
+      "heading": "4. Guidelines, Tools & Related Stakeholders",
+      "heading_vi": "4. Guidelines/Tools & Stakeholders Liên quan",
+      "content": "**Guidelines & Tools:** Requirements Life Cycle Management Tools\n\n**Stakeholders:**\n- **All stakeholders**: the business analyst, in conjunction with the domain and implementation subject matter experts, has the primary responsibility for determining that this task has been completed. Other stakeholders may discover problematic requirements during requirements communication. Therefore, all stakeholders could be involved in this task.",
+      "content_vi": "**Guidelines & Tools:** Requirements Life Cycle Management Tools\n\n**Stakeholders:**\n- **All stakeholders**: BA, cùng với chuyên gia nghiệp vụ và chuyên gia triển khai, chịu trách nhiệm chính trong việc xác định task này đã hoàn tất. Stakeholder khác có thể phát hiện yêu cầu có vấn đề trong quá trình truyền đạt yêu cầu, nên về nguyên tắc mọi stakeholder đều có thể tham gia task này."
+    },
+    {
+      "step_id": "BA-U6-L2--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U6-L2--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**One sentence, nine criteria, and a 1,5-second specification**\n\n- **Context:** A product-search requirement in an SRS read: “The system must respond quickly and be user friendly when the customer searches for a product.” It had been approved in a 60-page document by four reviewers, and it produced 14 defects and 3 arguments between development and QA in one release.\n- **BA role:** Business analyst for the e-commerce search capability, running verification before the sprint started.\n- **What I did:**\n  1. Applied the nine quality characteristics (.1) to the single sentence: not atomic (two qualities in one statement), not complete (no load, no data volume), not concise (adjectives carry no information), not feasible to judge (what is “quickly”?), ambiguous, not testable, not prioritized, and only partly understandable.\n  2. Ran the verification activities (.2): rebuilt the sentence, checked the notation of the two models attached to it, and confirmed that the requirement was uniquely identified and versioned.\n  3. Used a checklist (.3) agreed with QA, so the same nine criteria were applied to every requirement in the module, not just to the ones that looked suspicious.\n  4. Rewrote it as: “95 % of product-search queries return the first page of results in ≤ 1,5 s at 1.000 concurrent users; the p99 must stay ≤ 3 s; zero-result queries must show the 5 closest category suggestions.”\n- **Result:** The rewritten requirement produced 4 test cases instead of an argument. The performance target changed one architectural decision (an index rebuild) that would otherwise have been discovered in production. Applied across the module, the checklist reduced requirements-related defects from 22 to 6 in the next release.\n- **Lesson:** The original sentence was not “wrong”; it was unverifiable, and an unverifiable requirement silently transfers the decision to whoever writes the code.",
+      "content_vi": "**Một câu, chín tiêu chí, và một đặc tả 1,5 giây**\n\n- **Bối cảnh:** Một yêu cầu tìm kiếm sản phẩm trong SRS ghi: “Hệ thống phải phản hồi nhanh chóng và thân thiện với người dùng khi khách hàng tìm kiếm sản phẩm.” Câu này đã được 4 người review phê duyệt trong một tài liệu 60 trang, và nó tạo ra 14 lỗi cùng 3 cuộc tranh cãi giữa dev và QA trong một bản phát hành.\n- **Vai trò BA:** BA của năng lực tìm kiếm thương mại điện tử, thực hiện verification trước khi sprint bắt đầu.\n- **Cách xử lý:**\n  1. Áp chín đặc tính chất lượng (.1) lên riêng câu đó: không atomic (hai tính chất trong một phát biểu), không đầy đủ (không có tải, không có khối lượng dữ liệu), không súc tích (tính từ không mang thông tin), không đánh giá được (“nhanh” là bao nhiêu?), nhập nhằng, không kiểm thử được, chưa ưu tiên, và chỉ hiểu được một phần.\n  2. Chạy các hoạt động verification (.2): dựng lại câu, kiểm tra ký pháp của hai mô hình đi kèm, và xác nhận yêu cầu có định danh duy nhất cùng phiên bản.\n  3. Dùng checklist (.3) thống nhất với QA để áp cùng chín tiêu chí cho mọi yêu cầu trong module, không chỉ những yêu cầu trông có vẻ đáng ngờ.\n  4. Viết lại thành: “95 % truy vấn tìm kiếm sản phẩm trả về trang kết quả đầu tiên trong ≤ 1,5 giây với 1.000 người dùng đồng thời; p99 phải ≤ 3 giây; truy vấn không có kết quả phải hiển thị 5 gợi ý danh mục gần nhất.”\n- **Kết quả:** Yêu cầu viết lại tạo ra 4 test case thay vì một cuộc tranh cãi. Mục tiêu hiệu năng làm thay đổi một quyết định kiến trúc (đánh lại index) mà nếu không sẽ chỉ được phát hiện trên production. Áp cho toàn module, checklist giảm lỗi liên quan yêu cầu từ 22 xuống 6 ở bản phát hành kế tiếp.\n- **Bài học:** Câu gốc không “sai”; nó không thể kiểm chứng, và một yêu cầu không thể kiểm chứng âm thầm chuyển quyết định cho người viết code."
+    },
+    {
+      "step_id": "BA-U6-L2--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U6-L2--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

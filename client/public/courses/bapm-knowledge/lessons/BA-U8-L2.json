@@ -1,0 +1,172 @@
+{
+  "lesson_id": "BA-U8-L2",
+  "unit_id": "BA-UNIT-8",
+  "unit_title": "Underlying Competencies (6 Categories, 29 Competencies)",
+  "unit_title_vi": "Năng lực nền tảng (Underlying Competencies) — 6 nhóm, 29 năng lực",
+  "title": "9.2 Behavioural Characteristics",
+  "title_vi": "Năng lực nền tảng 9.2: Behavioural Characteristics",
+  "mermaid_diagram": "flowchart TD\n    CAT[\"9.2 Behavioural Characteristics\"]\n    SC0[\"9.2.1 Ethics\"]\n    CAT --> SC0\n    SC1[\"9.2.2 Personal Accountability\"]\n    CAT --> SC1\n    SC2[\"9.2.3 Trustworthiness\"]\n    CAT --> SC2\n    SC3[\"9.2.4 Organization and Time Management\"]\n    CAT --> SC3\n    SC4[\"9.2.5 Adaptability\"]\n    CAT --> SC4",
+  "key_takeaways": [
+    "9.2 has 5 behavioural competencies: Ethics, Personal Accountability, Trustworthiness, Organization and Time Management, Adaptability — they decide whether stakeholders let you see the real problem.",
+    "Ethics in BABOK is not about legality: it means fairness, disclosure of conflicts of interest, and accepting responsibility for your own errors.",
+    "Personal accountability is measurable: work is planned and articulated, status is known, risks are escalated early, and traceable requirements arrive on time.",
+    "Trustworthiness is a perception built from consistency — deliver on time, keep commitments, stay honest when things go wrong, and stakeholders bring you the difficult topics.",
+    "Organization and time management protect the scarcest resource you borrow from stakeholders: their attention, so preparation for every workshop is itself a deliverable.",
+    "Adaptability is not agreeing with everyone — it is choosing the technique that fits the stakeholder, then judging honestly what worked and what did not."
+  ],
+  "real_world_example": "**A data-migration project where the honest answer cost two weeks and saved four months**\n\n- **Context:** A retail bank migrating 1,4 million customer records to a new core system. Two weeks before cut-over the vendor's test report claims 99,2 % data quality. I sample 500 records by hand and find 11 % of addresses stale and 4 % of tax codes invalid — the vendor measured \"field is not empty\", not \"field is correct\".\n- **BA role:** Sole business analyst for the migration, working with the vendor, the data owner in Operations and the programme steering committee.\n- **What I did:**\n  1. **Ethics:** Disclosed the finding in the same steering paper as my own earlier mistake — accepting the vendor's definition of quality without re-reading it. No blame shifting, and the conflict of interest (my sign-off was part of the problem) was stated explicitly.\n  2. **Personal accountability:** Replaced the vague phrase \"data quality issue\" with a registered risk carrying an owner, a date and a remediation cost, then chased the 55 invalid tax codes to their root cause: a 2019 field-length change nobody documented.\n  3. **Trustworthiness + adaptability:** The Operations data owner stopped answering my e-mails after the disclosure. Instead of escalating, I moved to a 30-minute weekly walk-through at her desk with a one-page finding sheet — the opposite of my default route.\n  4. **Organization and time management:** Capped the data-quality workshop at 45 minutes and issued the pre-read 48 hours ahead, because three of six attendees commute two hours.\n- **Result:** Cut-over slipped two weeks; remediation cost 38.000 USD and cleaned 63.000 records. The same defect, found in production, was estimated at 410.000 USD plus a regulatory notification. The data owner became the strongest advocate of the second cut-over.\n- **Lesson:** 9.2 competencies never appear on a Gantt chart, but they decide whether you ever see the truth. The moment a BA hides a finding to protect the schedule, every later estimate from that team becomes unusable.",
+  "steps": [
+    {
+      "step_id": "BA-U8-L2--s1-ethics-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Ethics — Purpose",
+      "heading_vi": "Ethics — Mục đích",
+      "content": "Behaving ethically and thinking of ethical impacts on others allows business analysts to earn the respect of the stakeholders. The ability to recognize when a proposed solution or requirement may present ethical difficulties to an organization or its stakeholders is an important consideration that business analysts can use to help reduce exposure to risk.",
+      "content_vi": "Hành xử có đạo đức và quan tâm tới tác động đạo đức lên người khác giúp BA giành được sự tôn trọng của stakeholder. Khả năng nhận ra khi một giải pháp hoặc yêu cầu được đề xuất có thể tạo ra khó khăn về đạo đức cho tổ chức hay stakeholder là yếu tố quan trọng mà BA có thể dùng để giúp giảm mức phơi nhiễm rủi ro."
+    },
+    {
+      "step_id": "BA-U8-L2--s2-ethics-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Ethics — Definition",
+      "heading_vi": "Ethics — Định nghĩa",
+      "content": "Ethics require an understanding and focus on fairness, consideration, and moral behaviour through business analysis activities and relationships. Ethical behaviour includes consideration of the impact that a proposed solution can have on all stakeholder groups and working to ensure that those groups are treated as fairly as possible. Fair treatment does not require that the outcome be beneficial to a particular stakeholder group, but it does require that the affected stakeholders understand the reasons for decisions. Awareness of ethical issues allows business analysts to identify when ethical dilemmas occur and recommend resolutions to these dilemmas.",
+      "content_vi": "Đạo đức đòi hỏi hiểu và chú trọng sự công bằng, sự quan tâm và hành vi có đạo lý xuyên suốt các hoạt động và quan hệ phân tích nghiệp vụ. Hành vi có đạo đức bao gồm việc xem xét tác động của giải pháp đề xuất lên mọi nhóm stakeholder và nỗ lực bảo đảm các nhóm đó được đối xử công bằng nhất có thể. Đối xử công bằng không đòi hỏi kết quả phải có lợi cho một nhóm stakeholder cụ thể, nhưng đòi hỏi stakeholder bị ảnh hưởng hiểu được lý do của các quyết định. Nhận thức về các vấn đề đạo đức giúp BA xác định khi nào xảy ra tình huống tiến thoái lưỡng nan về đạo đức và đề xuất cách giải quyết."
+    },
+    {
+      "step_id": "BA-U8-L2--s3-ethics-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Ethics — Effectiveness Measures",
+      "heading_vi": "Ethics — Thước đo hiệu quả",
+      "content": "Measures of effective ethical behaviour include:\n- prompt identification and resolution of ethical dilemmas,\n- feedback from stakeholders confirming they feel decisions and actions are transparent and fair,\n- decisions made with consideration of the interests of all stakeholders,\n- reasoning for decisions that is clearly articulated and understood,\n- full and prompt disclosure of potential conflicts of interest, and\n- honesty regarding one's abilities, the performance of one's work, and accepting responsibility for failures or errors.",
+      "content_vi": "Thước đo của hành vi có đạo đức gồm:\n- phát hiện và giải quyết kịp thời các tình huống lưỡng nan về đạo đức,\n- phản hồi từ stakeholder xác nhận rằng họ thấy các quyết định và hành động minh bạch, công bằng,\n- quyết định được đưa ra có xem xét lợi ích của mọi stakeholder,\n- lý do của quyết định được diễn đạt rõ ràng và được hiểu đúng,\n- công khai đầy đủ và kịp thời các xung đột lợi ích tiềm ẩn, và\n- trung thực về năng lực, về chất lượng công việc của mình, và nhận trách nhiệm khi thất bại hay sai sót."
+    },
+    {
+      "step_id": "BA-U8-L2--s4-personal-accountability-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Personal Accountability — Purpose",
+      "heading_vi": "Personal Accountability — Mục đích",
+      "content": "Personal accountability is important for a business analyst because it ensures business analysis tasks are completed on time and to the expectations of colleagues and stakeholders. It enables the business analyst to establish credibility by ensuring that business analysis efforts meet the needs of the business.",
+      "content_vi": "Trách nhiệm cá nhân quan trọng với BA vì nó bảo đảm các nhiệm vụ phân tích nghiệp vụ được hoàn thành đúng hạn và đúng kỳ vọng của đồng nghiệp và stakeholder. Nó giúp BA tạo dựng uy tín bằng việc bảo đảm nỗ lực phân tích nghiệp vụ đáp ứng nhu cầu của doanh nghiệp."
+    },
+    {
+      "step_id": "BA-U8-L2--s5-personal-accountability-description",
+      "step_type": "THEORY_CARD",
+      "heading": "Personal Accountability — Description",
+      "heading_vi": "Personal Accountability — Mô tả",
+      "content": "Personal accountability includes effectively planning business analysis work to achieve targets and goals, and ensuring that value delivered is aligned with business needs. It involves chasing down all leads and loose ends to fully satisfy the stakeholder's needs. Following through on and fully completing business analysis tasks produces complete, accurate, and relevant solutions traceable to a need. Business analysts take responsibility for identifying and escalating risks and issues. They also ensure that decision makers have the appropriate information in order to assess impact.",
+      "content_vi": "Trách nhiệm cá nhân bao gồm việc lập kế hoạch công việc phân tích nghiệp vụ hiệu quả để đạt các mục tiêu và chỉ tiêu, đồng thời bảo đảm giá trị bàn giao phù hợp với nhu cầu kinh doanh. Nó gồm việc truy đuổi tới cùng mọi đầu mối và mọi việc còn treo để thỏa mãn đầy đủ nhu cầu của stakeholder. Theo đuổi và hoàn tất trọn vẹn các nhiệm vụ phân tích nghiệp vụ tạo ra giải pháp đầy đủ, chính xác, phù hợp và truy vết được về một nhu cầu. BA chịu trách nhiệm xác định và báo cáo lên cấp trên các rủi ro và vấn đề. Họ cũng bảo đảm người ra quyết định có thông tin phù hợp để đánh giá tác động."
+    },
+    {
+      "step_id": "BA-U8-L2--s6-personal-accountability-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Personal Accountability — Effectiveness Measures",
+      "heading_vi": "Personal Accountability — Thước đo hiệu quả",
+      "content": "Measures of effective personal accountability include:\n- work effort is planned and easily articulated to others,\n- work is completed as planned or re-planned with sufficient reasoning and lead time,\n- status of both planned and unplanned work is known,\n- stakeholders feel that work is organized,\n- risks and issues are identified and appropriately acted on, and\n- completely traceable requirements are delivered on time, and stakeholder needs are met.",
+      "content_vi": "Thước đo của trách nhiệm cá nhân hiệu quả gồm:\n- khối lượng công việc được lập kế hoạch và dễ diễn đạt cho người khác hiểu,\n- công việc hoàn thành đúng kế hoạch, hoặc được tái lập kế hoạch với lý do và thời gian đệm hợp lý,\n- trạng thái của cả công việc có kế hoạch và phát sinh đều được biết,\n- stakeholder cảm thấy công việc có tổ chức,\n- rủi ro và vấn đề được nhận diện và xử lý thỏa đáng, và\n- yêu cầu truy vết đầy đủ được bàn giao đúng hạn, nhu cầu của stakeholder được đáp ứng."
+    },
+    {
+      "step_id": "BA-U8-L2--s7-trustworthiness-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Trustworthiness — Purpose",
+      "heading_vi": "Trustworthiness — Mục đích",
+      "content": "Earning the trust of stakeholders helps business analysts elicit business analysis information around sensitive issues and enables them to help stakeholders have confidence that their recommendations will be evaluated properly and fairly.",
+      "content_vi": "Giành được sự tin tưởng của stakeholder giúp BA khai thác được thông tin phân tích nghiệp vụ xoay quanh các vấn đề nhạy cảm, và giúp stakeholder tin rằng các khuyến nghị của họ sẽ được đánh giá một cách thỏa đáng và công bằng."
+    },
+    {
+      "step_id": "BA-U8-L2--s8-trustworthiness-description",
+      "step_type": "THEORY_CARD",
+      "heading": "Trustworthiness — Description",
+      "heading_vi": "Trustworthiness — Mô tả",
+      "content": "Trustworthiness is the perception that one is worthy of trust. A business analyst being considered trustworthy may offset the natural fear of change experienced by many stakeholders. Several factors can contribute to being considered trustworthy:\n- intentionally and consistently completing tasks and deliverables on time, within budget, and achieving expected results so that colleagues and stakeholders consider the business analyst's behaviour dependable and diligent,\n- presenting a consistent attitude of confidence, so that colleagues and stakeholders consider the business analyst's demeanor as strong,\n- acting in an honest and straightforward manner, addressing conflict and concerns immediately so that colleagues and stakeholders consider the business analyst's morals as being honest and transparent, and\n- maintaining a consistent schedule over a long period of time so that colleagues and stakeholders consider the business analyst's availability predictable and reliable.",
+      "content_vi": "Trustworthiness là cảm nhận rằng một người xứng đáng được tin cậy. Việc BA được xem là đáng tin cậy có thể bù trừ nỗi sợ thay đổi vốn có ở nhiều stakeholder. Một số yếu tố góp phần tạo nên sự đáng tin cậy:\n- chủ động và nhất quán hoàn thành nhiệm vụ, sản phẩm bàn giao đúng hạn, trong ngân sách và đạt kết quả mong đợi để đồng nghiệp, stakeholder thấy hành vi của BA đáng tin và cần mẫn,\n- thể hiện thái độ tự tin nhất quán để đồng nghiệp, stakeholder thấy phong thái của BA vững vàng,\n- hành xử trung thực và thẳng thắn, xử lý xung đột và lo ngại ngay lập tức để đồng nghiệp, stakeholder thấy đạo đức của BA trung thực và minh bạch, và\n- duy trì lịch làm việc ổn định trong thời gian dài để đồng nghiệp, stakeholder thấy sự sẵn có của BA có thể dự đoán và đáng tin."
+    },
+    {
+      "step_id": "BA-U8-L2--s9-trustworthiness-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Trustworthiness — Effectiveness Measures",
+      "heading_vi": "Trustworthiness — Thước đo hiệu quả",
+      "content": "Measures of effective trustworthiness include:\n- stakeholders involve the business analyst in discussions and decision making,\n- stakeholders bring issues and concerns to the business analyst,\n- stakeholders are willing to discuss difficult or controversial topics with the business analyst,\n- stakeholders do not blame the business analyst when problems occur,\n- stakeholders respect the business analyst's ideas and referrals, and\n- stakeholders respond to the business analyst's referrals with positive feedback.",
+      "content_vi": "Thước đo của sự đáng tin cậy gồm:\n- stakeholder mời BA tham gia các cuộc thảo luận và quá trình ra quyết định,\n- stakeholder chủ động mang vấn đề và lo ngại đến cho BA,\n- stakeholder sẵn lòng thảo luận các chủ đề khó hoặc gây tranh cãi với BA,\n- stakeholder không đổ lỗi cho BA khi có sự cố,\n- stakeholder tôn trọng ý kiến và các đầu mối BA giới thiệu, và\n- stakeholder phản hồi tích cực với các đầu mối do BA giới thiệu."
+    },
+    {
+      "step_id": "BA-U8-L2--s10-organization-and-time-management-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Organization and Time Management — Purpose",
+      "heading_vi": "Organization and Time Management — Mục đích",
+      "content": "Organization and time management skills help business analysts perform tasks effectively and use work time efficiently.",
+      "content_vi": "Kỹ năng tổ chức và quản lý thời gian giúp BA thực hiện nhiệm vụ hiệu quả và sử dụng thời gian làm việc một cách hiệu suất."
+    },
+    {
+      "step_id": "BA-U8-L2--s11-organization-and-time-management-description",
+      "step_type": "THEORY_CARD",
+      "heading": "Organization and Time Management — Description",
+      "heading_vi": "Organization and Time Management — Mô tả",
+      "content": "Organization and time management involves the ability to prioritize tasks, perform them efficiently, and manage time effectively. Business analysts are constantly acquiring and accumulating significant quantities of information, and this information must be organized and stored in an efficient manner so that it can be used and reused at a later date. Business analysts must also be able to differentiate important information that should be retained from less important information. Effective time management requires the ability to prioritize tasks and deadlines. Techniques of organization include establishing short- and long-term goals, action plans, prioritizing tasks, and utilizing a checklist. Techniques for effective time management include establishing time limits on non-critical tasks, focusing more time on high risk and priority tasks, setting aside focus time, and managing potential interruptions.",
+      "content_vi": "Tổ chức và quản lý thời gian bao gồm khả năng ưu tiên nhiệm vụ, thực hiện chúng hiệu quả và quản lý thời gian hiệu lực. BA liên tục thu thập và tích lũy một lượng lớn thông tin, và thông tin này phải được tổ chức, lưu trữ theo cách hiệu quả để có thể dùng và dùng lại về sau. BA cũng phải phân biệt được thông tin quan trọng cần giữ lại với thông tin ít quan trọng hơn. Quản lý thời gian hiệu quả đòi hỏi khả năng ưu tiên nhiệm vụ và hạn chót. Kỹ thuật tổ chức gồm đặt mục tiêu ngắn hạn và dài hạn, lập kế hoạch hành động, ưu tiên nhiệm vụ và dùng checklist. Kỹ thuật quản lý thời gian hiệu quả gồm đặt giới hạn thời gian cho các việc không trọng yếu, dành nhiều thời gian hơn cho việc rủi ro cao và ưu tiên cao, giữ các khối thời gian tập trung và quản lý những nguy cơ bị ngắt quãng."
+    },
+    {
+      "step_id": "BA-U8-L2--s12-organization-and-time-management-effectiveness-m",
+      "step_type": "THEORY_CARD",
+      "heading": "Organization and Time Management — Effectiveness Measures",
+      "heading_vi": "Organization and Time Management — Thước đo hiệu quả",
+      "content": "Measures of effective organization and time management include:\n- the ability to produce deliverables in a timely manner,\n- stakeholders feel that the business analyst focuses on the correct tasks at the right time,\n- schedule of work effort and deadlines is managed and communicated to stakeholders,\n- stakeholders feel their time in meetings and in reading communications is well spent,\n- complete preparation for meetings, interviews, and requirements workshops,\n- relevant business analysis information is captured, organized, and documented,\n- adherence to the project schedule and the meeting of deadlines,\n- provides accurate, thorough, and concise information in a logical manner which is understood by stakeholders, and\n- maintains up-to-date information on the status of each work item and all outstanding work.",
+      "content_vi": "Thước đo của tổ chức và quản lý thời gian hiệu quả gồm:\n- khả năng tạo ra sản phẩm bàn giao đúng thời hạn,\n- stakeholder cảm thấy BA tập trung vào đúng việc vào đúng thời điểm,\n- lịch công việc và các hạn chót được quản lý và truyền đạt tới stakeholder,\n- stakeholder cảm thấy thời gian họp và đọc tài liệu là đáng giá,\n- chuẩn bị đầy đủ cho các cuộc họp, phỏng vấn và workshop yêu cầu,\n- thông tin phân tích nghiệp vụ liên quan được thu thập, tổ chức và ghi nhận đầy đủ,\n- tuân thủ tiến độ dự án và hoàn thành đúng hạn,\n- cung cấp thông tin chính xác, đầy đủ và súc tích theo trình tự hợp lý mà stakeholder hiểu được, và\n- duy trì thông tin cập nhật về trạng thái của từng đầu việc và mọi việc còn tồn đọng."
+    },
+    {
+      "step_id": "BA-U8-L2--s13-adaptability-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Adaptability — Purpose",
+      "heading_vi": "Adaptability — Mục đích",
+      "content": "Business analysts frequently work in rapidly changing environments and with a variety of stakeholders. They adjust their behavioural style and method of approach to increase their effectiveness when interacting with different stakeholders, organizations, and situations.",
+      "content_vi": "BA thường làm việc trong môi trường thay đổi nhanh và với nhiều stakeholder khác nhau. Họ điều chỉnh phong cách hành vi và cách tiếp cận để tăng hiệu quả khi tương tác với các stakeholder, tổ chức và tình huống khác nhau."
+    },
+    {
+      "step_id": "BA-U8-L2--s14-adaptability-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Adaptability — Definition",
+      "heading_vi": "Adaptability — Định nghĩa",
+      "content": "Adaptability is the ability to change techniques, style, methods, and approach. By demonstrating a willingness to interact with and complete tasks in a manner preferable to the stakeholders, business analysts can maximize the quality of service delivered and more efficiently help the organization achieve its goals and objectives. Having the curiosity to learn what others need and possessing the courage to try a different behaviour is adapting to situations and context. Business analysts sometimes have to modify the way they interact with stakeholders, such as the way they conduct interviews or the way they facilitate workshops. Different stakeholders have different levels of comfort with techniques that are in the business analysis tool kit. Some stakeholders are more visual and respond better to information that is represented visually in models, diagrams, and pictures. Other stakeholders are more verbal and prefer textual descriptions. Being able to determine which techniques will work and which will not, and then adapt accordingly, is a key skill for a business analyst.",
+      "content_vi": "Adaptability là khả năng thay đổi kỹ thuật, phong cách, phương pháp và cách tiếp cận. Bằng việc thể hiện sẵn lòng tương tác và hoàn thành công việc theo cách mà stakeholder ưa thích, BA có thể tối đa hóa chất lượng dịch vụ cung cấp và giúp tổ chức đạt mục tiêu, chỉ tiêu một cách hiệu quả hơn. Có sự tò mò để tìm hiểu người khác cần gì và có can đảm thử một hành vi khác chính là thích nghi với tình huống và bối cảnh. Đôi khi BA phải điều chỉnh cách tương tác với stakeholder, ví dụ cách tiến hành phỏng vấn hay cách điều hành workshop. Mỗi stakeholder có mức thoải mái khác nhau với các kỹ thuật trong bộ công cụ phân tích nghiệp vụ. Có người thiên về thị giác và tiếp thu tốt hơn với thông tin được biểu diễn bằng mô hình, sơ đồ, hình ảnh. Người khác thiên về ngôn từ và thích mô tả bằng văn bản. Khả năng xác định kỹ thuật nào sẽ hiệu quả và kỹ thuật nào không, rồi điều chỉnh cho phù hợp, là một kỹ năng then chốt của BA."
+    },
+    {
+      "step_id": "BA-U8-L2--s15-adaptability-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Adaptability — Effectiveness Measures",
+      "heading_vi": "Adaptability — Thước đo hiệu quả",
+      "content": "Measures of effective adaptability include:\n- demonstrating the courage to act differently from others,\n- adapting to changing conditions and environments,\n- valuing and considering other points of view and approaches,\n- demonstrating a positive attitude in the face of ambiguity and change,\n- demonstrating a willingness to learn new methods, procedures, or techniques in order to accomplish goals and objectives,\n- changing behaviour to perform effectively under changing or unclear conditions,\n- acquiring and applying new information and skills to address new challenges,\n- acceptance of having changes made to tasks, roles and project assignments as organizational realities change,\n- altering interpersonal style to highly diverse individuals and groups in a range of situations, and\n- evaluating what worked, what did not, and what could be done differently next time.",
+      "content_vi": "Thước đo của adaptability hiệu quả gồm:\n- thể hiện can đảm hành động khác người khác khi cần,\n- thích nghi với điều kiện và môi trường thay đổi,\n- coi trọng và xem xét quan điểm, cách tiếp cận khác,\n- thể hiện thái độ tích cực trước sự mơ hồ và thay đổi,\n- thể hiện sẵn lòng học phương pháp, quy trình hoặc kỹ thuật mới để đạt mục tiêu,\n- thay đổi hành vi để làm việc hiệu quả trong điều kiện thay đổi hoặc chưa rõ ràng,\n- tiếp thu và áp dụng thông tin, kỹ năng mới để đối ứng thách thức mới,\n- chấp nhận việc nhiệm vụ, vai trò và phân công dự án bị thay đổi khi thực tế tổ chức thay đổi,\n- điều chỉnh phong cách giao tiếp với cá nhân và nhóm rất đa dạng trong nhiều tình huống, và\n- đánh giá cái gì hiệu quả, cái gì không, và lần sau có thể làm khác thế nào."
+    },
+    {
+      "step_id": "BA-U8-L2--s16-step-16",
+      "step_type": "DIAGRAM",
+      "heading": "Section 16",
+      "heading_vi": "Phần 16",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U8-L2--s17-step-17",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 17",
+      "heading_vi": "Phần 17",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U8-L2--s18-step-18",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 18",
+      "heading_vi": "Phần 18",
+      "content": "**A data-migration project where the honest answer cost two weeks and saved four months**\n\n- **Context:** A retail bank migrating 1,4 million customer records to a new core system. Two weeks before cut-over the vendor's test report claims 99,2 % data quality. I sample 500 records by hand and find 11 % of addresses stale and 4 % of tax codes invalid — the vendor measured \"field is not empty\", not \"field is correct\".\n- **BA role:** Sole business analyst for the migration, working with the vendor, the data owner in Operations and the programme steering committee.\n- **What I did:**\n  1. **Ethics:** Disclosed the finding in the same steering paper as my own earlier mistake — accepting the vendor's definition of quality without re-reading it. No blame shifting, and the conflict of interest (my sign-off was part of the problem) was stated explicitly.\n  2. **Personal accountability:** Replaced the vague phrase \"data quality issue\" with a registered risk carrying an owner, a date and a remediation cost, then chased the 55 invalid tax codes to their root cause: a 2019 field-length change nobody documented.\n  3. **Trustworthiness + adaptability:** The Operations data owner stopped answering my e-mails after the disclosure. Instead of escalating, I moved to a 30-minute weekly walk-through at her desk with a one-page finding sheet — the opposite of my default route.\n  4. **Organization and time management:** Capped the data-quality workshop at 45 minutes and issued the pre-read 48 hours ahead, because three of six attendees commute two hours.\n- **Result:** Cut-over slipped two weeks; remediation cost 38.000 USD and cleaned 63.000 records. The same defect, found in production, was estimated at 410.000 USD plus a regulatory notification. The data owner became the strongest advocate of the second cut-over.\n- **Lesson:** 9.2 competencies never appear on a Gantt chart, but they decide whether you ever see the truth. The moment a BA hides a finding to protect the schedule, every later estimate from that team becomes unusable.",
+      "content_vi": "**Dự án migrate dữ liệu: câu trả lời trung thực mất hai tuần và tiết kiệm bốn tháng**\n\n- **Bối cảnh:** Một ngân hàng bán lẻ migrate 1,4 triệu bản ghi khách hàng sang hệ thống core mới. Hai tuần trước cut-over, báo cáo kiểm thử của vendor khẳng định chất lượng dữ liệu đạt 99,2 %. Tôi lấy mẫu tay 500 bản ghi và phát hiện 11 % địa chỉ đã cũ, 4 % mã số thuế không hợp lệ — vendor đo \"trường không rỗng\", không phải \"trường đúng\".\n- **Vai trò BA:** BA duy nhất cho phần migration, làm việc với vendor, chủ sở hữu dữ liệu bên Vận hành và hội đồng chỉ đạo chương trình.\n- **Cách xử lý:**\n  1. **Ethics:** Công khai phát hiện trong cùng tờ trình với sai sót trước đó của chính tôi — chấp nhận định nghĩa chất lượng của vendor mà không đọc lại. Không đổ lỗi, và xung đột lợi ích (chữ ký của tôi là một phần của vấn đề) được nêu rõ.\n  2. **Personal accountability:** Thay cụm mơ hồ \"vấn đề chất lượng dữ liệu\" bằng một rủi ro có chủ sở hữu, có hạn, có chi phí khắc phục, rồi truy 55 mã số thuế sai về đúng nguyên nhân gốc: một thay đổi độ dài trường năm 2019 không ai ghi lại.\n  3. **Trustworthiness + adaptability:** Chủ sở hữu dữ liệu bên Vận hành ngừng trả lời email sau buổi công khai. Thay vì escalate, tôi chuyển sang trao đổi 30 phút mỗi tuần tại bàn làm việc của chị, với bảng phát hiện một trang — ngược hẳn với phản xạ mặc định của tôi.\n  4. **Organization and time management:** Giới hạn workshop về chất lượng dữ liệu trong 45 phút và gửi tài liệu trước 48 giờ, vì ba trong sáu người tham dự phải đi 2 giờ đường.\n- **Kết quả:** Cut-over lùi hai tuần; khắc phục tốn 38.000 USD và làm sạch 63.000 bản ghi. Cùng lỗi đó nếu phát hiện trên production ước tính 410.000 USD cộng một lần báo cáo cơ quan quản lý. Chủ sở hữu dữ liệu trở thành người ủng hộ mạnh nhất cho lần cut-over thứ hai.\n- **Bài học:** Năng lực 9.2 không bao giờ xuất hiện trên Gantt chart, nhưng chúng quyết định việc bạn có bao giờ nhìn thấy sự thật. Khoảnh khắc một BA giấu phát hiện để bảo vệ tiến độ, mọi ước lượng sau đó của đội đó đều trở nên vô dụng."
+    },
+    {
+      "step_id": "BA-U8-L2--s19-step-19",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 19",
+      "heading_vi": "Phần 19",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

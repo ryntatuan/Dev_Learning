@@ -1,0 +1,91 @@
+{
+  "lesson_id": "PM-U15-L4",
+  "unit_id": "PM-UNIT-15",
+  "unit_title": "PMBOK 8th Edition — 40 Processes in 5 Process Groups",
+  "unit_title_vi": "PMBOK 8 — 40 quy trình trong 5 nhóm quy trình",
+  "title": "Executing (8): delivering the work, assuring quality, growing knowledge",
+  "title_vi": "Thực hiện (8): làm ra sản phẩm, đảm bảo chất lượng, tích luỹ tri thức",
+  "mermaid_diagram": "flowchart LR\n    MPE[\"Manage Project Execution\"] --> DEL[\"Deliverables and work performance data\"]\n    QA[\"Manage Quality Assurance\"] --> PROC[\"Process audits and improvement\"]\n    MPK[\"Manage Project Knowledge\"] --> LL[\"Lessons learned register\"]\n    MSE[\"Manage Stakeholder Engagement\"] --> SUP[\"Stakeholder support\"]\n    MC[\"Manage Communications\"] --> INF[\"Information distributed\"]\n    AR[\"Acquire Resources\"] --> TEAM[\"Team and physical resources\"]\n    LT[\"Lead the Team\"] --> PERF[\"Team performance\"]\n    IRR[\"Implement Risk Responses\"] --> ACT[\"Responses executed by risk owners\"]",
+  "key_takeaways": [
+    "Executing has exactly 8 processes; Manage Project Execution is the one that generates work performance data.",
+    "Quality assurance is preventive and process-focused; inspection of deliverables belongs to control.",
+    "Manage Project Knowledge separates explicit knowledge (information management) from tacit knowledge (knowledge management).",
+    "Lead the Team is a merge of Develop Team and Manage Team, with emotional intelligence and situational leadership at its core.",
+    "Implement Risk Responses executes agreed responses and is the proper home of workarounds."
+  ],
+  "real_world_example": "**Context:** A 40-person distributed delivery for an e-wallet: 3 squads in Hanoi, 1 vendor team in Bangalore, and a compliance deadline that cannot move.\n**PM role:** I run execution, quality assurance, knowledge capture, stakeholder engagement, communications, resourcing, team leadership and risk response execution — all eight, all at once.\n**What I did:** Weekly quality audits found that 2 of 5 squads skipped the code-review gate; I fixed the process (not the code) and defect escape rate dropped from 11 % to 4 % in six weeks. I ran a lessons learned register updated fortnightly instead of at the end, moved the resistant compliance manager from resistant to supportive with a 30-minute weekly demo, and reassigned two overloaded testers after a resource levelling review.\n**Outcome:** Delivered 9 days before the compliance deadline with 4 % defect escapes; the lessons register gave the next project a 3-week head start on the same gate.\n**Lesson:** Assurance on the process beats inspection of the product, and knowledge captured during execution — not at closure — is what actually gets reused.",
+  "steps": [
+    {
+      "step_id": "PM-U15-L4--s1-manage-project-execution-and-manage-quality-assu",
+      "step_type": "THEORY_CARD",
+      "heading": "Manage Project Execution and Manage Quality Assurance",
+      "heading_vi": "Quản lý Thực thi Dự án và Quản lý Đảm bảo Chất lượng",
+      "content": "**Manage Project Execution** is where the planned work actually happens: direct and manage the work, produce deliverables, capture **work performance data**, raise change requests and log issues. Outputs feed every Monitoring and Controlling process.\n\n**Manage Quality Assurance** is preventive and process-oriented: quality audits check whether the processes you agreed are the processes you run, process analysis looks for the root cause of defects, and quality improvement methods (PDCA style) change the process rather than patch the product. Do not confuse it with inspection of deliverables — assurance protects the process, control protects the output.",
+      "content_vi": "**Quản lý Thực thi Dự án** là nơi công việc đã lập kế hoạch thực sự diễn ra: chỉ đạo và quản lý công việc, tạo sản phẩm bàn giao, ghi nhận **dữ liệu hiệu suất công việc**, phát sinh yêu cầu thay đổi và ghi sổ vấn đề. Đầu ra nuôi toàn bộ nhóm Giám sát và Kiểm soát.\n\n**Quản lý Đảm bảo Chất lượng** mang tính phòng ngừa và hướng quy trình: đánh giá chất lượng kiểm tra xem quy trình bạn cam kết có đúng là quy trình bạn đang chạy, phân tích quy trình tìm nguyên nhân gốc của lỗi, và các phương pháp cải tiến (kiểu PDCA) thay đổi quy trình thay vì vá sản phẩm. Đừng lẫn với việc kiểm tra sản phẩm bàn giao — đảm bảo chất lượng bảo vệ quy trình, kiểm soát bảo vệ đầu ra."
+    },
+    {
+      "step_id": "PM-U15-L4--s2-manage-project-knowledge",
+      "step_type": "THEORY_CARD",
+      "heading": "Manage Project Knowledge",
+      "heading_vi": "Quản lý Tri thức Dự án",
+      "content": "This process treats knowledge as an asset with two flavours: **explicit knowledge** that can be written (documents, registers, code, checklists) and **tacit knowledge** that lives in people (judgement, shortcuts, war stories).\n\nTools split accordingly: information management for explicit knowledge, and knowledge management for tacit — communities of practice, mentoring, job shadowing, pair work, retrospectives, **lessons learned register**. The output that matters is reuse: knowledge created on this project must reach the next one, which is exactly why the register is revisited at closure.",
+      "content_vi": "Quy trình này coi tri thức là tài sản với hai dạng: **tri thức hiện** có thể viết ra (tài liệu, sổ đăng ký, mã nguồn, danh mục kiểm tra) và **tri thức ẩn** nằm trong con người (phán đoán, mẹo nghề, kinh nghiệm thực chiến).\n\nCông cụ cũng chia tương ứng: quản lý thông tin cho tri thức hiện, và quản lý tri thức cho tri thức ẩn — cộng đồng thực hành, kèm cặp, quan sát công việc, làm cặp, hồi tưởng, **sổ bài học kinh nghiệm**. Đầu ra quan trọng nhất là tái sử dụng: tri thức tạo ra ở dự án này phải đến được dự án sau, và đó chính là lý do sổ này được xem lại khi kết thúc."
+    },
+    {
+      "step_id": "PM-U15-L4--s3-engagement-and-communications-in-execution",
+      "step_type": "THEORY_CARD",
+      "heading": "Engagement and communications in execution",
+      "heading_vi": "Thu hút bên liên quan và truyền thông khi thực hiện",
+      "content": "**Manage Stakeholder Engagement** executes the engagement plan: continuous communication, negotiation, conflict management and interpersonal skills, with the aim of moving stakeholders up the engagement scale and keeping resistance visible early.\n\n**Manage Communications** is the delivery mechanism: creating, collecting, distributing, storing and disposing of information according to the communications management plan — reports, status meetings, dashboards, escalation paths, using the project management information system and appropriate methods (push, pull, interactive) and channels.",
+      "content_vi": "**Quản lý Thu hút Bên liên quan** triển khai kế hoạch thu hút: truyền thông liên tục, đàm phán, quản lý xung đột và kỹ năng giao tiếp, nhằm đưa bên liên quan lên mức thu hút cao hơn và giữ cho sự phản đối lộ ra sớm.\n\n**Quản lý Truyền thông** là cơ chế phân phối: tạo, thu thập, phân phối, lưu trữ và huỷ thông tin theo kế hoạch quản lý truyền thông — báo cáo, họp tình hình, bảng điều khiển, luồng báo cáo vượt cấp, dùng hệ thống thông tin quản lý dự án cùng phương thức (đẩy, kéo, tương tác) và kênh phù hợp."
+    },
+    {
+      "step_id": "PM-U15-L4--s4-acquire-resources-and-lead-the-team",
+      "step_type": "THEORY_CARD",
+      "heading": "Acquire Resources and Lead the Team",
+      "heading_vi": "Thu nhận Nguồn lực và Dẫn dắt Đội ngũ",
+      "content": "**Acquire Resources** obtains the people, equipment, materials and facilities: pre-assignment, negotiation with functional managers, virtual teams, multi-criteria decision analysis for selection, and the resulting resource calendars and assignments.\n\n**Lead the Team** merges what PMBOK 6 called *develop team* and *manage team*. Content: leadership styles and **situational leadership**, **emotional intelligence**, conflict management, team building through the **Tuckman ladder** (forming, storming, norming, performing, adjourning), recognition and rewards, and decision-making. The lecture names **six thinking hats** as a tool worth knowing for group decision quality — six deliberate perspectives instead of one argument.",
+      "content_vi": "**Thu nhận Nguồn lực** lấy con người, thiết bị, vật tư và cơ sở vật chất: phân công trước, đàm phán với quản lý chức năng, đội ảo, phân tích quyết định đa tiêu chí khi chọn người, và tạo ra lịch nguồn lực cùng phân công tương ứng.\n\n**Dẫn dắt Đội ngũ** gộp hai quy trình PMBOK 6 gọi là *phát triển đội ngũ* và *quản lý đội ngũ*. Nội dung: phong cách lãnh đạo và **lãnh đạo tình huống**, **trí tuệ cảm xúc**, quản lý xung đột, xây dựng đội ngũ qua **thang Tuckman** (forming, storming, norming, performing, adjourning), ghi nhận và khen thưởng, ra quyết định. Bài giảng nêu **sáu chiếc mũ tư duy** như công cụ đáng biết để nâng chất lượng quyết định nhóm — sáu góc nhìn có chủ đích thay vì một cuộc tranh luận."
+    },
+    {
+      "step_id": "PM-U15-L4--s5-implement-risk-responses",
+      "step_type": "THEORY_CARD",
+      "heading": "Implement Risk Responses",
+      "heading_vi": "Triển khai Ứng phó Rủi ro",
+      "content": "Planning responses is worthless unless someone executes them. This process ensures each agreed response is carried out by its **risk owner**, within budget and schedule, and that its effect is recorded. It is also the legitimate home of the **workaround**: an unplanned response to a risk that has already become an issue, which must then be logged and analysed so the register improves.\n\nExam angle: *Implement Risk Responses* is execution; *Monitor Risks* is control. Do not answer a question about acting on a known risk with a monitoring process.",
+      "content_vi": "Lập kế hoạch ứng phó là vô nghĩa nếu không ai thực hiện. Quy trình này bảo đảm từng ứng phó đã thoả thuận được **chủ sở hữu rủi ro** triển khai trong phạm vi ngân sách và tiến độ, đồng thời ghi lại tác động. Đây cũng là chỗ hợp lệ của **workaround**: ứng phó không có trong kế hoạch cho một rủi ro đã thành vấn đề, sau đó phải được ghi sổ và phân tích để sổ rủi ro tốt lên.\n\nGóc thi: *Triển khai Ứng phó Rủi ro* thuộc nhóm Thực hiện; *Giám sát Rủi ro* thuộc nhóm Kiểm soát. Đừng trả lời câu hỏi về việc hành động với một rủi ro đã biết bằng một quy trình giám sát."
+    },
+    {
+      "step_id": "PM-U15-L4--s6-step-6",
+      "step_type": "DIAGRAM",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U15-L4--s7-step-7",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "**Context:** A 40-person distributed delivery for an e-wallet: 3 squads in Hanoi, 1 vendor team in Bangalore, and a compliance deadline that cannot move.\n**PM role:** I run execution, quality assurance, knowledge capture, stakeholder engagement, communications, resourcing, team leadership and risk response execution — all eight, all at once.\n**What I did:** Weekly quality audits found that 2 of 5 squads skipped the code-review gate; I fixed the process (not the code) and defect escape rate dropped from 11 % to 4 % in six weeks. I ran a lessons learned register updated fortnightly instead of at the end, moved the resistant compliance manager from resistant to supportive with a 30-minute weekly demo, and reassigned two overloaded testers after a resource levelling review.\n**Outcome:** Delivered 9 days before the compliance deadline with 4 % defect escapes; the lessons register gave the next project a 3-week head start on the same gate.\n**Lesson:** Assurance on the process beats inspection of the product, and knowledge captured during execution — not at closure — is what actually gets reused.",
+      "content_vi": "**Bối cảnh:** Dự án ví điện tử với 40 người phân tán: 3 squad ở Hà Nội, 1 đội nhà cung cấp ở Bangalore, và hạn tuân thủ không thể dời.\n**Vai trò PM:** Tôi điều hành đồng thời cả 8 quy trình thực hiện — thực thi, đảm bảo chất lượng, ghi nhận tri thức, thu hút bên liên quan, truyền thông, thu nhận nguồn lực, dẫn dắt đội ngũ và triển khai ứng phó rủi ro.\n**Tôi đã làm gì:** Đánh giá chất lượng hằng tuần phát hiện 2 trong 5 squad bỏ qua cổng review mã nguồn; tôi sửa **quy trình** (không sửa mã) và tỷ lệ lỗi lọt ra giảm từ 11% xuống 4% trong 6 tuần. Tôi duy trì sổ bài học kinh nghiệm cập nhật hai tuần một lần thay vì để cuối dự án, đưa giám đốc tuân thủ từ phản đối sang ủng hộ bằng buổi demo 30 phút mỗi tuần, và điều chuyển 2 tester quá tải sau khi rà soát san bằng nguồn lực.\n**Kết quả:** Bàn giao trước hạn tuân thủ 9 ngày với 4% lỗi lọt; sổ bài học giúp dự án sau rút ngắn 3 tuần ở đúng cổng đó.\n**Bài học:** Đảm bảo chất lượng nơi quy trình tốt hơn kiểm tra sản phẩm, và tri thức ghi lại **trong** lúc thực hiện — không phải khi kết thúc — mới thực sự được tái sử dụng."
+    },
+    {
+      "step_id": "PM-U15-L4--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U15-L4--s9-step-9",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

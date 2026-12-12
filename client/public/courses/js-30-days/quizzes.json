@@ -1,0 +1,2312 @@
+{
+  "day-01": [
+    {
+      "id": "q1-1",
+      "lessonId": "day-01",
+      "question": "Which keyword declares a block-scoped variable that cannot be reassigned?",
+      "options": [
+        {
+          "id": "a",
+          "text": "var"
+        },
+        {
+          "id": "b",
+          "text": "let"
+        },
+        {
+          "id": "c",
+          "text": "const"
+        },
+        {
+          "id": "d",
+          "text": "static"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "const creates a block-scoped binding that cannot be reassigned after initialization."
+    },
+    {
+      "id": "q1-2",
+      "lessonId": "day-01",
+      "question": "What does typeof null evaluate to in JavaScript?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"null\""
+        },
+        {
+          "id": "b",
+          "text": "\"undefined\""
+        },
+        {
+          "id": "c",
+          "text": "\"object\""
+        },
+        {
+          "id": "d",
+          "text": "\"boolean\""
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Due to a historic bug in JS, typeof null returns \"object\"."
+    },
+    {
+      "id": "q1-3",
+      "lessonId": "day-01",
+      "question": "Which syntax creates a single-line comment in JavaScript?",
+      "options": [
+        {
+          "id": "a",
+          "text": "# comment"
+        },
+        {
+          "id": "b",
+          "text": "// comment"
+        },
+        {
+          "id": "c",
+          "text": "<!-- comment -->"
+        },
+        {
+          "id": "d",
+          "text": "/* comment"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "// starts a single-line comment; /* ... */ is used for multi-line comments."
+    }
+  ],
+  "day-02": [
+    {
+      "id": "q2-1",
+      "lessonId": "day-02",
+      "question": "Which data types in JavaScript are immutable (primitive)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Arrays and Objects"
+        },
+        {
+          "id": "b",
+          "text": "Strings and Numbers"
+        },
+        {
+          "id": "c",
+          "text": "Functions and Arrays"
+        },
+        {
+          "id": "d",
+          "text": "Maps and Sets"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Primitive types (string, number, boolean, undefined, null, symbol, bigint) are immutable."
+    },
+    {
+      "id": "q2-2",
+      "lessonId": "day-02",
+      "question": "What is the output of Math.floor(Math.random() * 11)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Random integer from 1 to 10"
+        },
+        {
+          "id": "b",
+          "text": "Random integer from 0 to 10"
+        },
+        {
+          "id": "c",
+          "text": "Random integer from 0 to 11"
+        },
+        {
+          "id": "d",
+          "text": "Random float from 0 to 11"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Math.random() is in [0, 1), so multiplying by 11 and flooring yields integers 0 through 10 inclusive."
+    },
+    {
+      "id": "q2-3",
+      "lessonId": "day-02",
+      "question": "What does parseInt(\"10px\") return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NaN"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "\"10\""
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "parseInt parses leading digits until a non-digit character, returning 10 (whereas Number(\"10px\") returns NaN)."
+    }
+  ],
+  "day-03": [
+    {
+      "id": "q3-1",
+      "lessonId": "day-03",
+      "question": "Which of the following values is TRUTHY in JavaScript?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "\"\""
+        },
+        {
+          "id": "c",
+          "text": "\"0\""
+        },
+        {
+          "id": "d",
+          "text": "NaN"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Any non-empty string—including \"0\" and \"false\"—is truthy."
+    },
+    {
+      "id": "q3-2",
+      "lessonId": "day-03",
+      "question": "What is the result of 5 === \"5\" vs 5 == \"5\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both true"
+        },
+        {
+          "id": "b",
+          "text": "false and true"
+        },
+        {
+          "id": "c",
+          "text": "true and false"
+        },
+        {
+          "id": "d",
+          "text": "Both false"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "=== checks value and type strictly (false), whereas == performs type coercion (true)."
+    },
+    {
+      "id": "q3-3",
+      "lessonId": "day-03",
+      "question": "What range does new Date().getMonth() return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 to 12"
+        },
+        {
+          "id": "b",
+          "text": "0 to 11"
+        },
+        {
+          "id": "c",
+          "text": "0 to 12"
+        },
+        {
+          "id": "d",
+          "text": "1 to 31"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "getMonth() is zero-indexed: 0 is January and 11 is December."
+    }
+  ],
+  "day-04": [
+    {
+      "id": "q4-1",
+      "lessonId": "day-04",
+      "question": "What happens if you omit \"break\" inside a switch case that matches?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SyntaxError is thrown"
+        },
+        {
+          "id": "b",
+          "text": "Execution falls through to the next case"
+        },
+        {
+          "id": "c",
+          "text": "Switch exits automatically"
+        },
+        {
+          "id": "d",
+          "text": "Only default runs"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Without break or return, execution continues (\"falls through\") into subsequent case blocks."
+    },
+    {
+      "id": "q4-2",
+      "lessonId": "day-04",
+      "question": "Which operator is a concise alternative to a simple if...else assignment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nullish coalescing (??)"
+        },
+        {
+          "id": "b",
+          "text": "Ternary operator (?:)"
+        },
+        {
+          "id": "c",
+          "text": "Spread (...)"
+        },
+        {
+          "id": "d",
+          "text": "Bitwise OR (|)"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "condition ? exprIfTrue : exprIfFalse evaluates and returns one of two expressions."
+    },
+    {
+      "id": "q4-3",
+      "lessonId": "day-04",
+      "question": "In an if / else if / else chain, how many branches execute?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All matching branches"
+        },
+        {
+          "id": "b",
+          "text": "Only the first matching branch"
+        },
+        {
+          "id": "c",
+          "text": "Only the last matching branch"
+        },
+        {
+          "id": "d",
+          "text": "Always 2 branches"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "JavaScript executes the first condition that evaluates to true and skips the rest of the chain."
+    }
+  ],
+  "day-05": [
+    {
+      "id": "q5-1",
+      "lessonId": "day-05",
+      "question": "Which method mutates the original array?",
+      "options": [
+        {
+          "id": "a",
+          "text": "slice()"
+        },
+        {
+          "id": "b",
+          "text": "concat()"
+        },
+        {
+          "id": "c",
+          "text": "splice()"
+        },
+        {
+          "id": "d",
+          "text": "map()"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "splice() modifies the array in place; slice(), concat(), and map() return new arrays."
+    },
+    {
+      "id": "q5-2",
+      "lessonId": "day-05",
+      "question": "What does [10, 2, 1].sort() return without a compare function?",
+      "options": [
+        {
+          "id": "a",
+          "text": "[1, 2, 10]"
+        },
+        {
+          "id": "b",
+          "text": "[10, 2, 1]"
+        },
+        {
+          "id": "c",
+          "text": "[1, 10, 2]"
+        },
+        {
+          "id": "d",
+          "text": "[2, 1, 10]"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Default Array.prototype.sort() converts items to strings and sorts lexicographically: \"1\", \"10\", \"2\"."
+    },
+    {
+      "id": "q5-3",
+      "lessonId": "day-05",
+      "question": "How do you reliably check whether a variable x is an Array?",
+      "options": [
+        {
+          "id": "a",
+          "text": "typeof x === \"array\""
+        },
+        {
+          "id": "b",
+          "text": "Array.isArray(x)"
+        },
+        {
+          "id": "c",
+          "text": "x instanceof Object"
+        },
+        {
+          "id": "d",
+          "text": "x.length >= 0"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "typeof [] is \"object\", so Array.isArray(x) is the reliable standard check."
+    }
+  ],
+  "day-06": [
+    {
+      "id": "q6-1",
+      "lessonId": "day-06",
+      "question": "Which loop guarantees at least one execution even when the condition is initially false?",
+      "options": [
+        {
+          "id": "a",
+          "text": "for"
+        },
+        {
+          "id": "b",
+          "text": "while"
+        },
+        {
+          "id": "c",
+          "text": "do...while"
+        },
+        {
+          "id": "d",
+          "text": "for...of"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "do...while evaluates its condition after running the loop body once."
+    },
+    {
+      "id": "q6-2",
+      "lessonId": "day-06",
+      "question": "What does \"continue\" do inside a loop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exits the loop completely"
+        },
+        {
+          "id": "b",
+          "text": "Skips the rest of the current iteration and moves to the next"
+        },
+        {
+          "id": "c",
+          "text": "Restarts from index 0"
+        },
+        {
+          "id": "d",
+          "text": "Throws an error"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "continue jumps to the next iteration, whereas break terminates the loop."
+    },
+    {
+      "id": "q6-3",
+      "lessonId": "day-06",
+      "question": "Which loop is designed to iterate directly over values of an Array or String?",
+      "options": [
+        {
+          "id": "a",
+          "text": "for...in"
+        },
+        {
+          "id": "b",
+          "text": "for...of"
+        },
+        {
+          "id": "c",
+          "text": "while...in"
+        },
+        {
+          "id": "d",
+          "text": "Object.keys"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "for...of iterates over iterable values; for...in iterates over enumerable object keys."
+    }
+  ],
+  "day-07": [
+    {
+      "id": "q7-1",
+      "lessonId": "day-07",
+      "question": "Which function form is hoisted with its full definition so it can be called before its line in code?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Function Declaration (function foo() {})"
+        },
+        {
+          "id": "b",
+          "text": "Function Expression (const foo = function() {})"
+        },
+        {
+          "id": "c",
+          "text": "Arrow Function (const foo = () => {})"
+        },
+        {
+          "id": "d",
+          "text": "Anonymous IIFE"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Function declarations are hoisted completely, unlike const/let expressions or arrow functions."
+    },
+    {
+      "id": "q7-2",
+      "lessonId": "day-07",
+      "question": "What do arrow functions NOT have of their own?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Parameters"
+        },
+        {
+          "id": "b",
+          "text": "Return values"
+        },
+        {
+          "id": "c",
+          "text": "Their own \"this\" binding and \"arguments\" object"
+        },
+        {
+          "id": "d",
+          "text": "Closures"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Arrow functions inherit \"this\" lexically from their enclosing scope and do not have their own arguments object."
+    },
+    {
+      "id": "q7-3",
+      "lessonId": "day-07",
+      "question": "What does a function return if it has no explicit return statement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "null"
+        },
+        {
+          "id": "b",
+          "text": "false"
+        },
+        {
+          "id": "c",
+          "text": "undefined"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Functions without a return statement implicitly return undefined."
+    }
+  ],
+  "day-08": [
+    {
+      "id": "q8-1",
+      "lessonId": "day-08",
+      "question": "Which method creates a shallow copy of an object?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Object.freeze(obj)"
+        },
+        {
+          "id": "b",
+          "text": "Object.assign({}, obj)"
+        },
+        {
+          "id": "c",
+          "text": "Object.keys(obj)"
+        },
+        {
+          "id": "d",
+          "text": "Object.seal(obj)"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Object.assign({}, obj) (or { ...obj }) creates a shallow copy of own enumerable properties."
+    },
+    {
+      "id": "q8-2",
+      "lessonId": "day-08",
+      "question": "What does Object.entries(obj) return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An array of keys"
+        },
+        {
+          "id": "b",
+          "text": "An array of values"
+        },
+        {
+          "id": "c",
+          "text": "An array of [key, value] pairs"
+        },
+        {
+          "id": "d",
+          "text": "A JSON string"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Object.entries returns [[key1, val1], [key2, val2], ...]."
+    },
+    {
+      "id": "q8-3",
+      "lessonId": "day-08",
+      "question": "When accessing a property name stored in a variable keyName, which syntax must you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "obj.keyName"
+        },
+        {
+          "id": "b",
+          "text": "obj[keyName]"
+        },
+        {
+          "id": "c",
+          "text": "obj->keyName"
+        },
+        {
+          "id": "d",
+          "text": "obj::keyName"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Bracket notation obj[keyName] evaluates the variable; dot notation looks up literal \"keyName\"."
+    }
+  ],
+  "day-09": [
+    {
+      "id": "q9-1",
+      "lessonId": "day-09",
+      "question": "Which array method returns a NEW array of the exact same length with transformed elements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "forEach()"
+        },
+        {
+          "id": "b",
+          "text": "filter()"
+        },
+        {
+          "id": "c",
+          "text": "map()"
+        },
+        {
+          "id": "d",
+          "text": "reduce()"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "map() transforms each item 1-to-1 into a new array; forEach() returns undefined."
+    },
+    {
+      "id": "q9-2",
+      "lessonId": "day-09",
+      "question": "What does arr.find(fn) return when no element matches?",
+      "options": [
+        {
+          "id": "a",
+          "text": "[]"
+        },
+        {
+          "id": "b",
+          "text": "-1"
+        },
+        {
+          "id": "c",
+          "text": "undefined"
+        },
+        {
+          "id": "d",
+          "text": "null"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "find() returns the first matching element, or undefined if none match."
+    },
+    {
+      "id": "q9-3",
+      "lessonId": "day-09",
+      "question": "What is the difference between some() and every()?",
+      "options": [
+        {
+          "id": "a",
+          "text": "some checks if at least one passes; every checks if all pass"
+        },
+        {
+          "id": "b",
+          "text": "Both mutate the array"
+        },
+        {
+          "id": "c",
+          "text": "every returns an array"
+        },
+        {
+          "id": "d",
+          "text": "There is no difference"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "some() returns true if >= 1 item passes; every() requires 100% of items to pass."
+    }
+  ],
+  "day-10": [
+    {
+      "id": "q10-1",
+      "lessonId": "day-10",
+      "question": "What is the main property of a JavaScript Set?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stores key-value pairs"
+        },
+        {
+          "id": "b",
+          "text": "Only stores unique values"
+        },
+        {
+          "id": "c",
+          "text": "Automatically sorts numbers"
+        },
+        {
+          "id": "d",
+          "text": "Only accepts strings"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Set automatically deduplicates values and preserves insertion order."
+    },
+    {
+      "id": "q10-2",
+      "lessonId": "day-10",
+      "question": "How do you check the number of entries in a Set or Map?",
+      "options": [
+        {
+          "id": "a",
+          "text": "set.length"
+        },
+        {
+          "id": "b",
+          "text": "set.count()"
+        },
+        {
+          "id": "c",
+          "text": "set.size"
+        },
+        {
+          "id": "d",
+          "text": "Object.keys(set).length"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Both Set and Map use the .size property rather than .length."
+    },
+    {
+      "id": "q10-3",
+      "lessonId": "day-10",
+      "question": "What advantage does Map have over a plain Object?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Map keys can be any type (objects, functions, numbers)"
+        },
+        {
+          "id": "b",
+          "text": "Map automatically converts keys to JSON"
+        },
+        {
+          "id": "c",
+          "text": "Map is always smaller in memory"
+        },
+        {
+          "id": "d",
+          "text": "Map has .map() method"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Plain objects coerce keys to strings/symbols, while Map preserves exact key types."
+    }
+  ],
+  "day-11": [
+    {
+      "id": "q11-1",
+      "lessonId": "day-11",
+      "question": "How do you skip the second item when destructuring [10, 20, 30]?",
+      "options": [
+        {
+          "id": "a",
+          "text": "const [a, , c] = arr"
+        },
+        {
+          "id": "b",
+          "text": "const [a, skip, c] = arr"
+        },
+        {
+          "id": "c",
+          "text": "const {0: a, 2: c} = arr"
+        },
+        {
+          "id": "d",
+          "text": "Cannot skip items"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Leaving an empty slot between commas skips that element."
+    },
+    {
+      "id": "q11-2",
+      "lessonId": "day-11",
+      "question": "What does the rest operator (...rest) do in function parameters or destructuring?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Spreads an array into arguments"
+        },
+        {
+          "id": "b",
+          "text": "Collects remaining items into an array"
+        },
+        {
+          "id": "c",
+          "text": "Deletes unused keys"
+        },
+        {
+          "id": "d",
+          "text": "Clones nested objects deeply"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Rest syntax gathers remaining elements/properties into a single array or object."
+    },
+    {
+      "id": "q11-3",
+      "lessonId": "day-11",
+      "question": "What kind of copy does { ...obj } perform?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deep copy"
+        },
+        {
+          "id": "b",
+          "text": "Shallow copy"
+        },
+        {
+          "id": "c",
+          "text": "Reference alias only"
+        },
+        {
+          "id": "d",
+          "text": "Immutable freeze"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Spread copies top-level properties; nested objects still share references."
+    }
+  ],
+  "day-12": [
+    {
+      "id": "q12-1",
+      "lessonId": "day-12",
+      "question": "What do the RegEx flags \"gi\" mean in /hello/gi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Global and Integer"
+        },
+        {
+          "id": "b",
+          "text": "Global and Case-Insensitive"
+        },
+        {
+          "id": "c",
+          "text": "Group and Ignore"
+        },
+        {
+          "id": "d",
+          "text": "Greedy and Index"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "\"g\" finds all matches instead of stopping at the first; \"i\" ignores letter case."
+    },
+    {
+      "id": "q12-2",
+      "lessonId": "day-12",
+      "question": "Which method returns a boolean indicating whether a RegEx matches a string?",
+      "options": [
+        {
+          "id": "a",
+          "text": "str.match(regex)"
+        },
+        {
+          "id": "b",
+          "text": "regex.test(str)"
+        },
+        {
+          "id": "c",
+          "text": "str.search(regex)"
+        },
+        {
+          "id": "d",
+          "text": "regex.exec(str)"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "RegExp.prototype.test() returns true or false."
+    },
+    {
+      "id": "q12-3",
+      "lessonId": "day-12",
+      "question": "In RegEx, what does \\d+ match?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exactly one digit"
+        },
+        {
+          "id": "b",
+          "text": "One or more digits"
+        },
+        {
+          "id": "c",
+          "text": "Zero or more letters"
+        },
+        {
+          "id": "d",
+          "text": "Whitespace characters"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "\\d matches a digit [0-9] and + means one or more occurrences."
+    }
+  ],
+  "day-13": [
+    {
+      "id": "q13-1",
+      "lessonId": "day-13",
+      "question": "Which console method displays arrays of objects as an easy-to-read table?",
+      "options": [
+        {
+          "id": "a",
+          "text": "console.grid()"
+        },
+        {
+          "id": "b",
+          "text": "console.table()"
+        },
+        {
+          "id": "c",
+          "text": "console.dir()"
+        },
+        {
+          "id": "d",
+          "text": "console.group()"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "console.table(data) formats arrays and objects into columns in DevTools."
+    },
+    {
+      "id": "q13-2",
+      "lessonId": "day-13",
+      "question": "How do console.time(\"loop\") and console.timeEnd(\"loop\") work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pause execution for a duration"
+        },
+        {
+          "id": "b",
+          "text": "Measure elapsed milliseconds between the two calls with matching label"
+        },
+        {
+          "id": "c",
+          "text": "Count loop iterations"
+        },
+        {
+          "id": "d",
+          "text": "Schedule a timeout"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Both calls share the same label to measure how long a block took to execute."
+    },
+    {
+      "id": "q13-3",
+      "lessonId": "day-13",
+      "question": "When does console.assert(condition, msg) print a message?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Always"
+        },
+        {
+          "id": "b",
+          "text": "Only when condition is true"
+        },
+        {
+          "id": "c",
+          "text": "Only when condition is false"
+        },
+        {
+          "id": "d",
+          "text": "Only in strict mode"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "console.assert writes an error message only if the assertion evaluates to false."
+    }
+  ],
+  "day-14": [
+    {
+      "id": "q14-1",
+      "lessonId": "day-14",
+      "question": "When does the \"finally\" block run in try...catch...finally?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only when an error is thrown"
+        },
+        {
+          "id": "b",
+          "text": "Only when no error is thrown"
+        },
+        {
+          "id": "c",
+          "text": "Always, whether an error occurred or not"
+        },
+        {
+          "id": "d",
+          "text": "Only when return is omitted"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "finally always executes after try/catch completes, ideal for cleanup."
+    },
+    {
+      "id": "q14-2",
+      "lessonId": "day-14",
+      "question": "Which error type is thrown when referencing an undeclared variable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SyntaxError"
+        },
+        {
+          "id": "b",
+          "text": "TypeError"
+        },
+        {
+          "id": "c",
+          "text": "ReferenceError"
+        },
+        {
+          "id": "d",
+          "text": "RangeError"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Accessing a variable that has not been declared throws a ReferenceError."
+    },
+    {
+      "id": "q14-3",
+      "lessonId": "day-14",
+      "question": "What happens if you execute throw new Error(\"Oops\") inside a try block?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Program exits immediately without catch"
+        },
+        {
+          "id": "b",
+          "text": "Control jumps straight to the catch block"
+        },
+        {
+          "id": "c",
+          "text": "catch is skipped"
+        },
+        {
+          "id": "d",
+          "text": "Error is ignored"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "throw transfers execution immediately to the nearest enclosing catch block."
+    }
+  ],
+  "day-15": [
+    {
+      "id": "q15-1",
+      "lessonId": "day-15",
+      "question": "What must a subclass constructor call before accessing \"this\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "parent()"
+        },
+        {
+          "id": "b",
+          "text": "this.init()"
+        },
+        {
+          "id": "c",
+          "text": "super(...)"
+        },
+        {
+          "id": "d",
+          "text": "Object.create()"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "super(...) invokes the parent class constructor and initializes \"this\"."
+    },
+    {
+      "id": "q15-2",
+      "lessonId": "day-15",
+      "question": "How is a \"static\" method called on a class User?",
+      "options": [
+        {
+          "id": "a",
+          "text": "new User().method()"
+        },
+        {
+          "id": "b",
+          "text": "User.method()"
+        },
+        {
+          "id": "c",
+          "text": "User.prototype.method()"
+        },
+        {
+          "id": "d",
+          "text": "super.method()"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Static methods belong to the class itself rather than instances."
+    },
+    {
+      "id": "q15-3",
+      "lessonId": "day-15",
+      "question": "What keyword defines a computed property read like obj.prop rather than obj.prop()?",
+      "options": [
+        {
+          "id": "a",
+          "text": "static"
+        },
+        {
+          "id": "b",
+          "text": "get"
+        },
+        {
+          "id": "c",
+          "text": "compute"
+        },
+        {
+          "id": "d",
+          "text": "read"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A getter (get propName() {}) runs a function automatically when accessed as a property."
+    }
+  ],
+  "day-16": [
+    {
+      "id": "q16-1",
+      "lessonId": "day-16",
+      "question": "Which method converts a JSON string into a JavaScript object?",
+      "options": [
+        {
+          "id": "a",
+          "text": "JSON.stringify()"
+        },
+        {
+          "id": "b",
+          "text": "JSON.parse()"
+        },
+        {
+          "id": "c",
+          "text": "JSON.toObject()"
+        },
+        {
+          "id": "d",
+          "text": "Object.fromJSON()"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "JSON.parse() deserializes JSON text into JS values; JSON.stringify() does the reverse."
+    },
+    {
+      "id": "q16-2",
+      "lessonId": "day-16",
+      "question": "Which of the following is VALID JSON?",
+      "options": [
+        {
+          "id": "a",
+          "text": "{'name': 'Ali'}"
+        },
+        {
+          "id": "b",
+          "text": "{\"name\": \"Ali\",}"
+        },
+        {
+          "id": "c",
+          "text": "{\"name\": \"Ali\", \"age\": 20}"
+        },
+        {
+          "id": "d",
+          "text": "{name: \"Ali\"}"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "JSON requires double quotes on all keys and string values, and forbids trailing commas."
+    },
+    {
+      "id": "q16-3",
+      "lessonId": "day-16",
+      "question": "What does the 3rd argument of JSON.stringify(obj, null, 2) control?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Maximum depth"
+        },
+        {
+          "id": "b",
+          "text": "Indentation spaces for pretty-printing"
+        },
+        {
+          "id": "c",
+          "text": "Timeout in seconds"
+        },
+        {
+          "id": "d",
+          "text": "Key sorting"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The 3rd argument specifies indentation (number of spaces or string) for readable formatting."
+    }
+  ],
+  "day-17": [
+    {
+      "id": "q17-1",
+      "lessonId": "day-17",
+      "question": "What data type does localStorage store for all values?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Any JS value directly"
+        },
+        {
+          "id": "b",
+          "text": "Strings only"
+        },
+        {
+          "id": "c",
+          "text": "Numbers and Strings"
+        },
+        {
+          "id": "d",
+          "text": "JSON Objects"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Web Storage stores strings only — objects/arrays must be serialized with JSON.stringify()."
+    },
+    {
+      "id": "q17-2",
+      "lessonId": "day-17",
+      "question": "What is the key difference between localStorage and sessionStorage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "sessionStorage persists across browser restarts"
+        },
+        {
+          "id": "b",
+          "text": "localStorage persists until cleared; sessionStorage clears when the tab closes"
+        },
+        {
+          "id": "c",
+          "text": "sessionStorage is faster and encrypted"
+        },
+        {
+          "id": "d",
+          "text": "localStorage is shared across domains"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "sessionStorage is scoped to a single browser tab session."
+    },
+    {
+      "id": "q17-3",
+      "lessonId": "day-17",
+      "question": "What does localStorage.getItem(\"nonExistentKey\") return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "undefined"
+        },
+        {
+          "id": "b",
+          "text": "\"\""
+        },
+        {
+          "id": "c",
+          "text": "null"
+        },
+        {
+          "id": "d",
+          "text": "false"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "getItem returns null when the key does not exist."
+    }
+  ],
+  "day-18": [
+    {
+      "id": "q18-1",
+      "lessonId": "day-18",
+      "question": "What are the three states of a JavaScript Promise?",
+      "options": [
+        {
+          "id": "a",
+          "text": "start, middle, end"
+        },
+        {
+          "id": "b",
+          "text": "pending, fulfilled, rejected"
+        },
+        {
+          "id": "c",
+          "text": "open, running, closed"
+        },
+        {
+          "id": "d",
+          "text": "waiting, done, failed"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A Promise starts pending and settles into either fulfilled or rejected."
+    },
+    {
+      "id": "q18-2",
+      "lessonId": "day-18",
+      "question": "What does an \"async\" function ALWAYS return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The raw return value"
+        },
+        {
+          "id": "b",
+          "text": "A Promise"
+        },
+        {
+          "id": "c",
+          "text": "A Callback"
+        },
+        {
+          "id": "d",
+          "text": "undefined"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Async functions wrap their return value (or thrown error) in a Promise."
+    },
+    {
+      "id": "q18-3",
+      "lessonId": "day-18",
+      "question": "How does Promise.all([p1, p2, p3]) behave if p2 rejects?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Waits for p1 and p3 then ignores p2"
+        },
+        {
+          "id": "b",
+          "text": "Immediately rejects with p2’s rejection reason"
+        },
+        {
+          "id": "c",
+          "text": "Returns [val1, null, val3]"
+        },
+        {
+          "id": "d",
+          "text": "Retries p2 once"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Promise.all fails fast; use Promise.allSettled() if you want outcomes of all promises."
+    }
+  ],
+  "day-19": [
+    {
+      "id": "q19-1",
+      "lessonId": "day-19",
+      "question": "What is a closure in JavaScript?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A function that closes the browser tab"
+        },
+        {
+          "id": "b",
+          "text": "An inner function that remembers variables from its outer lexical scope even after the outer function has returned"
+        },
+        {
+          "id": "c",
+          "text": "A block wrapped in curly braces"
+        },
+        {
+          "id": "d",
+          "text": "An immediately invoked loop"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Closures retain access to their outer function’s lexical environment."
+    },
+    {
+      "id": "q19-2",
+      "lessonId": "day-19",
+      "question": "Why are closures commonly used in JavaScript?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To speed up Math operations"
+        },
+        {
+          "id": "b",
+          "text": "Data encapsulation / private state and function factories (like debounce)"
+        },
+        {
+          "id": "c",
+          "text": "To replace CSS"
+        },
+        {
+          "id": "d",
+          "text": "To parse HTML"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Closures keep private state safe from external mutation and power callbacks/memoization/debounce."
+    },
+    {
+      "id": "q19-3",
+      "lessonId": "day-19",
+      "question": "If you call a counter factory createCounter() twice, do c1 and c2 share the same count?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, always shared"
+        },
+        {
+          "id": "b",
+          "text": "No, each call creates a fresh lexical scope with its own count"
+        },
+        {
+          "id": "c",
+          "text": "Only in strict mode"
+        },
+        {
+          "id": "d",
+          "text": "Only with let"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Each invocation of the outer function creates a separate closure environment."
+    }
+  ],
+  "day-20": [
+    {
+      "id": "q20-1",
+      "lessonId": "day-20",
+      "question": "Which naming convention is standard in JavaScript for variables and functions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "snake_case"
+        },
+        {
+          "id": "b",
+          "text": "PascalCase"
+        },
+        {
+          "id": "c",
+          "text": "camelCase"
+        },
+        {
+          "id": "d",
+          "text": "kebab-case"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "JS uses camelCase for variables/functions, PascalCase for classes, and UPPER_SNAKE_CASE for constants."
+    },
+    {
+      "id": "q20-2",
+      "lessonId": "day-20",
+      "question": "Why should you prefer const over let when a binding is never reassigned?",
+      "options": [
+        {
+          "id": "a",
+          "text": "const runs 10x faster"
+        },
+        {
+          "id": "b",
+          "text": "Signals intent clearly and prevents accidental reassignment bugs"
+        },
+        {
+          "id": "c",
+          "text": "const makes objects deeply immutable"
+        },
+        {
+          "id": "d",
+          "text": "let is deprecated"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Using const by default communicates immutability of binding and catches accidental reassignments."
+    },
+    {
+      "id": "q20-3",
+      "lessonId": "day-20",
+      "question": "What is a key benefit of small, single-responsibility functions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Easier to read, test, and reuse"
+        },
+        {
+          "id": "b",
+          "text": "Uses fewer files"
+        },
+        {
+          "id": "c",
+          "text": "Avoids needing variables"
+        },
+        {
+          "id": "d",
+          "text": "Eliminates Promises"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Focused functions with clear names make codebases self-documenting and easier to test."
+    }
+  ],
+  "day-21": [
+    {
+      "id": "q21-1",
+      "lessonId": "day-21",
+      "question": "What does document.querySelectorAll(\"p\") return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A live HTMLCollection"
+        },
+        {
+          "id": "b",
+          "text": "A static NodeList"
+        },
+        {
+          "id": "c",
+          "text": "A plain Array"
+        },
+        {
+          "id": "d",
+          "text": "A single Element"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "querySelectorAll returns a static NodeList supporting .forEach()."
+    },
+    {
+      "id": "q21-2",
+      "lessonId": "day-21",
+      "question": "What is the safest property for inserting plain user text into an element?",
+      "options": [
+        {
+          "id": "a",
+          "text": "innerHTML"
+        },
+        {
+          "id": "b",
+          "text": "outerHTML"
+        },
+        {
+          "id": "c",
+          "text": "textContent"
+        },
+        {
+          "id": "d",
+          "text": "insertAdjacentHTML"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "textContent treats input as plain text, preventing XSS injection unlike innerHTML."
+    },
+    {
+      "id": "q21-3",
+      "lessonId": "day-21",
+      "question": "How do you toggle a CSS class \"active\" cleanly on an element el?",
+      "options": [
+        {
+          "id": "a",
+          "text": "el.className = \"active\""
+        },
+        {
+          "id": "b",
+          "text": "el.classList.toggle(\"active\")"
+        },
+        {
+          "id": "c",
+          "text": "el.style.class = \"active\""
+        },
+        {
+          "id": "d",
+          "text": "el.setAttribute(\"active\")"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "classList.toggle adds the class if missing and removes it if present without overwriting other classes."
+    }
+  ],
+  "day-22": [
+    {
+      "id": "q22-1",
+      "lessonId": "day-22",
+      "question": "Which method creates a new DOM element in memory before inserting it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "document.newElement(\"div\")"
+        },
+        {
+          "id": "b",
+          "text": "document.createElement(\"div\")"
+        },
+        {
+          "id": "c",
+          "text": "document.append(\"div\")"
+        },
+        {
+          "id": "d",
+          "text": "document.build(\"div\")"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "document.createElement(tagName) creates an element node you can configure and append."
+    },
+    {
+      "id": "q22-2",
+      "lessonId": "day-22",
+      "question": "How do you remove a DOM element node directly in modern JavaScript?",
+      "options": [
+        {
+          "id": "a",
+          "text": "el.delete()"
+        },
+        {
+          "id": "b",
+          "text": "el.remove()"
+        },
+        {
+          "id": "c",
+          "text": "document.destroy(el)"
+        },
+        {
+          "id": "d",
+          "text": "el.innerHTML = null"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Element.prototype.remove() detaches the element from its parent."
+    },
+    {
+      "id": "q22-3",
+      "lessonId": "day-22",
+      "question": "Why is batching appends with DocumentFragment or innerHTML faster than appending 1,000 nodes one by one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Avoids repeated browser reflows/repaints"
+        },
+        {
+          "id": "b",
+          "text": "Uses less disk space"
+        },
+        {
+          "id": "c",
+          "text": "Skips CSS"
+        },
+        {
+          "id": "d",
+          "text": "Runs in a Web Worker"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Minimizing live DOM mutations reduces costly layout recalculations."
+    }
+  ],
+  "day-23": [
+    {
+      "id": "q23-1",
+      "lessonId": "day-23",
+      "question": "Which event fires immediately whenever the value of an <input> changes on each keystroke?",
+      "options": [
+        {
+          "id": "a",
+          "text": "change"
+        },
+        {
+          "id": "b",
+          "text": "input"
+        },
+        {
+          "id": "c",
+          "text": "submit"
+        },
+        {
+          "id": "d",
+          "text": "blur"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "\"input\" fires on every edit; \"change\" typically fires after losing focus."
+    },
+    {
+      "id": "q23-2",
+      "lessonId": "day-23",
+      "question": "What does event.preventDefault() do inside a form \"submit\" handler?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stops event bubbling"
+        },
+        {
+          "id": "b",
+          "text": "Prevents the browser from reloading the page on submit"
+        },
+        {
+          "id": "c",
+          "text": "Clears all inputs"
+        },
+        {
+          "id": "d",
+          "text": "Disables the button"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "preventDefault() cancels the browser’s default form submission / page reload."
+    },
+    {
+      "id": "q23-3",
+      "lessonId": "day-23",
+      "question": "What is Event Delegation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Attaching a listener to a parent element and checking event.target instead of attaching listeners to many child elements"
+        },
+        {
+          "id": "b",
+          "text": "Removing all listeners on click"
+        },
+        {
+          "id": "c",
+          "text": "Triggering events automatically"
+        },
+        {
+          "id": "d",
+          "text": "Using inline onclick attributes"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Event delegation leverages bubbling so one parent listener handles dynamic children efficiently."
+    }
+  ],
+  "day-24": [
+    {
+      "id": "q24-1",
+      "lessonId": "day-24",
+      "question": "In the Solar System project, how is weight on another planet calculated?",
+      "options": [
+        {
+          "id": "a",
+          "text": "mass + gravity"
+        },
+        {
+          "id": "b",
+          "text": "mass * planetGravity"
+        },
+        {
+          "id": "c",
+          "text": "mass / planetGravity"
+        },
+        {
+          "id": "d",
+          "text": "planetGravity - mass"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Weight (in Newtons) equals mass (kg) multiplied by the planet’s surface gravity."
+    },
+    {
+      "id": "q24-2",
+      "lessonId": "day-24",
+      "question": "What happens if the user submits an empty or non-numeric mass input?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multiply anyway"
+        },
+        {
+          "id": "b",
+          "text": "Validate first and show a clear message instead of calculating NaN"
+        },
+        {
+          "id": "c",
+          "text": "Reload the page"
+        },
+        {
+          "id": "d",
+          "text": "Use 0 silently"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Always guard numeric inputs with Number.isFinite / regex and show helpful UI feedback."
+    },
+    {
+      "id": "q24-3",
+      "lessonId": "day-24",
+      "question": "Which DOM element attribute holds the selected <option> value of a <select> dropdown?",
+      "options": [
+        {
+          "id": "a",
+          "text": "select.textContent"
+        },
+        {
+          "id": "b",
+          "text": "select.value"
+        },
+        {
+          "id": "c",
+          "text": "select.innerHTML"
+        },
+        {
+          "id": "d",
+          "text": "select.selected"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Reading selectElement.value gives the currently selected option’s value."
+    }
+  ],
+  "day-25": [
+    {
+      "id": "q25-1",
+      "lessonId": "day-25",
+      "question": "How do you calculate bar widths proportionally for a horizontal bar chart?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixed 100px for all bars"
+        },
+        {
+          "id": "b",
+          "text": "(value / maxValue) * 100 + \"%\""
+        },
+        {
+          "id": "c",
+          "text": "(value * 10) + \"px\""
+        },
+        {
+          "id": "d",
+          "text": "Math.random() * 100"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Dividing each item’s value by the maximum (or world total) scales bars cleanly from 0% to 100%."
+    },
+    {
+      "id": "q25-2",
+      "lessonId": "day-25",
+      "question": "How do you format large numbers like 1377422166 with commas cleanly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "num.toLocaleString()"
+        },
+        {
+          "id": "b",
+          "text": "num.toFixed(2)"
+        },
+        {
+          "id": "c",
+          "text": "String(num)"
+        },
+        {
+          "id": "d",
+          "text": "Math.round(num)"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Number.prototype.toLocaleString() formats numbers with locale grouping separators."
+    },
+    {
+      "id": "q25-3",
+      "lessonId": "day-25",
+      "question": "When switching chart mode between Population and Languages, what should happen to the chart container first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Append new bars below old ones"
+        },
+        {
+          "id": "b",
+          "text": "Clear previous bars (container.innerHTML = \"\") before rendering"
+        },
+        {
+          "id": "c",
+          "text": "Reload the page"
+        },
+        {
+          "id": "d",
+          "text": "Hide the whole document"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Clearing the container prevents duplicate chart rows from stacking."
+    }
+  ],
+  "day-26": [
+    {
+      "id": "q26-1",
+      "lessonId": "day-26",
+      "question": "What is the difference between startsWith() and includes() when filtering countries?",
+      "options": [
+        {
+          "id": "a",
+          "text": "startsWith matches only prefixes; includes matches anywhere in the name"
+        },
+        {
+          "id": "b",
+          "text": "includes is case-insensitive"
+        },
+        {
+          "id": "c",
+          "text": "startsWith mutates the string"
+        },
+        {
+          "id": "d",
+          "text": "No difference"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "startsWith(\"F\") matches \"Finland\" but not \"Afghanistan\"; includes(\"an\") matches both."
+    },
+    {
+      "id": "q26-2",
+      "lessonId": "day-26",
+      "question": "Why should search strings be normalized with .toLowerCase() before matching?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To make matching case-insensitive (\"fin\" matches \"Finland\")"
+        },
+        {
+          "id": "b",
+          "text": "To shorten the string"
+        },
+        {
+          "id": "c",
+          "text": "To sort alphabetically"
+        },
+        {
+          "id": "d",
+          "text": "Required by JavaScript"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Case normalization ensures uppercase/lowercase typing behaves naturally."
+    },
+    {
+      "id": "q26-3",
+      "lessonId": "day-26",
+      "question": "What does [...countries].reverse() prevent compared to countries.reverse()?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preventing mutation of the original countries array"
+        },
+        {
+          "id": "b",
+          "text": "Syntax errors"
+        },
+        {
+          "id": "c",
+          "text": "Network lag"
+        },
+        {
+          "id": "d",
+          "text": "Duplicate entries"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Array.prototype.reverse() mutates in place; cloning with spread keeps source data intact."
+    }
+  ],
+  "day-27": [
+    {
+      "id": "q27-1",
+      "lessonId": "day-27",
+      "question": "Which timer function repeatedly updates a rotating skill or title every 2 seconds?",
+      "options": [
+        {
+          "id": "a",
+          "text": "setTimeout"
+        },
+        {
+          "id": "b",
+          "text": "setInterval"
+        },
+        {
+          "id": "c",
+          "text": "requestAnimationFrame once"
+        },
+        {
+          "id": "d",
+          "text": "Promise.resolve"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "setInterval(fn, 2000) runs fn repeatedly every 2000ms until clearInterval is called."
+    },
+    {
+      "id": "q27-2",
+      "lessonId": "day-27",
+      "question": "How do you cycle safely through an array of skills without going out of bounds?",
+      "options": [
+        {
+          "id": "a",
+          "text": "index = (index + 1) % skills.length"
+        },
+        {
+          "id": "b",
+          "text": "index++"
+        },
+        {
+          "id": "c",
+          "text": "index = skills.length"
+        },
+        {
+          "id": "d",
+          "text": "skills.pop()"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Modulo arithmetic wraps index back to 0 when it reaches skills.length."
+    },
+    {
+      "id": "q27-3",
+      "lessonId": "day-27",
+      "question": "Why use CSS transitions alongside JS class/text updates?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Smooth GPU-accelerated visual fades/slides with minimal JS"
+        },
+        {
+          "id": "b",
+          "text": "Required for innerHTML"
+        },
+        {
+          "id": "c",
+          "text": "Prevents click events"
+        },
+        {
+          "id": "d",
+          "text": "Increases font size"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "CSS transitions handle smooth interpolation cleanly while JS updates state."
+    }
+  ],
+  "day-28": [
+    {
+      "id": "q28-1",
+      "lessonId": "day-28",
+      "question": "In the Leaderboard project, how should players stay ordered after adding or updating scores?",
+      "options": [
+        {
+          "id": "a",
+          "text": "By insertion order"
+        },
+        {
+          "id": "b",
+          "text": "Re-sort descending by score before re-rendering"
+        },
+        {
+          "id": "c",
+          "text": "Randomly"
+        },
+        {
+          "id": "d",
+          "text": "Alphabetically only"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Re-sorting players.sort((a, b) => b.score - a.score) keeps ranks accurate after every +5 / -5 change."
+    },
+    {
+      "id": "q28-2",
+      "lessonId": "day-28",
+      "question": "How can each leaderboard row’s +5, -5, and Delete buttons know which player they belong to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Store an id or index in a data-* attribute (e.g. data-id) and read e.target.dataset.id"
+        },
+        {
+          "id": "b",
+          "text": "Count DOM siblings manually"
+        },
+        {
+          "id": "c",
+          "text": "Use alert()"
+        },
+        {
+          "id": "d",
+          "text": "Create 100 separate global functions"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "data-* attributes paired with event delegation make dynamic list actions clean and maintainable."
+    },
+    {
+      "id": "q28-3",
+      "lessonId": "day-28",
+      "question": "How can leaderboard entries survive a browser refresh?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep them only in a JS array"
+        },
+        {
+          "id": "b",
+          "text": "Save and load JSON in localStorage"
+        },
+        {
+          "id": "c",
+          "text": "Write to CSS"
+        },
+        {
+          "id": "d",
+          "text": "Use console.table"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Persisting the array with localStorage.setItem / JSON.stringify preserves scores across reloads."
+    }
+  ],
+  "day-29": [
+    {
+      "id": "q29-1",
+      "lessonId": "day-29",
+      "question": "To animate each character of a sentence with its own color, what should you wrap each character in?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A <div>"
+        },
+        {
+          "id": "b",
+          "text": "An inline <span>"
+        },
+        {
+          "id": "c",
+          "text": "A <script>"
+        },
+        {
+          "id": "d",
+          "text": "A <table>"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Splitting the string into <span> elements lets each character have independent color/animation without line breaks."
+    },
+    {
+      "id": "q29-2",
+      "lessonId": "day-29",
+      "question": "What happens if you start a new setInterval without clearing the previous one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Old interval stops automatically"
+        },
+        {
+          "id": "b",
+          "text": "Multiple intervals stack up and accelerate uncontrollably"
+        },
+        {
+          "id": "c",
+          "text": "Browser throws SyntaxError"
+        },
+        {
+          "id": "d",
+          "text": "CPU usage drops to 0"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Always store the interval ID and call clearInterval(id) before starting another."
+    },
+    {
+      "id": "q29-3",
+      "lessonId": "day-29",
+      "question": "Which HSL trick generates bright random colors without ugly dark muddy tones?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hsl(${Math.random()*360}, 80%, 60%)"
+        },
+        {
+          "id": "b",
+          "text": "rgb(0,0,0)"
+        },
+        {
+          "id": "c",
+          "text": "#000000"
+        },
+        {
+          "id": "d",
+          "text": "opacity: 0"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Varying hue (0–360) with fixed high saturation and balanced lightness keeps colors vibrant and readable."
+    }
+  ],
+  "day-30": [
+    {
+      "id": "q30-1",
+      "lessonId": "day-30",
+      "question": "What is \"debouncing\" an input event handler?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Running the handler twice"
+        },
+        {
+          "id": "b",
+          "text": "Waiting until the user stops typing for N ms before executing the search"
+        },
+        {
+          "id": "c",
+          "text": "Blocking keyboard input"
+        },
+        {
+          "id": "d",
+          "text": "Clearing localStorage"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Debouncing (using a closure + clearTimeout/setTimeout) prevents expensive re-renders on every keystroke."
+    },
+    {
+      "id": "q30-2",
+      "lessonId": "day-30",
+      "question": "In form validation, why validate both on \"input\" and on \"submit\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"input\" gives instant feedback as the user types; \"submit\" blocks invalid submission"
+        },
+        {
+          "id": "b",
+          "text": "HTML forms don’t support submit"
+        },
+        {
+          "id": "c",
+          "text": "Only one works in Chrome"
+        },
+        {
+          "id": "d",
+          "text": "RegEx only works on submit"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Live field feedback improves UX while submit validation ensures incomplete forms are never accepted."
+    },
+    {
+      "id": "q30-3",
+      "lessonId": "day-30",
+      "question": "When combining multi-criteria sorting (Name, Capital, Population) with ascending/descending toggle, what makes code cleanest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A single sort comparator parameterized by sortKey and sortDir (1 or -1)"
+        },
+        {
+          "id": "b",
+          "text": "Six copy-pasted sort functions"
+        },
+        {
+          "id": "c",
+          "text": "Global variables for every country"
+        },
+        {
+          "id": "d",
+          "text": "Reloading the file on every click"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "One clean comparator function multiplying comparison result by dir (1 or -1) avoids code duplication."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "lesson_id": "BA-U1-L3",
+  "unit_id": "BA-UNIT-1",
+  "unit_title": "BABOK Foundations & Core Concepts (Ch. 1 & 2)",
+  "unit_title_vi": "Nền tảng BABOK & Các khái niệm cốt lõi (Chương 1 & 2)",
+  "title": "Requirements Classification Schema",
+  "title_vi": "Hệ thống Phân loại 4 Cấp độ Yêu cầu chuẩn IIBA",
+  "mermaid_diagram": "flowchart TD\n    BR[\"Business Requirements (Why: Goals, Objectives, Outcomes)\"] --> SR[\"Stakeholder Requirements (Who/What: Needs of Stakeholders)\"]\n    SR --> SOL[\"Solution Requirements (How: Capabilities & Qualities)\"]\n    SOL --> FR[\"Functional Requirements (Behavior & Information)\"]\n    SOL --> NFR[\"Non-Functional Requirements / QoS (Performance, Security, Usability)\"]\n    SR --> TR[\"Transition Requirements (Temporary: Data Migration, Training, Cutover)\"]\n    SOL --> TR",
+  "key_takeaways": [
+    "BABOK has four requirement levels: Business (why), Stakeholder (who/what), Solution (how) and Transition (temporary).",
+    "Business Requirements state goals and objectives of the enterprise — they never describe a screen or a field.",
+    "Stakeholder Requirements capture what a specific group needs in order to meet the business goals.",
+    "Solution Requirements split into Functional (behaviour, data) and Non-Functional (performance, security, usability) — the NFRs decide whether users accept the product.",
+    "Transition Requirements exist only during cut-over (data migration, training, parallel run) and are retired once the future state is live.",
+    "Exam tip: a requirement is classified by the question it answers, not by who wrote it or which document it sits in."
+  ],
+  "real_world_example": "**Classifying a one-line requirement in an IIBA exam scenario**\n\n- **Context:** The exam asks: “Migrating one million customer records from an old desktop database to the new relational database before go-live — which requirement level is this?”\n- **BA role:** Candidate applying the BABOK classification schema; in real work, the BA who owns the migration plan.\n- **What I did:** Applied the “which question does it answer?” test. It is not Business (no enterprise goal), not Stakeholder (not a need of a user group) and not Solution (the new system does not need it to run) — it exists only to move from the current state to the future state, so it is a Transition Requirement.\n- **Outcome:** In the real project the same logic kept migration scripts and training material out of the product backlog: they were tracked in a cut-over plan with their own exit criteria, and retired two weeks after go-live.\n- **Lesson:** Recognition keywords for Transition Requirements are data migration, user training, parallel run and cut-over plan — a temporary capability is still a requirement, just not a permanent one.",
+  "steps": [
+    {
+      "step_id": "BA-U1-L3--s1-the-four-requirement-levels-in-babok-v3",
+      "step_type": "THEORY_CARD",
+      "heading": "The four requirement levels in BABOK v3",
+      "heading_vi": "4 Nhóm Yêu cầu trong BABOK v3",
+      "content": "1. Business Requirements (Why): high-level goals and objectives of the enterprise (e.g. grow credit-card share by 20%).\n2. Stakeholder Requirements (Who/What): the needs of a specific stakeholder group in order to meet the business requirements (e.g. a credit officer must see the customer's credit-bureau history on one screen).\n3. Solution Requirements (How): the characteristics of the solution, in two branches:\n   - Functional Requirements (FR): behaviour, features and data the system must handle.\n   - Non-Functional Requirements (NFR / Quality of Service): performance, security, scalability, availability.\n4. Transition Requirements (Temporary): capabilities needed only to move to the future state (legacy data migration, user training, parallel run) — no longer needed once the transition is complete.",
+      "content_vi": "1. Business Requirements (Why): Mục tiêu, định hướng kinh doanh cấp cao của doanh nghiệp (VD: Tăng 20% thị phần thẻ tín dụng).\n2. Stakeholder Requirements (Who/What): Nhu cầu của một nhóm Stakeholder cụ thể để đạt được Business Requirements (VD: Nhân viên thẩm định cần kiểm tra lịch sử tín dụng CIC của khách hàng trong 1 màn hình).\n3. Solution Requirements (How): Đặc tính của giải pháp, chia làm 2 nhánh:\n   - Functional Requirements (FR): Hành vi, tính năng, dữ liệu mà hệ thống thực hiện.\n   - Non-Functional Requirements (NFR / Quality of Service): Hiệu năng, bảo mật, khả năng mở rộng, tính khả dụng.\n4. Transition Requirements (Temporary): Yêu cầu chuyển tiếp tạm thời (Migration dữ liệu cũ, đào tạo người dùng, chạy song song) — không còn cần thiết sau khi chuyển đổi hoàn tất."
+    },
+    {
+      "step_id": "BA-U1-L3--s2-step-2",
+      "step_type": "DIAGRAM",
+      "heading": "Section 2",
+      "heading_vi": "Phần 2",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L3--s3-step-3",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 3",
+      "heading_vi": "Phần 3",
+      "content": "**Classifying a one-line requirement in an IIBA exam scenario**\n\n- **Context:** The exam asks: “Migrating one million customer records from an old desktop database to the new relational database before go-live — which requirement level is this?”\n- **BA role:** Candidate applying the BABOK classification schema; in real work, the BA who owns the migration plan.\n- **What I did:** Applied the “which question does it answer?” test. It is not Business (no enterprise goal), not Stakeholder (not a need of a user group) and not Solution (the new system does not need it to run) — it exists only to move from the current state to the future state, so it is a Transition Requirement.\n- **Outcome:** In the real project the same logic kept migration scripts and training material out of the product backlog: they were tracked in a cut-over plan with their own exit criteria, and retired two weeks after go-live.\n- **Lesson:** Recognition keywords for Transition Requirements are data migration, user training, parallel run and cut-over plan — a temporary capability is still a requirement, just not a permanent one.",
+      "content_vi": "**Phân loại một yêu cầu một dòng trong đề thi IIBA**\n\n- **Bối cảnh:** Đề hỏi: “Chuyển 1 triệu bản ghi khách hàng từ phần mềm cũ sang cơ sở dữ liệu mới trước ngày go-live thuộc loại yêu cầu nào?”\n- **Vai trò BA:** Thí sinh áp dụng lược đồ phân loại của BABOK; ngoài đời, đây là BA sở hữu kế hoạch migration.\n- **Cách xử lý:** Áp phép thử “nó trả lời câu hỏi nào?”. Không phải Business (không phải mục tiêu doanh nghiệp), không phải Stakeholder (không phải nhu cầu của một nhóm người dùng), cũng không phải Solution (hệ thống mới không cần nó để chạy) — nó chỉ tồn tại để đi từ trạng thái hiện tại sang trạng thái tương lai, nên là Transition Requirement.\n- **Kết quả:** Trong dự án thật, cùng logic đó giữ script migration và tài liệu đào tạo ra khỏi product backlog: chúng được theo dõi trong cut-over plan với tiêu chí kết thúc riêng và được đóng 2 tuần sau go-live.\n- **Bài học:** Từ khóa nhận diện Transition Requirements: data migration, user training, parallel run, cut-over plan — năng lực tạm thời vẫn là một yêu cầu, chỉ là không vĩnh viễn."
+    },
+    {
+      "step_id": "BA-U1-L3--s4-business-requirements-the-why-at-enterprise-leve",
+      "step_type": "THEORY_CARD",
+      "heading": "Business requirements — the why at enterprise level",
+      "heading_vi": "Business requirements — chữ “vì sao” ở tầng doanh nghiệp",
+      "content": "**Business requirements** state the reason the initiative exists: the goals, objectives and outcomes the enterprise wants, expressed at a level the sponsor can sign.\n\nGood ones are measurable and time-bound: *\"reduce loan approval time from 5 days to 1 day for 80% of retail applications by Q4\"* — not *\"improve the loan process\"*. They never mention screens, APIs or vendors, because those are choices, not goals. If a business requirement cannot fail, it is not a requirement.",
+      "content_vi": "**Business requirements** nêu lý do sáng kiến tồn tại: mục tiêu, mục đích và kết quả mà doanh nghiệp muốn đạt, ở tầng mà sponsor có thể ký duyệt.\n\nMột business requirement tốt phải đo được và có mốc thời gian: *\"giảm thời gian phê duyệt khoản vay từ 5 ngày xuống 1 ngày cho 80% hồ sơ bán lẻ trước Q4\"* — không phải *\"cải thiện quy trình cho vay\"*. Chúng không bao giờ nhắc tới màn hình, API hay nhà cung cấp, vì đó là lựa chọn chứ không phải mục tiêu. Nếu một business requirement không thể thất bại thì nó không phải yêu cầu."
+    },
+    {
+      "step_id": "BA-U1-L3--s5-stakeholder-requirements-who-must-do-what-differ",
+      "step_type": "THEORY_CARD",
+      "heading": "Stakeholder requirements — who must do what differently",
+      "heading_vi": "Stakeholder requirements — ai phải làm việc khác đi",
+      "content": "**Stakeholder requirements** describe what a specific group of stakeholders needs in order to do their work and to contribute to the business requirements. They are written from the stakeholder's point of view and in the stakeholder's language.\n\n*\"The credit officer needs to see the customer's full exposure across products on one screen so that a decision can be made without switching four systems.\"* Note what is present — the role, the need, the reason — and what is absent: no field list, no layout, no technology.",
+      "content_vi": "**Stakeholder requirements** mô tả một nhóm stakeholder cụ thể cần gì để làm được việc của họ và đóng góp vào business requirements. Chúng được viết từ góc nhìn và bằng ngôn ngữ của stakeholder.\n\n*\"Cán bộ tín dụng cần thấy toàn bộ dư nợ của khách hàng trên các sản phẩm trong một màn hình để ra quyết định mà không phải chuyển qua bốn hệ thống.\"* Hãy để ý thứ xuất hiện — vai trò, nhu cầu, lý do — và thứ không xuất hiện: không có danh sách trường dữ liệu, không có bố cục, không có công nghệ."
+    },
+    {
+      "step_id": "BA-U1-L3--s6-solution-requirements-functional-and-non-functio",
+      "step_type": "THEORY_CARD",
+      "heading": "Solution requirements — functional and non-functional",
+      "heading_vi": "Solution requirements — chức năng và phi chức năng",
+      "content": "**Solution requirements** describe the behaviour and qualities a solution must have to satisfy the stakeholder requirements. BABOK splits them in two:\n\n- **Functional** — what the solution must do: calculate, validate, route, notify, store.\n- **Non-functional** — how well it must do it: performance, availability, security, usability, capacity, compliance, maintainability.\n\nNon-functional requirements are where projects usually fail quietly. *\"Approve in under 2 seconds at 500 concurrent users\"* is a testable requirement; *\"the system must be fast\"* is a complaint waiting to happen.",
+      "content_vi": "**Solution requirements** mô tả hành vi và phẩm chất mà giải pháp phải có để thoả mãn stakeholder requirements. BABOK chia làm hai nhóm:\n\n- **Chức năng (functional)** — giải pháp phải làm gì: tính toán, kiểm tra hợp lệ, định tuyến, thông báo, lưu trữ.\n- **Phi chức năng (non-functional)** — phải làm tốt đến mức nào: hiệu năng, tính sẵn sàng, bảo mật, khả dụng, dung lượng, tuân thủ, khả năng bảo trì.\n\nNhóm phi chức năng là nơi dự án thất bại một cách âm thầm. *\"Phê duyệt dưới 2 giây với 500 người dùng đồng thời\"* là yêu cầu kiểm chứng được; *\"hệ thống phải nhanh\"* chỉ là lời phàn nàn đang chờ xảy ra."
+    },
+    {
+      "step_id": "BA-U1-L3--s7-transition-requirements-temporary-and-always-for",
+      "step_type": "THEORY_CARD",
+      "heading": "Transition requirements — temporary, and always forgotten",
+      "heading_vi": "Transition requirements — tạm thời, và luôn bị bỏ quên",
+      "content": "**Transition requirements** exist only while moving from the current state to the future state: data migration and cleansing rules, cut-over sequencing, parallel running, temporary access rights, training and rollback conditions.\n\nThey are temporary by definition — once the change is live they are retired — and that is exactly why teams forget them until the week before go-live. A solution can be functionally perfect and still fail because nobody specified how 4 million historical records get mapped into the new model.",
+      "content_vi": "**Transition requirements** chỉ tồn tại trong lúc chuyển từ trạng thái hiện tại sang trạng thái tương lai: quy tắc migrate và làm sạch dữ liệu, thứ tự cut-over, chạy song song, quyền truy cập tạm thời, đào tạo và điều kiện rollback.\n\nVề bản chất chúng là tạm thời — giải pháp lên production là chúng hết hiệu lực — và chính vì thế các đội quên chúng cho tới tuần trước go-live. Một giải pháp có thể hoàn hảo về chức năng mà vẫn thất bại, chỉ vì không ai đặc tả 4 triệu bản ghi lịch sử được ánh xạ sang mô hình mới như thế nào."
+    },
+    {
+      "step_id": "BA-U1-L3--s8-the-traceability-chain-across-the-four-levels",
+      "step_type": "THEORY_CARD",
+      "heading": "The traceability chain across the four levels",
+      "heading_vi": "Chuỗi truy vết qua bốn tầng yêu cầu",
+      "content": "The four levels form a chain, and each link must be justified by the one above it:\n\nbusiness requirement (why) → stakeholder requirement (who needs what) → solution requirement (what the solution must do) → transition requirement (how we get there).\n\nWalk the chain in both directions: downward to prove every requirement is wanted, upward to prove every goal is achievable. A requirement with no parent is scope creep; a goal with no children is a wish nobody costed. Traceability is the cheapest change-impact analysis you will ever get.",
+      "content_vi": "Bốn tầng tạo thành một chuỗi, mỗi mắt xích phải được biện minh bởi mắt xích phía trên:\n\nbusiness requirement (vì sao) → stakeholder requirement (ai cần gì) → solution requirement (giải pháp phải làm gì) → transition requirement (làm sao tới được đó).\n\nHãy đi chuỗi theo cả hai chiều: đi xuống để chứng minh mọi yêu cầu đều có người cần, đi lên để chứng minh mọi mục tiêu đều khả thi. Một yêu cầu không có \"cha\" là scope creep; một mục tiêu không có \"con\" là điều ước chưa ai tính chi phí. Truy vết là công cụ phân tích ảnh hưởng rẻ nhất mà bạn có."
+    },
+    {
+      "step_id": "BA-U1-L3--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L3--s10-step-10",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

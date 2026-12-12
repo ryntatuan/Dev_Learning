@@ -1,0 +1,124 @@
+{
+  "lesson_id": "DOMAIN-U1-L1",
+  "unit_id": "DOMAIN-UNIT-1",
+  "unit_title": "Banking, Lending & Payment Systems Domain (Core Banking, Clearing/Settlement, SWIFT & ISO 20022)",
+  "unit_title_vi": "Domain Tài chính - Ngân hàng & Hệ thống Thanh toán (Core Banking, Lending, SEPA, SWIFT & ISO 20022)",
+  "title": "Core Banking Architecture, CASA & Loan Lifecycle (LOS/LMS) with Credit Risk",
+  "title_vi": "Kiến trúc Core Banking, CASA, Tín dụng (LOS/LMS) & Quản trị Rủi ro Tín dụng (PD, LGD, EAD)",
+  "mermaid_diagram": "flowchart LR\n    A[\"Borrower<br/>(retail / SME / corporate)\"] --> B[\"LOS: loan origination<br/>eKYC, credit bureau, scoring\"]\n    B --> C{\"Underwriting<br/>decision\"}\n    C -->|Declined| D[\"Decline notice\"]\n    C -->|Approved| E[\"Contract and collateral<br/>registration\"]\n    E --> F[\"LMS / Core Banking:<br/>disbursement\"]\n    F --> G[\"Scheduled collection (EMI)<br/>plus EOD accrued interest\"]\n    G --> H{\"Past due?<br/>(DPD)\"}\n    H -->|On time| G\n    H -->|DPD 91 days or more| I[\"Collection and workout<br/>(NPL bucket 3-5)\"]",
+  "key_takeaways": [
+    "Core Banking is the central ledger: it owns the CIF, accounts, the General Ledger and the end-of-day (EOD) interest run — every other system syncs back to it.",
+    "CASA (current account / savings, no term) has the lowest cost of funds, so banks push it; Term Deposits are more stable but more expensive.",
+    "Loan lifecycle: LOS (origination, underwriting) → Core Lending/LMS (disbursement, outstanding balance, repayment schedule/EMI) → Collection (recovery).",
+    "Expected Loss = PD × LGD × EAD — the base formula behind Basel, loan classification and provisioning.",
+    "Past-due loans are bucketed 1→5 by DPD (Days Past Due); from bucket 3 (DPD ≥ 91) a loan is generally treated as an NPL.",
+    "For a BA, every disbursement/repayment requirement must answer 3 things: accounting entries (GL), the repayment schedule (amortization) and exception handling (early repayment, overdue, settlement)."
+  ],
+  "real_world_example": "**Shipping “Early Repayment” for an auto-loan product**\n\n- **Context:** The bank has 85,000 auto loans outstanding. Customers want to repay part or all of the loan early, but the system only supports settlement on the scheduled date. Branches work around it in spreadsheets → accrued interest is wrong, processing takes 3–5 days, complaints follow.\n- **BA role:** Write the BRD for the feature on Core Lending, working with the Product Owner (mobile channel), Internal Control, Finance and Credit Risk.\n- **What I did:**\n  1. Nailed the 3 root questions: how it is posted (the GL entries when a loan is settled early), how the repayment schedule is recalculated (equal principal vs equal instalment), and the exceptions (partial prepayment, prepayment during a promotional rate, prepayment penalty).\n  2. Specified the formulas: accrued interest to settlement date = outstanding balance × daily rate × actual days; penalty = % × prepaid amount, waived after 24 months.\n  3. Wrote acceptance criteria as a table of 14 scenarios, including rounding rules (VND, 0 decimals) and the priority order when the account balance is insufficient.\n  4. Ran UAT with 3 real scenarios in the test environment and reconciled the ledger against Finance before go-live.\n- **Result:** Live in 11 weeks. 92% of prepayment requests are processed automatically the same day; ledger variance of 0 for three consecutive months; ~1,400 hours/year saved in operations.\n- **Lesson:** In banking, a requirement that looks like “just add a button” is really three changes: business policy (fee rules), accounting (GL entries) and data (repayment schedule). If the BA only specifies the UI, the project breaks at the Finance reconciliation step.",
+  "steps": [
+    {
+      "step_id": "DOMAIN-U1-L1--s1-core-banking-casa-vs-term-deposit",
+      "step_type": "THEORY_CARD",
+      "heading": "Core Banking & CASA vs Term Deposit",
+      "heading_vi": "Core Banking & CASA vs Term Deposit",
+      "content": "Core Banking is the bank's central ledger (it manages the CIF – Customer Information File, accounts, the General Ledger and the EOD interest run). Funding splits into CASA (Current Account Savings Account — transactional and non-term savings with the lowest cost of funds, COF) and Term Deposit (fixed-term deposits).",
+      "content_vi": "Core Banking là trái tim sổ cái của ngân hàng (quản lý CIF - Customer Information File, Tài khoản, Sổ cái General Ledger và Tính lãi EOD - End of Day). Huy động vốn gồm CASA (Current Account Savings Account - Tiền gửi thanh toán & tiết kiệm không kỳ hạn có chi phí vốn COF thấp) và Term Deposit (Tiền gửi có kỳ hạn)."
+    },
+    {
+      "step_id": "DOMAIN-U1-L1--s2-loan-lifecycle-los-core-lending-collection",
+      "step_type": "THEORY_CARD",
+      "heading": "Loan Lifecycle (LOS -> Core Lending -> Collection)",
+      "heading_vi": "Quy trình Tín dụng (Loan Lifecycle: LOS -> Core Lending -> Collection)",
+      "content": "1) LOS (Loan Origination System): capture the application, eKYC, credit-bureau lookup (CIC), credit scoring, collateral valuation and limit approval (underwriting). 2) LMS / Core Lending: disbursement, accrued interest, repayment schedule (amortization: equal instalment or equal principal) and loan classification (bucket 1 -> bucket 5 NPL).",
+      "content_vi": "1) LOS (Loan Origination System): Tiếp nhận hồ sơ vay, định danh eKYC, tra cứu lịch sử tín dụng (CIC/Credit Bureau), chấm điểm tín dụng (Credit Scoring), định giá tài sản đảm bảo (Collateral) và phê duyệt hạn mức (Underwriting). 2) LMS / Core Lending: Giải ngân (Disbursement), tính lãi dự thu (Accrued Interest), quản lý lịch trả nợ (Amortization Schedule: EMI đều hoặc gốc đều lãi giảm dần) và phân loại nhóm nợ (Nhóm 1 -> Nhóm 5 NPL)."
+    },
+    {
+      "step_id": "DOMAIN-U1-L1--s3-basel-credit-risk-model-expected-loss-pd-lgd-ead",
+      "step_type": "THEORY_CARD",
+      "heading": "Basel Credit Risk Model (Expected Loss = PD × LGD × EAD)",
+      "heading_vi": "Mô hình Rủi ro Tín dụng Basel (Expected Loss = PD × LGD × EAD)",
+      "content": "Expected Loss (EL) is the product of three parameters: `PD (Probability of Default)` — the likelihood the borrower defaults within 12 months; `LGD (Loss Given Default)` — the net loss rate after collateral has been liquidated; `EAD (Exposure at Default)` — the outstanding amount at the moment of default.",
+      "content_vi": "Tổn thất dự kiến (Expected Loss - EL) được tính bằng tích của 3 tham số: `PD (Probability of Default)` — Xác suất khách hàng vỡ nợ trong 12 tháng; `LGD (Loss Given Default)` — Tỷ lệ tổn thất ròng sau khi đã thanh lý tài sản đảm bảo; `EAD (Exposure at Default)` — Tổng dư nợ tại thời điểm vỡ nợ."
+    },
+    {
+      "step_id": "DOMAIN-U1-L1--s4-the-core-banking-system-map-cif-product-processo",
+      "step_type": "THEORY_CARD",
+      "heading": "The core banking system map: CIF, product processors, GL and the satellites",
+      "heading_vi": "Bản đồ hệ thống ngân hàng lõi: CIF, các bộ xử lý sản phẩm, GL và hệ vệ tinh",
+      "content": "The core banking system is not a single module but a constellation with three anchors. The **CIF (Customer Information File)** holds one record per customer — identity, KYC status, segment, relationships and mandates. The **product processors** (CASA, term deposit, loan, card, trade finance) hold balances and post every movement. The **general ledger (GL)** receives those postings in chart-of-accounts positions that finance, the central bank and the auditor read.\n\nAround them sit specialists: **LOS** originates and decides credit, **LMS** services the loan after disbursement, **treasury** prices funds and manages liquidity, and the channels (branch, mobile, ATM, open API) reach the customer. On any core project, the BA's first deliverable is this map with every integration labelled — synchronous call, queued message or overnight file — plus its direction and owner. That single labelling exercise predicts most of the project's risk.",
+      "content_vi": "Hệ thống ngân hàng lõi không phải một mô-đun duy nhất mà là một chòm sao với ba trụ cột. **CIF (Customer Information File)** giữ một bản ghi cho mỗi khách hàng — danh tính, trạng thái KYC, phân khúc, quan hệ và uỷ quyền. Các **bộ xử lý sản phẩm** (CASA, tiền gửi có kỳ hạn, tín dụng, thẻ, tài trợ thương mại) giữ số dư và hạch toán mọi biến động. **Sổ cái tổng hợp (GL)** nhận các bút toán đó theo vị trí trong hệ thống tài khoản mà tài chính, ngân hàng nhà nước và kiểm toán đọc được.\n\nXung quanh là các hệ chuyên trách: **LOS** khởi tạo và ra quyết định tín dụng, **LMS** quản lý khoản vay sau giải ngân, **nguồn vốn (treasury)** định giá vốn và quản trị thanh khoản, còn các kênh (chi nhánh, mobile, ATM, API mở) tiếp cận khách hàng. Trong mọi dự án core, sản phẩm đầu tiên BA phải giao là bản đồ này với từng tích hợp được dán nhãn — gọi đồng bộ, hàng đợi thông điệp hay file chạy qua đêm — kèm chiều dữ liệu và chủ sở hữu. Chính việc dán nhãn đó dự báo phần lớn rủi ro của dự án."
+    },
+    {
+      "step_id": "DOMAIN-U1-L1--s5-from-application-to-npl-the-loan-state-machine-d",
+      "step_type": "THEORY_CARD",
+      "heading": "From application to NPL: the loan state machine, DPD buckets and provisions",
+      "heading_vi": "Từ hồ sơ đến nợ xấu: máy trạng thái khoản vay, nhóm DPD và dự phòng",
+      "content": "Every loan is a state machine, and each transition is a requirement. A workable model is `applied → approved → contracted → disbursed → in arrears → restructured → closed`, with `written off` as an exit. Between disbursement and closure, the end-of-day job accrues interest, applies repayments to the amortisation schedule and recomputes **DPD (days past due)** on every unsettled instalment.\n\nDPD drives classification — bucket 1 current, 2 for 1–30 days, 3 for 31–90, 4 for 91–180, 5 beyond — and **NPL** conventionally starts at 90 days past due. A bucket change triggers a provisioning entry, a collections task and, from bucket 3, hand-over to the workout team. Specify precisely: which due date applies when it falls on a weekend, whether a partial payment resets DPD, and how a restructure re-bases the schedule while keeping the delinquency history intact for the regulator.",
+      "content_vi": "Mỗi khoản vay là một máy trạng thái, và mỗi bước chuyển là một yêu cầu. Mô hình dùng được: `đề nghị → phê duyệt → ký hợp đồng → giải ngân → quá hạn → tái cơ cấu → tất toán`, với `xoá nợ` là lối ra. Giữa giải ngân và tất toán, tiến trình cuối ngày tích luỹ lãi, phân bổ tiền trả vào lịch trả nợ và tính lại **DPD (số ngày quá hạn)** cho từng kỳ chưa thanh toán.\n\nDPD quyết định phân nhóm — nhóm 1 hiện hành, nhóm 2 từ 1–30 ngày, nhóm 3 từ 31–90, nhóm 4 từ 91–180, nhóm 5 trên 180 — và **nợ xấu (NPL)** thường bắt đầu từ 90 ngày quá hạn. Mỗi lần đổi nhóm kéo theo một bút toán dự phòng, một đầu việc thu hồi và, từ nhóm 3, chuyển sang bộ phận xử lý nợ. Cần đặc tả chính xác: ngày đến hạn nào áp dụng khi rơi vào cuối tuần, thanh toán một phần có reset DPD hay không, và tái cơ cấu đặt lại lịch trả nợ thế nào mà vẫn giữ nguyên lịch sử quá hạn cho cơ quan quản lý."
+    },
+    {
+      "step_id": "DOMAIN-U1-L1--s6-speaking-bank-nii-nim-casa-ratio-ltv-dpd-npl-and",
+      "step_type": "THEORY_CARD",
+      "heading": "Speaking bank: NII, NIM, CASA ratio, LTV, DPD, NPL and EL",
+      "heading_vi": "Nói tiếng ngân hàng: NII, NIM, tỷ lệ CASA, LTV, DPD, NPL và EL",
+      "content": "Use each term with its formula attached, because business owners test the definition and the number together.\n\n- **NII (net interest income)** = interest income − interest expense; **NIM** = NII ÷ average earning assets.\n- **CASA ratio** = current and savings balances ÷ total deposits. It measures how cheap the funding base is: a 40 % CASA ratio keeps the cost of funds down and the margin up.\n- **LTV (loan-to-value)** = loan amount ÷ collateral value. A 70 % cap is credit policy the system must block, not merely report.\n- **DPD** = days past due on the oldest unpaid instalment; **NPL ratio** = non-performing loans ÷ total loans.\n- **EL (expected loss)** = PD × LGD × EAD — the provision the model books each month.\n- **COF** = cost of funds; **EOD** = the end-of-day batch that posts interest, fees and classification.",
+      "content_vi": "Hãy dùng mỗi thuật ngữ kèm công thức, vì chủ nghiệp vụ kiểm tra cả định nghĩa lẫn con số cùng lúc.\n\n- **NII (thu nhập lãi thuần)** = thu nhập lãi − chi phí lãi; **NIM** = NII ÷ tài sản sinh lãi bình quân.\n- **Tỷ lệ CASA** = số dư tài khoản thanh toán và tiết kiệm ÷ tổng tiền gửi. Chỉ số này đo mức độ rẻ của nguồn vốn: CASA 40 % giúp hạ chi phí vốn và nới biên lãi.\n- **LTV (tỷ lệ vay trên giá trị tài sản)** = số tiền vay ÷ giá trị tài sản bảo đảm. Mức trần 70 % là chính sách tín dụng mà hệ thống phải chặn, không chỉ báo cáo.\n- **DPD** = số ngày quá hạn của kỳ trả nợ cũ nhất chưa thanh toán; **tỷ lệ NPL** = dư nợ xấu ÷ tổng dư nợ.\n- **EL (tổn thất dự kiến)** = PD × LGD × EAD — mức dự phòng mô hình hạch toán mỗi tháng.\n- **COF** = chi phí vốn; **EOD** = lô cuối ngày ghi nhận lãi, phí và phân nhóm nợ."
+    },
+    {
+      "step_id": "DOMAIN-U1-L1--s7-five-requirements-that-appear-in-almost-every-co",
+      "step_type": "THEORY_CARD",
+      "heading": "Five requirements that appear in almost every core banking story",
+      "heading_vi": "Năm yêu cầu xuất hiện trong gần như mọi câu chuyện ngân hàng lõi",
+      "content": "The same demands resurface in every core banking backlog. Each line is a requirement plus the acceptance criterion that keeps it testable.\n\n1. **Term deposit maturity** — at maturity, renew principal with or without interest, notify in advance, and price an early break with a penalty. *Accept:* a deposit maturing on a Sunday renews on the next business day with the Sunday value date.\n2. **Interest and rounding** — declare the day-count convention and the account that absorbs the residual. *Accept:* instalments sum to the contracted total to the minor unit.\n3. **Fee schedule and waiver** — fees by product, channel and segment; waivers need approval and an audit entry.\n4. **Standing order** — schedule, retry on insufficient funds, cancel without deleting history.\n5. **Joint account and mandate** — several holders, signing rules, one-to-many CIF links.\n\nRead them as patterns: each is a business event with a state, a rule, a notification and an audit trail.",
+      "content_vi": "Những yêu cầu giống nhau tái xuất trong mọi backlog ngân hàng lõi. Mỗi dòng dưới đây là một yêu cầu kèm tiêu chí chấp nhận để giữ được tính kiểm thử.\n\n1. **Đáo hạn tiền gửi có kỳ hạn** — khi đáo hạn, tái tục gốc kèm hoặc không kèm lãi, thông báo trước, và định giá rút trước hạn kèm phạt. *Chấp nhận:* khoản gửi đáo hạn chủ nhật sẽ tái tục vào ngày làm việc kế tiếp nhưng giữ ngày giá trị chủ nhật.\n2. **Lãi và làm tròn** — nêu rõ quy ước đếm ngày và tài khoản chịu phần dư. *Chấp nhận:* tổng các kỳ trả bằng đúng tổng cam kết đến đơn vị tiền tệ nhỏ nhất.\n3. **Biểu phí và miễn phí** — phí theo sản phẩm, kênh và phân khúc; miễn phí phải có phê duyệt và vết kiểm toán.\n4. **Uỷ nhiệm chi định kỳ** — lịch chạy, thử lại khi không đủ số dư, huỷ mà không xoá lịch sử.\n5. **Tài khoản đồng sở hữu và uỷ quyền** — nhiều chủ thể, quy tắc ký, liên kết một-nhiều tới CIF.\n\nHãy đọc chúng như khuôn mẫu: mỗi yêu cầu là một sự kiện nghiệp vụ có trạng thái, quy tắc, thông báo và vết kiểm toán."
+    },
+    {
+      "step_id": "DOMAIN-U1-L1--s8-non-functional-requirements-that-decide-a-core-b",
+      "step_type": "THEORY_CARD",
+      "heading": "Non-functional requirements that decide a core banking design",
+      "heading_vi": "Yêu cầu phi chức năng quyết định thiết kế ngân hàng lõi",
+      "content": "Functional scope is rarely what kills a core banking release; the non-functional contract is.\n\n- **EOD batch window** — state the cut-off, the maximum duration (often \"finished before the first branch opens\") and the restart rule. The batch must be re-runnable and idempotent, so a failed run never double-posts interest.\n- **Rounding and currency** — minor units per currency, half-up or banker's rounding, and which account holds the residual. Ambiguity here produces reconciliation breaks that take weeks to unwind.\n- **Reconciliation** — CBS against GL, CBS against each payment switch and card system, with a break queue, ageing and an owner.\n- **Audit and immutability** — every balance change traceable to a transaction reference; no hard delete; retention set by regulation.\n- **Availability** — RTO and RPO during EOD, plus a defined read-only mode so the branch can still answer customers.",
+      "content_vi": "Phạm vi chức năng hiếm khi làm hỏng một bản phát hành ngân hàng lõi; hợp đồng phi chức năng mới là thứ quyết định.\n\n- **Cửa sổ lô cuối ngày (EOD)** — nêu mốc cắt, thời lượng tối đa (thường là \"xong trước khi chi nhánh đầu tiên mở cửa\") và quy tắc chạy lại. Lô phải chạy lại được và có tính idempotent, để lần chạy lỗi không bao giờ ghi lãi hai lần.\n- **Làm tròn và tiền tệ** — đơn vị nhỏ nhất theo từng loại tiền, làm tròn half-up hay banker's, và tài khoản nào giữ phần dư. Mơ hồ ở đây sinh ra chênh lệch đối soát mất hàng tuần để gỡ.\n- **Đối soát** — CBS với GL, CBS với từng cổng thanh toán và hệ thống thẻ, kèm hàng đợi chênh lệch, tuổi nợ và người chịu trách nhiệm.\n- **Kiểm toán và bất biến** — mọi thay đổi số dư truy vết được tới mã giao dịch; không xoá cứng; thời hạn lưu theo quy định.\n- **Tính sẵn sàng** — RTO và RPO trong lúc chạy EOD, cộng chế độ chỉ đọc được định nghĩa rõ để chi nhánh vẫn trả lời được khách."
+    },
+    {
+      "step_id": "DOMAIN-U1-L1--s9-the-four-entities-behind-every-deposit-and-loan-",
+      "step_type": "THEORY_CARD",
+      "heading": "The four entities behind every deposit and loan: customer, contract, schedule, transaction",
+      "heading_vi": "Bốn thực thể sau mọi khoản gửi và khoản vay: khách hàng, hợp đồng, lịch, giao dịch",
+      "content": "Almost every deposit and loan requirement is a change to one of four entities.\n\n- **Customer (CIF)** — identity, KYC status, segment, relationships, contact preferences. One customer, many accounts.\n- **Contract / account** — product code, currency, interest and fee terms, limits, status, and the links back to the CIF and to collateral.\n- **Schedule** — the dated instalments or interest postings generated at disbursement or rollover: due date, principal, interest, fee, status.\n- **Transaction / posting** — every movement with value date, booking date, amount, channel, reference and reversal link.\n\nStatements, collections, provisioning and regulatory reports are all projections over these four. If a requirement cannot be expressed as a change to one of them, either the data model is wrong or the team is describing a report as a feature — and both get expensive after go-live.",
+      "content_vi": "Gần như mọi yêu cầu về tiền gửi và tín dụng đều là thay đổi trên một trong bốn thực thể.\n\n- **Khách hàng (CIF)** — danh tính, trạng thái KYC, phân khúc, quan hệ, tuỳ chọn liên hệ. Một khách hàng, nhiều tài khoản.\n- **Hợp đồng / tài khoản** — mã sản phẩm, loại tiền, điều khoản lãi và phí, hạn mức, trạng thái, cùng liên kết về CIF và tài sản bảo đảm.\n- **Lịch (schedule)** — các kỳ trả nợ hoặc kỳ ghi lãi có ngày tháng, sinh ra lúc giải ngân hoặc tái tục: ngày đến hạn, gốc, lãi, phí, trạng thái.\n- **Giao dịch / bút toán** — mọi biến động kèm ngày giá trị, ngày hạch toán, số tiền, kênh, mã tham chiếu và liên kết đảo bút toán.\n\nSao kê, thu hồi nợ, dự phòng và báo cáo quản lý đều chỉ là phép chiếu trên bốn thực thể này. Nếu một yêu cầu không diễn đạt được thành thay đổi trên một trong bốn, thì hoặc mô hình dữ liệu sai, hoặc đội đang mô tả một báo cáo như một tính năng — cả hai đều đắt sau go-live."
+    },
+    {
+      "step_id": "DOMAIN-U1-L1--s10-step-10",
+      "step_type": "DIAGRAM",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DOMAIN-U1-L1--s11-step-11",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DOMAIN-U1-L1--s12-step-12",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 12",
+      "heading_vi": "Phần 12",
+      "content": "**Shipping “Early Repayment” for an auto-loan product**\n\n- **Context:** The bank has 85,000 auto loans outstanding. Customers want to repay part or all of the loan early, but the system only supports settlement on the scheduled date. Branches work around it in spreadsheets → accrued interest is wrong, processing takes 3–5 days, complaints follow.\n- **BA role:** Write the BRD for the feature on Core Lending, working with the Product Owner (mobile channel), Internal Control, Finance and Credit Risk.\n- **What I did:**\n  1. Nailed the 3 root questions: how it is posted (the GL entries when a loan is settled early), how the repayment schedule is recalculated (equal principal vs equal instalment), and the exceptions (partial prepayment, prepayment during a promotional rate, prepayment penalty).\n  2. Specified the formulas: accrued interest to settlement date = outstanding balance × daily rate × actual days; penalty = % × prepaid amount, waived after 24 months.\n  3. Wrote acceptance criteria as a table of 14 scenarios, including rounding rules (VND, 0 decimals) and the priority order when the account balance is insufficient.\n  4. Ran UAT with 3 real scenarios in the test environment and reconciled the ledger against Finance before go-live.\n- **Result:** Live in 11 weeks. 92% of prepayment requests are processed automatically the same day; ledger variance of 0 for three consecutive months; ~1,400 hours/year saved in operations.\n- **Lesson:** In banking, a requirement that looks like “just add a button” is really three changes: business policy (fee rules), accounting (GL entries) and data (repayment schedule). If the BA only specifies the UI, the project breaks at the Finance reconciliation step.",
+      "content_vi": "**Triển khai tính năng “Trả nợ trước hạn” (Early Repayment) cho vay mua xe**\n\n- **Bối cảnh:** Ngân hàng có 85.000 khoản vay mua xe đang dư nợ. Khách hàng muốn trả trước một phần hoặc toàn bộ, nhưng hệ thống chỉ hỗ trợ tất toán đúng lịch. Chi nhánh xử lý thủ công bằng Excel → sai lãi dự thu, chậm 3–5 ngày, phát sinh khiếu nại.\n- **Vai trò BA:** Viết BRD cho tính năng trên Core Lending, phối hợp Product Owner (kênh Mobile), Kiểm soát nội bộ, Kế toán và bộ phận Quản trị rủi ro.\n- **Cách xử lý:**\n  1. Làm rõ 3 câu hỏi gốc: hạch toán thế nào (định khoản GL khi tất toán trước hạn), lịch trả nợ được tính lại theo phương pháp nào (gốc đều hay EMI đều), và các ngoại lệ (trả trước một phần, trả trong thời gian ưu đãi lãi suất, phí phạt trả trước).\n  2. Đặc tả công thức: lãi dự thu đến ngày tất toán = dư nợ × lãi suất ngày × số ngày thực tế; phí phạt = % × số tiền trả trước, miễn phí nếu đã qua 24 tháng.\n  3. Viết acceptance criteria dạng bảng cho 14 tình huống, gồm quy tắc làm tròn (VND, 0 chữ số thập phân) và thứ tự ưu tiên khi tài khoản không đủ tiền.\n  4. UAT 3 kịch bản thật trên môi trường test, đối chiếu chênh lệch sổ cái với Kế toán trước khi go-live.\n- **Kết quả:** Go-live sau 11 tuần. 92% yêu cầu trả trước được xử lý tự động trong ngày; chênh lệch sổ cái 0 đồng trong 3 tháng đầu; giảm ~1.400 giờ công/năm ở khối vận hành.\n- **Bài học:** Trong domain ngân hàng, một yêu cầu “chỉ là thêm 1 nút bấm” thực chất là 3 thay đổi: nghiệp vụ (chính sách phí), hạch toán (GL entries) và dữ liệu (lịch trả nợ). Nếu BA chỉ đặc tả UI, dự án sẽ gãy ở bước đối soát với Kế toán."
+    },
+    {
+      "step_id": "DOMAIN-U1-L1--s13-step-13",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 13",
+      "heading_vi": "Phần 13",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "courses": [
+    {
+      "id": "js-30-days",
+      "status": "published",
+      "title": "30 Days Of JavaScript",
+      "shortTitle": "JavaScript",
+      "category": "Programming",
+      "contentLang": "en",
+      "runnerType": "js-worker",
+      "accentColor": "#f7df1e",
+      "totalLessons": 30,
+      "estimatedHours": 45,
+      "description": "Master modern JavaScript from scratch with interactive worker sandbox, 35 auto-graded challenges, 90 quizzes, and 10 DOM live projects.",
+      "attribution": {
+        "author": "Asabeneh Yetayeh",
+        "sourceName": "30-Days-Of-JavaScript",
+        "sourceUrl": "https://github.com/Asabeneh/30-Days-Of-JavaScript",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "bapm-knowledge",
+      "status": "published",
+      "title": "BA & PM Knowledge Hub (BABOK / PMBOK / Agile)",
+      "shortTitle": "BAPM Knowledge",
+      "category": "Product & BA",
+      "contentLang": "bilingual",
+      "runnerType": "none",
+      "accentColor": "#3b82f6",
+      "totalLessons": 191,
+      "estimatedHours": 60,
+      "description": "52 structured units across BABOK v3, PMBOK 6/7, Agile/Scrum, Technical BA & Interview Prep with 2,249 EN/VI cards, Mermaid diagrams, and 984 exam questions."
+    },
+    {
+      "id": "python-basics",
+      "status": "published",
+      "title": "Python Fundamentals",
+      "shortTitle": "Python",
+      "category": "Programming",
+      "contentLang": "en",
+      "runnerType": "pyodide",
+      "accentColor": "#22c55e",
+      "totalLessons": 3,
+      "estimatedHours": 6,
+      "description": "Learn Python syntax, lists & dicts, and functions directly in your browser via WebAssembly (Pyodide) with auto-graded checks."
+    },
+    {
+      "id": "golang-basics",
+      "status": "published",
+      "title": "Go Lang Essentials",
+      "shortTitle": "Go Lang",
+      "category": "Programming",
+      "contentLang": "en",
+      "runnerType": "go-external",
+      "accentColor": "#06b6d4",
+      "totalLessons": 3,
+      "estimatedHours": 6,
+      "description": "Packages, zero values, implicit interfaces, and goroutines & channels for backend engineering."
+    }
+  ]
+}

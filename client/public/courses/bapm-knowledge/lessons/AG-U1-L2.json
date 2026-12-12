@@ -1,0 +1,99 @@
+{
+  "lesson_id": "AG-U1-L2",
+  "unit_id": "AGILE-UNIT-1",
+  "unit_title": "Agile Manifesto, Empirical Process Control & Scrum vs. Kanban",
+  "unit_title_vi": "Tuyên ngôn Agile (4 Giá trị, 12 Nguyên lý), Chủ nghĩa Kinh nghiệm & Scrum vs. Kanban",
+  "title": "Kanban Flow, WIP Limits, Lead Time vs. Cycle Time & Cumulative Flow Diagram",
+  "title_vi": "Quản trị Luồng với Kanban: Giới hạn WIP, Lead Time vs. Cycle Time & Luật Little",
+  "mermaid_diagram": "flowchart LR\n    REQ[\"Customer request\\n(Backlog)\"] --> start_work[\"Work started\\n(In Progress - WIP Limit: 3)\"]\n    start_work --> test_work[\"Testing\\n(WIP Limit: 2)\"]\n    test_work --> done_work[\"Delivered\\n(Done)\"]\n    start_work -.->|\"Cycle Time (internal execution time)\"| done_work\n    REQ -.->|\"Lead Time (total time the customer waits)\"| done_work",
+  "key_takeaways": [
+    "Kanban manages flow, not iterations: visualise the workflow, limit WIP, make policies explicit, manage flow, improve collaboratively.",
+    "A WIP limit is a diagnostic tool — when a column is full, the bottleneck is upstream and the team should stop starting and start finishing.",
+    "Lead time runs from the customer request entering the backlog to delivery; cycle time runs from work starting to work finishing.",
+    "Little's Law says cycle time equals WIP divided by throughput, so cutting WIP is the fastest way to shorten delivery time.",
+    "The cumulative flow diagram shows WIP growth and bottlenecks over time — a widening band is a warning, not a cosmetic chart."
+  ],
+  "real_world_example": "**Context:** An insurance claims team has 47 items in progress, a 31-day lead time, and a complaint that \"we are always busy but nothing ships\".\n**BA role:** I am asked to improve the process without adding headcount.\n**What I did:** Mapped the board into 5 columns with explicit policies and set WIP limits of 4/3/3/2. For the first two weeks the board stalled — that was the diagnosis, not the failure. Measured lead time versus cycle time and showed that 17 of the 31 days were queue time before work started. Used Little's Law to forecast: cutting WIP from 47 to 12 should roughly quarter cycle time at constant throughput.\n**Outcome:** Lead time fell from 31 to 11 days in seven weeks; throughput rose 9 % because context switching dropped; the board became the team's status report.\n**Lesson:** WIP limits feel like a brake but act as a throttle — and separating queue time from work time is what tells you whether to add capacity or remove a policy.",
+  "steps": [
+    {
+      "step_id": "AG-U1-L2--s1-the-five-core-kanban-practices-and-little-s-law",
+      "step_type": "THEORY_CARD",
+      "heading": "The five core Kanban practices and Little's Law",
+      "heading_vi": "5 Nguyên lý Cốt lõi của Kanban & Định luật Little (Little's Law)",
+      "content": "1. **Visualise the workflow** on a Kanban board.\n2. **Limit WIP (work in progress):** cap how many cards may sit in each column, which exposes the bottleneck and cuts context switching (*stop starting, start finishing*).\n3. Manage flow, make process policies explicit, improve collaboratively.\n\n- **Lead time:** from the customer request entering the backlog to delivery.\n- **Cycle time:** from work starting (in progress) to finished (done).\n- **Little's Law:** `Cycle time = WIP / Throughput` — the fastest way to shorten cycle time is to **reduce WIP**.",
+      "content_vi": "1. Visualize the Workflow (Trực quan hóa luồng công việc trên bảng Kanban).\n2. **Limit WIP (Work In Progress):** Giới hạn số lượng thẻ đang làm dở tại mỗi cột để phát hiện điểm nghẽn (Bottleneck) và giảm Context Switching (Stop starting, start finishing!).\n3. Manage Flow, Make Process Policies Explicit, Improve Collaboratively.\n- **Lead Time:** Tổng thời gian từ lúc khách hàng yêu cầu (vào Backlog) đến khi bàn giao xong.\n- **Cycle Time:** Thời gian từ lúc đội bắt đầu làm (In Progress) đến khi hoàn tất (Done).\n- **Little's Law:** `Cycle Time = WIP / Throughput` (Muốn giảm thời gian hoàn thành Cycle Time, cách nhanh nhất là GIẢM WIP!)."
+    },
+    {
+      "step_id": "AG-U1-L2--s2-setting-a-wip-limit-you-can-defend",
+      "step_type": "THEORY_CARD",
+      "heading": "Setting a WIP limit you can defend",
+      "heading_vi": "Đặt giới hạn WIP có thể giải thích được",
+      "content": "A WIP limit is a number you can explain, not a decoration on the board.\n\n**Starting rule:** set the limit for a column equal to the number of people who can work in it, then lower it by one after two weeks to force pull and swarming. A four-developer team starts with Development WIP 4, then moves to 3; a two-tester column starts at 2.\n\n**Definitions that keep the limit honest:**\n- An item counts as WIP from the moment work starts, not from when it is assigned.\n- Blocked items leave the WIP count and enter a *blocked* lane with a start date, so the limit measures real capacity, not waiting.\n- An expedite lane has WIP = 1 and a written policy for who may use it.\n\n**What to do when the column is full:** do not start; swarm on the oldest item or help downstream. That pause is the signal - it points at the constraint instead of hiding it behind multitasking. A limit nobody respects is worse than no limit, because it destroys trust in the board.",
+      "content_vi": "Giới hạn WIP là một con số bạn giải thích được, không phải đồ trang trí trên bảng.\n\n**Quy tắc khởi đầu:** đặt giới hạn cho một cột bằng số người có thể làm việc ở đó, rồi giảm một sau hai tuần để buộc pull và swarm. Đội bốn kỹ thuật viên khởi đầu WIP cột Phát triển là 4, sau đó về 3; cột hai tester khởi đầu là 2.\n\n**Định nghĩa giữ cho giới hạn trung thực:**\n- Một mục được tính là WIP từ lúc bắt đầu làm, không phải từ lúc được giao.\n- Mục bị chặn rời khỏi số WIP và vào làn *blocked* kèm ngày bắt đầu, để giới hạn đo năng lực thật chứ không đo thời gian chờ.\n- Làn expedite có WIP = 1 và quy định bằng văn bản ai được dùng.\n\n**Khi cột đã đầy:** không bắt đầu việc mới; swarm vào mục cũ nhất hoặc hỗ trợ công đoạn sau. Sự dừng lại đó chính là tín hiệu — nó chỉ ra điểm nghẽn thay vì giấu đi bằng đa nhiệm. Giới hạn không ai tôn trọng còn tệ hơn không có giới hạn, vì nó phá niềm tin vào bảng."
+    },
+    {
+      "step_id": "AG-U1-L2--s3-little-s-law-with-numbers-three-ways-to-cut-deli",
+      "step_type": "THEORY_CARD",
+      "heading": "Little's Law with numbers: three ways to cut delivery time",
+      "heading_vi": "Định luật Little với con số: ba cách rút ngắn thời gian giao hàng",
+      "content": "Little's Law is a division you can do in a meeting: `cycle time = WIP / throughput`.\n\n**Base case:** a team carries 18 items in progress and finishes 6 per week, so the average item takes `18 / 6 = 3` weeks from start to done.\n\n**Three levers, same arithmetic:**\n| Change | Calculation | New cycle time |\n|---|---|---|\n| Cut WIP from 18 to 12 | 12 / 6 | 2 weeks |\n| Raise throughput from 6 to 9 with the same WIP | 18 / 9 | 2 weeks |\n| Cut WIP to 9 *and* raise throughput to 9 | 9 / 9 | 1 week |\n\nCutting WIP is usually the cheapest lever because it needs no new hire - it needs the discipline to stop starting. Hiring raises WIP before it raises throughput (new people need onboarding), so cycle time often gets worse for a month.\n\nTwo cautions for exams and for real boards: the law holds for a **stable system measured in averages**, not for one urgent ticket; and throughput must be measured on the same items and the same definition of done as WIP, otherwise the result is fiction.",
+      "content_vi": "Định luật Little là một phép chia làm được ngay trong cuộc họp: `thời gian chu kỳ = WIP / thông lượng`.\n\n**Trường hợp gốc:** đội đang có 18 mục dở dang và hoàn thành 6 mục mỗi tuần, vậy trung bình một mục mất `18 / 6 = 3` tuần từ lúc bắt đầu đến khi xong.\n\n**Ba đòn bẩy, cùng phép tính:**\n| Thay đổi | Tính toán | Thời gian chu kỳ mới |\n|---|---|---|\n| Giảm WIP từ 18 xuống 12 | 12 / 6 | 2 tuần |\n| Tăng thông lượng từ 6 lên 9, giữ nguyên WIP | 18 / 9 | 2 tuần |\n| Giảm WIP về 9 *và* tăng thông lượng lên 9 | 9 / 9 | 1 tuần |\n\nGiảm WIP thường là đòn bẩy rẻ nhất vì không cần tuyển thêm người — chỉ cần kỷ luật ngừng bắt đầu việc mới. Tuyển người làm WIP tăng trước khi thông lượng tăng (người mới cần thời gian hòa nhập), nên thời gian chu kỳ thường xấu đi trong một tháng.\n\nHai lưu ý cho cả thi và bảng thật: định luật đúng với một **hệ ổn định đo bằng giá trị trung bình**, không đúng cho một ticket gấp; và thông lượng phải đo trên cùng loại mục và cùng định nghĩa hoàn thành với WIP, nếu không kết quả chỉ là ảo giác."
+    },
+    {
+      "step_id": "AG-U1-L2--s4-lead-time-cycle-time-throughput-and-flow-efficie",
+      "step_type": "THEORY_CARD",
+      "heading": "Lead time, cycle time, throughput and flow efficiency on one ticket",
+      "heading_vi": "Lead time, cycle time, thông lượng và hiệu suất luồng trên một ticket",
+      "content": "Use one real ticket to keep the four metrics apart.\n\n**Timeline:** requested 3 Jan, refined 8 Jan, work started 10 Jan, done 24 Jan; the team finishes about 24 items a month.\n\n- **Lead time** = 3 Jan to 24 Jan = **21 days** (customer request to delivery).\n- **Cycle time** = 10 Jan to 24 Jan = **14 days** (started to done).\n- **Queue time** = 7 days of refinement and waiting, which lead time exposes and cycle time hides.\n- **Throughput** = 24 items per month, roughly 6 per week - the rate, not a duration.\n\n**Flow efficiency** = active touch time / lead time. If people actually worked on the ticket for 3 of the 21 days, efficiency is `3 / 21 = 14%`. That number is normal for knowledge work and it tells you where to invest: improving coding speed on 3 days yields little, while removing 7 days of queue yields a lot.\n\nReport lead time to customers and cycle time to the team, and never quote one label for the other - most \"our cycle time is 3 weeks\" arguments are actually a definition argument.",
+      "content_vi": "Dùng một ticket thật để phân biệt bốn chỉ số.\n\n**Dòng thời gian:** yêu cầu 3/1, tinh chỉnh 8/1, bắt đầu làm 10/1, xong 24/1; đội hoàn thành khoảng 24 mục mỗi tháng.\n\n- **Lead time** = 3/1 đến 24/1 = **21 ngày** (từ yêu cầu khách đến giao hàng).\n- **Cycle time** = 10/1 đến 24/1 = **14 ngày** (từ bắt đầu đến xong).\n- **Thời gian chờ** = 7 ngày tinh chỉnh và xếp hàng — lead time phơi ra, cycle time che mất.\n- **Thông lượng** = 24 mục/tháng, khoảng 6 mục/tuần — đây là tốc độ, không phải khoảng thời gian.\n\n**Hiệu suất luồng** = thời gian làm thật / lead time. Nếu người ta chỉ thực sự làm 3 trong 21 ngày, hiệu suất là `3 / 21 = 14%`. Con số này bình thường với công việc tri thức và cho biết nên đầu tư ở đâu: tăng tốc code trên 3 ngày thu được rất ít, còn cắt 7 ngày xếp hàng thu được rất nhiều.\n\nBáo lead time cho khách hàng và cycle time cho đội; đừng dùng lẫn nhãn — phần lớn các cuộc tranh luận \"cycle time của chúng tôi là 3 tuần\" thực chất là tranh luận về định nghĩa."
+    },
+    {
+      "step_id": "AG-U1-L2--s5-reading-a-cumulative-flow-diagram-like-a-flow-ma",
+      "step_type": "THEORY_CARD",
+      "heading": "Reading a cumulative flow diagram like a flow manager",
+      "heading_vi": "Đọc biểu đồ luồng tích lũy như một người quản trị luồng",
+      "content": "A cumulative flow diagram (CFD) plots the cumulative count of items per stage against time, so every band is a queue.\n\n**How to read it:**\n- **Vertical thickness of a band** = work in progress in that stage today.\n- **A band that widens over time** = arrivals exceed departures: that stage is the constraint. A test band growing from 5 to 14 cards in three weeks says testing, not development, sets the delivery rate.\n- **Horizontal distance** from the top of \"in progress\" to the bottom of \"done\" approximates cycle time for the items currently flowing.\n- **Slope of the top line** = arrival rate; **slope of the done band** = throughput. Parallel slopes mean a stable system; a steeper arrival line means the backlog is inflating.\n- **A staircase** rather than a diagonal in the done band means batching: work is released in bursts at the end of the sprint.\n\n**Act on it:** limit WIP upstream of the widening band, swarm on the queue, and check the policy that creates the batch. Re-read the CFD weekly; one picture replaces three status meetings and is much harder to argue with than a verbal \"we are busy\".",
+      "content_vi": "Biểu đồ luồng tích lũy (CFD) vẽ số mục tích lũy theo từng công đoạn theo thời gian, nên mỗi dải là một hàng đợi.\n\n**Cách đọc:**\n- **Độ dày theo chiều dọc của một dải** = lượng việc dở dang ở công đoạn đó hôm nay.\n- **Dải nở ra theo thời gian** = lượng vào lớn hơn lượng ra: công đoạn đó là điểm nghẽn. Dải kiểm thử tăng từ 5 lên 14 thẻ trong ba tuần cho thấy kiểm thử, không phải phát triển, quyết định tốc độ giao hàng.\n- **Khoảng cách ngang** từ đỉnh dải \"đang làm\" tới đáy dải \"hoàn thành\" xấp xỉ cycle time của các mục đang chảy.\n- **Độ dốc của đường trên cùng** = tốc độ đến; **độ dốc của dải hoàn thành** = thông lượng. Hai độ dốc song song nghĩa là hệ ổn định; đường đến dốc hơn nghĩa là backlog đang phình.\n- **Hình bậc thang** thay vì đường chéo ở dải hoàn thành nghĩa là làm theo lô: hàng được xả dồn vào cuối sprint.\n\n**Hành động:** giới hạn WIP ở phía trước dải đang nở, swarm vào hàng đợi, và kiểm tra chính sách tạo ra lô. Đọc lại CFD hằng tuần; một bức hình thay được ba cuộc họp báo cáo và khó tranh cãi hơn nhiều so với câu \"chúng tôi đang bận\"."
+    },
+    {
+      "step_id": "AG-U1-L2--s6-kanban-versus-scrum-and-where-scrumban-fits",
+      "step_type": "THEORY_CARD",
+      "heading": "Kanban versus Scrum, and where Scrumban fits",
+      "heading_vi": "Kanban so với Scrum, và Scrumban nằm ở đâu",
+      "content": "They answer different questions: Scrum prescribes a cadence and accountabilities; Kanban prescribes limits and policies.\n\n**Choose Kanban when:** work arrives unpredictably (support, operations, security incidents), priorities change daily, or the team needs to improve flow before adopting a cadence. Kanban does not prescribe roles, events or a backlog format - so it fits teams that already have a process and only need visibility and WIP control.\n\n**Choose Scrum when:** the product needs regular stakeholder input, the team benefits from a shared goal per iteration, and discovery needs a rhythm (planning, review, retrospective).\n\n**Scrumban** keeps a sprint cadence for planning and review but manages daily work with WIP limits and pull, which suits maintenance-plus-feature teams.\n\n**Exam traps:** Kanban does not forbid estimation or meetings; \"we have a Kanban board\" without WIP limits is a task board, not Kanban; and a Kanban team still needs an explicit definition of done, otherwise \"done\" drifts column by column.\n\nThe practical test is arrival pattern: if unplanned work exceeds roughly a third of capacity, sprint commitments become fiction and a flow model will tell the truth sooner.",
+      "content_vi": "Hai bên trả lời hai câu hỏi khác nhau: Scrum quy định nhịp và trách nhiệm; Kanban quy định giới hạn và chính sách.\n\n**Chọn Kanban khi:** công việc đến không dự đoán được (hỗ trợ, vận hành, sự cố an ninh), ưu tiên đổi hằng ngày, hoặc đội cần cải thiện luồng trước khi nhận nhịp cố định. Kanban không quy định vai trò, sự kiện hay định dạng backlog — nên phù hợp với đội đã có quy trình và chỉ cần nhìn thấy việc và kiểm soát WIP.\n\n**Chọn Scrum khi:** sản phẩm cần stakeholder góp ý đều đặn, đội hưởng lợi từ một mục tiêu chung mỗi vòng, và việc khám phá cần nhịp (planning, review, retrospective).\n\n**Scrumban** giữ nhịp sprint cho planning và review nhưng quản việc hằng ngày bằng giới hạn WIP và pull — hợp với đội vừa bảo trì vừa làm tính năng.\n\n**Bẫy thi:** Kanban không cấm ước lượng hay họp; \"chúng tôi có bảng Kanban\" mà không có giới hạn WIP chỉ là bảng công việc, không phải Kanban; và đội Kanban vẫn cần định nghĩa hoàn thành rõ ràng, nếu không \"xong\" sẽ trôi theo từng cột.\n\nPhép thử thực tế là kiểu đến của công việc: nếu việc đột xuất chiếm quá khoảng một phần ba năng lực, cam kết sprint thành ảo tưởng và mô hình luồng sẽ nói thật sớm hơn."
+    },
+    {
+      "step_id": "AG-U1-L2--s7-step-7",
+      "step_type": "DIAGRAM",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "AG-U1-L2--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "AG-U1-L2--s9-step-9",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "**Context:** An insurance claims team has 47 items in progress, a 31-day lead time, and a complaint that \"we are always busy but nothing ships\".\n**BA role:** I am asked to improve the process without adding headcount.\n**What I did:** Mapped the board into 5 columns with explicit policies and set WIP limits of 4/3/3/2. For the first two weeks the board stalled — that was the diagnosis, not the failure. Measured lead time versus cycle time and showed that 17 of the 31 days were queue time before work started. Used Little's Law to forecast: cutting WIP from 47 to 12 should roughly quarter cycle time at constant throughput.\n**Outcome:** Lead time fell from 31 to 11 days in seven weeks; throughput rose 9 % because context switching dropped; the board became the team's status report.\n**Lesson:** WIP limits feel like a brake but act as a throttle — and separating queue time from work time is what tells you whether to add capacity or remove a policy.",
+      "content_vi": "**Bối cảnh:** Một đội xử lý yêu cầu bảo hiểm có 47 hạng mục đang làm, lead time 31 ngày, và phàn nàn rằng \"lúc nào cũng bận mà chẳng thấy xong việc\".\n**Vai trò BA:** Tôi được giao cải thiện quy trình mà không thêm người.\n**Tôi đã làm gì:** Vẽ bảng thành 5 cột với chính sách rõ ràng và đặt giới hạn WIP 4/3/3/2. Hai tuần đầu bảng đứng yên — đó là chẩn đoán, không phải thất bại. Đo lead time so với cycle time và chỉ ra 17 trong 31 ngày là thời gian chờ trước khi bắt đầu làm. Dùng định luật Little để dự báo: giảm WIP từ 47 xuống 12 sẽ rút cycle time khoảng bốn lần với throughput không đổi.\n**Kết quả:** Lead time giảm từ 31 xuống 11 ngày trong bảy tuần; throughput tăng 9% nhờ giảm chuyển ngữ cảnh; bảng Kanban trở thành báo cáo trạng thái của đội.\n**Bài học:** Giới hạn WIP trông như phanh nhưng thực ra là van ga — và tách thời gian chờ khỏi thời gian làm chính là điều cho biết nên thêm năng lực hay bỏ bớt một chính sách."
+    },
+    {
+      "step_id": "AG-U1-L2--s10-step-10",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

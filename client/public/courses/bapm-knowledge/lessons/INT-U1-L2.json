@@ -1,0 +1,99 @@
+{
+  "lesson_id": "INT-U1-L2",
+  "unit_id": "INTERVIEW-UNIT-1",
+  "unit_title": "Winning Interview Frameworks (STAR, CIRCLES, MECE) & ATS Resume Mastery",
+  "unit_title_vi": "Khung Trả lời Phỏng vấn Điểm Tuyệt đối (STAR, CIRCLES, MECE) & Bí quyết Viết CV Vượt ATS",
+  "title": "Writing an ATS-Beating BA/PM Resume & Project Portfolio (With 5 Real Sample Resumes)",
+  "title_vi": "Cách Viết CV BA/PM Vượt Hệ thống Lọc Tự động ATS & 5 Mẫu CV Thực tế",
+  "mermaid_diagram": "flowchart LR\n    XYZ[\"Google XYZ formula for a BA/PM resume\"] --> X[\"Achieved result X\\n(e.g. cut rework by 40%)\"]\n    X --> Y[\"Measured by metric Y\\n(from 25 bugs per sprint to 15)\"]\n    Y --> Z[\"Through professional action Z\\n(standardized SRS, BPMN 2.0 & BDD acceptance criteria)\"]",
+  "key_takeaways": [
+    "An ATS parses plain text, so keywords from the job description must appear verbatim in the resume, not as synonyms.",
+    "Use the XYZ formula per bullet: achieved X, measured by Y, by doing Z — result first, action second.",
+    "Quantify in business terms (error rates, cycle time, cost, adoption), because a BA's output is rarely a shipped feature.",
+    "Keep the format machine-friendly: one column, standard section names, no tables, no text in images, standard fonts.",
+    "The portfolio matters more than the resume for BA/PM roles — one page per project showing the artifact you produced."
+  ],
+  "real_world_example": "**Context:** A senior BA applies to 60 jobs online and gets two replies; her resume is a two-column design with icons and a skills chart.\n**Coach role:** I rebuild the resume and a two-project portfolio.\n**What I did:** Replaced the design with a single-column plain-text layout and standard section names so the ATS parses it. Pulled the exact vocabulary from three target job descriptions and inserted the terms she genuinely had. Rewrote eight bullets with the XYZ formula — e.g. \"cut rework 40 %, from 25 to 15 defects per sprint, by introducing a Gherkin acceptance-criteria standard\". Built a portfolio with two projects: context, artifacts (context diagram, RTM, acceptance criteria sample), decisions and outcome.\n**Outcome:** Reply rate went from 3 % to 21 % in six weeks; three interviews explicitly referenced the portfolio artifacts; the resume still fits one page.\n**Lesson:** An ATS-optimised resume is a requirements document about you — match the vocabulary, prove with numbers, and show the artifacts.",
+  "steps": [
+    {
+      "step_id": "INT-U1-L2--s1-how-an-ats-actually-reads-a-cv",
+      "step_type": "THEORY_CARD",
+      "heading": "How an ATS actually reads a CV",
+      "heading_vi": "Hệ thống ATS thực sự đọc CV của bạn như thế nào",
+      "content": "An applicant tracking system does not read; it parses. It takes the uploaded file, extracts plain text, guesses which block is contact details, which is experience, which is education, then scores the result against the job description.\n\nWhat follows from that:\n\n- **Keywords must appear verbatim.** If the posting says \"stakeholder management\" and your CV says \"worked with business partners\", some systems will not match. Mirror the posting's vocabulary where it is truthful.\n- **Layout destroys parsing.** Two-column designs, tables, text boxes, headers and footers, icons and skill bars all scramble the reading order.\n- **Standard section names matter** — \"Experience\", \"Education\", \"Skills\", \"Certifications\". A creative heading such as \"My Journey\" is invisible to the parser.\n- **File format** — a text-based PDF or DOCX, never a scan or an image.\n- **Dates** — month and year, so the system can compute tenure.\n\nAssume a human reads it second, but the machine decides whether they ever do.",
+      "content_vi": "Hệ thống theo dõi ứng viên không đọc, nó phân tích cú pháp. Nó nhận file tải lên, trích xuất văn bản thuần, đoán khối nào là thông tin liên hệ, khối nào là kinh nghiệm, khối nào là học vấn, rồi chấm điểm theo mô tả công việc.\n\nHệ quả:\n\n- **Từ khoá phải xuất hiện nguyên văn.** Nếu tin tuyển dụng ghi \"quản lý các bên liên quan\" mà CV ghi \"làm việc với đối tác kinh doanh\", một số hệ thống sẽ không khớp. Hãy dùng lại từ vựng của tin tuyển dụng ở nơi thông tin đó đúng sự thật.\n- **Bố cục phá vỡ việc phân tích.** Thiết kế hai cột, bảng, hộp văn bản, đầu trang chân trang, biểu tượng và thanh kỹ năng đều làm lộn xộn thứ tự đọc.\n- **Tên mục chuẩn rất quan trọng** — \"Kinh nghiệm\", \"Học vấn\", \"Kỹ năng\", \"Chứng chỉ\". Một tiêu đề sáng tạo như \"Hành trình của tôi\" sẽ vô hình với bộ phân tích.\n- **Định dạng file** — PDF dạng văn bản hoặc DOCX, tuyệt đối không phải bản scan hay ảnh.\n- **Ngày tháng** — ghi tháng và năm để hệ thống tính được thâm niên.\n\nHãy giả định con người đọc sau, nhưng cỗ máy quyết định liệu họ có được đọc hay không."
+    },
+    {
+      "step_id": "INT-U1-L2--s2-the-xyz-bullet-achievement-first-activity-second",
+      "step_type": "THEORY_CARD",
+      "heading": "The XYZ bullet: achievement first, activity second",
+      "heading_vi": "Gạch đầu dòng XYZ: thành tích trước, hoạt động sau",
+      "content": "A duty describes what the role required. A bullet should describe what you changed: **\"Achieved X, as measured by Y, by doing Z.\"**\n\nWeak: \"Responsible for gathering requirements for the payments project.\"\nStrong: \"Cut payment-reconciliation effort by 30 % (from 20 to 14 hours a week) by rewriting the settlement requirements as testable acceptance criteria with the operations team.\"\n\nThree rules that make it work for BA and PM roles:\n\n- **Start with the verb and the result**, not with \"Responsible for\".\n- **Pick a business metric**, because a BA rarely ships a feature: cycle time, defect escapes, rework, adoption, cost per transaction, on-time delivery.\n- **Keep one bullet to two lines** on a printed page. Longer and the reader skips it.\n\nFour bullets per role is enough: one for scope, one for a delivered outcome, one for a hard stakeholder or compliance moment, one for the metric you moved.",
+      "content_vi": "Mô tả công việc nói vai trò yêu cầu gì. Gạch đầu dòng phải nói bạn đã thay đổi điều gì: **\"Đạt được X, đo bằng Y, nhờ làm Z.\"**\n\nYếu: \"Chịu trách nhiệm thu thập yêu cầu cho dự án thanh toán.\"\nMạnh: \"Giảm 30 % công sức đối soát thanh toán (từ 20 xuống 14 giờ mỗi tuần) bằng cách viết lại yêu cầu quyết toán thành tiêu chí chấp nhận kiểm thử được, cùng đội vận hành.\"\n\nBa quy tắc giúp câu này hiệu quả với vai trò BA và PM:\n\n- **Bắt đầu bằng động từ và kết quả**, không phải \"Chịu trách nhiệm\".\n- **Chọn một chỉ số kinh doanh**, vì BA hiếm khi bàn giao tính năng: thời gian chu kỳ, lỗi lọt, làm lại, mức sử dụng, chi phí mỗi giao dịch, đúng hạn.\n- **Mỗi gạch đầu dòng tối đa hai dòng** trên bản in. Dài hơn là người đọc bỏ qua.\n\nBốn gạch đầu dòng cho mỗi vai trò là đủ: một về phạm vi, một về kết quả đã bàn giao, một về khoảnh khắc khó với bên liên quan hoặc tuân thủ, một về chỉ số bạn đã dịch chuyển."
+    },
+    {
+      "step_id": "INT-U1-L2--s3-the-seven-second-scan-structure-and-section-orde",
+      "step_type": "THEORY_CARD",
+      "heading": "The seven-second scan: structure and section order",
+      "heading_vi": "Bảy giây quét CV: cấu trúc và thứ tự các mục",
+      "content": "A recruiter spends seconds on the first pass. Design for that pass, not for the archive.\n\nOrder that works for BA and PM candidates:\n\n1. **Name, title, contact** — one line each; the title should be the role you are applying for (\"Senior Business Analyst · Payments\").\n2. **Summary, three lines** — years of experience, domain, two proof points. Written for this job, not for all jobs.\n3. **Core skills** — the tools and methods named in the posting, spelled the same way.\n4. **Experience** — reverse chronological, four bullets per role, each with a number.\n5. **Selected projects** — only if the experience bullets cannot carry the depth; two or three lines each.\n6. **Education and certifications** — CBAP, PSM, PMP, IIBA, cloud or domain certificates with the year.\n7. **Languages** — with a real level, not \"basic\".\n\nTwo pages maximum for under ten years of experience. One page for a fresher. Anything longer is read as a lack of editing, which is a bad first impression for someone whose job is to structure information.",
+      "content_vi": "Nhà tuyển dụng chỉ dành vài giây cho lượt đọc đầu. Hãy thiết kế cho lượt đó, không phải cho việc lưu trữ.\n\nThứ tự hiệu quả với ứng viên BA và PM:\n\n1. **Họ tên, chức danh, liên hệ** — mỗi thứ một dòng; chức danh nên là vai trò bạn đang ứng tuyển (\"Senior Business Analyst · Payments\").\n2. **Tóm tắt, ba dòng** — số năm kinh nghiệm, lĩnh vực, hai bằng chứng. Viết cho công việc này, không phải cho mọi công việc.\n3. **Kỹ năng cốt lõi** — công cụ và phương pháp xuất hiện trong tin tuyển dụng, viết đúng cách họ viết.\n4. **Kinh nghiệm** — theo thứ tự mới nhất, bốn gạch đầu dòng mỗi vai trò, mỗi dòng có một con số.\n5. **Dự án tiêu biểu** — chỉ khi gạch đầu dòng kinh nghiệm không tải được chiều sâu; mỗi dự án hai ba dòng.\n6. **Học vấn và chứng chỉ** — CBAP, PSM, PMP, IIBA, chứng chỉ đám mây hoặc chuyên ngành kèm năm cấp.\n7. **Ngoại ngữ** — ghi trình độ thật, không ghi \"cơ bản\".\n\nTối đa hai trang với người dưới mười năm kinh nghiệm. Một trang với fresher. Dài hơn sẽ bị đọc là thiếu biên tập — ấn tượng đầu không tốt với người mà nghề chính là cấu trúc thông tin."
+    },
+    {
+      "step_id": "INT-U1-L2--s4-the-ba-pm-portfolio-what-belongs-in-it",
+      "step_type": "THEORY_CARD",
+      "heading": "The BA/PM portfolio: what belongs in it",
+      "heading_vi": "Portfolio BA/PM: nên có những gì",
+      "content": "For BA and PM roles the portfolio often matters more than the CV, because it shows the artifacts you actually produce.\n\nA portfolio that gets read contains six to ten pages:\n\n- **One page per project, three projects.** Context in two lines, your role, the problem, what you produced, the measured outcome.\n- **Two or three artifacts per project**, sanitised: a context diagram, a BPMN swimlane, a user-story map, a decision log, a stakeholder grid, a before/after process metric.\n- **A short \"what I would do differently\"** on one project. It signals reflection, and interviewers ask about it.\n- **A cover page** with your name, role and a one-line index of the three projects.\n\nRules: no client names unless public, no screenshots with real customer data, no confidential figures — use percentages and relative numbers. Ten pages of the artifact you made beats forty pages of slides you presented.",
+      "content_vi": "Với vai trò BA và PM, portfolio thường quan trọng hơn CV, vì nó cho thấy những sản phẩm bạn thực sự tạo ra.\n\nMột portfolio được đọc gồm sáu đến mười trang:\n\n- **Mỗi dự án một trang, ba dự án.** Bối cảnh hai dòng, vai trò của bạn, vấn đề, thứ bạn tạo ra, kết quả đo được.\n- **Hai hoặc ba sản phẩm mỗi dự án**, đã khử thông tin nhạy cảm: sơ đồ ngữ cảnh, sơ đồ bơi BPMN, bản đồ câu chuyện người dùng, nhật ký quyết định, lưới bên liên quan, chỉ số quy trình trước và sau.\n- **Một mục ngắn \"điều tôi sẽ làm khác\"** ở một dự án. Nó thể hiện sự chiêm nghiệm, và người phỏng vấn sẽ hỏi về đúng chỗ đó.\n- **Trang bìa** ghi tên, vai trò và một dòng mục lục cho ba dự án.\n\nNguyên tắc: không nêu tên khách hàng trừ khi đã công khai, không ảnh chụp chứa dữ liệu khách hàng thật, không con số mật — dùng phần trăm và số tương đối. Mười trang sản phẩm bạn tự làm giá trị hơn bốn mươi trang slide bạn đi trình bày."
+    },
+    {
+      "step_id": "INT-U1-L2--s5-three-projects-told-as-star-stories-on-one-page-",
+      "step_type": "THEORY_CARD",
+      "heading": "Three projects told as STAR stories, on one page each",
+      "heading_vi": "Ba dự án kể theo STAR, mỗi dự án một trang",
+      "content": "The portfolio page and the interview answer should be the same story at two lengths.\n\nPick the three projects by coverage, not by prestige:\n\n1. **One delivery story** — you took a vague need to a released change and can name the metric that moved.\n2. **One conflict story** — competing stakeholders or a compliance constraint, and how you produced a decision.\n3. **One failure or recovery story** — something went wrong, you found it, contained it and changed the process.\n\nFor each, write the four STAR blocks as headings and fill them with 250–350 words. Then compress to a 90-second spoken version, keeping only the action and the number.\n\nWhat to leave out: the org chart, the technology stack, and every adjective. What to keep: the constraint, your decision, the evidence, the lesson. The interviewer is not evaluating the project; they are evaluating how you think about it.",
+      "content_vi": "Trang portfolio và câu trả lời phỏng vấn nên là cùng một câu chuyện ở hai độ dài.\n\nChọn ba dự án theo độ phủ, không theo độ hào nhoáng:\n\n1. **Một câu chuyện bàn giao** — bạn đưa một nhu cầu mơ hồ thành thay đổi đã phát hành và gọi được tên chỉ số đã dịch chuyển.\n2. **Một câu chuyện xung đột** — các bên liên quan cạnh tranh hoặc một ràng buộc tuân thủ, và cách bạn tạo ra quyết định.\n3. **Một câu chuyện thất bại hoặc phục hồi** — có việc hỏng, bạn phát hiện, khoanh vùng, xử lý và thay đổi quy trình.\n\nVới mỗi dự án, viết bốn khối STAR thành tiêu đề và điền 250–350 từ. Sau đó nén thành bản nói 90 giây, chỉ giữ hành động và con số.\n\nNhững gì nên bỏ: sơ đồ tổ chức, chồng công nghệ và mọi tính từ. Những gì nên giữ: ràng buộc, quyết định của bạn, bằng chứng, bài học. Người phỏng vấn không đánh giá dự án; họ đánh giá cách bạn nghĩ về nó."
+    },
+    {
+      "step_id": "INT-U1-L2--s6-tailoring-per-application-in-twenty-minutes",
+      "step_type": "THEORY_CARD",
+      "heading": "Tailoring per application in twenty minutes",
+      "heading_vi": "Cá nhân hoá cho từng hồ sơ trong hai mươi phút",
+      "content": "Sending one CV everywhere is the most common and most expensive mistake. A repeatable twenty-minute routine:\n\n1. **Read the posting twice (3 min)** and underline every noun that names a skill, a tool, a domain or a deliverable.\n2. **Build a keyword list (2 min)** — split into \"must have\" and \"nice to have\".\n3. **Check coverage (5 min)** against your summary and skills block. Where you have real evidence, use their exact wording; where you do not, do not invent it.\n4. **Rewrite the summary (4 min)** — first line names the role, second line the domain match, third line the proof.\n5. **Reorder bullets (4 min)** so the most relevant achievement sits first under each role. Reordering is enough; rewriting everything is not necessary.\n6. **Rename the file (1 min)** — `Firstname-Lastname-BA-Payments.pdf`.\n7. **Log it (1 min)** — company, date, keyword gaps, so you can follow up.\n\nThe realistic target is not 100 % match; it is passing the filter and giving a human three reasons to call.",
+      "content_vi": "Gửi một CV cho mọi nơi là sai lầm phổ biến và đắt nhất. Một quy trình hai mươi phút có thể lặp lại:\n\n1. **Đọc tin tuyển dụng hai lần (3 phút)** và gạch dưới mọi danh từ chỉ kỹ năng, công cụ, lĩnh vực hoặc sản phẩm bàn giao.\n2. **Lập danh sách từ khoá (2 phút)** — tách thành \"bắt buộc\" và \"ưu tiên\".\n3. **Kiểm tra độ phủ (5 phút)** so với phần tóm tắt và kỹ năng. Chỗ nào bạn có bằng chứng thật thì dùng đúng từ ngữ của họ; chỗ nào không có thì đừng bịa.\n4. **Viết lại phần tóm tắt (4 phút)** — dòng đầu nêu vai trò, dòng hai nêu độ khớp lĩnh vực, dòng ba nêu bằng chứng.\n5. **Sắp xếp lại gạch đầu dòng (4 phút)** để thành tích liên quan nhất nằm đầu mỗi vai trò. Chỉ cần đổi thứ tự; không cần viết lại tất cả.\n6. **Đổi tên file (1 phút)** — `Ho-Ten-BA-Payments.pdf`.\n7. **Ghi lại (1 phút)** — công ty, ngày, khoảng trống từ khoá, để tiện theo dõi.\n\nMục tiêu thực tế không phải khớp 100 %, mà là vượt bộ lọc và cho người đọc ba lý do để gọi bạn."
+    },
+    {
+      "step_id": "INT-U1-L2--s7-step-7",
+      "step_type": "DIAGRAM",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U1-L2--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "INT-U1-L2--s9-step-9",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "**Context:** A senior BA applies to 60 jobs online and gets two replies; her resume is a two-column design with icons and a skills chart.\n**Coach role:** I rebuild the resume and a two-project portfolio.\n**What I did:** Replaced the design with a single-column plain-text layout and standard section names so the ATS parses it. Pulled the exact vocabulary from three target job descriptions and inserted the terms she genuinely had. Rewrote eight bullets with the XYZ formula — e.g. \"cut rework 40 %, from 25 to 15 defects per sprint, by introducing a Gherkin acceptance-criteria standard\". Built a portfolio with two projects: context, artifacts (context diagram, RTM, acceptance criteria sample), decisions and outcome.\n**Outcome:** Reply rate went from 3 % to 21 % in six weeks; three interviews explicitly referenced the portfolio artifacts; the resume still fits one page.\n**Lesson:** An ATS-optimised resume is a requirements document about you — match the vocabulary, prove with numbers, and show the artifacts.",
+      "content_vi": "**Bối cảnh:** Một BA senior nộp 60 vị trí trực tuyến và chỉ nhận hai phản hồi; CV của cô là thiết kế hai cột kèm icon và biểu đồ kỹ năng.\n**Vai trò người kèm:** Tôi dựng lại CV và một portfolio hai dự án.\n**Tôi đã làm gì:** Thay thiết kế bằng bố cục một cột dạng văn bản thuần với tên mục chuẩn để ATS đọc được. Lấy đúng từ vựng từ ba mô tả công việc mục tiêu và chèn những thuật ngữ cô thực sự có. Viết lại tám gạch đầu dòng theo công thức XYZ — ví dụ \"giảm 40% việc làm lại, từ 25 xuống 15 lỗi mỗi sprint, bằng cách đưa chuẩn tiêu chí nghiệm thu Gherkin\". Dựng portfolio hai dự án: bối cảnh, hiện vật (sơ đồ ngữ cảnh, RTM, mẫu tiêu chí nghiệm thu), quyết định và kết quả.\n**Kết quả:** Tỷ lệ phản hồi từ 3% lên 21% trong sáu tuần; ba buổi phỏng vấn nhắc trực tiếp tới hiện vật trong portfolio; CV vẫn gọn một trang.\n**Bài học:** CV tối ưu cho ATS là một tài liệu yêu cầu về chính bạn — khớp từ vựng, chứng minh bằng con số, và cho thấy hiện vật."
+    },
+    {
+      "step_id": "INT-U1-L2--s10-step-10",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

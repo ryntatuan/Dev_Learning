@@ -1,0 +1,91 @@
+{
+  "lesson_id": "PM-U5-L1",
+  "unit_id": "PM-UNIT-5",
+  "unit_title": "Project Scope Management (6 Processes)",
+  "unit_title_vi": "Quản trị Phạm vi Dự án & WBS (Project Scope Management — 6 Processes)",
+  "title": "5.1 Plan Scope Management (Planning)",
+  "title_vi": "Quy trình 5.1: Plan Scope Management [Planning]",
+  "mermaid_diagram": "flowchart LR\n    P[\"5.1 Plan Scope Management (Planning)\"]\n    subgraph IN[\"Inputs\"]\n        I0[\"Project Charter\"]\n        I1[\"Project Management Plan\"]\n        I2[\"Enterprise Environmental Factors\"]\n        I3[\"Organizational Process Assets\"]\n    end\n    IN --> P\n    subgraph TT[\"Tools & Techniques\"]\n        T0[\"Expert Judgment\"]\n        T1[\"Data Analysis\"]\n        T2[\"Meetings\"]\n    end\n    TT -.-> P\n    subgraph OUT[\"Outputs\"]\n        O0[\"Scope Management Plan\"]\n        O1[\"Requirements Management Plan\"]\n    end\n    P --> OUT",
+  "key_takeaways": [
+    "Plan Scope Management creates the scope management plan — how project and product scope will be defined, validated, and controlled — plus the requirements management plan.",
+    "It has only three tools: expert judgment, data analysis, and meetings; scope planning is a decision about process, not about the product.",
+    "Two outputs matter: the scope management plan (process for scope) and the requirements management plan (how requirements are elicited, analysed, and traced).",
+    "It is the first process of Scope Management and depends on the charter and on the project management plan.",
+    "Distinguish product scope (features and functions) from project scope (the work to deliver them) — this distinction runs through the whole knowledge area."
+  ],
+  "real_world_example": "**Two plans, two different jobs**\n\n- **Context:** A hospital appoints a PM for an e-prescription system. The sponsor wants ‘one scope document’ and considers a requirements plan bureaucracy.\n- **PM role:** Project manager setting up the scope processes.\n- **What I did:** Explained the split with two questions. Scope management plan: how will we define, validate, and control scope, and who signs acceptance? Requirements management plan: how will we elicit and trace requirements, and what tool holds them? Then I wrote both as short process pages — acceptance route with the clinical board named, and requirement traceability in the existing test tool — instead of two long templates.\n- **Outcome:** When the clinical board asked to change a workflow three months later, everyone knew which plan governed the change and who approved it; no separate scope argument arose.\n- **Lesson:** Scope planning decides the rules of the game before the game starts — one plan for scope control, one for requirements handling.",
+  "steps": [
+    {
+      "step_id": "PM-U5-L1--s1-overview-5-1-plan-scope-management",
+      "step_type": "THEORY_CARD",
+      "heading": "Overview — 5.1 Plan Scope Management",
+      "heading_vi": "Tổng quan — 5.1 Lập Kế hoạch Quản lý Phạm vi",
+      "content": "**Process Group:** Planning · **Knowledge Area:** Project Scope Management\n\n5.1 PLAN SCOPE MANAGEMENT Plan Scope Management is the process of creating a scope management plan that documents how the project and product scope will be defined, validated, and controlled. The key benefit of this process is that it provides guidance and direction on how scope will be managed throughout the project. This process is performed once or at predefined points in the project. The inputs, tools and techniques, and outputs of this process are depicted in Figure 5-2. Figure 5-3 depicts the data flow diagram of the process. The scope management plan is a component of the project or program management plan that describes how the scope will be defined, developed, monitored, controlled, and validated. The development of the scope management plan and the detailing of the project scope begin with the analysis of information contained in the project charter (Section 4.1.3.1), the latest approved subsidiary plans of the project management plan (Section 4.2.3.1), historical information contained in the organizational process assets (Section 2.3), and any other relevant enterprise environmental factors (Section 2.2).",
+      "content_vi": "5.1 LẬP KẾ HOẠCH QUẢN LÝ PHẠM VI. Lập Kế hoạch Quản lý Phạm vi là quy trình tạo ra kế hoạch quản lý phạm vi, ghi lại cách phạm vi dự án và phạm vi sản phẩm sẽ được xác định, nghiệm thu và kiểm soát. Lợi ích chính của quy trình này là nó đưa ra hướng dẫn và định hướng về cách quản lý phạm vi xuyên suốt dự án. Quy trình này được thực hiện một lần hoặc tại các thời điểm định trước trong dự án. Đầu vào, công cụ và kỹ thuật, cùng đầu ra của quy trình được mô tả trong Hình 5-2. Kế hoạch quản lý phạm vi là một thành phần của kế hoạch quản trị dự án hoặc chương trình, mô tả cách phạm vi sẽ được xác định, phát triển, giám sát, kiểm soát và nghiệm thu. Việc xây dựng kế hoạch quản lý phạm vi và việc chi tiết hóa phạm vi dự án bắt đầu bằng phân tích thông tin trong hiến chương dự án (Mục 4.1.3.1), các kế hoạch thành phần đã được phê duyệt gần nhất của kế hoạch quản trị dự án (Mục 4.2.3.1), thông tin lịch sử trong tài sản quy trình của tổ chức (Mục 2.3) và mọi yếu tố môi trường doanh nghiệp liên quan (Mục 2.2)."
+    },
+    {
+      "step_id": "PM-U5-L1--s2-inputs-5-1-1",
+      "step_type": "THEORY_CARD",
+      "heading": "Inputs (5.1.1)",
+      "heading_vi": "Đầu vào (5.1.1)",
+      "content": "**5.1.1.1 Project Charter**\n\nDescribed in Section 4.1.3.1. The project charter documents the project purpose, high- level project description, assumptions, constraints, and high-level requirements that the project is intended to satisfy.\n\n**5.1.1.2 Project Management Plan**\n\nDescribed in Section 4.2.3.1. Project management plan components include but are not limited to: Quality management plan. Described in Section 8.1.3.1. The way the project and product scope will be managed can be influenced by how the organization's quality policy, methodologies, and standards are implemented on the project. Project life cycle description. The project life cycle determines the series of phases that a project passes through from its inception to the end of the project. Development approach. The development approach defines whether waterfall, iterative, adaptive, agile, or a hybrid development approach will be used.\n\n**5.1.1.3 Enterprise Environmental Factors**\n\nThe enterprise environmental factors that can influence the Plan Scope Management process include but are not limited to: Organization's culture, Infrastructure, Personnel administration, and Marketplace conditions.\n\n**5.1.1.4 Organizational Process Assets**\n\nThe organizational process assets that can influence the Plan Scope Management process include but are not limited to: Policies and procedures, and Historical information and lessons learned repositories.",
+      "content_vi": "**5.1.1.1 Hiến chương dự án**\n\nĐược mô tả trong Mục 4.1.3.1. Hiến chương dự án ghi nhận mục đích của dự án, mô tả dự án ở mức cao, các giả định, ràng buộc và các yêu cầu mức cao mà dự án hướng tới đáp ứng.\n\n**5.1.1.2 Kế hoạch quản lý dự án**\n\nĐược mô tả trong Mục 4.2.3.1. Các thành phần của kế hoạch quản lý dự án bao gồm nhưng không giới hạn ở: Kế hoạch quản lý chất lượng. Được mô tả trong Mục 8.1.3.1. Cách quản lý phạm vi dự án và phạm vi sản phẩm có thể bị ảnh hưởng bởi cách triển khai chính sách, phương pháp và tiêu chuẩn chất lượng của tổ chức trong dự án. Mô tả vòng đời dự án. Vòng đời dự án xác định chuỗi các giai đoạn mà một dự án trải qua từ khi bắt đầu đến khi kết thúc. Cách tiếp cận phát triển. Cách tiếp cận phát triển xác định liệu sẽ dùng cách tiếp cận thác nước, lặp, thích ứng, linh hoạt hay kết hợp.\n\n**5.1.1.3 Các yếu tố môi trường doanh nghiệp (EEF)**\n\nCác yếu tố môi trường doanh nghiệp có thể ảnh hưởng tới quy trình Lập Kế hoạch Quản lý Phạm vi bao gồm nhưng không giới hạn ở: Văn hóa của tổ chức, Hạ tầng, Quản trị nhân sự, và Điều kiện thị trường.\n\n**5.1.1.4 Tài sản quy trình của tổ chức (OPA)**\n\nCác tài sản quy trình của tổ chức có thể ảnh hưởng tới quy trình Lập Kế hoạch Quản lý Phạm vi bao gồm nhưng không giới hạn ở: Chính sách và thủ tục, và Thông tin lịch sử cùng các kho bài học kinh nghiệm."
+    },
+    {
+      "step_id": "PM-U5-L1--s3-tools-and-techniques-5-1-2",
+      "step_type": "THEORY_CARD",
+      "heading": "Tools and Techniques (5.1.2)",
+      "heading_vi": "Công cụ và kỹ thuật (5.1.2)",
+      "content": "**5.1.2.1 Expert Judgment**\n\nDescribed in Section 4.1.2.1 Expertise should be considered from individuals or groups with specialized knowledge or training in the following topics: Previous similar projects, and Information in the industry, discipline, and application area.\n\n**5.1.2.2 Data Analysis**\n\nA data analysis technique that can be used for this process includes but is not limited to alternatives analysis. Various ways of collecting requirements, elaborating the project and product scope, creating the product, validating the scope, and controlling the scope are evaluated.\n\n**5.1.2.3 Meetings**\n\nProject teams may attend project meetings to develop the scope management plan. Attendees may include the project manager, the project sponsor, selected project team members, selected stakeholders, anyone with responsibility for any of the scope management processes, and others as needed.",
+      "content_vi": "**5.1.2.1 Đánh giá chuyên gia**\n\nĐược mô tả trong Mục 4.1.2.1. Cần xem xét chuyên môn của những cá nhân hoặc nhóm có kiến thức hoặc đào tạo chuyên biệt về các chủ đề sau: Các dự án tương tự trước đây, và Thông tin trong ngành, lĩnh vực chuyên môn và lĩnh vực ứng dụng.\n\n**5.1.2.2 Phân tích dữ liệu**\n\nMột kỹ thuật phân tích dữ liệu có thể được dùng cho quy trình này bao gồm nhưng không giới hạn ở phân tích phương án. Nhiều cách khác nhau để thu thập yêu cầu, chi tiết hóa phạm vi dự án và phạm vi sản phẩm, tạo sản phẩm, xác thực phạm vi và kiểm soát phạm vi được đánh giá.\n\n**5.1.2.3 Cuộc họp**\n\nCác đội dự án có thể tham dự các cuộc họp dự án để xây dựng kế hoạch quản lý phạm vi. Người tham dự có thể gồm người quản lý dự án, nhà tài trợ dự án, một số thành viên được chọn của đội dự án, một số bên liên quan được chọn, bất kỳ ai chịu trách nhiệm về một trong các quy trình quản lý phạm vi, và những người khác khi cần."
+    },
+    {
+      "step_id": "PM-U5-L1--s4-outputs-5-1-3",
+      "step_type": "THEORY_CARD",
+      "heading": "Outputs (5.1.3)",
+      "heading_vi": "Đầu ra (5.1.3)",
+      "content": "**5.1.3.1 Scope Management Plan**\n\nThe scope management plan is a component of the project management plan that describes how the scope will be defined, developed, monitored, controlled, and validated. The components of a scope management plan include: Process for preparing a project scope statement; Process that enables the creation of the WBS from the detailed project scope statement; Process that establishes how the scope baseline will be approved and maintained; and Process that specifies how formal acceptance of the completed project deliverables will be obtained. The scope management plan can be formal or informal, broadly framed or highly detailed, based on the needs of the project.\n\n**5.1.3.2 Requirements Management Plan**\n\nThe requirements management plan is a component of the project management plan that describes how project and product requirements will be analyzed, documented, and managed. According to Business Analysis for Practitioners: A Practice Guide [7], some organizations refer to it as a business analysis plan. Components of the requirements management plan can include but are not limited to: How requirements activities will be planned, tracked, and reported; Configuration management activities such as: how changes will be initiated; how impacts will be analyzed; how they will be traced, tracked, and reported; as well as the authorization levels required to approve these changes; Requirements prioritization process; Metrics that will be used and the rationale for using them; and Traceability structure that reflects the requirement attributes captured on the traceability matrix.",
+      "content_vi": "**5.1.3.1 Kế hoạch quản lý phạm vi**\n\nKế hoạch quản lý phạm vi là một thành phần của kế hoạch quản lý dự án, mô tả cách phạm vi sẽ được xác định, phát triển, giám sát, kiểm soát và xác thực. Các thành phần của kế hoạch quản lý phạm vi bao gồm: Quy trình chuẩn bị bản tuyên bố phạm vi dự án; Quy trình cho phép tạo WBS từ bản tuyên bố phạm vi dự án chi tiết; Quy trình xác lập cách đường cơ sở phạm vi sẽ được phê duyệt và duy trì; và Quy trình quy định cách có được sự nghiệm thu chính thức đối với các sản phẩm bàn giao đã hoàn thành của dự án. Kế hoạch quản lý phạm vi có thể chính thức hoặc không chính thức, phạm vi rộng hoặc rất chi tiết, tùy theo nhu cầu của dự án.\n\n**5.1.3.2 Kế hoạch quản lý yêu cầu**\n\nKế hoạch quản lý yêu cầu là một thành phần của kế hoạch quản lý dự án, mô tả cách các yêu cầu của dự án và của sản phẩm sẽ được phân tích, ghi nhận và quản lý. Theo cuốn Business Analysis for Practitioners: A Practice Guide [7], một số tổ chức gọi tài liệu này là kế hoạch phân tích nghiệp vụ. Các thành phần của kế hoạch quản lý yêu cầu có thể bao gồm nhưng không giới hạn ở: Cách các hoạt động về yêu cầu sẽ được lập kế hoạch, theo dõi và báo cáo; Các hoạt động quản lý cấu hình như: thay đổi sẽ được khởi tạo thế nào; tác động sẽ được phân tích thế nào; chúng sẽ được truy xuất, theo dõi và báo cáo ra sao; cũng như các mức thẩm quyền cần thiết để phê duyệt những thay đổi đó; Quy trình sắp xếp thứ tự ưu tiên yêu cầu; Các thước đo sẽ được dùng và lý do dùng chúng; và Cấu trúc truy xuất phản ánh các thuộc tính yêu cầu được ghi nhận trên ma trận truy xuất."
+    },
+    {
+      "step_id": "PM-U5-L1--s5-pmbok-7-link-5-1-plan-scope-management",
+      "step_type": "THEORY_CARD",
+      "heading": "PMBOK 7 link — 5.1 Plan Scope Management",
+      "heading_vi": "Liên kết PMBOK 7 — 5.1 Lập Kế hoạch Quản lý Phạm vi",
+      "content": "**PMBOK 7 Performance Domains:** Planning Performance Domain · Delivery Performance Domain",
+      "content_vi": "**Miền hiệu suất PMBOK 7:** Miền hiệu suất lập kế hoạch · Miền hiệu suất bàn giao\n\n**Tình huống thực tế:** Phân biệt rõ Validate Scope (5.5 - Kiểm tra nghiệm thu Deliverables cùng Khách hàng/Sponsor để lấy chữ ký Formal Acceptance) và Control Scope (5.6 - Đội dự án tự kiểm tra nội bộ xem phạm vi có bị trượt Scope Creep hay tự ý thêm tính năng Gold Plating hay không). Sơ đồ cốt lõi: Work Breakdown Structure (WBS) chia nhỏ tới gói công việc (Work Package) theo quy tắc 100% Rule."
+    },
+    {
+      "step_id": "PM-U5-L1--s6-step-6",
+      "step_type": "DIAGRAM",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U5-L1--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U5-L1--s8-step-8",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "**Two plans, two different jobs**\n\n- **Context:** A hospital appoints a PM for an e-prescription system. The sponsor wants ‘one scope document’ and considers a requirements plan bureaucracy.\n- **PM role:** Project manager setting up the scope processes.\n- **What I did:** Explained the split with two questions. Scope management plan: how will we define, validate, and control scope, and who signs acceptance? Requirements management plan: how will we elicit and trace requirements, and what tool holds them? Then I wrote both as short process pages — acceptance route with the clinical board named, and requirement traceability in the existing test tool — instead of two long templates.\n- **Outcome:** When the clinical board asked to change a workflow three months later, everyone knew which plan governed the change and who approved it; no separate scope argument arose.\n- **Lesson:** Scope planning decides the rules of the game before the game starts — one plan for scope control, one for requirements handling.",
+      "content_vi": "**Hai kế hoạch, hai nhiệm vụ khác nhau**\n\n- **Bối cảnh:** Một bệnh viện chỉ định PM cho hệ thống kê đơn điện tử. Nhà tài trợ muốn “một tài liệu phạm vi duy nhất” và coi kế hoạch yêu cầu là thủ tục hành chính.\n- **Vai trò PM:** Quản lý dự án thiết lập các quy trình phạm vi.\n- **Tôi đã làm gì:** Giải thích sự phân tách bằng hai câu hỏi. Kế hoạch quản lý phạm vi: chúng ta xác định, kiểm chứng và kiểm soát phạm vi thế nào, ai ký nghiệm thu? Kế hoạch quản lý yêu cầu: chúng ta khơi ra và truy vết yêu cầu thế nào, công cụ nào lưu chúng? Sau đó tôi viết cả hai thành hai trang quy trình ngắn — lối nghiệm thu có nêu tên hội đồng chuyên môn, và truy vết yêu cầu trong công cụ kiểm thử sẵn có — thay vì hai biểu mẫu dài.\n- **Kết quả:** Ba tháng sau, khi hội đồng chuyên môn yêu cầu đổi một luồng công việc, mọi người đều biết kế hoạch nào điều chỉnh thay đổi đó và ai phê duyệt; không phát sinh tranh luận phạm vi riêng.\n- **Bài học:** Lập kế hoạch phạm vi là quyết định luật chơi trước khi cuộc chơi bắt đầu — một kế hoạch cho kiểm soát phạm vi, một kế hoạch cho xử lý yêu cầu."
+    },
+    {
+      "step_id": "PM-U5-L1--s9-step-9",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

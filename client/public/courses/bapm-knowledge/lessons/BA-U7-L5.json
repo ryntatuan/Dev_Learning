@@ -1,0 +1,84 @@
+{
+  "lesson_id": "BA-U7-L5",
+  "unit_id": "BA-UNIT-7",
+  "unit_title": "Solution Evaluation",
+  "unit_title_vi": "Đánh giá giải pháp (BABOK KA-8)",
+  "title": "8.5 Recommend Actions to Increase Solution Value",
+  "title_vi": "Task 8.5: Recommend Actions to Increase Solution Value — Đề xuất hành động tối ưu hóa hoặc thay thế giải pháp",
+  "mermaid_diagram": "flowchart LR\n    T[\"8.5 Recommend Actions to Increase Solution Value\"]\n    subgraph IN[\"Inputs\"]\n        I0[\"Enterprise Limitation\"]\n        I1[\"Solution Limitation\"]\n    end\n    IN --> T\n    subgraph GT[\"Guidelines & Tools\"]\n        G0[\"Business Objectives\"]\n        G1[\"Current State Description\"]\n        G2[\"Solution Scope\"]\n    end\n    GT -.-> T\n    subgraph EL[\"Elements\"]\n        E0[\".1 Adjust Solution Performance Measures\"]\n        E1[\".2 Recommendations\"]\n    end\n    T --- EL\n    subgraph OUT[\"Outputs\"]\n        O0[\"Recommended Actions\"]\n    end\n    T --> OUT",
+  "key_takeaways": [
+    "The endpoint of solution evaluation is a recommendation: do nothing, adjust the solution, adjust the enterprise, change the measures, or retire the solution.",
+    "“Do nothing” is a legitimate recommendation when the gap is within tolerance or the cost of action exceeds the benefit — but it must be argued, not assumed.",
+    "Sometimes the measure is wrong, not the solution: adjust the measures when they no longer reflect the value being pursued.",
+    "Recommendations from Task 8.3 and Task 8.4 usually have to be combined — a software fix without an incentive fix produces nothing, as the CRM case shows.",
+    "Retire or replace is the hardest recommendation to make and the easiest to postpone; the cost of postponing it must be stated in the recommendation.",
+    "Every recommended action needs an owner, a cost and a way to re-measure, otherwise the evaluation loop never closes."
+  ],
+  "real_world_example": "**Closing the loop: one combined recommendation instead of two unowned reports**\n\n- **Context:** The chatbot evaluation had produced two documents: a solution limitation list (missing order-status integration, 34 knowledge gaps) and an enterprise limitation list (support capacity 1 person for 300 users, contact-centre incentives still counted handled calls). Both were 8 weeks old and neither had an owner.\n- **BA role:** Business analyst responsible for Task 8.5, converting findings into a decision.\n- **What I did:**\n  1. Checked whether the measures themselves needed adjusting (.1): retention and repeat-contact measures were fine, but “average handling time” rewarded agents for closing chats quickly rather than resolving them — that measure had to change before any other action could work.\n  2. Wrote recommendations (.2) as one combined, costed package rather than two lists: (a) adjust the solution — order-status API + 34 knowledge entries, 38.000 USD, 5 weeks; (b) adjust the enterprise — change the agent incentive from handling time to resolution rate, and add a second support engineer, 2.400 USD/month; (c) adjust the measures — replace handling time with first-contact resolution on the agent dashboard.\n  3. Stated the alternative explicitly: doing nothing kept a 780.000 USD solution at 34 % of its intended value, an ongoing loss of roughly 22.000 USD per month in agent cost.\n  4. Defined the re-measurement: same four measures, at weeks 5 and 12 after the actions, with the same sampling method, so the result would be comparable.\n- **Result:** All three actions were approved in one meeting because they came as one package with one owner (the contact-centre head) and one price. Containment reached 71 % at week 5 and 76 % at week 12; agent cost per contact fell 31 %; the incentive change alone accounted for 9 percentage points of the improvement.\n- **Lesson:** Two accurate analyses changed nothing for 8 weeks; one combined, costed, owned recommendation changed everything in 5 weeks. The recommendation is the deliverable — the analysis is only its evidence.",
+  "steps": [
+    {
+      "step_id": "BA-U7-L5--s1-1-purpose-of-task-8-5-recommend-actions-to-incre",
+      "step_type": "THEORY_CARD",
+      "heading": "1. Purpose of Task 8.5 — Recommend Actions to Increase Solution Value",
+      "heading_vi": "1. Mục đích (Purpose) của Task 8.5 Recommend Actions to Increase Solution Value",
+      "content": "The purpose of Recommend Actions to Increase Solution Value is to understand the factors that create differences between potential value and actual value, and to recommend a course of action to align them.",
+      "content_vi": "Mục đích của Recommend Actions to Increase Solution Value là hiểu các yếu tố tạo ra khác biệt giữa giá trị tiềm năng và giá trị thực tế, và khuyến nghị hướng hành động để đưa hai giá trị này khớp lại."
+    },
+    {
+      "step_id": "BA-U7-L5--s2-2-core-inputs-outputs",
+      "step_type": "THEORY_CARD",
+      "heading": "2. Core Inputs & Outputs",
+      "heading_vi": "2. Đầu vào (Inputs) & Đầu ra (Outputs) Cốt lõi",
+      "content": "**Inputs:**\n- **Enterprise Limitation**: a description of the current limitations of the enterprise including how the solution performance is impacting the enterprise.\n- **Solution Limitation**: a description of the current limitations of the solution including constraints and defects.\n\n**Outputs:**\n- **Recommended Actions**: recommendation of what should be done to improve the value of the solution within the enterprise.",
+      "content_vi": "**Inputs:**\n- **Enterprise Limitation**: mô tả các giới hạn hiện tại của doanh nghiệp, bao gồm việc hiệu suất giải pháp đang tác động tới doanh nghiệp như thế nào.\n- **Solution Limitation**: mô tả các giới hạn hiện tại của giải pháp, bao gồm ràng buộc và khiếm khuyết.\n\n**Outputs:**\n- **Recommended Actions**: khuyến nghị những việc nên làm để nâng cao giá trị của giải pháp trong doanh nghiệp."
+    },
+    {
+      "step_id": "BA-U7-L5--s3-3-core-elements",
+      "step_type": "THEORY_CARD",
+      "heading": "3. Core Elements",
+      "heading_vi": "3. Các Thành phần Chính (Core Elements)",
+      "content": "**.1 Adjust Solution Performance Measures**\nIn some cases, the performance of the solution is considered acceptable but may not support the fulfillment of business goals and objectives. An analysis effort to identify and define more appropriate measures may be required.\n\n**.2 Recommendations**\nWhile recommendations often describe ways to increase solution performance, this is not always the case. Depending on the reason for lower than expected performance, it may be reasonable to take no action, adjust factors that are external to the solution, or reset expectations for the solution. Some common examples of recommendations that a business analyst may make include:\n- **Do nothing**: the gap is within tolerance, or the cost of action exceeds the benefit.\n- **Adjust the solution**: fix a defect, or add the missing capability.\n- **Adjust the enterprise**: change the process, incentives, skills, policy or structure.\n- **Change the measures**: the measure no longer reflects the value being pursued.\n- **Retire or replace the solution**: value cannot be recovered within an acceptable cost.",
+      "content_vi": "**.1 Adjust Solution Performance Measures**\nTrong một số trường hợp, hiệu suất của giải pháp được coi là chấp nhận được nhưng lại không hỗ trợ việc đạt mục tiêu kinh doanh. Khi đó có thể cần một nỗ lực phân tích để nhận diện và định nghĩa bộ chỉ số phù hợp hơn.\n\n**.2 Recommendations**\nKhuyến nghị thường mô tả cách tăng hiệu suất giải pháp, nhưng không phải lúc nào cũng vậy. Tùy lý do khiến hiệu suất thấp hơn kỳ vọng, có thể hợp lý khi không làm gì, điều chỉnh các yếu tố bên ngoài giải pháp, hoặc đặt lại kỳ vọng cho giải pháp. Một số ví dụ phổ biến về khuyến nghị mà BA có thể đưa ra:\n- **Do nothing** (không làm gì): khoảng cách nằm trong ngưỡng chấp nhận, hoặc chi phí hành động lớn hơn lợi ích.\n- **Adjust the solution** (điều chỉnh giải pháp): sửa một khiếm khuyết, hoặc bổ sung năng lực còn thiếu.\n- **Adjust the enterprise** (điều chỉnh doanh nghiệp): thay đổi quy trình, cơ chế khuyến khích, kỹ năng, chính sách hoặc cơ cấu tổ chức.\n- **Change the measures** (thay đổi bộ chỉ số): chỉ số không còn phản ánh giá trị đang theo đuổi.\n- **Retire or replace the solution** (loại bỏ hoặc thay thế giải pháp): không thể thu hồi giá trị trong mức chi phí chấp nhận được."
+    },
+    {
+      "step_id": "BA-U7-L5--s4-4-guidelines-tools-related-stakeholders",
+      "step_type": "THEORY_CARD",
+      "heading": "4. Guidelines, Tools & Related Stakeholders",
+      "heading_vi": "4. Guidelines/Tools & Stakeholders Liên quan",
+      "content": "**Guidelines & Tools:** Business Objectives, Current State Description, Solution Scope\n\n**Stakeholders:**\n- **Customer**: people directly purchasing or consuming the solution and who may interact with the organization in the use of the solution.\n- **Domain Subject Matter Expert**: provides input into how to change the solution and/or the organization in order to increase value.\n- **End User**: people who use a solution or who are a component of the solution. Users could be customers or people who work within the organization.\n- **Regulator**: one or many governmental or professional entities that ensure adherence to laws, regulations, or rules. Relevant regulations must be included in requirements.\n- **Sponsor**: authorizes and ensures funding for implementation of any recommended actions.",
+      "content_vi": "**Guidelines & Tools:** Business Objectives, Current State Description, Solution Scope\n\n**Stakeholders:**\n- **Customer**: người trực tiếp mua hoặc tiêu dùng giải pháp, có thể tương tác với tổ chức trong quá trình sử dụng giải pháp.\n- **Domain Subject Matter Expert**: góp ý về cách thay đổi giải pháp và/hoặc tổ chức để tăng giá trị.\n- **End User**: người dùng giải pháp hoặc là một thành phần của giải pháp; có thể là khách hàng hoặc người làm trong tổ chức.\n- **Regulator**: một hoặc nhiều cơ quan nhà nước, tổ chức nghề nghiệp bảo đảm tuân thủ luật, quy định; quy định liên quan phải được đưa vào yêu cầu.\n- **Sponsor**: phê duyệt và bảo đảm nguồn vốn để thực hiện mọi hành động được khuyến nghị."
+    },
+    {
+      "step_id": "BA-U7-L5--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U7-L5--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**Closing the loop: one combined recommendation instead of two unowned reports**\n\n- **Context:** The chatbot evaluation had produced two documents: a solution limitation list (missing order-status integration, 34 knowledge gaps) and an enterprise limitation list (support capacity 1 person for 300 users, contact-centre incentives still counted handled calls). Both were 8 weeks old and neither had an owner.\n- **BA role:** Business analyst responsible for Task 8.5, converting findings into a decision.\n- **What I did:**\n  1. Checked whether the measures themselves needed adjusting (.1): retention and repeat-contact measures were fine, but “average handling time” rewarded agents for closing chats quickly rather than resolving them — that measure had to change before any other action could work.\n  2. Wrote recommendations (.2) as one combined, costed package rather than two lists: (a) adjust the solution — order-status API + 34 knowledge entries, 38.000 USD, 5 weeks; (b) adjust the enterprise — change the agent incentive from handling time to resolution rate, and add a second support engineer, 2.400 USD/month; (c) adjust the measures — replace handling time with first-contact resolution on the agent dashboard.\n  3. Stated the alternative explicitly: doing nothing kept a 780.000 USD solution at 34 % of its intended value, an ongoing loss of roughly 22.000 USD per month in agent cost.\n  4. Defined the re-measurement: same four measures, at weeks 5 and 12 after the actions, with the same sampling method, so the result would be comparable.\n- **Result:** All three actions were approved in one meeting because they came as one package with one owner (the contact-centre head) and one price. Containment reached 71 % at week 5 and 76 % at week 12; agent cost per contact fell 31 %; the incentive change alone accounted for 9 percentage points of the improvement.\n- **Lesson:** Two accurate analyses changed nothing for 8 weeks; one combined, costed, owned recommendation changed everything in 5 weeks. The recommendation is the deliverable — the analysis is only its evidence.",
+      "content_vi": "**Khép vòng lặp: một khuyến nghị kết hợp thay vì hai báo cáo không ai sở hữu**\n\n- **Bối cảnh:** Việc đánh giá chatbot đã tạo ra hai tài liệu: danh sách giới hạn giải pháp (thiếu tích hợp tra cứu trạng thái đơn, 34 lỗ hổng kiến thức) và danh sách giới hạn doanh nghiệp (năng lực hỗ trợ 1 người cho 300 người dùng, khuyến khích của tổng đài vẫn tính theo số cuộc gọi đã xử lý). Cả hai đã 8 tuần tuổi và không ai chịu trách nhiệm.\n- **Vai trò BA:** BA phụ trách Task 8.5, chuyển phát hiện thành quyết định.\n- **Cách xử lý:**\n  1. Kiểm tra xem bộ chỉ số có cần điều chỉnh không (.1): chỉ số giữ hội thoại và liên hệ lại vẫn ổn, nhưng “thời gian xử lý trung bình” đang thưởng cho điện thoại viên việc đóng chat nhanh thay vì giải quyết xong — chỉ số đó phải đổi trước khi mọi hành động khác có thể phát huy tác dụng.\n  2. Viết khuyến nghị (.2) thành một gói kết hợp có định giá thay vì hai danh sách: (a) điều chỉnh giải pháp — API tra cứu trạng thái đơn + 34 mục kiến thức, 38.000 USD, 5 tuần; (b) điều chỉnh doanh nghiệp — đổi khuyến khích của điện thoại viên từ thời gian xử lý sang tỷ lệ giải quyết, thêm 1 kỹ sư hỗ trợ, 2.400 USD/tháng; (c) điều chỉnh bộ chỉ số — thay thời gian xử lý bằng tỷ lệ giải quyết ngay lần đầu trên dashboard điện thoại viên.\n  3. Nêu rõ phương án thay thế: không làm gì sẽ giữ một giải pháp 780.000 USD ở mức 34 % giá trị dự kiến, tương đương mất khoảng 22.000 USD mỗi tháng chi phí tổng đài.\n  4. Định nghĩa việc đo lại: cùng bốn chỉ số, ở tuần 5 và tuần 12 sau hành động, với cùng phương pháp lấy mẫu để kết quả so sánh được.\n- **Kết quả:** Cả ba hành động được phê duyệt trong một buổi họp vì được trình như một gói, có một người chịu trách nhiệm (trưởng bộ phận tổng đài) và một mức giá. Tỷ lệ giữ hội thoại đạt 71 % ở tuần 5 và 76 % ở tuần 12; chi phí tổng đài trên mỗi lần liên hệ giảm 31 %; riêng thay đổi khuyến khích đóng góp 9 điểm phần trăm của mức cải thiện.\n- **Bài học:** Hai phân tích chính xác không thay đổi được gì trong 8 tuần; một khuyến nghị kết hợp, có giá và có người sở hữu đã thay đổi mọi thứ trong 5 tuần. Khuyến nghị mới là sản phẩm bàn giao — phân tích chỉ là bằng chứng của nó."
+    },
+    {
+      "step_id": "BA-U7-L5--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U7-L5--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

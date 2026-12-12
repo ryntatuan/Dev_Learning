@@ -1,0 +1,107 @@
+{
+  "lesson_id": "DATA-U1-L1",
+  "unit_id": "DATA-UNIT-1",
+  "unit_title": "Data Analytics (4 Maturity Levels, Data Cleaning) & Advanced Excel Modeling for BA/PM",
+  "unit_title_vi": "Phân tích Dữ liệu (Data Analytics), Làm sạch Dữ liệu & Mô hình hóa Excel Nâng cao cho BA/PM",
+  "title": "Four Levels of Data Analytics (Gartner Analytics Ascendancy) & the Data Cleaning Process",
+  "title_vi": "Bốn Cấp độ Phân tích Dữ liệu (Gartner Analytics Ascendancy) & Quy trình Làm sạch Dữ liệu (Data Cleaning)",
+  "mermaid_diagram": "flowchart LR\n    A[\"1. Descriptive<br/>(What happened?)<br/>KPIs, scheduled reports\"] --> B[\"2. Diagnostic<br/>(Why did it happen?)<br/>Drill-down, cohort, RCA\"]\n    B --> C[\"3. Predictive<br/>(What will happen?)<br/>Forecasting, churn ML\"]\n    C --> D[\"4. Prescriptive<br/>(What should we do?)<br/>Optimization, simulation\"]",
+  "key_takeaways": [
+    "Analytics matures in four levels: descriptive (what happened), diagnostic (why), predictive (what will happen), prescriptive (what to do).",
+    "Most business requests stop at descriptive reporting; the value and the difficulty both rise as you move right.",
+    "Missing values need a reason before a method: median for skewed data, row deletion only when the loss is safe, and a missing flag when absence itself is information.",
+    "Outliers are found with the IQR rule (below Q1 − 1,5×IQR or above Q3 + 1,5×IQR) or a Z-score beyond ±3.",
+    "Cleaning also covers duplicates, inconsistent types and mixed date formats — the errors that silently break every pivot."
+  ],
+  "real_world_example": "**Context:** A bank's monthly churn report shows 2,3 % churn while the retention team insists it is closer to 6 % — both numbers come from the same warehouse.\n**BA role:** I specify the analysis and must decide which level of analytics the question needs.\n**What I did:** Recognised the request was diagnostic, not descriptive: the report counted closed accounts only, ignoring dormant accounts. Profiled the data and found 8.400 rows with missing `last_login`, 1.100 duplicate customer records and two date formats in the same column. Fixed the definitions with median imputation for a skewed balance field and a missing-flag column, removed duplicates on customer ID plus month, and documented the outlier rule (IQR) used for transaction counts.\n**Outcome:** The corrected churn baseline was 5,8 %, and the first diagnostic cohort analysis identified that customers who never complete a second product in 90 days account for 61 % of churn.\n**Lesson:** Most \"wrong number\" disputes are definition and data-quality disputes — cleaning rules belong in the report specification, not in an analyst's notebook.",
+  "steps": [
+    {
+      "step_id": "DATA-U1-L1--s1-the-four-levels-of-data-analytics",
+      "step_type": "THEORY_CARD",
+      "heading": "The four levels of data analytics",
+      "heading_vi": "4 Cấp độ Phân tích Dữ liệu (Descriptive -> Diagnostic -> Predictive -> Prescriptive)",
+      "content": "1. **Descriptive analytics — what happened?** Revenue reports, KPI dashboards, MoM/YoY growth.\n2. **Diagnostic analytics — why did it happen?** Drill-down, correlation analysis, cohort analysis, root cause analysis.\n3. **Predictive analytics — what will happen?** Regression, time-series forecasting, churn prediction.\n4. **Prescriptive analytics — what should we do?** Dynamic pricing optimisation, next-best-action recommendations.",
+      "content_vi": "1) `Descriptive Analytics (Phân tích Mô tả - Chuyện gì đã xảy ra?)`: Báo cáo doanh thu, KPI Dashboard, tỷ lệ tăng trưởng MoM/YoY. 2) `Diagnostic Analytics (Phân tích Chẩn đoán - Tại sao nó xảy ra?)`: Drill-down, phân tích tương quan, Cohort Analysis, Root Cause Analysis. 3) `Predictive Analytics (Phân tích Dự báo - Chuyện gì sẽ xảy ra?)`: Hồi quy (Regression), Dự báo chuỗi thời gian (Time Series), Dự báo rời bỏ (Churn Prediction). 4) `Prescriptive Analytics (Phân tích Đề xuất hành động - Chúng ta nên làm gì?)`: Tối ưu hóa giá (Dynamic Pricing), Gợi ý hành động tiếp theo (Next Best Action)."
+    },
+    {
+      "step_id": "DATA-U1-L1--s2-data-cleansing-and-outlier-detection",
+      "step_type": "THEORY_CARD",
+      "heading": "Data cleansing and outlier detection",
+      "heading_vi": "Quy trình Làm sạch Dữ liệu (Data Cleansing & Outlier Detection)",
+      "content": "Five common data defects to handle before analysing:\n1. **Missing values:** delete the row, impute with mean/median/mode (use the **median** when the data is skewed) or create a missing-value flag.\n2. **Outliers:** detect with the interquartile range `IQR = Q3 − Q1` (outlier when `< Q1 − 1.5×IQR` or `> Q3 + 1.5×IQR`) or with a Z-score `|Z| > 3`.\n3. **Duplicate records.**\n4. **Inconsistent formatting and data types** — the literal string `'null'`, mixed date formats (`MM/DD/YYYY` versus `DD/MM/YYYY`).\n5. **Invalid or out-of-range values** that violate the business rule.",
+      "content_vi": "Trước khi phân tích, BA/DA phải xử lý 5 lỗi dữ liệu phổ biến: 1) `Missing Values (Giá trị khuyết)`: Xóa dòng, điền bằng `Mean/Median/Mode` (dùng `Median` khi dữ liệu bị lệch - skewed) hoặc tạo cờ báo khuyết. 2) `Outliers (Giá trị ngoại lai)`: Phát hiện bằng phương pháp khoảng tứ phân vị `IQR = Q3 - Q1` (ngoại lai khi `< Q1 - 1.5*IQR` hoặc `> Q3 + 1.5*IQR`) hoặc `Z-Score (|Z| > 3)`. 3) `Duplicates (Bản ghi trùng lặp)`. 4) `Inconsistent Formatting & Data Types` (chuỗi `'null'`, khác định dạng ngày tháng `MM/DD/YYYY` vs `DD/MM/YYYY`)."
+    },
+    {
+      "step_id": "DATA-U1-L1--s3-the-business-question-behind-each-analytics-leve",
+      "step_type": "THEORY_CARD",
+      "heading": "The business question behind each analytics level",
+      "heading_vi": "Câu hỏi kinh doanh đằng sau từng cấp độ phân tích",
+      "content": "| Level | Business question | Typical deliverable | Who asks for it |\n|---|---|---|---|\n| Descriptive | What did we sell last quarter, by region? | KPI dashboard, monthly report | head of sales, board |\n| Diagnostic | Why did the north region drop 12 % in May? | drill-down, cohort or funnel analysis | regional manager |\n| Predictive | Which accounts will churn in the next 90 days? | churn score, forecast with a range | retention, finance |\n| Prescriptive | Which 200 accounts should we call first? | ranked action list, optimisation | campaign owner |\n\n- **Match the deliverable to the level requested.** A diagnostic question answered with another dashboard is the most common way analytics work gets wasted.\n- **Ask what decision the answer will change.** If nothing changes when the number moves, the analysis is reporting, not analysis.\n- **Escalating one level costs roughly an order of magnitude more** in data preparation and validation, so state the level explicitly in the requirement.",
+      "content_vi": "| Cấp độ | Câu hỏi kinh doanh | Sản phẩm điển hình | Ai yêu cầu |\n|---|---|---|---|\n| Mô tả | Quý trước bán được gì, theo vùng? | dashboard KPI, báo cáo tháng | giám đốc kinh doanh, hội đồng |\n| Chẩn đoán | Vì sao vùng bắc giảm 12 % trong tháng 5? | phân tích drill-down, cohort hoặc funnel | quản lý vùng |\n| Dự báo | Khách nào sẽ rời bỏ trong 90 ngày tới? | điểm rời bỏ, dự báo kèm khoảng tin cậy | bộ phận giữ chân, tài chính |\n| Đề xuất | 200 khách nào nên gọi trước? | danh sách hành động đã xếp hạng, tối ưu hoá | chủ chiến dịch |\n\n- **Khớp sản phẩm với cấp độ được yêu cầu.** Một câu hỏi chẩn đoán mà trả lời bằng thêm một dashboard là cách lãng phí công sức phân tích phổ biến nhất.\n- **Hỏi xem câu trả lời sẽ đổi quyết định nào.** Nếu con số thay đổi mà không có gì thay đổi, đó là báo cáo chứ không phải phân tích.\n- **Lên một cấp độ tốn thêm khoảng một bậc độ lớn** về chuẩn bị và kiểm chứng dữ liệu, nên hãy ghi rõ cấp độ trong yêu cầu."
+    },
+    {
+      "step_id": "DATA-U1-L1--s4-metric-dimension-grain-the-three-words-that-fix-",
+      "step_type": "THEORY_CARD",
+      "heading": "Metric, dimension, grain: the three words that fix a report",
+      "heading_vi": "Metric, dimension, grain: ba khái niệm quyết định báo cáo đúng",
+      "content": "- **Metric (measure)** is the number you aggregate: revenue, order count, active users. **Dimension** is what you slice it by: date, region, product, channel.\n- **Grain** is what one row represents: one order, one order line, one customer per month. Two metrics with different grains cannot be summed into the same column.\n- **Additivity matters:**\n  - *Fully additive* — revenue can be summed across time, region and product.\n  - *Semi-additive* — account balance sums across customers but not across months (it is a snapshot, not a flow).\n  - *Non-additive* — ratios, percentages, averages: never sum them, recompute from the numerator and denominator.\n- **Worked example:** branch A has 3 % return rate on 100 orders, branch B has 9 % on 10 orders. The company rate is 6/110 = 5.45 %, not (3+9)/2 = 6 %.\n- **Write both into the requirement:** the metric formula and the grain. Ambiguity in either one produces a \"wrong number\" escalation that takes a week to settle.",
+      "content_vi": "- **Metric (trường đo)** là con số bạn tổng hợp: doanh thu, số đơn, người dùng hoạt động. **Dimension (chiều)** là cái để chia nhỏ: ngày, vùng, sản phẩm, kênh.\n- **Grain (mức chi tiết)** là một dòng đại diện cho cái gì: một đơn, một dòng đơn, một khách hàng mỗi tháng. Hai metric khác mức chi tiết không thể cộng chung một cột.\n- **Tính cộng được rất quan trọng:**\n  - *Cộng được hoàn toàn* — doanh thu cộng được theo thời gian, vùng và sản phẩm.\n  - *Cộng được một phần* — số dư tài khoản cộng được giữa các khách nhưng không cộng được giữa các tháng (đó là ảnh chụp, không phải dòng chảy).\n  - *Không cộng được* — tỷ lệ, phần trăm, trung bình: không bao giờ cộng chúng, hãy tính lại từ tử số và mẫu số.\n- **Ví dụ cụ thể:** chi nhánh A có tỷ lệ hoàn 3 % trên 100 đơn, chi nhánh B có 9 % trên 10 đơn. Tỷ lệ toàn công ty là 6/110 = 5,45 %, không phải (3+9)/2 = 6 %.\n- **Ghi cả hai vào yêu cầu:** công thức metric và mức chi tiết. Mơ hồ ở một trong hai sẽ sinh ra một cuộc leo thang \"số sai\" mất cả tuần để dàn xếp."
+    },
+    {
+      "step_id": "DATA-U1-L1--s5-anatomy-of-a-kpi-definition-card",
+      "step_type": "THEORY_CARD",
+      "heading": "Anatomy of a KPI definition card",
+      "heading_vi": "Cấu trúc một thẻ định nghĩa KPI",
+      "content": "Every KPI in a dashboard or SRS needs the same ten fields. Worked example:\n\n| Field | Value |\n|---|---|\n| Name | On-time delivery rate |\n| Formula | delivered on or before promise date / delivered orders |\n| Grain | one row per month per region |\n| Filters | exclude cancelled and test orders; exclude orders still in transit |\n| Source | `warehouse.fact_shipment` joined to `dim_date`, `dim_region` |\n| Owner | Head of Operations |\n| Target | at least 95 % |\n| Thresholds | green at or above 95 %, amber 90-95 %, red below 90 % |\n| Cadence | refreshed daily at 06:00, reported monthly |\n| Known exclusions | public holidays are counted as working days until 2027 |\n\nThe last row is the one people forget, and it is the row that ends arguments in the monthly review.",
+      "content_vi": "Mỗi KPI trên dashboard hay trong SRS cần cùng mười trường. Ví dụ cụ thể:\n\n| Trường | Giá trị |\n|---|---|\n| Tên | Tỷ lệ giao hàng đúng hạn |\n| Công thức | số đơn giao đúng hoặc trước ngày hẹn / số đơn đã giao |\n| Mức chi tiết | một dòng mỗi tháng mỗi vùng |\n| Bộ lọc | loại đơn huỷ và đơn test; loại đơn còn đang vận chuyển |\n| Nguồn | `warehouse.fact_shipment` nối với `dim_date`, `dim_region` |\n| Chủ sở hữu | Giám đốc vận hành |\n| Mục tiêu | tối thiểu 95 % |\n| Ngưỡng | xanh từ 95 % trở lên, vàng 90-95 %, đỏ dưới 90 % |\n| Nhịp cập nhật | làm mới hằng ngày lúc 06:00, báo cáo theo tháng |\n| Loại trừ đã biết | ngày lễ được tính là ngày làm việc cho tới năm 2027 |\n\nDòng cuối cùng là dòng người ta hay quên, và cũng chính là dòng chấm dứt tranh cãi trong buổi review tháng."
+    },
+    {
+      "step_id": "DATA-U1-L1--s6-the-diagnostic-toolkit-drill-down-cohort-segment",
+      "step_type": "THEORY_CARD",
+      "heading": "The diagnostic toolkit: drill-down, cohort, segmentation, funnel",
+      "heading_vi": "Bộ công cụ chẩn đoán: drill-down, cohort, phân khúc, funnel",
+      "content": "- **Drill-down / roll-up:** move from region to city to store to see where the change concentrates. Use it first, because it is cheap and often answers the question.\n- **Segmentation:** compare the same metric across cuts (channel, tenure, product) to find the group that moved. Example: overall revenue flat, but the app channel grew 18 % while the store channel fell 15 %.\n- **Cohort analysis:** group customers by signup month and follow retention; it separates a real decline from a mix shift caused by rapid acquisition of low-intent users.\n- **Funnel analysis:** measure conversion step by step (visit 100 000 → cart 12 400 → checkout 9 800 → paid 7 900); the largest drop is the hypothesis to test.\n- **Always state the hypothesis before slicing.** Otherwise thirty cuts produce one \"significant\" result by chance and a confident wrong story.\n- **Correlation is not causation:** a promotion and a heatwave both raise ice-cream sales; write the counterfactual you would need to claim causation (holdout group, before/after with a control region).",
+      "content_vi": "- **Drill-down / roll-up:** đi từ vùng xuống thành phố xuống cửa hàng để thấy thay đổi tập trung ở đâu. Dùng trước tiên vì rẻ và thường trả lời được câu hỏi.\n- **Phân khúc:** so sánh cùng một metric theo các lát cắt (kênh, thâm niên, sản phẩm) để tìm nhóm đã dịch chuyển. Ví dụ: doanh thu tổng đi ngang, nhưng kênh app tăng 18 % trong khi kênh cửa hàng giảm 15 %.\n- **Phân tích cohort:** nhóm khách theo tháng đăng ký rồi theo dõi tỷ lệ giữ chân; cách này phân biệt sụt giảm thật với dịch chuyển cơ cấu do tăng trưởng nhanh nhóm khách ý định thấp.\n- **Phân tích funnel:** đo chuyển đổi từng bước (truy cập 100 000 → giỏ 12 400 → thanh toán 9 800 → thành công 7 900); chỗ rơi lớn nhất là giả thuyết cần kiểm chứng.\n- **Luôn nêu giả thuyết trước khi cắt dữ liệu.** Nếu không, ba mươi lát cắt sẽ tạo ra một kết quả \"có ý nghĩa\" do ngẫu nhiên và một câu chuyện sai đầy tự tin.\n- **Tương quan không phải nhân quả:** khuyến mãi và nắng nóng đều làm kem bán chạy; hãy viết rõ phản thực nghiệm cần có để khẳng định nhân quả (nhóm đối chứng, so sánh trước-sau với vùng kiểm soát)."
+    },
+    {
+      "step_id": "DATA-U1-L1--s7-commissioning-analysis-the-brief-a-ba-writes-bef",
+      "step_type": "THEORY_CARD",
+      "heading": "Commissioning analysis: the brief a BA writes before asking for data",
+      "heading_vi": "Đặt hàng phân tích: bản brief BA viết trước khi yêu cầu dữ liệu",
+      "content": "Six lines turn a vague request into work that can be finished:\n\n1. **Decision:** \"we must choose which 3 of 12 stores to close by 30 June\".\n2. **Question:** \"which stores have negative contribution margin for 6 consecutive months?\".\n3. **Population and filters:** all stores with at least 12 months of history, excluding franchise stores.\n4. **Time window and baseline:** January 2023 to December 2025, compared with the same months of the previous year.\n5. **Metric definition:** contribution margin = revenue − cost of goods − store operating cost (given per store per month).\n6. **Deliverable and precision:** a ranked table with margin, trend and confidence note; numbers reconciled with the finance ledger to within 1 %.\n\n- **Name the anti-pattern you are avoiding:** page views, registered users and total downloads are vanity metrics — they rise with marketing spend and do not change a decision.\n- **Agree the acceptance test up front:** \"the total for 2025 must equal the ledger total of 48.2 billion VND\". Choosing the reconciliation rule before the analysis prevents the argument afterwards.",
+      "content_vi": "Sáu dòng biến một yêu cầu mơ hồ thành công việc có thể hoàn thành:\n\n1. **Quyết định:** \"phải chọn 3 trong 12 cửa hàng để đóng trước 30/6\".\n2. **Câu hỏi:** \"cửa hàng nào có biên đóng góp âm 6 tháng liên tiếp?\".\n3. **Tổng thể và bộ lọc:** mọi cửa hàng có tối thiểu 12 tháng lịch sử, loại cửa hàng nhượng quyền.\n4. **Khoảng thời gian và mốc so sánh:** tháng 1/2023 đến tháng 12/2025, so với cùng kỳ năm trước.\n5. **Định nghĩa metric:** biên đóng góp = doanh thu − giá vốn − chi phí vận hành cửa hàng (cho theo từng cửa hàng từng tháng).\n6. **Sản phẩm và độ chính xác:** bảng xếp hạng kèm biên, xu hướng và ghi chú độ tin cậy; số liệu khớp sổ tài chính trong sai số 1 %.\n\n- **Nêu rõ anti-pattern cần tránh:** lượt xem trang, số người đăng ký, tổng lượt tải là những metric phù phiếm — chúng tăng theo ngân sách marketing và không đổi quyết định nào.\n- **Thống nhất phép thử nghiệm thu ngay từ đầu:** \"tổng của năm 2025 phải bằng tổng trên sổ 48,2 tỷ VND\". Chọn quy tắc đối soát trước khi phân tích sẽ chặn được tranh cãi về sau."
+    },
+    {
+      "step_id": "DATA-U1-L1--s8-step-8",
+      "step_type": "DIAGRAM",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DATA-U1-L1--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DATA-U1-L1--s10-step-10",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "**Context:** A bank's monthly churn report shows 2,3 % churn while the retention team insists it is closer to 6 % — both numbers come from the same warehouse.\n**BA role:** I specify the analysis and must decide which level of analytics the question needs.\n**What I did:** Recognised the request was diagnostic, not descriptive: the report counted closed accounts only, ignoring dormant accounts. Profiled the data and found 8.400 rows with missing `last_login`, 1.100 duplicate customer records and two date formats in the same column. Fixed the definitions with median imputation for a skewed balance field and a missing-flag column, removed duplicates on customer ID plus month, and documented the outlier rule (IQR) used for transaction counts.\n**Outcome:** The corrected churn baseline was 5,8 %, and the first diagnostic cohort analysis identified that customers who never complete a second product in 90 days account for 61 % of churn.\n**Lesson:** Most \"wrong number\" disputes are definition and data-quality disputes — cleaning rules belong in the report specification, not in an analyst's notebook.",
+      "content_vi": "**Bối cảnh:** Báo cáo churn hằng tháng của một ngân hàng ghi 2,3% trong khi đội giữ chân khẳng định phải khoảng 6% — cả hai số cùng lấy từ một kho dữ liệu.\n**Vai trò BA:** Tôi đặc tả phân tích và phải quyết định câu hỏi cần cấp phân tích nào.\n**Tôi đã làm gì:** Nhận ra yêu cầu là chẩn đoán chứ không phải mô tả: báo cáo chỉ đếm tài khoản đóng, bỏ qua tài khoản ngủ. Khảo sát dữ liệu và thấy 8.400 dòng thiếu `last_login`, 1.100 bản ghi khách trùng, và hai định dạng ngày trong cùng một cột. Chốt lại định nghĩa với điền median cho trường số dư bị lệch và thêm cột cờ khuyết, loại trùng theo mã khách cộng tháng, và ghi rõ quy tắc ngoại lai (IQR) dùng cho số giao dịch.\n**Kết quả:** Baseline churn đúng là 5,8%, và phân tích cohort chẩn đoán đầu tiên chỉ ra nhóm khách không mua sản phẩm thứ hai trong 90 ngày chiếm 61% tổng churn.\n**Bài học:** Phần lớn tranh cãi \"số sai\" thực chất là tranh cãi về định nghĩa và chất lượng dữ liệu — quy tắc làm sạch phải nằm trong đặc tả báo cáo, không nằm trong sổ tay của chuyên viên phân tích."
+    },
+    {
+      "step_id": "DATA-U1-L1--s11-step-11",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

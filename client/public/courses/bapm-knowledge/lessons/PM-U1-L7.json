@@ -1,0 +1,92 @@
+{
+  "lesson_id": "PM-U1-L7",
+  "unit_id": "PM-UNIT-1",
+  "unit_title": "PM Foundations: Value Delivery, Environment, Life Cycle & Business Documents (PMBOK 6 & 7)",
+  "unit_title_vi": "Nền tảng Quản lý Dự án: Hệ thống Giá trị, Môi trường, Vòng đời & Tài liệu Kinh doanh (PMBOK 6 & 7)",
+  "title": "The Five Process Groups View of the 49 Processes (PMBOK 6 Part 2)",
+  "title_vi": "Góc nhìn Năm Nhóm Quy trình trên 49 Quy trình (PMBOK 6 Phần 2)",
+  "mermaid_diagram": "flowchart LR\n    I[\"Initiating<br/>2 processes\"] -->|\"charter, stakeholder register\"| P[\"Planning<br/>24 processes\"]\n    P -->|\"plan and baselines\"| E[\"Executing<br/>10 processes\"]\n    E -->|\"work performance data\"| M[\"Monitoring and Controlling<br/>12 processes\"]\n    M -->|\"change requests and updates\"| P\n    E -->|\"verified deliverables\"| M\n    M -->|\"accepted deliverables\"| C[\"Closing<br/>1 process\"]\n    C --> X[\"Archived records and lessons learned\"]",
+  "key_takeaways": [
+    "Knowledge areas say what management work is about and process groups say when it happens; both describe the same forty-nine processes, and each process sits in exactly one cell.",
+    "Initiating holds two processes and exists to authorize work and align stakeholders; without an approved charter the project manager has no authority to commit organizational resources.",
+    "Planning holds twenty-four processes because uncertainty is cheapest to reduce there; planning is iterative, and a significant change sends the team back to planning or even to initiating.",
+    "Executing spends most of the budget; monitoring and controlling turns its performance data into decisions, and approved changes flow back into planning as revised baselines.",
+    "Closing is one process and the first one skipped; skipping it leaves resources attached, contracts open, lessons unrecorded and benefits without an owner or review date.",
+    "Read data flow diagrams as interfaces: trace each artifact to the process that produces it and to the process that consumes it, then name an owner for both ends."
+  ],
+  "real_world_example": "**Turning the process grid into an interface map on a core-banking migration**\n\n- **Context:** a retail bank was replacing its core system. The programme ran predictive delivery with fixed gates, but three workstreams kept discovering missing inputs weeks after they were needed, and internal audit wanted evidence that the management processes existed, not just that milestones were met.\n- **PM role:** I was the delivery manager for the interfaces workstream, reporting to the programme manager.\n- **What I did:** instead of writing a process manual, I built a one-page grid of the five process groups against the ten knowledge areas and filled only the cells we used. Each cell named three things: the artifact, the process that produced it and its owner. Then I traced two artifacts end to end. The acceptance criteria of a data extract were produced in collect requirements and consumed in validate scope and control quality, with nobody owning the handover from the data team to the branch testers. The risk register fed risk responses, but the reserve was owned by finance and never synchronized with the change log. Both gaps stayed invisible because every workstream reported green.\n- **Outcome:** two handovers got named owners and dates before the next gate, and the auditor accepted the grid plus the existing artifact register instead of demanding a new document set.\n- **Lesson:** the value of the process grid is not remembering where a process sits; it is finding the interfaces where one team produces an artifact that another team needs with nobody accountable in between.",
+  "steps": [
+    {
+      "step_id": "PM-U1-L7--s1-one-grid-two-questions-when-vs-what",
+      "step_type": "THEORY_CARD",
+      "heading": "One Grid, Two Questions: When vs What",
+      "heading_vi": "Một lưới, hai câu hỏi: khi nào và về điều gì",
+      "content": "PMBOK 6 Part 2 arranges the same 49 processes on two axes, and they answer different questions.\n\n- **Knowledge area = what the work is about.** Ten subject areas, from integration to stakeholder. A knowledge area is a topic, not a stage, so its processes scatter across the project.\n- **Process group = when management work happens.** Initiating, planning, executing, monitoring and controlling, closing. Each process sits in exactly one group, and a group is neither a phase nor a life cycle.\n\nCounts by group: initiating 2, planning 24, executing 10, monitoring and controlling 12, closing 1 — exactly 49. Integration is the only area present in all five groups.\n\nThe asymmetry is the lesson. Most of scope, schedule and cost sits in planning; most measurement in monitoring and controlling. Read the grid and you know which artifact exists, which process produced it and when it is due.",
+      "content_vi": "PMBOK 6 Phần 2 xếp cùng 49 quy trình trên hai trục, và hai trục trả lời hai câu hỏi khác nhau.\n\n- **Lĩnh vực kiến thức = công việc nói về điều gì.** Mười lĩnh vực, từ tích hợp đến các bên liên quan. Lĩnh vực kiến thức là chủ đề, không phải giai đoạn, nên các quy trình của nó rải khắp dự án.\n- **Nhóm quy trình = công việc quản lý xảy ra khi nào.** Khởi tạo, lập kế hoạch, thực thi, giám sát và kiểm soát, kết thúc. Mỗi quy trình nằm đúng một nhóm, và nhóm không phải pha cũng không phải vòng đời.\n\nSố lượng theo nhóm: khởi tạo 2, lập kế hoạch 24, thực thi 10, giám sát và kiểm soát 12, kết thúc 1 — đúng 49. Tích hợp là lĩnh vực duy nhất có mặt ở cả năm nhóm.\n\nChính sự lệch đó là bài học. Phần lớn phạm vi, tiến độ, chi phí nằm ở lập kế hoạch, còn phần lớn việc đo lường nằm ở giám sát và kiểm soát. Đọc lưới này là biết tài liệu nào tồn tại, quy trình nào sinh ra nó và khi nào nó đến hạn."
+    },
+    {
+      "step_id": "PM-U1-L7--s2-initiating-2-and-planning-24-cheap-decisions-exp",
+      "step_type": "THEORY_CARD",
+      "heading": "Initiating (2) and Planning (24): Cheap Decisions, Expensive Mistakes",
+      "heading_vi": "Khởi tạo (2) và Lập kế hoạch (24): quyết định rẻ, sai lầm đắt",
+      "content": "**Initiating** exists so that no work starts without authorization. Two processes: develop the charter and identify stakeholders. Outputs are the charter, which makes the project official, and the stakeholder register. Purpose: align expectations and confirm initial scope and funding. Repeat it each phase. Classic error: treating the charter as paperwork and starting delivery before approval, leaving the PM without authority to pull resources.\n\n**Planning** holds 24 of the 49 processes because uncertainty is cheapest to reduce here. It produces the plan with scope, schedule and cost baselines plus the risk, stakeholder and issue registers. Planning is iterative: progressive elaboration refines the plan as information arrives, and significant change sends the team back to planning, sometimes to initiating. Classic errors: planning once and never again, or to a detail nobody maintains.",
+      "content_vi": "**Khởi tạo** tồn tại để không công việc nào bắt đầu mà không có uỷ quyền. Hai quy trình: xây dựng hiến chương và nhận diện các bên liên quan. Đầu ra là hiến chương — tài liệu làm dự án chính thức tồn tại — và sổ đăng ký các bên liên quan. Mục đích: gắn kỳ vọng và xác nhận phạm vi, nguồn vốn ban đầu. Lặp lại ở đầu mỗi pha. Lỗi kinh điển: coi hiến chương là thủ tục giấy tờ và bắt đầu bàn giao trước khi được duyệt, khiến PM không có thẩm quyền huy động nguồn lực.\n\n**Lập kế hoạch** giữ 24 trong 49 quy trình vì đây là nơi giảm bất định rẻ nhất. Nó tạo ra kế hoạch với các đường cơ sở phạm vi, tiến độ, chi phí cùng sổ rủi ro, sổ các bên liên quan, sổ vấn đề và sổ giả định. Lập kế hoạch là lặp: tinh chỉnh kế hoạch khi có thông tin, và thay đổi lớn đẩy đội quay lại lập kế hoạch, đôi khi cả khởi tạo. Lỗi kinh điển: lập một lần rồi thôi, hoặc chi tiết đến mức không ai duy trì nổi."
+    },
+    {
+      "step_id": "PM-U1-L7--s3-executing-10-and-monitoring-controlling-12-the-f",
+      "step_type": "THEORY_CARD",
+      "heading": "Executing (10) and Monitoring & Controlling (12): The Feedback Loop",
+      "heading_vi": "Thực thi (10) và Giám sát & Kiểm soát (12): vòng phản hồi",
+      "content": "**Executing** spends the budget: 10 processes that direct and manage work, resources, communications, risk responses, procurements and stakeholder engagement. Executing does not invent scope; it performs the plan and produces deliverables, work performance data and change requests.\n\n**Monitoring and controlling** closes the loop with 12 processes. Monitoring collects performance data and turns it into information; controlling compares it with the plan, analyses variances and recommends corrective or preventive action. Approved changes pass through integrated change control back into planning with revised baselines.\n\nTwo rules keep it honest. Change control protects the baselines: only approved changes are implemented, and the PM also influences the factors that would bypass the process. And the loop runs at every level: each knowledge area, group, phase and the whole project.",
+      "content_vi": "**Thực thi** tiêu ngân sách: 10 quy trình chỉ đạo và quản lý công việc, tri thức, chất lượng, nguồn lực, truyền thông, ứng phó rủi ro, mua sắm và mức độ gắn kết các bên. Thực thi không tạo ra phạm vi mới; nó thực hiện kế hoạch và sinh ra sản phẩm bàn giao, dữ liệu hiệu suất công việc và yêu cầu thay đổi.\n\n**Giám sát và kiểm soát** khép vòng với 12 quy trình. Giám sát thu dữ liệu hiệu suất và biến nó thành thông tin; kiểm soát so sánh thông tin đó với kế hoạch, phân tích chênh lệch và đề xuất hành động khắc phục hoặc phòng ngừa. Thay đổi được duyệt đi qua kiểm soát thay đổi tích hợp quay lại lập kế hoạch với đường cơ sở mới.\n\nHai quy tắc giữ nó trung thực. Kiểm soát thay đổi bảo vệ đường cơ sở: chỉ thay đổi được duyệt mới được thực hiện, và PM còn phải tác động vào các yếu tố có thể lách quy trình. Và vòng lặp chạy ở mọi cấp: từng lĩnh vực, nhóm, pha và toàn dự án."
+    },
+    {
+      "step_id": "PM-U1-L7--s4-closing-1-the-process-everyone-skips",
+      "step_type": "THEORY_CARD",
+      "heading": "Closing (1): The Process Everyone Skips",
+      "heading_vi": "Kết thúc (1): quy trình ai cũng bỏ qua",
+      "content": "Closing is a single process, and the first one sacrificed to the next urgent project. It formally completes the project, phase or contract: confirm the work is finished, obtain final acceptance, archive project information, release the team and resources, close procurements and record lessons.\n\nWhy it is skipped: the sponsor has moved on, the team is already booked, nobody is rewarded for closing. The costs arrive later and quietly:\n\n- resources stay tentatively attached, so capacity cannot be planned;\n- contracts stay open, so final invoices and claims drag;\n- lessons stay in people's heads, so the next project repeats the mistakes;\n- benefits have no owner and no review date.\n\nClosing also covers early termination. In adaptive environments the same process is easier to justify: work is prioritized by value, so stopping early usually means some value was already delivered.",
+      "content_vi": "Kết thúc chỉ có một quy trình, và là quy trình đầu tiên bị hy sinh cho dự án gấp kế tiếp. Nó hoàn tất chính thức dự án, pha hoặc hợp đồng: xác nhận công việc đã xong, lấy nghiệm thu cuối, lưu trữ thông tin dự án, giải phóng đội ngũ và nguồn lực, đóng hợp đồng mua sắm và ghi bài học.\n\nVì sao bị bỏ qua: nhà tài trợ đã chuyển sang việc khác, đội ngũ đã được xếp lịch mới, không ai được khen vì đóng dự án. Cái giá đến sau và rất âm thầm:\n\n- nguồn lực bị giữ lửng lơ, không thể hoạch định công suất;\n- hợp đồng còn mở, hoá đơn và khiếu nại cuối kỳ kéo dài;\n- bài học nằm trong đầu người, dự án sau lặp lại đúng lỗi cũ;\n- lợi ích không có người sở hữu và không có ngày đánh giá.\n\nKết thúc cũng bao gồm chấm dứt sớm. Trong môi trường thích ứng, việc này dễ biện minh hơn: công việc ưu tiên theo giá trị, nên dừng sớm thường có nghĩa một phần giá trị đã được bàn giao."
+    },
+    {
+      "step_id": "PM-U1-L7--s5-reading-the-data-flow-between-processes",
+      "step_type": "THEORY_CARD",
+      "heading": "Reading the Data Flow Between Processes",
+      "heading_vi": "Đọc luồng dữ liệu giữa các quy trình",
+      "content": "Read every process diagram the same way: inputs left, the process and its tools in the middle, outputs right, dotted lines to related processes. Four passes to read it.\n\n1. **Trace one artifact.** Follow the charter from the process that produces it to the plan that consumes it, then to closing.\n2. **Read the arrows backwards.** Ask which process must have run before this output could exist; that is your dependency logic.\n3. **Separate deliverable from document.** Outputs are deliverables or documents; only the first is accepted by the customer.\n4. **Close the loop.** Monitoring and controlling outputs return to planning as change requests: that is integrated change control.\n\nApplied to a real plan, the diagrams become an interface checklist: for each major artifact, name the producing process, the consuming process and the owner. Where nobody can name all three, a handover will fail.",
+      "content_vi": "Mọi quy trình được vẽ cùng một cách: đầu vào bên trái, quy trình và công cụ ở giữa, đầu ra bên phải, nét đứt nối tới quy trình liên quan. Đọc theo bốn lượt.\n\n1. **Lần theo một tài liệu.** Theo hiến chương từ quy trình tạo ra nó, sang quy trình xây dựng kế hoạch, rồi tới lúc kết thúc.\n2. **Đọc mũi tên theo chiều ngược.** Hỏi quy trình nào phải chạy trước để có đầu ra này; đó là logic phụ thuộc.\n3. **Tách sản phẩm bàn giao khỏi tài liệu.** Đầu ra hoặc là sản phẩm bàn giao, hoặc là tài liệu; chỉ loại đầu tiên được khách hàng nghiệm thu.\n4. **Khép vòng lặp.** Đầu ra của giám sát và kiểm soát quay về lập kế hoạch dưới dạng yêu cầu thay đổi: đó chính là kiểm soát thay đổi tích hợp.\n\nÁp vào kế hoạch thật, sơ đồ trở thành danh sách kiểm tra điểm giao: với mỗi tài liệu, gọi tên quy trình tạo ra, quy trình tiêu thụ và người sở hữu. Nơi không ai gọi tên được cả ba, bàn giao đó sẽ thất bại."
+    },
+    {
+      "step_id": "PM-U1-L7--s6-step-6",
+      "step_type": "DIAGRAM",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U1-L7--s7-step-7",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "**Turning the process grid into an interface map on a core-banking migration**\n\n- **Context:** a retail bank was replacing its core system. The programme ran predictive delivery with fixed gates, but three workstreams kept discovering missing inputs weeks after they were needed, and internal audit wanted evidence that the management processes existed, not just that milestones were met.\n- **PM role:** I was the delivery manager for the interfaces workstream, reporting to the programme manager.\n- **What I did:** instead of writing a process manual, I built a one-page grid of the five process groups against the ten knowledge areas and filled only the cells we used. Each cell named three things: the artifact, the process that produced it and its owner. Then I traced two artifacts end to end. The acceptance criteria of a data extract were produced in collect requirements and consumed in validate scope and control quality, with nobody owning the handover from the data team to the branch testers. The risk register fed risk responses, but the reserve was owned by finance and never synchronized with the change log. Both gaps stayed invisible because every workstream reported green.\n- **Outcome:** two handovers got named owners and dates before the next gate, and the auditor accepted the grid plus the existing artifact register instead of demanding a new document set.\n- **Lesson:** the value of the process grid is not remembering where a process sits; it is finding the interfaces where one team produces an artifact that another team needs with nobody accountable in between.",
+      "content_vi": "**Biến lưới quy trình thành bản đồ điểm giao trong dự án thay hệ thống ngân hàng lõi**\n\n- **Bối cảnh:** một ngân hàng bán lẻ thay hệ thống lõi. Chương trình chạy theo hướng dự đoán với các cổng cố định, nhưng ba luồng công việc liên tục phát hiện thiếu đầu vào vài tuần sau thời điểm cần, và kiểm toán nội bộ muốn bằng chứng là các quy trình quản lý có tồn tại, không chỉ là các mốc đã đạt.\n- **Vai trò:** tôi là quản lý bàn giao của luồng giao diện tích hợp, báo cáo cho quản lý chương trình.\n- **Đã làm:** thay vì viết sổ tay quy trình, tôi dựng một trang lưới năm nhóm quy trình × mười lĩnh vực kiến thức và chỉ điền những ô thực sự dùng. Mỗi ô ghi ba thứ: tài liệu, quy trình tạo ra nó và người sở hữu. Sau đó tôi lần theo hai tài liệu. Tiêu chí nghiệm thu của một gói trích xuất dữ liệu được tạo ở bước thu thập yêu cầu, được dùng ở bước nghiệm thu phạm vi và kiểm soát chất lượng, mà không ai sở hữu việc bàn giao từ đội dữ liệu sang đội kiểm thử chi nhánh. Sổ rủi ro cấp dữ liệu cho ứng phó rủi ro, nhưng khoản dự phòng do tài chính sở hữu và không đồng bộ với sổ thay đổi. Cả hai lỗ hổng đều vô hình vì mọi luồng đều báo xanh.\n- **Kết quả:** hai điểm bàn giao có người sở hữu và ngày cụ thể trước cổng kế tiếp; kiểm toán chấp nhận lưới cộng sổ tài liệu sẵn có thay vì đòi bộ tài liệu mới.\n- **Bài học:** giá trị của lưới quy trình không nằm ở việc nhớ một quy trình nằm ở ô nào, mà ở việc tìm ra điểm giao nơi một đội tạo ra tài liệu đội khác cần mà ở giữa không ai chịu trách nhiệm."
+    },
+    {
+      "step_id": "PM-U1-L7--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U1-L7--s9-step-9",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

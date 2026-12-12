@@ -1,0 +1,44 @@
+{
+  "py-01-variables": [
+    {
+      "id": "py-q-01",
+      "question": "Which syntax creates an interpolated f-string in Python 3?",
+      "options": [
+        { "id": "a", "text": "f\"Hello {name}\"" },
+        { "id": "b", "text": "\"Hello ${name}\"" },
+        { "id": "c", "text": "s\"Hello {name}\"" },
+        { "id": "d", "text": "@\"Hello $name\"" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Python 3.6+ uses f\"...\" or f'...' with curly braces {expr} for inline formatting."
+    }
+  ],
+  "py-02-lists-dicts": [
+    {
+      "id": "py-q-02",
+      "question": "How do you safely read a key from a dictionary with a fallback default without raising KeyError?",
+      "options": [
+        { "id": "a", "text": "d[key] || default" },
+        { "id": "b", "text": "d.get(key, default)" },
+        { "id": "c", "text": "d.fetch(key)" },
+        { "id": "d", "text": "d.find(key)" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "dict.get(key, default) returns default (or None if omitted) when the key is missing."
+    }
+  ],
+  "py-03-functions": [
+    {
+      "id": "py-q-03",
+      "question": "What happens at runtime if a Python function has type hints like `x: int` and receives a string?",
+      "options": [
+        { "id": "a", "text": "Python immediately raises a TypeError before executing the body" },
+        { "id": "b", "text": "Nothing automatically—type hints are metadata for static checkers like mypy/pyright" },
+        { "id": "c", "text": "The argument is auto-cast to int" },
+        { "id": "d", "text": "It fails to compile bytecode" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Standard Python type annotations are not enforced at runtime; tools like mypy and IDE linters check them statically."
+    }
+  ]
+}

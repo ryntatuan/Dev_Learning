@@ -1,0 +1,197 @@
+{
+  "lesson_id": "BA-U15-L1",
+  "unit_id": "BA-UNIT-15",
+  "unit_title": "Practical Elicitation Checklists, Root Cause Analysis & Scope Creep Defense",
+  "unit_title_vi": "Bộ Câu hỏi Khảo sát Thực chiến, Phân tích Nguyên nhân Gốc rễ & Chống Trượt Phạm vi",
+  "title": "The Ultimate Requirements Elicitation Question Checklist",
+  "title_vi": "Bộ Câu hỏi Khảo sát Yêu cầu Thực chiến (Trích xuất từ Kho Tài liệu)",
+  "mermaid_diagram": "flowchart TD\n    Q[\"Elicitation Funnel\"] --> Q1[\"1. Goals & Why\\nWhat pain does the project solve?\"]\n    Q --> Q2[\"2. Stakeholders & Users\\nWho uses it? Who is affected?\"]\n    Q --> Q3[\"3. Current vs Future Process\\nWhere does today's process hurt?\"]\n    Q --> Q4[\"4. Rules, Exceptions & Data\\nWhich exceptions and integrations?\"]\n    Q --> Q5[\"5. Constraints & Success Criteria\\nWhich metrics define success?\"]",
+  "key_takeaways": [
+    "The checklist is a funnel, not a script: open wide, narrow by intent, drill down to one process, then close the loop. Read it top to bottom in a real interview and you run out of time before the requirements appear.",
+    "Choose the branch by the kind of work: greenfield uses needs, problems and success criteria; an existing system uses improvement; an open scope uses future-needs scoping; a sponsor talk uses business objectives.",
+    "Ask one question and then stop talking. A checklist answered in one breath returns one-line answers, and the follow-up question is where the requirement actually lives.",
+    "Record the answer next to the question in the interview log, with the stakeholder's name. In three weeks you will remember the question and not who answered it, and the answer without the owner is a rumour.",
+    "Three closing sections are non-negotiable: assumptions (what we took for granted), open issues and risks (what is undecided, who owns it, by when), and system research (whose knowledge and politics decide).",
+    "The sub-questions carry disproportionate weight — 'If so, how?', 'To what extent?', 'What are they?' are the questions that turn a yes into a scope statement.",
+    "A question list ages. Before each project delete the questions your stakeholders always answer with 'not applicable', and add the three that caught something last time."
+  ],
+  "real_world_example": "**The forty-five minute interview that replaced a three-week document review**\n\n- **Context:** A regional hospital group was replacing its patient-appointment system. The vendor's discovery phase was scheduled as four two-hour workshops, and the client's head of operations had already cancelled two of them because of a winter surge. The business analyst on the vendor side had 45 minutes with her and no second chance before the fixed-price proposal was due.\n- **BA role:** Business analyst responsible for elicitation and scoping on a fixed-price proposal with a hard three-week deadline.\n- **What I did:**\n  1. Did not open the checklist at question one. Read the two questionnaires' preambles first, which both say the goal of the first conversation is to get the client talking, and picked the *Current Problems* and *Criteria for Success* branches rather than the *General Questions* funnel — she was an operations leader with a live problem, not a sponsor exploring options.\n  2. Took eight questions into the room and used six. For each, asked the question and then waited through the silence: \"What problems should this project solve?\" produced \"no-shows cost us 340 appointments a month\" only after nine seconds of quiet that felt hostile and was worth it.\n  3. Used the sub-questions deliberately. \"Is the data shared by others?\" — yes; \"which ones?\" changed the scope from one clinic to three because the appointment data fed a regional reporting obligation nobody had mentioned.\n  4. Closed with the three non-negotiable sections. Assumptions: the regional reporting feed would not change. Open issues: the integration with the legacy billing system had no owner on the client side. System research: two named people — the medical director for clinical rules, the IT infrastructure lead for anything touching the network — decided every contested answer.\n  5. Wrote the four-page interview log the same afternoon, with each answer next to its question, and sent it back for confirmation within 24 hours while the memory was fresh.\n- **Result:** The proposal was accepted without a single clarification meeting, because the open-issues section had pre-empted the two questions the client would have asked. Two of the six questions produced scope the client had not intended to include, worth an estimated 60 person-days, and both were priced in rather than discovered later.\n- **Lesson:** A question list does not make an interview — choosing the two or three right branches and then shutting up does. Sub-questions are where scope hides, and the closing sections are what turn a conversation into a document the client will confirm in a day.",
+  "steps": [
+    {
+      "step_id": "BA-U15-L1--s1-the-elicitation-funnel-how-to-actually-use-this-",
+      "step_type": "THEORY_CARD",
+      "heading": "The elicitation funnel — how to actually use this checklist",
+      "heading_vi": "Phễu khai thác yêu cầu — cách dùng danh sách câu hỏi này",
+      "content": "This checklist is not a script to read out loud — it is a **funnel**. Both source questionnaires say the same thing in their preamble: the goal of the first conversation is to get the client talking about the project, about the issue *and* the solution, and not every question applies to every project.\n\n**How to actually use it**\n\n1. **Open wide.** Start with *General Questions*: what are we trying to accomplish, who are the key stakeholders, what exists today. You are buying context, not requirements.\n2. **Narrow by intent.** Choose exactly one branch depending on what kind of work this is — *Current Needs / Current Problems / Criteria for Success* for a greenfield project, *Improving an Existing System* when something is already running, *Determine Business Objectives* when you need the sponsor's numbers, *Determine Future Needs/Scoping* when the scope is still open.\n3. **Drill to process.** *Determine High-Level Functions* and *Questions for Detailed Requirements* move from the organisation to a single process, and *Determine Development, Deployment, Usage Constraints* captures the time, budget, resource and technical walls around it.\n4. **Close the loop.** The last three sections exist because an interview that ends without them is worthless: *Assumptions* (what we took for granted), *Issues / Risks* (what is still open, who owns it, by when) and *System Research* (whose knowledge and whose politics decide the answer).\n\n**Two rules that make the difference.** Ask one question at a time and stop talking — a checklist answered in one breath produces one-line answers. And record the answer *next to* the question in the interview log, because in three weeks you will remember the question but not which stakeholder answered it.",
+      "content_vi": "Danh sách này không phải kịch bản để đọc lên — nó là một **cái phễu**. Cả hai bộ câu hỏi gốc đều nói cùng một điều trong phần mở đầu: mục tiêu của buổi trao đổi đầu tiên là làm cho khách hàng nói về dự án, về vấn đề **và** về giải pháp, và không phải câu hỏi nào cũng áp dụng cho mọi dự án.\n\n**Cách dùng thực tế**\n\n1. **Mở rộng trước.** Bắt đầu bằng *Câu hỏi chung*: chúng ta đang cố đạt được điều gì, ai là bên liên quan chính, hiện nay đang có gì. Ở bước này bạn mua bối cảnh, chưa phải mua yêu cầu.\n2. **Thu hẹp theo ý định.** Chọn đúng một nhánh tuỳ loại công việc — *Nhu cầu hiện tại / Vấn đề hiện tại / Tiêu chí thành công* cho dự án làm mới, *Cải tiến hệ thống hiện có* khi đã có thứ gì đó đang chạy, *Xác định mục tiêu kinh doanh* khi bạn cần con số từ nhà bảo trợ, *Xác định nhu cầu tương lai / phạm vi* khi phạm vi còn mở.\n3. **Khoan sâu xuống quy trình.** *Xác định chức năng cấp cao* và *Câu hỏi cho yêu cầu chi tiết* đưa bạn từ tổ chức xuống một quy trình duy nhất, còn *Xác định ràng buộc phát triển, triển khai và sử dụng* ghi lại các bức tường về thời gian, ngân sách, nguồn lực và kỹ thuật.\n4. **Đóng vòng lặp.** Ba mục cuối tồn tại vì một buổi phỏng vấn kết thúc mà thiếu chúng là vô giá trị: *Giả định* (những gì ta đang mặc nhiên coi là đúng), *Vấn đề còn mở / rủi ro* (còn gì chưa quyết, ai chịu trách nhiệm, khi nào xong) và *Nghiên cứu hệ thống* (kiến thức của ai và quan hệ chính trị của ai quyết định câu trả lời).\n\n**Hai nguyên tắc tạo nên khác biệt.** Hỏi từng câu một rồi im lặng — một danh sách câu hỏi được trả lời trong một hơi sẽ chỉ cho ra những câu trả lời một dòng. Và ghi câu trả lời **ngay cạnh** câu hỏi trong interview log, vì ba tuần sau bạn sẽ nhớ câu hỏi nhưng không nhớ bên liên quan nào đã trả lời."
+    },
+    {
+      "step_id": "BA-U15-L1--s2-general-questions-11-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "General Questions (11 questions)",
+      "heading_vi": "Câu hỏi chung (11 câu hỏi)",
+      "content": "**General Questions**\n\n1. What do you hope to accomplish with the proposed project?\n2. Who are the key stakeholders and users?\n    - Do their goals differ?\n    - If so, how?\n5. How do the project/system's goals map to the department goals or needs?\n6. Will the project/system change the way you are doing things now?\n7. What will the project accomplish that is not currently accomplished manually or with other projects/software?\n8. Are there other projects/systems with which this project/system will interface?\n9. Is there any existing project/system documentation?\n    - If so, where?\n11. Who else should I talk to?",
+      "content_vi": "**Câu hỏi chung**\n\n1. Bạn hy vọng đạt được điều gì với dự án đề xuất này?\n2. Những bên liên quan và người dùng chính là ai?\n    - Mục tiêu của họ có khác nhau không?\n    - Nếu có thì khác ở điểm nào?\n5. Mục tiêu của dự án/hệ thống gắn với mục tiêu hay nhu cầu của phòng ban như thế nào?\n6. Dự án/hệ thống có làm thay đổi cách bạn đang làm việc hiện nay không?\n7. Dự án sẽ làm được điều gì mà hiện nay chưa làm được bằng tay hoặc bằng dự án/phần mềm khác?\n8. Có dự án/hệ thống nào khác mà dự án/hệ thống này sẽ phải kết nối không?\n9. Đã có tài liệu nào cho dự án/hệ thống hiện tại chưa?\n    - Nếu có thì ở đâu?\n11. Tôi nên trao đổi thêm với những ai?"
+    },
+    {
+      "step_id": "BA-U15-L1--s3-current-needs-4-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Current Needs (4 questions)",
+      "heading_vi": "Nhu cầu hiện tại (4 câu hỏi)",
+      "content": "**Current Needs**\n\n1. What department/business requirements will this project/system address?\n2. What information do you need from this project/system that you don't have now?\n3. Is any of this data currently captured in any other project/system?\n4. Is the data and/or functionality shared by others?",
+      "content_vi": "**Nhu cầu hiện tại**\n\n1. Dự án/hệ thống này sẽ giải quyết những yêu cầu nào của phòng ban/doanh nghiệp?\n2. Bạn cần thông tin gì từ dự án/hệ thống này mà hiện nay chưa có?\n3. Có dữ liệu nào trong số này đang được ghi nhận ở dự án/hệ thống khác không?\n4. Dữ liệu và/hoặc chức năng này có được chia sẻ cho người khác không?"
+    },
+    {
+      "step_id": "BA-U15-L1--s4-current-problems-4-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Current Problems (4 questions)",
+      "heading_vi": "Vấn đề hiện tại (4 câu hỏi)",
+      "content": "**Current Problems**\n\n1. What problems should this project/system solve?\n2. Do you have to do things manually that you would like to automate?\n3. Do you have performance problems that need to change?\n4. Do you have functional limitations that you'd like to change?",
+      "content_vi": "**Vấn đề hiện tại**\n\n1. Dự án/hệ thống này cần giải quyết những vấn đề gì?\n2. Có việc nào bạn phải làm thủ công mà muốn tự động hoá không?\n3. Bạn có vấn đề về hiệu năng cần thay đổi không?\n4. Bạn có giới hạn về chức năng mà muốn thay đổi không?"
+    },
+    {
+      "step_id": "BA-U15-L1--s5-criteria-for-success-9-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Criteria for Success (9 questions)",
+      "heading_vi": "Tiêu chí thành công (9 câu hỏi)",
+      "content": "**Criteria for Success**\n\n1. What is most important for success of the project?\n2. What are the training considerations?\n3. What resources might be needed (budget, staff, etc)\n4. Are there any dependencies on other project/system in completing the project/system? Please specify.\n5. Are there resource constraints in maintaining the project/system\n    - Do you have the in-house expertise we need?\n7. Are there technical constraints to developing this project/system?\n    - What are they?\n9. What needs to happen to make this project/system successful?",
+      "content_vi": "**Tiêu chí thành công**\n\n1. Điều gì quan trọng nhất để dự án thành công?\n2. Cần lưu ý những gì về đào tạo?\n3. Có thể cần những nguồn lực nào (ngân sách, nhân sự, v.v.)?\n4. Có phụ thuộc vào dự án/hệ thống khác để hoàn thành dự án/hệ thống này không? Vui lòng nêu rõ.\n5. Có ràng buộc về nguồn lực trong việc duy trì dự án/hệ thống không?\n    - Bạn có chuyên môn nội bộ mà chúng ta cần không?\n7. Có ràng buộc kỹ thuật nào khi phát triển dự án/hệ thống này không?\n    - Cụ thể là gì?\n9. Cần xảy ra điều gì để dự án/hệ thống này thành công?"
+    },
+    {
+      "step_id": "BA-U15-L1--s6-improving-an-existing-system-9-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Improving an Existing System (9 questions)",
+      "heading_vi": "Cải tiến hệ thống hiện có (9 câu hỏi)",
+      "content": "**Improving an Existing System**\n\n1. Will the new project/system have additional functionality?\n2. Will the new project/system help you be more efficient?\n    - To what extent?\n4. What is most important (rank in order of importance):\n    - Application is easier to use\n    - Application has nicer front-end\n    - Application has additional functionality (list)\n    - Application is more efficient\n    - Application is redesigned to better reflect the business",
+      "content_vi": "**Cải tiến hệ thống hiện có**\n\n1. Dự án/hệ thống mới có thêm chức năng nào không?\n2. Dự án/hệ thống mới có giúp bạn làm việc hiệu quả hơn không?\n    - Ở mức độ nào?\n4. Điều gì quan trọng nhất (xếp hạng theo thứ tự quan trọng):\n    - Ứng dụng dễ dùng hơn\n    - Ứng dụng có giao diện đẹp hơn\n    - Ứng dụng có thêm chức năng (liệt kê)\n    - Ứng dụng hiệu quả hơn\n    - Ứng dụng được thiết kế lại để phản ánh nghiệp vụ tốt hơn"
+    },
+    {
+      "step_id": "BA-U15-L1--s7-high-level-functions-4-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "High-Level Functions (4 questions)",
+      "heading_vi": "Chức năng cấp cao (4 câu hỏi)",
+      "content": "**High-Level Functions**\n\n1. What will this project/system do that is entirely new?\n2. Does the current system do things that this system will not do?\n3. How do these functions interact with each other?\n4. Are there other systems this system will interface with?",
+      "content_vi": "**Chức năng cấp cao**\n\n1. Dự án/hệ thống này sẽ làm điều gì hoàn toàn mới?\n2. Hệ thống hiện tại có làm những việc mà hệ thống mới sẽ không làm không?\n3. Các chức năng này tương tác với nhau như thế nào?\n4. Có hệ thống nào khác mà hệ thống này sẽ kết nối không?"
+    },
+    {
+      "step_id": "BA-U15-L1--s8-determine-business-objectives-9-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Determine Business Objectives (9 questions)",
+      "heading_vi": "Xác định mục tiêu kinh doanh (9 câu hỏi)",
+      "content": "**Determine Business Objectives**\n\n1. What are your goals in developing this system?\n2. Who are the key stakeholders and users? Do their goals differ? If so, how?\n3. How do the system goals map to business goals?\n4. What is the most important business goal of the system?\n5. Will the system change the way you are doing things now?\n6. Will the system help you be more efficient? How?\n7. What are the system deliverables?\n8. What will the new system accomplish that is not currently accomplished manually or with other systems?\n9. What will the new system do?",
+      "content_vi": "**Xác định mục tiêu kinh doanh**\n\n1. Mục tiêu của bạn khi phát triển hệ thống này là gì?\n2. Những bên liên quan và người dùng chính là ai? Mục tiêu của họ có khác nhau không? Nếu có thì khác thế nào?\n3. Mục tiêu của hệ thống gắn với mục tiêu kinh doanh như thế nào?\n4. Mục tiêu kinh doanh quan trọng nhất của hệ thống là gì?\n5. Hệ thống có thay đổi cách bạn đang làm việc hiện nay không?\n6. Hệ thống có giúp bạn làm việc hiệu quả hơn không? Bằng cách nào?\n7. Các sản phẩm bàn giao của hệ thống là gì?\n8. Hệ thống mới sẽ làm được điều gì mà hiện nay chưa làm được bằng tay hoặc bằng hệ thống khác?\n9. Hệ thống mới sẽ làm gì?"
+    },
+    {
+      "step_id": "BA-U15-L1--s9-determine-future-needs-scoping-8-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Determine Future Needs/Scoping (8 questions)",
+      "heading_vi": "Xác định nhu cầu tương lai / phạm vi (8 câu hỏi)",
+      "content": "**Determine Future Needs/Scoping**\n\n1. What business requirements will this system address?\n2. What information do you need from this system that you don't have now?\n3. Is any of this data currently captured in any other corporate system?\n4. How would you like to see this information?\n5. What functionality do you need from the system?\n6. Is the data and/or functionality shared by other (many) business areas? If so, which?\n7. If the reports were dynamic, what would they do differently?\n8. How much historical information is required?",
+      "content_vi": "**Xác định nhu cầu tương lai / phạm vi**\n\n1. Hệ thống này sẽ giải quyết những yêu cầu kinh doanh nào?\n2. Bạn cần thông tin gì từ hệ thống này mà hiện nay chưa có?\n3. Có dữ liệu nào trong số này đang được ghi nhận ở hệ thống khác của công ty không?\n4. Bạn muốn xem thông tin này dưới dạng nào?\n5. Bạn cần những chức năng nào từ hệ thống?\n6. Dữ liệu và/hoặc chức năng có được chia sẻ cho nhiều bộ phận khác không? Nếu có thì là những bộ phận nào?\n7. Nếu báo cáo là báo cáo động, bạn sẽ làm khác đi thế nào?\n8. Cần bao nhiêu dữ liệu lịch sử?"
+    },
+    {
+      "step_id": "BA-U15-L1--s10-determine-current-problems-7-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Determine Current Problems (7 questions)",
+      "heading_vi": "Xác định vấn đề hiện tại (7 câu hỏi)",
+      "content": "**Determine Current Problems**\n\n1. What are the current problems facing without the system today?\n2. What problems should this system solve?\n3. Are you using packages that force you to constrain your business functionality to the boundaries of the package?\n4. Which reports do you currently use? What data on the report is important? How do you use the information?\n5. Are there specific bottlenecks to getting at information?\n6. How do you analyze the information you currently receive? What type of data is used? How do you currently get the data? How often do you get new data?\n7. What type of ad hoc analysis do you typically perform? Who requests ad hoc information? What do you do with the information?",
+      "content_vi": "**Xác định vấn đề hiện tại**\n\n1. Hiện nay, khi chưa có hệ thống, đang gặp những vấn đề gì?\n2. Hệ thống này cần giải quyết những vấn đề gì?\n3. Bạn có đang dùng phần mềm đóng gói buộc phải bó hẹp chức năng nghiệp vụ trong giới hạn của gói đó không?\n4. Bạn đang dùng những báo cáo nào? Dữ liệu nào trên báo cáo là quan trọng? Bạn dùng thông tin đó như thế nào?\n5. Có điểm nghẽn cụ thể nào khiến khó tiếp cận thông tin không?\n6. Bạn phân tích thông tin hiện nhận được như thế nào? Dùng loại dữ liệu gì? Hiện bạn lấy dữ liệu bằng cách nào? Bao lâu có dữ liệu mới?\n7. Bạn thường thực hiện loại phân tích đột xuất nào? Ai yêu cầu thông tin đột xuất? Bạn dùng thông tin đó để làm gì?"
+    },
+    {
+      "step_id": "BA-U15-L1--s11-determine-system-users-3-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Determine System Users (3 questions)",
+      "heading_vi": "Xác định người dùng hệ thống (3 câu hỏi)",
+      "content": "**Determine System Users**\n\n1. Who will be using the system?\n2. What are the titles and roles of the people who will use the system?\n3. What are their levels of expertise?",
+      "content_vi": "**Xác định người dùng hệ thống**\n\n1. Ai sẽ sử dụng hệ thống?\n2. Chức danh và vai trò của những người sẽ dùng hệ thống là gì?\n3. Trình độ chuyên môn của họ ở mức nào?"
+    },
+    {
+      "step_id": "BA-U15-L1--s12-determine-criteria-for-success-6-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Determine Criteria for Success (6 questions)",
+      "heading_vi": "Xác định tiêu chí thành công (6 câu hỏi)",
+      "content": "**Determine Criteria for Success**\n\n1. What is most important for success of the application?\n2. What do we need to accomplish to make this project successful?\n3. What do we need to change to make this project successful?\n4. What buy-in do we need?\n5. Are we lacking any critical elements such as budget, resource allocation, or support?\n6. What are training considerations for developers and users?",
+      "content_vi": "**Xác định tiêu chí thành công**\n\n1. Điều gì quan trọng nhất để ứng dụng thành công?\n2. Chúng ta cần đạt được gì để dự án này thành công?\n3. Chúng ta cần thay đổi gì để dự án này thành công?\n4. Chúng ta cần sự đồng thuận của những ai?\n5. Chúng ta có đang thiếu yếu tố then chốt nào như ngân sách, phân bổ nguồn lực hay sự ủng hộ không?\n6. Cần lưu ý gì về đào tạo cho lập trình viên và người dùng?"
+    },
+    {
+      "step_id": "BA-U15-L1--s13-assumptions-1-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Assumptions (1 questions)",
+      "heading_vi": "Giả định (1 câu hỏi)",
+      "content": "**Assumptions**\n\n1. List assumptions",
+      "content_vi": "**Giả định**\n\n1. Liệt kê các giả định"
+    },
+    {
+      "step_id": "BA-U15-L1--s14-issues-1-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Issues (1 questions)",
+      "heading_vi": "Vấn đề còn mở (1 câu hỏi)",
+      "content": "**Issues**\n\n1. List open issues, responsible parties and resolution date",
+      "content_vi": "**Vấn đề còn mở**\n\n1. Liệt kê các vấn đề còn mở, người chịu trách nhiệm và ngày giải quyết"
+    },
+    {
+      "step_id": "BA-U15-L1--s15-determine-high-level-functions-9-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Determine High-Level Functions (9 questions)",
+      "heading_vi": "Xác định chức năng cấp cao (9 câu hỏi)",
+      "content": "**Determine High-Level Functions**\n\n1. What will the process do that you are doing manually now?\n2. If using purchased packages, what do they do?\n3. What will this process/function do that is entirely new?\n4. Are there related processes/functions within the scope of this process? (list these)\n5. How do these processes/functions interact with each other?\n6. What is the level of complexity of each process/function?\n7. Are there other systems/projects that must interface? (What are they?)\n8. What is the functional core of this process?\n9. What are the priorities for this process?",
+      "content_vi": "**Xác định chức năng cấp cao**\n\n1. Quy trình sẽ làm được điều gì mà hiện nay bạn đang làm thủ công?\n2. Nếu dùng phần mềm mua sẵn, chúng làm được những gì?\n3. Quy trình/chức năng này sẽ làm điều gì hoàn toàn mới?\n4. Có quy trình/chức năng liên quan nào nằm trong phạm vi của quy trình này không? (hãy liệt kê)\n5. Các quy trình/chức năng này tương tác với nhau như thế nào?\n6. Mức độ phức tạp của từng quy trình/chức năng là bao nhiêu?\n7. Có hệ thống/dự án khác bắt buộc phải kết nối không? (đó là những gì?)\n8. Phần lõi chức năng của quy trình này là gì?\n9. Đâu là các ưu tiên cho quy trình này?"
+    },
+    {
+      "step_id": "BA-U15-L1--s16-determine-development-deployment-usage-constrain",
+      "step_type": "THEORY_CARD",
+      "heading": "Determine Development, Deployment, Usage Constraints (8 questions)",
+      "heading_vi": "Xác định ràng buộc phát triển, triển khai và sử dụng (8 câu hỏi)",
+      "content": "**Determine Development, Deployment, Usage Constraints**\n\n1. Are there time constraints in developing the process/function? What are they?\n2. Are there time constraints in deploying the process/function? What are they?\n3. Are there any dependencies on other systems in completing the system? Please specify.\n4. Are there budget constraints in developing this process/function? How much?\n5. Are there resource constraints in developing the process/function? (in-house expertise available)?\n6. Do we have management and user commitment and buy-in?\n7. Are there technical constraints to developing this process/function? What are they?\n8. Is there remote processing? Are there scheduler constraints to consider (CA7 and/or CA7 Agent)?",
+      "content_vi": "**Xác định ràng buộc phát triển, triển khai và sử dụng**\n\n1. Có ràng buộc thời gian khi phát triển quy trình/chức năng không? Cụ thể là gì?\n2. Có ràng buộc thời gian khi triển khai quy trình/chức năng không? Cụ thể là gì?\n3. Có phụ thuộc vào hệ thống khác để hoàn thành hệ thống này không? Vui lòng nêu rõ.\n4. Có ràng buộc ngân sách khi phát triển quy trình/chức năng này không? Bao nhiêu?\n5. Có ràng buộc nguồn lực khi phát triển quy trình/chức năng không? (đã có chuyên môn nội bộ chưa?)\n6. Chúng ta có cam kết và sự đồng thuận của ban quản lý và người dùng không?\n7. Có ràng buộc kỹ thuật khi phát triển quy trình/chức năng này không? Cụ thể là gì?\n8. Có xử lý từ xa không? Có ràng buộc về bộ lập lịch cần cân nhắc không (CA7 và/hoặc CA7 Agent)?"
+    },
+    {
+      "step_id": "BA-U15-L1--s17-system-research-5-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "System Research (5 questions)",
+      "heading_vi": "Nghiên cứu hệ thống (5 câu hỏi)",
+      "content": "**System Research**\n\n1. Who are the most important players in terms of:\n    - Knowledge\n    - Politics\n4. Is there any existing system documentation? If so, where?\n5. Who else should we talk to?",
+      "content_vi": "**Nghiên cứu hệ thống**\n\n1. Ai là những nhân vật quan trọng nhất xét theo:\n    - Kiến thức chuyên môn\n    - Quan hệ chính trị nội bộ\n4. Đã có tài liệu hệ thống hiện có chưa? Nếu có thì ở đâu?\n5. Chúng ta nên trao đổi thêm với những ai?"
+    },
+    {
+      "step_id": "BA-U15-L1--s18-issues-risks-1-questions",
+      "step_type": "THEORY_CARD",
+      "heading": "Issues/Risks (1 questions)",
+      "heading_vi": "Vấn đề còn mở / rủi ro (1 câu hỏi)",
+      "content": "**Issues/Risks**\n\n1. List open issues, responsible parties, resolution date",
+      "content_vi": "**Vấn đề còn mở / rủi ro**\n\n1. Liệt kê các vấn đề còn mở, người chịu trách nhiệm, ngày giải quyết"
+    },
+    {
+      "step_id": "BA-U15-L1--s19-step-19",
+      "step_type": "DIAGRAM",
+      "heading": "Section 19",
+      "heading_vi": "Phần 19",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U15-L1--s20-step-20",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 20",
+      "heading_vi": "Phần 20",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U15-L1--s21-step-21",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 21",
+      "heading_vi": "Phần 21",
+      "content": "**The forty-five minute interview that replaced a three-week document review**\n\n- **Context:** A regional hospital group was replacing its patient-appointment system. The vendor's discovery phase was scheduled as four two-hour workshops, and the client's head of operations had already cancelled two of them because of a winter surge. The business analyst on the vendor side had 45 minutes with her and no second chance before the fixed-price proposal was due.\n- **BA role:** Business analyst responsible for elicitation and scoping on a fixed-price proposal with a hard three-week deadline.\n- **What I did:**\n  1. Did not open the checklist at question one. Read the two questionnaires' preambles first, which both say the goal of the first conversation is to get the client talking, and picked the *Current Problems* and *Criteria for Success* branches rather than the *General Questions* funnel — she was an operations leader with a live problem, not a sponsor exploring options.\n  2. Took eight questions into the room and used six. For each, asked the question and then waited through the silence: \"What problems should this project solve?\" produced \"no-shows cost us 340 appointments a month\" only after nine seconds of quiet that felt hostile and was worth it.\n  3. Used the sub-questions deliberately. \"Is the data shared by others?\" — yes; \"which ones?\" changed the scope from one clinic to three because the appointment data fed a regional reporting obligation nobody had mentioned.\n  4. Closed with the three non-negotiable sections. Assumptions: the regional reporting feed would not change. Open issues: the integration with the legacy billing system had no owner on the client side. System research: two named people — the medical director for clinical rules, the IT infrastructure lead for anything touching the network — decided every contested answer.\n  5. Wrote the four-page interview log the same afternoon, with each answer next to its question, and sent it back for confirmation within 24 hours while the memory was fresh.\n- **Result:** The proposal was accepted without a single clarification meeting, because the open-issues section had pre-empted the two questions the client would have asked. Two of the six questions produced scope the client had not intended to include, worth an estimated 60 person-days, and both were priced in rather than discovered later.\n- **Lesson:** A question list does not make an interview — choosing the two or three right branches and then shutting up does. Sub-questions are where scope hides, and the closing sections are what turn a conversation into a document the client will confirm in a day.",
+      "content_vi": "**Buổi phỏng vấn bốn mươi lăm phút thay cho ba tuần review tài liệu**\n\n- **Bối cảnh:** Một tập đoàn bệnh viện khu vực đang thay hệ thống đặt lịch khám. Giai đoạn khảo sát của nhà cung cấp được lên lịch thành bốn workshop hai giờ, và trưởng bộ phận vận hành phía khách hàng đã huỷ hai buổi vì cao điểm mùa đông. BA phía nhà cung cấp chỉ có 45 phút với bà ấy và không có cơ hội thứ hai trước khi bản đề xuất giá cố định phải nộp.\n- **Vai trò BA:** BA chịu trách nhiệm khai thác và xác định phạm vi cho một đề xuất giá cố định với hạn cứng ba tuần.\n- **Tôi đã làm:**\n  1. Không mở danh sách câu hỏi từ câu đầu tiên. Đọc phần mở đầu của cả hai bộ câu hỏi trước — cả hai đều nói mục tiêu buổi đầu là làm cho khách hàng nói — và chọn nhánh *Vấn đề hiện tại* cùng *Tiêu chí thành công* thay vì phễu *Câu hỏi chung*, vì bà ấy là lãnh đạo vận hành đang có vấn đề thật, không phải sponsor đang khảo sát phương án.\n  2. Mang tám câu vào phòng và dùng sáu. Với mỗi câu, hỏi rồi chờ qua khoảng lặng: \"Dự án này cần giải quyết vấn đề gì?\" chỉ cho ra \"khách không tới khám làm mất 340 lượt mỗi tháng\" sau chín giây im lặng — cảm giác như thù địch, nhưng đáng.\n  3. Dùng câu hỏi con một cách có chủ đích. \"Dữ liệu có được chia sẻ cho người khác không?\" — có; \"những ai?\" đổi phạm vi từ một phòng khám thành ba phòng, vì dữ liệu đặt lịch nuôi một nghĩa vụ báo cáo cấp vùng mà không ai nhắc tới.\n  4. Kết thúc bằng ba mục không thể bỏ. Giả định: luồng báo cáo cấp vùng sẽ không đổi. Vấn đề còn mở: tích hợp với hệ thống thanh toán cũ không có người phụ trách phía khách hàng. Nghiên cứu hệ thống: hai người được nêu tên — giám đốc y khoa cho quy tắc lâm sàng, trưởng hạ tầng IT cho mọi thứ chạm tới mạng — quyết định mọi câu trả lời còn tranh cãi.\n  5. Viết interview log bốn trang ngay chiều hôm đó, mỗi câu trả lời nằm cạnh câu hỏi, và gửi lại để xác nhận trong vòng 24 giờ khi ký ức còn mới.\n- **Kết quả:** Đề xuất được chấp nhận mà không cần thêm buổi làm rõ nào, vì mục vấn đề còn mở đã đón trước đúng hai câu khách hàng sẽ hỏi. Hai trong sáu câu hỏi phát hiện phạm vi mà khách hàng không định đưa vào, ước khoảng 60 ngày công, và cả hai đều được tính giá thay vì phát hiện sau này.\n- **Bài học:** Một danh sách câu hỏi không làm nên buổi phỏng vấn — chọn đúng hai ba nhánh rồi im lặng mới làm được. Câu hỏi con là nơi giấu phạm vi, và các mục kết thúc chính là thứ biến một cuộc trò chuyện thành tài liệu mà khách hàng sẽ xác nhận trong một ngày."
+    },
+    {
+      "step_id": "BA-U15-L1--s22-step-22",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 22",
+      "heading_vi": "Phần 22",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

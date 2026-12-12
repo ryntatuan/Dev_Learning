@@ -1,0 +1,84 @@
+{
+  "lesson_id": "BA-U4-L1",
+  "unit_id": "BA-UNIT-4",
+  "unit_title": "Requirements Life Cycle Management",
+  "unit_title_vi": "Quản lý vòng đời yêu cầu (BABOK KA-5)",
+  "title": "5.1 Trace Requirements",
+  "title_vi": "Task 5.1: Trace Requirements — Truy vết yêu cầu (Traceability) trong hệ thống Thanh toán",
+  "mermaid_diagram": "flowchart LR\n    T[\"5.1 Trace Requirements\"]\n    subgraph IN[\"Inputs\"]\n        I0[\"Requirements\"]\n        I1[\"Designs\"]\n    end\n    IN --> T\n    subgraph GT[\"Guidelines & Tools\"]\n        G0[\"Domain Knowledge\"]\n        G1[\"Information Management Approach\"]\n        G2[\"Legal/Regulatory Information\"]\n        G3[\"Requirements Management Tools/Repository\"]\n    end\n    GT -.-> T\n    subgraph EL[\"Elements\"]\n        E0[\".1 Level of Formality\"]\n        E1[\".2 Relationships\"]\n        E2[\".3 Traceability Repository\"]\n    end\n    T --- EL\n    subgraph OUT[\"Outputs\"]\n        O0[\"Requirements (traced)\"]\n        O1[\"Designs (traced)\"]\n    end\n    T --> OUT",
+  "key_takeaways": [
+    "Traceability proves that every built feature serves a business objective and that no requirement was dropped on the way to testing.",
+    "Trace upward to justify (why does this exist) and downward to verify (what implements and tests it); a one-directional matrix answers only half the questions.",
+    "The value of each link must be decided deliberately: tracing everything in a 4.000-requirement repository produces a maintenance burden nobody uses.",
+    "Trace types matter — derive, depend, satisfy, validate, refine — because “linked” without a relationship type cannot drive an impact analysis.",
+    "A traceability repository is not documentation, it is an operating tool: it must be queried during change assessment and audit, not only filled in.",
+    "Regulated scope needs formal tracing; exploratory scope may need only story-to-objective links. The level of formality is a planning decision, not a preference."
+  ],
+  "real_world_example": "**“Why does the system block transfers over 500 million at midnight?” — answered in 4 minutes**\n\n- **Context:** A payment platform had 1.240 requirements, 3.100 test cases and 4 years of accumulated rules. An internal audit asked why the system blocks transfers above 500 million VND between 23:00 and 01:00. Nobody in the current team remembered; the two people who built it had left. Closing the audit finding took 3 weeks of archaeology across email, Confluence and old Jira tickets.\n- **BA role:** Business analyst for the payments domain, tasked with building a requirements traceability matrix after the audit finding.\n- **What I did:**\n  1. Defined the level of formality (.1): traced only the 310 requirements that carry money movement, regulatory exposure or audit history — not all 1.240.\n  2. Defined the relationship types (.2): derive (business rule → functional requirement), satisfy (requirement → API/component), validate (test case → requirement), and conflict (regulatory rule vs legacy limit).\n  3. Built the matrix in the existing requirements tool (.3) with a mandatory link on every new requirement from that day on, and back-filled the 310 historical ones from the audit evidence.\n  4. Ran a drill on the same question that had taken 3 weeks: TC-102 → FR-45 → SR-12 → BR-03 → “Circular 23/2019, Article 12, night-time limit for high-value transfers”.\n- **Result:** The next audit finding was answered in 4 minutes with a single query. The traceability matrix also revealed 27 test cases with no requirement behind them (dead tests) and 11 requirements with no test (untested behaviour), 2 of which were in the payment-blocking path.\n- **Lesson:** Traceability is written for the person who will ask the question in two years — usually a stranger who has your document and none of your context.",
+  "steps": [
+    {
+      "step_id": "BA-U4-L1--s1-1-purpose-of-task-5-1-trace-requirements",
+      "step_type": "THEORY_CARD",
+      "heading": "1. Purpose of Task 5.1 — Trace Requirements",
+      "heading_vi": "1. Mục đích (Purpose) của Task 5.1 Trace Requirements",
+      "content": "The purpose of Trace Requirements is to ensure that requirements and designs at different levels are aligned to one another, and to manage the effects of change to one level on related requirements.",
+      "content_vi": "Mục đích của Trace Requirements là bảo đảm yêu cầu và thiết kế ở các cấp khác nhau khớp với nhau, đồng thời quản lý tác động khi một cấp thay đổi lên các yêu cầu liên quan."
+    },
+    {
+      "step_id": "BA-U4-L1--s2-2-core-inputs-outputs",
+      "step_type": "THEORY_CARD",
+      "heading": "2. Core Inputs & Outputs",
+      "heading_vi": "2. Đầu vào (Inputs) & Đầu ra (Outputs) Cốt lõi",
+      "content": "**Inputs:**\n- **Requirements**: may be traced to other requirements (including goals, objectives, business requirements, stakeholder requirements, solution requirements, and transition requirements), solution components, visuals, business rules, and other work products.\n- **Designs**: may be traced to other requirements, solution components, and other work products.\n\n**Outputs:**\n- **Requirements (traced)**: have clearly defined relationships to other requirements, solution components, or releases, phases, or iterations, within a solution scope, such that coverage and the effects of change are clearly identifiable.\n- **Designs (traced)**: clearly defined relationships to other requirements, solution components, or releases, phases, or iterations, within a solution scope, such that coverage and the effects of change are clearly identifiable.",
+      "content_vi": "**Inputs:**\n- **Requirements**: có thể được truy vết tới yêu cầu khác (bao gồm mục tiêu, mục tiêu cụ thể, yêu cầu kinh doanh, yêu cầu stakeholder, yêu cầu giải pháp và yêu cầu chuyển đổi), tới thành phần giải pháp, biểu diễn trực quan, quy tắc nghiệp vụ và các sản phẩm công việc khác.\n- **Designs**: có thể được truy vết tới yêu cầu khác, thành phần giải pháp và các sản phẩm công việc khác.\n\n**Outputs:**\n- **Requirements (traced)**: có quan hệ được định nghĩa rõ ràng với yêu cầu khác, thành phần giải pháp, hoặc bản phát hành/pha/vòng lặp trong phạm vi giải pháp, sao cho mức bao phủ và tác động của thay đổi nhận diện được rõ ràng.\n- **Designs (traced)**: có quan hệ được định nghĩa rõ ràng với yêu cầu khác, thành phần giải pháp, hoặc bản phát hành/pha/vòng lặp trong phạm vi giải pháp, sao cho mức bao phủ và tác động của thay đổi nhận diện được rõ ràng."
+    },
+    {
+      "step_id": "BA-U4-L1--s3-3-core-elements",
+      "step_type": "THEORY_CARD",
+      "heading": "3. Core Elements",
+      "heading_vi": "3. Các Thành phần Chính (Core Elements)",
+      "content": "**.1 Level of Formality**\nWhen tracing requirements, business analysts consider the value that each link is supposed to deliver, as well as the nature and use of the specific relationships that are being created. The effort to trace requirements grows significantly when the number of requirements or level of formality increases.\n\n**.2 Relationships**\nThere are several types of relationships that the business analyst considers when defining the traceability approach:\n- **Derive**: a requirement is derived from a higher-level requirement or from a business rule.\n- **Depends**: one requirement can only be satisfied when another one is satisfied.\n- **Satisfy**: a solution component or a design satisfies a requirement.\n- **Validate**: a test case validates a requirement.\n- **Refine**: a higher-level requirement is refined into one or more more detailed requirements.\n- **Conflict**: two requirements, or a requirement and a constraint, cannot both be met as written.\n\n**.3 Traceability Repository**\nRequirements traceability is documented and maintained in accordance with the methods identified by the business analysis approach. Requirements management tools can provide significant benefits when there is a need to trace a large number of requirements that may be deemed unmanageable with manual approaches.",
+      "content_vi": "**.1 Level of Formality**\nKhi truy vết yêu cầu, BA xem xét giá trị mà mỗi link được kỳ vọng mang lại, cùng bản chất và cách sử dụng của quan hệ đang được tạo. Công sức truy vết tăng đáng kể khi số lượng yêu cầu hoặc mức độ hình thức tăng lên.\n\n**.2 Relationships**\nCó nhiều loại quan hệ mà BA xem xét khi định nghĩa phương pháp truy vết:\n- **Derive**: một yêu cầu được dẫn xuất từ yêu cầu cấp cao hơn hoặc từ một quy tắc nghiệp vụ.\n- **Depends**: một yêu cầu chỉ có thể được thỏa mãn khi một yêu cầu khác được thỏa mãn.\n- **Satisfy**: một thành phần giải pháp hoặc một thiết kế thỏa mãn một yêu cầu.\n- **Validate**: một test case kiểm chứng một yêu cầu.\n- **Refine**: một yêu cầu cấp cao được tách chi tiết thành một hoặc nhiều yêu cầu cụ thể hơn.\n- **Conflict**: hai yêu cầu, hoặc một yêu cầu và một ràng buộc, không thể cùng được đáp ứng như đang viết.\n\n**.3 Traceability Repository**\nTruy vết yêu cầu được ghi nhận và duy trì theo phương pháp đã xác định trong business analysis approach. Công cụ quản lý yêu cầu mang lại lợi ích đáng kể khi cần truy vết số lượng lớn yêu cầu mà cách làm thủ công không quản lý nổi."
+    },
+    {
+      "step_id": "BA-U4-L1--s4-4-guidelines-tools-related-stakeholders",
+      "step_type": "THEORY_CARD",
+      "heading": "4. Guidelines, Tools & Related Stakeholders",
+      "heading_vi": "4. Guidelines/Tools & Stakeholders Liên quan",
+      "content": "**Guidelines & Tools:** Domain Knowledge, Information Management Approach, Legal/Regulatory Information, Requirements Management Tools/Repository\n\n**Stakeholders:**\n- **Customers**: are affected by how and when requirements are implemented, and may have to be consulted about, or agree to, the traceability relationships.\n- **Domain Subject Matter Expert**: may have recommendations regarding the set of requirements to be linked to a solution component or to a release.\n- **End User**: may require specific dependency relationships that allow certain requirements to be implemented at the same time or in a specific sequence.\n- **Implementation Subject Matter Expert**: traceability ensures that the solution being developed meets the business need and brings awareness of dependencies between solution components during implementation.\n- **Operational Support**: traceability documentation provides another reference source for help desk support.\n- **Project Manager**: traceability supports project change and scope management.\n- **Sponsor**: is required to approve the various relationships.\n- **Suppliers**: are affected by how and when requirements are implemented.\n- **Tester**: needs to understand how and where requirements are implemented when creating test plans and test cases, and may trace test cases to requirements.",
+      "content_vi": "**Guidelines & Tools:** Domain Knowledge, Information Management Approach, Legal/Regulatory Information, Requirements Management Tools/Repository\n\n**Stakeholders:**\n- **Customers**: bị ảnh hưởng bởi cách thức và thời điểm yêu cầu được triển khai, và có thể cần được tham vấn hoặc phải đồng ý với các quan hệ truy vết.\n- **Domain Subject Matter Expert**: có thể có khuyến nghị về bộ yêu cầu cần link tới một thành phần giải pháp hoặc một bản phát hành.\n- **End User**: có thể cần những quan hệ phụ thuộc cụ thể để một số yêu cầu được triển khai cùng lúc hoặc theo đúng thứ tự.\n- **Implementation Subject Matter Expert**: truy vết bảo đảm giải pháp đang xây đáp ứng nhu cầu kinh doanh và giúp nhận biết phụ thuộc giữa các thành phần khi triển khai.\n- **Operational Support**: tài liệu truy vết là một nguồn tham chiếu cho bộ phận hỗ trợ (help desk).\n- **Project Manager**: truy vết hỗ trợ quản lý thay đổi và phạm vi dự án.\n- **Sponsor**: cần phê duyệt các quan hệ khác nhau.\n- **Suppliers**: bị ảnh hưởng bởi cách thức và thời điểm yêu cầu được triển khai.\n- **Tester**: cần hiểu yêu cầu được triển khai ở đâu, thế nào khi lập kế hoạch kiểm thử và test case, và có thể truy vết test case tới yêu cầu."
+    },
+    {
+      "step_id": "BA-U4-L1--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U4-L1--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**“Why does the system block transfers over 500 million at midnight?” — answered in 4 minutes**\n\n- **Context:** A payment platform had 1.240 requirements, 3.100 test cases and 4 years of accumulated rules. An internal audit asked why the system blocks transfers above 500 million VND between 23:00 and 01:00. Nobody in the current team remembered; the two people who built it had left. Closing the audit finding took 3 weeks of archaeology across email, Confluence and old Jira tickets.\n- **BA role:** Business analyst for the payments domain, tasked with building a requirements traceability matrix after the audit finding.\n- **What I did:**\n  1. Defined the level of formality (.1): traced only the 310 requirements that carry money movement, regulatory exposure or audit history — not all 1.240.\n  2. Defined the relationship types (.2): derive (business rule → functional requirement), satisfy (requirement → API/component), validate (test case → requirement), and conflict (regulatory rule vs legacy limit).\n  3. Built the matrix in the existing requirements tool (.3) with a mandatory link on every new requirement from that day on, and back-filled the 310 historical ones from the audit evidence.\n  4. Ran a drill on the same question that had taken 3 weeks: TC-102 → FR-45 → SR-12 → BR-03 → “Circular 23/2019, Article 12, night-time limit for high-value transfers”.\n- **Result:** The next audit finding was answered in 4 minutes with a single query. The traceability matrix also revealed 27 test cases with no requirement behind them (dead tests) and 11 requirements with no test (untested behaviour), 2 of which were in the payment-blocking path.\n- **Lesson:** Traceability is written for the person who will ask the question in two years — usually a stranger who has your document and none of your context.",
+      "content_vi": "**“Tại sao hệ thống lại chặn giao dịch trên 500 triệu lúc nửa đêm?” — trả lời trong 4 phút**\n\n- **Bối cảnh:** Một nền tảng thanh toán có 1.240 yêu cầu, 3.100 test case và 4 năm quy tắc tích lũy. Kiểm toán nội bộ hỏi vì sao hệ thống chặn giao dịch trên 500 triệu đồng trong khung 23:00–01:00. Không ai trong đội hiện tại còn nhớ; hai người xây dựng ban đầu đã nghỉ. Việc đóng finding kiểm toán mất 3 tuần khảo cổ qua email, Confluence và Jira cũ.\n- **Vai trò BA:** BA của miền thanh toán, được giao dựng ma trận truy vết yêu cầu sau finding đó.\n- **Cách xử lý:**\n  1. Xác định mức formality (.1): chỉ truy vết 310 yêu cầu liên quan tới luân chuyển tiền, rủi ro pháp lý hoặc lịch sử kiểm toán — không phải cả 1.240.\n  2. Định nghĩa loại quan hệ (.2): derive (quy tắc nghiệp vụ → yêu cầu chức năng), satisfy (yêu cầu → API/thành phần), validate (test case → yêu cầu), và conflict (quy định pháp lý vs hạn mức cũ).\n  3. Dựng ma trận trong công cụ quản lý yêu cầu sẵn có (.3), bắt buộc mọi yêu cầu mới từ ngày đó phải có link, và hồi điền 310 yêu cầu lịch sử từ bằng chứng kiểm toán.\n  4. Chạy thử lại đúng câu hỏi từng mất 3 tuần: TC-102 → FR-45 → SR-12 → BR-03 → “Thông tư 23/2019, Điều 12, hạn mức giao dịch giá trị lớn ban đêm”.\n- **Kết quả:** Finding kiểm toán tiếp theo được trả lời trong 4 phút bằng một truy vấn. Ma trận còn phát hiện 27 test case không có yêu cầu phía sau (test chết) và 11 yêu cầu không có test (hành vi không được kiểm thử), trong đó 2 yêu cầu nằm đúng trên đường chặn thanh toán.\n- **Bài học:** Truy vết được viết cho người sẽ đặt câu hỏi sau hai năm — thường là người xa lạ, có tài liệu của bạn và không có chút bối cảnh nào của bạn."
+    },
+    {
+      "step_id": "BA-U4-L1--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U4-L1--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

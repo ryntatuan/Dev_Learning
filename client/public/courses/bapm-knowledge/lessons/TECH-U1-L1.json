@@ -1,0 +1,107 @@
+{
+  "lesson_id": "TECH-U1-L1",
+  "unit_id": "TECH-UNIT-1",
+  "unit_title": "Web Architecture, RESTful APIs, JSON & Microservices for Technical BAs",
+  "unit_title_vi": "Kiến trúc Hệ thống, Đặc tả RESTful API, JSON & Microservices cho BA/PM",
+  "title": "3-Tier Architecture & Monolith vs. SOA vs. Microservices",
+  "title_vi": "Kiến trúc 3 Tầng (FE - BE - DB) & So sánh Monolith vs. SOA vs. Microservices",
+  "mermaid_diagram": "flowchart LR\n    CLIENT[\"Web / Mobile App\"] --> GW[\"API Gateway\\n(Auth, Rate Limit, Routing)\"]\n    GW --> USVC[\"User Service\"] --> UDB[(\"User DB\")]\n    GW --> OSVC[\"Order Service\"] --> ODB[(\"Order DB\")]\n    OSVC -.->|\"Event: OrderCreated\\n(Kafka / RabbitMQ)\"| PSVC[\"Payment & Notification Svc\"]",
+  "key_takeaways": [
+    "Every application a BA touches has three tiers: presentation, business logic and data — and requirements must say which tier changes.",
+    "A monolith shares one codebase and one database; it is cheap to start and expensive to change because any edit redeploys everything.",
+    "Microservices give each service its own database and independent deployment, at the cost of distributed complexity and eventual consistency.",
+    "An API gateway centralises authentication, rate limiting and routing, and is the natural place to state non-functional requirements.",
+    "Synchronous calls (REST/gRPC) and asynchronous messaging (Kafka, RabbitMQ) are requirements decisions, not implementation details."
+  ],
+  "real_world_example": "**Context:** A retailer's order module is a monolith that redeploys all 9 subsystems for a one-line price fix, and releases happen once a month.\n**BA role:** I specify the target architecture for a two-year modernisation without letting the team boil the ocean.\n**What I did:** Wrote the 3-tier view first so every requirement named its tier. Then defined the seam candidates from business volatility, not technology fashion: pricing and promotion changed weekly, identity almost never. Specified only two services to extract (pricing, notification) with database-per-service, an API gateway for auth and rate limiting (stated as 200 requests/second per client), and asynchronous events on Kafka for order-created so notifications never block checkout.\n**Outcome:** Release frequency for pricing went from monthly to twice weekly; checkout latency stayed under 400 ms because the notification path became asynchronous; the remaining monolith was left alone, saving an estimated 40 % of the planned effort.\n**Lesson:** Architecture requirements should follow business volatility — and stating the gateway and messaging requirements explicitly is what keeps a distributed design testable.",
+  "steps": [
+    {
+      "step_id": "TECH-U1-L1--s1-the-three-tier-architecture-every-ba-and-pm-must",
+      "step_type": "THEORY_CARD",
+      "heading": "The three-tier architecture every BA and PM must know",
+      "heading_vi": "Kiến trúc 3 Tầng (3-Tier Architecture) Mọi BA/PM Phải Nắm",
+      "content": "1. **Presentation tier (frontend / client):** mobile app (iOS/Android), web browser (React, Next.js, Vue) — renders the UI and captures user input.\n2. **Application / business logic tier (backend):** applies business rules, calculations, authentication and authorisation, and third-party integration.\n3. **Data tier (database and storage):** RDBMS (PostgreSQL, MySQL, Oracle, SQL Server), NoSQL (MongoDB, Redis cache), object storage (S3).",
+      "content_vi": "1. **Presentation Tier (Frontend / Client):** Mobile App (iOS/Android), Web Browser (React/Next.js/Vue) — Hiển thị UI/UX và bắt thao tác người dùng.\n2. **Application / Business Logic Tier (Backend):** Xử lý quy tắc nghiệp vụ (Business Rules), tính toán, xác thực phân quyền và tích hợp bên thứ 3.\n3. **Data Tier (Database & Storage):** RDBMS (PostgreSQL, MySQL, Oracle, SQL Server), NoSQL (MongoDB, Redis Cache), Object Storage (S3)."
+    },
+    {
+      "step_id": "TECH-U1-L1--s2-monolith-versus-microservices-and-the-role-of-th",
+      "step_type": "THEORY_CARD",
+      "heading": "Monolith versus microservices, and the role of the API gateway and message queue",
+      "heading_vi": "Monolith vs. Microservices & Vai trò của API Gateway / Message Queue",
+      "content": "- **Monolith:** all modules (user, order, payment, inventory) live in one codebase and share one database. Easy at the start, but changing a small part means rebuilding and redeploying everything.\n- **Microservices:** independent small services, each owning its own database (**database per service**), communicating synchronously through **REST/gRPC via an API gateway** or asynchronously through a **message broker (Kafka, RabbitMQ)**.",
+      "content_vi": "- **Monolith (Nguyên khối):** Toàn bộ các phân hệ (User, Order, Payment, Inventory) nằm chung trong 1 codebase và dùng chung 1 Database. Dễ làm lúc đầu nhưng khi lớn lên chỉ cần sửa 1 phần nhỏ cũng phải build/deploy lại toàn bộ.\n- **Microservices:** Tách thành các dịch vụ nhỏ độc lập, mỗi Service sở hữu Database riêng (**Database per Service**), giao tiếp đồng bộ qua **REST/gRPC (qua API Gateway)** hoặc bất đồng bộ qua **Message Broker (Kafka/RabbitMQ)**."
+    },
+    {
+      "step_id": "TECH-U1-L1--s3-monolith-soa-and-microservices-on-the-same-axes",
+      "step_type": "THEORY_CARD",
+      "heading": "Monolith, SOA and microservices on the same axes",
+      "heading_vi": "Monolith, SOA và Microservices trên cùng các trục so sánh",
+      "content": "- **Deployment unit:** a monolith ships one artefact, so any change redeploys everything; SOA groups 5-15 coarse business services behind an enterprise service bus; microservices are dozens of small independently deployable services.\n- **Coupling:** the monolith couples modules in one process and one database; SOA shares contracts but often a shared bus and database; microservices couple only through published APIs with **database per service**.\n- **Scaling:** a monolith scales as a whole (clone the app, grow the database); microservices scale the hot path only, for example price calculation at month end.\n- **Operational cost:** one pipeline, one log stream versus per-service pipelines, distributed tracing, service discovery, secret management and version upgrades.\n- **Failure mode:** one crash takes the whole application down versus partial degradation that needs timeouts, retries and circuit breakers.\n- **Team fit:** one owning team for a monolith; microservices need one team per service, otherwise every change crosses three teams.",
+      "content_vi": "- **Đơn vị triển khai:** monolith phát hành một gói duy nhất nên mọi thay đổi đều phải deploy lại toàn bộ; SOA gom 5-15 service nghiệp vụ thô qua enterprise service bus; microservices là hàng chục service nhỏ triển khai độc lập.\n- **Mức độ phụ thuộc:** monolith gắn các module trong cùng một tiến trình và một database; SOA chia sẻ hợp đồng nhưng thường vẫn dùng bus và database chung; microservices chỉ phụ thuộc qua API công bố, mỗi service **sở hữu database riêng**.\n- **Khả năng mở rộng:** monolith mở rộng toàn hệ thống (nhân bản app, nâng cấu hình database); microservices chỉ mở rộng đường nóng, ví dụ tính giá vào cuối tháng.\n- **Chi phí vận hành:** một pipeline, một luồng log so với pipeline riêng, tracing phân tán, service discovery, quản lý secret và nâng cấp phiên bản cho từng service.\n- **Kiểu sự cố:** một chỗ sập là sập cả ứng dụng, so với suy giảm cục bộ nhưng phải có timeout, retry và circuit breaker.\n- **Độ phù hợp tổ chức:** monolith cần một team sở hữu; microservices cần mỗi service một team, nếu không mỗi thay đổi phải đi qua ba team."
+    },
+    {
+      "step_id": "TECH-U1-L1--s4-when-microservices-are-the-wrong-answer",
+      "step_type": "THEORY_CARD",
+      "heading": "When microservices are the wrong answer",
+      "heading_vi": "Khi nào KHÔNG nên chọn microservices",
+      "content": "- **Domain boundaries are still unknown.** Splitting before the business seams are understood freezes the wrong boundaries; a modular monolith lets you move a seam in a sprint instead of a migration.\n- **One team of fewer than ~15 engineers.** Every service multiplies pipelines, on-call rotation, dashboards, dependency upgrades and security patching.\n- **No platform capability.** Without centralised logging, tracing, CI/CD, secrets, service discovery and observability, the team rebuilds infrastructure instead of shipping business value.\n- **Strong transactional consistency.** Money movement that must be atomic becomes a saga with compensations and intermediate states that finance and compliance have to accept explicitly.\n- **Low, predictable traffic.** A single node plus a read replica may serve the load for a fraction of the cost and a fraction of the operational risk.\n- **Rule of thumb:** extract a service only when a module changes on a different cadence, needs independent scaling, or is owned by a different team.",
+      "content_vi": "- **Ranh giới nghiệp vụ còn chưa rõ.** Tách service trước khi hiểu đường nối nghiệp vụ sẽ đóng băng sai ranh giới; modular monolith cho phép dời ranh giới trong một sprint thay vì một cuộc migration.\n- **Một team dưới ~15 kỹ sư.** Mỗi service nhân lên pipeline, lịch trực on-call, dashboard, nâng cấp thư viện và vá bảo mật.\n- **Không có năng lực platform.** Thiếu log tập trung, tracing, CI/CD, quản lý secret, service discovery và observability thì team sẽ xây lại hạ tầng thay vì giao giá trị nghiệp vụ.\n- **Cần nhất quán giao dịch mạnh.** Việc chuyển tiền phải nguyên tử sẽ thành saga với bước bù trừ và các trạng thái trung gian mà tài chính, compliance phải chấp nhận rõ ràng.\n- **Lưu lượng thấp và dễ dự đoán.** Một node cộng một read replica có thể đáp ứng với chi phí và rủi ro vận hành nhỏ hơn nhiều.\n- **Nguyên tắc thực dụng:** chỉ tách service khi module thay đổi theo nhịp khác, cần mở rộng riêng, hoặc do một team khác sở hữu."
+    },
+    {
+      "step_id": "TECH-U1-L1--s5-how-the-architecture-choice-moves-your-nfr-budge",
+      "step_type": "THEORY_CARD",
+      "heading": "How the architecture choice moves your NFR budget",
+      "heading_vi": "Kiến trúc ảnh hưởng thế nào tới ngân sách NFR",
+      "content": "- **Latency:** every network hop inside a region costs roughly 1-5 ms; a checkout that calls six services synchronously at p95 40 ms each is already ~240 ms before touching the database. Keep the critical path at two or three hops and make the rest asynchronous.\n- **Availability compounds in series:** five services at 99.9 % give 99.5 % end to end, which is about 3.6 hours a month instead of 43 minutes. Set the target per user journey, then derive or buy redundancy for each dependency.\n- **Error budget:** 99.9 % monthly allows 43 minutes of unavailability. That number is the requirement; the SLA is only the commercial wrapper around it.\n- **Write NFRs as testable clauses:** checkout p95 under 400 ms, 99.9 % monthly availability, RPO 5 minutes, RTO 30 minutes, 200 requests per second per client, graceful degradation when the recommendation service is down.",
+      "content_vi": "- **Độ trễ:** mỗi bước mạng trong cùng region tốn khoảng 1-5 ms; một luồng thanh toán gọi đồng bộ sáu service với p95 40 ms mỗi service đã mất ~240 ms trước khi chạm database. Giữ đường tới hạn ở hai hoặc ba bước, phần còn lại chuyển sang bất đồng bộ.\n- **Độ sẵn sàng nhân dồn khi nối tiếp:** năm service 99,9 % cho ra 99,5 % cho cả hành trình, tức khoảng 3,6 giờ mỗi tháng thay vì 43 phút. Đặt mục tiêu theo hành trình người dùng, rồi suy ra hoặc mua dư thừa cho từng phụ thuộc.\n- **Ngân sách lỗi:** 99,9 % mỗi tháng cho phép 43 phút gián đoạn. Con số đó chính là yêu cầu; SLA chỉ là lớp thương mại bao quanh.\n- **Viết NFR thành mệnh đề kiểm chứng được:** checkout p95 dưới 400 ms, sẵn sàng 99,9 % theo tháng, RPO 5 phút, RTO 30 phút, 200 request/giây mỗi client, suy giảm êm khi service gợi ý sập."
+    },
+    {
+      "step_id": "TECH-U1-L1--s6-coupling-cohesion-and-where-the-seams-belong",
+      "step_type": "THEORY_CARD",
+      "heading": "Coupling, cohesion and where the seams belong",
+      "heading_vi": "Coupling, cohesion và vị trí đường nối module",
+      "content": "- **Cohesive inside, loosely coupled outside.** A module should change for one business reason; a service boundary should sit where the business changes pace, for example promotions weekly versus identity yearly.\n- **The database is the real coupling.** Two services writing the same table cannot be deployed independently, whatever the diagram claims. Specify data ownership in the SRS: only the pricing service writes price fields, everyone else reads them.\n- **Bounded context.** A customer with a tax identity for billing is not the same object as a customer with a segment for marketing; forcing one shared entity produces a god table nobody can change.\n- **Contracts, not shared schemas.** Versioned API contracts and versioned event schemas keep teams decoupled; a shared database schema couples release dates forever.\n- **A requirement sentence that exposes the seam:** changing a promotion rule must not require redeploying checkout. If the current design cannot satisfy that sentence, the seam is wrong.",
+      "content_vi": "- **Bên trong gắn kết, bên ngoài lỏng.** Một module chỉ nên thay đổi vì một lý do nghiệp vụ; ranh giới service nên đặt ở nơi nhịp thay đổi nghiệp vụ khác nhau, ví dụ khuyến mãi đổi hàng tuần còn danh tính đổi hàng năm.\n- **Database mới là phụ thuộc thật.** Hai service cùng ghi một bảng thì không thể triển khai độc lập, bất kể sơ đồ vẽ gì. Ghi rõ quyền sở hữu dữ liệu trong SRS: chỉ service giá được ghi trường giá, các service khác chỉ đọc.\n- **Bounded context.** Khách hàng mang mã số thuế trong hệ thống tính cước không phải cùng một đối tượng với khách hàng theo phân khúc trong marketing; ép chung một thực thể sẽ tạo ra bảng khổng lồ không ai dám sửa.\n- **Dùng hợp đồng, không dùng schema chung.** Hợp đồng API và schema sự kiện có phiên bản giúp các team tách rời; schema database dùng chung thì trói ngày phát hành mãi mãi.\n- **Một câu yêu cầu phơi bày đường nối:** thay đổi quy tắc khuyến mãi không được buộc phải deploy lại checkout. Nếu thiết kế hiện tại không thoả câu đó, đường nối đang sai."
+    },
+    {
+      "step_id": "TECH-U1-L1--s7-stateless-application-tiers-sessions-and-caches",
+      "step_type": "THEORY_CARD",
+      "heading": "Stateless application tiers, sessions and caches",
+      "heading_vi": "Tầng ứng dụng stateless, session và cache",
+      "content": "- **Stateless app tier:** any instance can serve any request, so the load balancer can add or drop nodes in seconds; state lives in the database, in Redis, or in a signed token.\n- **Sessions:** sticky sessions are a scaling tax — losing one node logs users out. Write the requirement as a server-side session store with a TTL, for example 30 minutes idle and 12 hours absolute.\n- **Cache-aside** is the default read pattern: `GET /catalog` is served from Redis for 60 seconds. The BA must state the acceptable staleness in business language: a customer may see a price up to 60 seconds old.\n- **Invalidation is the hard part.** A cache that is never invalidated turns a price change into a support ticket; a cache with no fallback turns a Redis outage into a site outage.\n- **Presentation tier:** static assets behind a CDN with versioned filenames for cache busting, and image sizes specified per device class so mobile users do not download desktop assets.",
+      "content_vi": "- **Tầng ứng dụng stateless:** mọi instance phục vụ được mọi request nên bộ cân bằng tải thêm hoặc bớt node trong vài giây; trạng thái nằm ở database, ở Redis hoặc trong token có chữ ký.\n- **Session:** dùng sticky session là một loại thuế mở rộng — mất một node là người dùng bị đăng xuất. Hãy viết yêu cầu thành session store phía server có TTL, ví dụ 30 phút không tương tác và 12 giờ tuyệt đối.\n- **Cache-aside** là mẫu đọc mặc định: `GET /catalog` được phục vụ từ Redis trong 60 giây. BA phải nêu độ cũ chấp nhận được bằng ngôn ngữ nghiệp vụ: khách có thể thấy giá cũ tối đa 60 giây.\n- **Vô hiệu hoá cache mới là phần khó.** Cache không bao giờ xoá biến một lần đổi giá thành ticket hỗ trợ; cache không có phương án dự phòng biến sự cố Redis thành sự cố toàn site.\n- **Tầng trình bày:** tài nguyên tĩnh đặt sau CDN với tên file có phiên bản, và quy định kích thước ảnh theo từng nhóm thiết bị để người dùng di động không tải tài nguyên desktop."
+    },
+    {
+      "step_id": "TECH-U1-L1--s8-step-8",
+      "step_type": "DIAGRAM",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "TECH-U1-L1--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "TECH-U1-L1--s10-step-10",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "**Context:** A retailer's order module is a monolith that redeploys all 9 subsystems for a one-line price fix, and releases happen once a month.\n**BA role:** I specify the target architecture for a two-year modernisation without letting the team boil the ocean.\n**What I did:** Wrote the 3-tier view first so every requirement named its tier. Then defined the seam candidates from business volatility, not technology fashion: pricing and promotion changed weekly, identity almost never. Specified only two services to extract (pricing, notification) with database-per-service, an API gateway for auth and rate limiting (stated as 200 requests/second per client), and asynchronous events on Kafka for order-created so notifications never block checkout.\n**Outcome:** Release frequency for pricing went from monthly to twice weekly; checkout latency stayed under 400 ms because the notification path became asynchronous; the remaining monolith was left alone, saving an estimated 40 % of the planned effort.\n**Lesson:** Architecture requirements should follow business volatility — and stating the gateway and messaging requirements explicitly is what keeps a distributed design testable.",
+      "content_vi": "**Bối cảnh:** Phân hệ đơn hàng của một nhà bán lẻ là monolith phải deploy lại cả 9 hệ thống con chỉ để sửa một dòng giá, và mỗi tháng mới release một lần.\n**Vai trò BA:** Tôi đặc tả kiến trúc đích cho hai năm hiện đại hoá mà không để đội ôm đồm.\n**Tôi đã làm gì:** Viết khung ba tầng trước để mọi yêu cầu nêu rõ tầng của nó. Sau đó xác định các đường cắt theo mức biến động nghiệp vụ, không theo mốt công nghệ: giá và khuyến mãi đổi hằng tuần, định danh gần như không đổi. Chỉ đặc tả hai dịch vụ cần tách (giá, thông báo) với database riêng, một API gateway cho xác thực và giới hạn tần suất (phát biểu 200 request/giây mỗi client), và sự kiện bất đồng bộ trên Kafka cho order-created để thông báo không bao giờ chặn thanh toán.\n**Kết quả:** Tần suất release của phân hệ giá từ hằng tháng lên hai lần mỗi tuần; độ trễ thanh toán giữ dưới 400 ms vì đường thông báo thành bất đồng bộ; phần monolith còn lại được để yên, tiết kiệm khoảng 40% công sức dự kiến.\n**Bài học:** Yêu cầu kiến trúc nên đi theo mức biến động nghiệp vụ — và nêu rõ yêu cầu cho gateway cùng nhắn tin chính là điều giữ cho thiết kế phân tán còn kiểm thử được."
+    },
+    {
+      "step_id": "TECH-U1-L1--s11-step-11",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

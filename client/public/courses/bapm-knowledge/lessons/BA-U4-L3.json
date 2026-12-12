@@ -1,0 +1,84 @@
+{
+  "lesson_id": "BA-U4-L3",
+  "unit_id": "BA-UNIT-4",
+  "unit_title": "Requirements Life Cycle Management",
+  "unit_title_vi": "Quản lý vòng đời yêu cầu (BABOK KA-5)",
+  "title": "5.3 Prioritize Requirements",
+  "title_vi": "Task 5.3: Prioritize Requirements — Sắp xếp độ ưu tiên (Prioritize) khi ngân sách và thời gian bị cắt giảm",
+  "mermaid_diagram": "flowchart LR\n    T[\"5.3 Prioritize Requirements\"]\n    subgraph IN[\"Inputs\"]\n        I0[\"Requirements\"]\n        I1[\"Designs\"]\n    end\n    IN --> T\n    subgraph GT[\"Guidelines & Tools\"]\n        G0[\"Business Constraints\"]\n        G1[\"Change Strategy\"]\n        G2[\"Domain Knowledge\"]\n        G3[\"Governance Approach\"]\n        G4[\"Requirements Architecture\"]\n        G5[\"Requirements Management Tools/Repository\"]\n    end\n    GT -.-> T\n    subgraph EL[\"Elements\"]\n        E0[\".1 Basis for Prioritization\"]\n        E1[\".2 Challenges of Prioritization\"]\n        E2[\".3 Continual Prioritization\"]\n    end\n    T --- EL\n    subgraph OUT[\"Outputs\"]\n        O0[\"Requirements (prioritized)\"]\n        O1[\"Designs (prioritized)\"]\n    end\n    T --> OUT",
+  "key_takeaways": [
+    "When everything is priority 1, nothing is a priority: the ranking must be produced from explicit criteria, not from who asked loudest.",
+    "The five factors that settle most arguments are value, cost, risk, penalty of not doing it, and dependencies between items.",
+    "Prioritization is a stakeholder assessment of relative value — which means conflict is normal, and the process must have a rule for resolving it.",
+    "Stakeholders rarely agree to lower a priority; give them a choice between two explicit trade-offs instead of asking them to downgrade.",
+    "Prioritization is continual: high-level first, more granular as requirements are refined, and re-run whenever cost or constraints become known.",
+    "The output is a ranked set that the project plan and the release allocation can use — a ranking nobody can schedule is not a prioritization."
+  ],
+  "real_world_example": "**40 features, 4 weeks, everything “urgent” — down to a 12-item MVP**\n\n- **Context:** A Tết-season product launch had 4 weeks left. Five departments had submitted 40 features, all marked “urgent / most important” because the form had no other option. The team could realistically deliver 12–14 items. Two previous launches in the same organization had failed precisely by cutting scope at the last minute, after development had started.\n- **BA role:** Product BA for the launch, jointly running prioritization with the Product Owner.\n- **What I did:**\n  1. Fixed the basis for prioritization (.1) with all five departments in one session: business value (revenue or cost avoided), implementation cost, risk, penalty of not delivering on the Tết date, and dependencies. Published the weightings before anyone scored anything.\n  2. Made the challenge explicit (.2): each department had to place its own items on a value/cost grid; nothing could be rated high value and low cost by everyone. Two departments discovered they were asking for the same reporting feature under different names.\n  3. Ran continual prioritization (.3): MoSCoW at the feature level first, then a second pass at story level once the technical team estimated. 9 items moved from “Must” to “Should” purely because their dependency was in the “Won't” bucket.\n  4. Published the ranked list with the reason for every downgrade, and a named owner for each department's disagreement.\n- **Result:** The launch shipped 13 features on the Tết date with zero rollbacks. Deprioritized items were carried into the next cycle with their analysis intact (not re-elicited), and the two previously last-minute cut exercises did not happen. Six of the nine “Must” items that were downgraded were never requested again.\n- **Lesson:** Nobody had to be convinced that their feature was unimportant — they only had to be shown the trade-off they were implicitly choosing.",
+  "steps": [
+    {
+      "step_id": "BA-U4-L3--s1-1-purpose-of-task-5-3-prioritize-requirements",
+      "step_type": "THEORY_CARD",
+      "heading": "1. Purpose of Task 5.3 — Prioritize Requirements",
+      "heading_vi": "1. Mục đích (Purpose) của Task 5.3 Prioritize Requirements",
+      "content": "The purpose of Prioritize Requirements is to rank requirements in the order of relative importance.",
+      "content_vi": "Mục đích của Prioritize Requirements là xếp hạng yêu cầu theo thứ tự tầm quan trọng tương đối."
+    },
+    {
+      "step_id": "BA-U4-L3--s2-2-core-inputs-outputs",
+      "step_type": "THEORY_CARD",
+      "heading": "2. Core Inputs & Outputs",
+      "heading_vi": "2. Đầu vào (Inputs) & Đầu ra (Outputs) Cốt lõi",
+      "content": "**Inputs:**\n- **Requirements**: any requirements in the form of text, matrices, or diagrams that are ready to prioritize.\n- **Designs**: any designs in the form of text, prototypes, or diagrams that are ready to prioritize.\n\n**Outputs:**\n- **Requirements (prioritized)**: prioritized or ranked requirements are available for additional work, ensuring that the highest valued requirements are addressed first.\n- **Designs (prioritized)**: prioritized or ranked designs are available for additional work, ensuring that the highest valued designs are addressed first.",
+      "content_vi": "**Inputs:**\n- **Requirements**: mọi yêu cầu dưới dạng văn bản, ma trận hoặc sơ đồ đã sẵn sàng để ưu tiên hóa.\n- **Designs**: mọi thiết kế dưới dạng văn bản, prototype hoặc sơ đồ đã sẵn sàng để ưu tiên hóa.\n\n**Outputs:**\n- **Requirements (prioritized)**: yêu cầu đã được ưu tiên hoặc xếp hạng, sẵn sàng cho công việc tiếp theo, bảo đảm các yêu cầu giá trị cao nhất được xử lý trước.\n- **Designs (prioritized)**: thiết kế đã được ưu tiên hoặc xếp hạng, sẵn sàng cho công việc tiếp theo, bảo đảm các thiết kế giá trị cao nhất được xử lý trước."
+    },
+    {
+      "step_id": "BA-U4-L3--s3-3-core-elements",
+      "step_type": "THEORY_CARD",
+      "heading": "3. Core Elements",
+      "heading_vi": "3. Các Thành phần Chính (Core Elements)",
+      "content": "**.1 Basis for Prioritization**\nThe basis on which requirements are prioritized is agreed upon by relevant stakeholders as defined in the Business Analysis Planning and Monitoring knowledge area. Typical factors that influence prioritization include:\n- Business value: revenue, cost avoided, or benefit realised.\n- Cost and effort of implementation.\n- Risk, including the risk of not delivering the requirement.\n- Penalty or consequence of non-compliance, or of missing a deadline.\n- Dependencies: an item blocked by another one cannot be delivered first.\n- Time sensitivity: market windows, regulatory dates, contractual milestones.\n\n**.2 Challenges of Prioritization**\nPrioritization is an assessment of relative value. Each stakeholder may value something different. When this occurs, there may be conflict amongst stakeholders. Stakeholders may also have difficulty characterizing any requirement as a lower priority, and this may impact the ability to make necessary trade-offs. In addition, stakeholders may (intentionally or unintentionally) indicate priority to influence the result to their desired outcome. Different types of requirements may not all respond to the criteria in the same way and may appear to conflict. There may be a need for stakeholders to make trade-offs in prioritization.\n\n**.3 Continual Prioritization**\nPriorities may shift as the context evolves and as more information becomes available. Initially, prioritization is done at a higher level of abstraction. As the requirements are further refined, prioritization is done at a more granular level and will incorporate additional bases for prioritization as they become appropriate. The basis for prioritization may be different at various stages of the change. For example, stakeholders may initially prioritize based on benefits. The implementation team may then re-prioritize the requirements based on the sequence in which they must be implemented due to technical constraints. Once the implementation team has provided the cost of each requirement, the stakeholders may re-prioritize yet again.",
+      "content_vi": "**.1 Basis for Prioritization**\nCăn cứ để ưu tiên hóa yêu cầu được các stakeholder liên quan thống nhất, theo cách đã định nghĩa trong knowledge area Business Analysis Planning and Monitoring. Các yếu tố điển hình ảnh hưởng tới ưu tiên hóa:\n- Giá trị kinh doanh: doanh thu, chi phí tránh được hoặc lợi ích thu được.\n- Chi phí và công sức triển khai.\n- Rủi ro, bao gồm rủi ro khi không giao yêu cầu đó.\n- Mức phạt hoặc hệ quả khi không tuân thủ, hoặc khi trễ hạn.\n- Phụ thuộc: một hạng mục bị chặn bởi hạng mục khác thì không thể giao trước.\n- Độ nhạy thời gian: cửa sổ thị trường, mốc pháp lý, cột mốc hợp đồng.\n\n**.2 Challenges of Prioritization**\nƯu tiên hóa là đánh giá giá trị tương đối. Mỗi stakeholder có thể coi trọng những thứ khác nhau; khi đó có thể xảy ra xung đột giữa các stakeholder. Stakeholder cũng có thể khó đánh giá một yêu cầu là ưu tiên thấp, và điều này ảnh hưởng tới khả năng thực hiện các đánh đổi cần thiết. Ngoài ra, stakeholder có thể (cố ý hoặc vô ý) đánh dấu ưu tiên để lái kết quả theo ý mình. Các loại yêu cầu khác nhau có thể không phản ứng giống nhau với cùng bộ tiêu chí và có thể trông như xung đột. Do đó có thể cần stakeholder thực hiện đánh đổi khi ưu tiên hóa.\n\n**.3 Continual Prioritization**\nMức ưu tiên có thể dịch chuyển khi bối cảnh thay đổi và khi có thêm thông tin. Ban đầu, ưu tiên hóa được làm ở mức trừu tượng cao. Khi yêu cầu được làm rõ hơn, ưu tiên hóa được làm ở mức chi tiết hơn và bổ sung các căn cứ mới khi phù hợp. Căn cứ ưu tiên có thể khác nhau ở các giai đoạn khác nhau của thay đổi. Ví dụ, ban đầu stakeholder ưu tiên theo lợi ích; sau đó đội triển khai xếp lại theo trình tự bắt buộc do ràng buộc kỹ thuật; khi đội triển khai cung cấp chi phí từng yêu cầu, stakeholder lại xếp lại một lần nữa."
+    },
+    {
+      "step_id": "BA-U4-L3--s4-4-guidelines-tools-related-stakeholders",
+      "step_type": "THEORY_CARD",
+      "heading": "4. Guidelines, Tools & Related Stakeholders",
+      "heading_vi": "4. Guidelines/Tools & Stakeholders Liên quan",
+      "content": "**Guidelines & Tools:** Business Constraints, Change Strategy, Domain Knowledge, Governance Approach, Requirements Architecture, Requirements Management Tools/Repository, Solution Scope\n\n**Stakeholders:**\n- **Customer**: verifies that the prioritized requirements will deliver value from a customer or end-user perspective. The customer can also negotiate to have the prioritization changed based on relative value.\n- **End User**: verifies that the prioritized requirements will deliver value from a customer or end-user perspective.\n- **Implementation Subject Matter Expert**: provides input relating to technical dependencies and can negotiate to have the prioritization changed based on technical constraints.\n- **Project Manager**: uses the prioritization as input into the project plan and into the allocation of requirements to releases.\n- **Regulator**: can verify that the prioritization is consistent with legal and regulatory constraints.\n- **Sponsor**: verifies that the prioritized requirements will deliver value from an organizational perspective.",
+      "content_vi": "**Guidelines & Tools:** Business Constraints, Change Strategy, Domain Knowledge, Governance Approach, Requirements Architecture, Requirements Management Tools/Repository, Solution Scope\n\n**Stakeholders:**\n- **Customer**: xác nhận rằng bộ yêu cầu đã ưu tiên sẽ mang lại giá trị từ góc nhìn khách hàng hoặc người dùng cuối; cũng có thể thương lượng để thay đổi thứ hạng dựa trên giá trị tương đối.\n- **End User**: xác nhận rằng bộ yêu cầu đã ưu tiên sẽ mang lại giá trị từ góc nhìn người dùng cuối.\n- **Implementation Subject Matter Expert**: cung cấp thông tin về phụ thuộc kỹ thuật và có thể thương lượng để thay đổi thứ hạng dựa trên ràng buộc kỹ thuật.\n- **Project Manager**: dùng kết quả ưu tiên hóa làm đầu vào cho kế hoạch dự án và việc phân bổ yêu cầu vào các bản phát hành.\n- **Regulator**: có thể xác nhận rằng thứ hạng ưu tiên phù hợp với ràng buộc pháp lý.\n- **Sponsor**: xác nhận rằng bộ yêu cầu đã ưu tiên sẽ mang lại giá trị từ góc nhìn tổ chức."
+    },
+    {
+      "step_id": "BA-U4-L3--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U4-L3--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**40 features, 4 weeks, everything “urgent” — down to a 12-item MVP**\n\n- **Context:** A Tết-season product launch had 4 weeks left. Five departments had submitted 40 features, all marked “urgent / most important” because the form had no other option. The team could realistically deliver 12–14 items. Two previous launches in the same organization had failed precisely by cutting scope at the last minute, after development had started.\n- **BA role:** Product BA for the launch, jointly running prioritization with the Product Owner.\n- **What I did:**\n  1. Fixed the basis for prioritization (.1) with all five departments in one session: business value (revenue or cost avoided), implementation cost, risk, penalty of not delivering on the Tết date, and dependencies. Published the weightings before anyone scored anything.\n  2. Made the challenge explicit (.2): each department had to place its own items on a value/cost grid; nothing could be rated high value and low cost by everyone. Two departments discovered they were asking for the same reporting feature under different names.\n  3. Ran continual prioritization (.3): MoSCoW at the feature level first, then a second pass at story level once the technical team estimated. 9 items moved from “Must” to “Should” purely because their dependency was in the “Won't” bucket.\n  4. Published the ranked list with the reason for every downgrade, and a named owner for each department's disagreement.\n- **Result:** The launch shipped 13 features on the Tết date with zero rollbacks. Deprioritized items were carried into the next cycle with their analysis intact (not re-elicited), and the two previously last-minute cut exercises did not happen. Six of the nine “Must” items that were downgraded were never requested again.\n- **Lesson:** Nobody had to be convinced that their feature was unimportant — they only had to be shown the trade-off they were implicitly choosing.",
+      "content_vi": "**40 tính năng, 4 tuần, tất cả đều “gấp” — còn lại 12 hạng mục cho MVP**\n\n- **Bối cảnh:** Một sản phẩm ra mắt dịp Tết còn 4 tuần. Năm phòng ban gửi 40 tính năng, tất cả đều được đánh “gấp / quan trọng nhất” vì biểu mẫu không có lựa chọn nào khác. Đội chỉ có thể giao thực tế 12–14 hạng mục. Hai lần ra mắt trước trong cùng tổ chức đều thất bại đúng vì cắt phạm vi vào phút chót, sau khi đã bắt đầu phát triển.\n- **Vai trò BA:** Product BA của đợt ra mắt, cùng Product Owner điều hành phiên ưu tiên hóa.\n- **Cách xử lý:**\n  1. Chốt căn cứ ưu tiên (.1) với cả năm phòng ban trong một buổi: giá trị kinh doanh (doanh thu hoặc chi phí tránh được), chi phí triển khai, rủi ro, mức phạt nếu không kịp ngày Tết, và phụ thuộc. Công bố trọng số trước khi bất kỳ ai chấm điểm.\n  2. Làm rõ tính phản biện (.2): mỗi phòng ban phải tự đặt hạng mục của mình lên lưới giá trị/chi phí; không ai được coi mọi thứ của mình là giá trị cao chi phí thấp. Hai phòng ban phát hiện họ đang yêu cầu cùng một tính năng báo cáo dưới hai cái tên.\n  3. Chạy ưu tiên hóa liên tục (.3): MoSCoW ở cấp tính năng trước, rồi vòng hai ở cấp story khi đội kỹ thuật ước lượng. 9 hạng mục chuyển từ “Must” sang “Should” chỉ vì phụ thuộc của chúng nằm trong nhóm “Won't”.\n  4. Công bố danh sách đã xếp hạng kèm lý do cho từng lần hạ ưu tiên, và nêu tên người chịu trách nhiệm cho bất đồng của từng phòng ban.\n- **Kết quả:** Đợt ra mắt giao 13 tính năng đúng ngày Tết, không rollback. Các hạng mục bị hạ ưu tiên được chuyển sang chu kỳ sau với phần phân tích còn nguyên (không phải elicitation lại), và hai màn cắt phạm vi phút chót trước đây đã không xảy ra. Sáu trong chín hạng mục “Must” bị hạ không bao giờ được yêu cầu lại.\n- **Bài học:** Không cần thuyết phục ai rằng tính năng của họ không quan trọng — chỉ cần cho họ thấy đánh đổi mà họ đang ngầm chọn."
+    },
+    {
+      "step_id": "BA-U4-L3--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U4-L3--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

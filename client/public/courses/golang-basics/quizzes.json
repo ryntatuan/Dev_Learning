@@ -1,0 +1,44 @@
+{
+  "go-01-packages-types": [
+    {
+      "id": "go-q-01",
+      "question": "How does Go control whether a function or struct field is exported from its package?",
+      "options": [
+        { "id": "a", "text": "Using the `export` keyword before the declaration" },
+        { "id": "b", "text": "Capitalizing the first letter of the identifier" },
+        { "id": "c", "text": "Adding a `public` modifier" },
+        { "id": "d", "text": "Listing it in package.json" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "In Go, any top-level identifier or struct field beginning with a capital letter is exported; lowercase names remain package-private."
+    }
+  ],
+  "go-02-structs-interfaces": [
+    {
+      "id": "go-q-02",
+      "question": "How does a struct implement an interface in Go?",
+      "options": [
+        { "id": "a", "text": "With `struct Foo implements MyInterface`" },
+        { "id": "b", "text": "Implicitly, by defining all methods declared by the interface" },
+        { "id": "c", "text": "By inheriting from an abstract base class" },
+        { "id": "d", "text": "Using a @Implements annotation" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Go uses structural (implicit) interface satisfaction: any type that defines the required method set automatically satisfies the interface."
+    }
+  ],
+  "go-03-goroutines-channels": [
+    {
+      "id": "go-q-03",
+      "question": "What happens when receiving (`<-ch`) from an unbuffered channel with no sender ready?",
+      "options": [
+        { "id": "a", "text": "Returns null immediately" },
+        { "id": "b", "text": "The receiving goroutine blocks until another goroutine sends a value" },
+        { "id": "c", "text": "Throws an IndexOutOfBounds exception" },
+        { "id": "d", "text": "Drops the channel silently" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Unbuffered channel operations synchronize sender and receiver: receiving blocks until a matching send occurs (or the channel is closed)."
+    }
+  ]
+}

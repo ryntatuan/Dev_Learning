@@ -1,0 +1,84 @@
+{
+  "lesson_id": "BA-U3-L3",
+  "unit_id": "BA-UNIT-3",
+  "unit_title": "Elicitation and Collaboration",
+  "unit_title_vi": "Elicitation và Hợp tác với stakeholder (BABOK KA-4)",
+  "title": "4.3 Confirm Elicitation Results",
+  "title_vi": "Task 4.3: Confirm Elicitation Results — Xác nhận kết quả khảo sát tránh hiểu sai ý khách hàng",
+  "mermaid_diagram": "flowchart LR\n    T[\"4.3 Confirm Elicitation Results\"]\n    subgraph IN[\"Inputs\"]\n        I0[\"Elicitation Results (unconfirmed)\"]\n    end\n    IN --> T\n    subgraph GT[\"Guidelines & Tools\"]\n        G0[\"Elicitation Activity Plan\"]\n        G1[\"Existing Business Analysis Information\"]\n    end\n    GT -.-> T\n    subgraph EL[\"Elements\"]\n        E0[\".1 Compare Elicitation Results Against Source Information\"]\n        E1[\".2 Compare Elicitation Results Against Other Elicitation Results\"]\n    end\n    T --- EL\n    subgraph OUT[\"Outputs\"]\n        O0[\"Elicitation Results (confirmed)\"]\n    end\n    T --> OUT",
+  "key_takeaways": [
+    "Confirm Elicitation Results answers one question: “did I record what the stakeholder actually meant?” — it is not the approval of the final solution.",
+    "Compare against two things: the source (document, system, data) and the other elicitation results; a single source can never confirm itself.",
+    "Inconsistency between two stakeholders is not a problem to hide — it is the most valuable finding of the whole activity, and it must be resolved with them, not for them.",
+    "A model, table or decision table confirms faster than prose: people correct a picture in minutes and argue about a paragraph for hours.",
+    "Inconsistency is usually discovered while building specifications and models, which is exactly why modelling belongs inside elicitation, not after it.",
+    "The output is Elicitation Results (confirmed): unconfirmed results must never be treated as an input to design or estimation."
+  ],
+  "real_world_example": "**Two departments, one commission formula, two different answers**\n\n- **Context:** A distribution company pays commission to 1.200 agents. After an elicitation session, the meeting minutes said the commission is “calculated on net revenue after returns”. Sales understood “net revenue = invoiced value minus returns”, Finance understood “net revenue = collected value minus returns and minus bad debt”. The difference was about 3,1 % of the monthly payout, roughly 41.000 USD per month.\n- **BA role:** Business analyst for the incentive-redesign initiative, owner of the confirmed elicitation results.\n- **What I did:**\n  1. Compared the notes against the source information (.1): pulled the actual commission spreadsheet used by the accounting team and 3 months of payout runs, instead of trusting the minutes.\n  2. Compared against other elicitation results (.2): the Finance interview, the Sales interview and the written policy said three different things about bad debt.\n  3. Built a decision table with 4 boundary cases (no returns, partial return, return after payout, bad debt) and marked the exact cell where the two departments diverged.\n  4. Ran a 30-minute confirmation session with both department heads, in front of the table, and asked each to mark the cells they agreed with. The disagreement collapsed to one cell in 12 minutes.\n  5. Recorded the resolution in the confirmed results, with the decision owner's name and the effective date, before any design work started.\n- **Result:** The redesigned rule removed an average 3,1 % monthly dispute and the payout run stopped needing manual corrections (was 40–60 corrections per month). The decision table became the acceptance criterion of the calculation engine.\n- **Lesson:** The meeting minutes were accurate — they faithfully recorded two different sentences. Only the comparison step made the conflict visible, and only a model made it small enough to resolve in 12 minutes.",
+  "steps": [
+    {
+      "step_id": "BA-U3-L3--s1-1-purpose-of-task-4-3-confirm-elicitation-result",
+      "step_type": "THEORY_CARD",
+      "heading": "1. Purpose of Task 4.3 — Confirm Elicitation Results",
+      "heading_vi": "1. Mục đích (Purpose) của Task 4.3 Confirm Elicitation Results",
+      "content": "The purpose of Confirm Elicitation Results is to check the information gathered during an elicitation session for accuracy and consistency with other information.",
+      "content_vi": "Mục đích của Confirm Elicitation Results là kiểm tra thông tin thu được trong một buổi elicitation về tính chính xác và tính nhất quán với các thông tin khác."
+    },
+    {
+      "step_id": "BA-U3-L3--s2-2-core-inputs-outputs",
+      "step_type": "THEORY_CARD",
+      "heading": "2. Core Inputs & Outputs",
+      "heading_vi": "2. Đầu vào (Inputs) & Đầu ra (Outputs) Cốt lõi",
+      "content": "**Inputs:**\n- **Elicitation Results (unconfirmed)**: capture information in a format specific to the elicitation activity.\n\n**Outputs:**\n- **Elicitation Results (confirmed)**: integrated output that the business analyst and other stakeholders agree correctly reflects captured information and confirms that it is relevant and useful as an input to further work.",
+      "content_vi": "**Inputs:**\n- **Elicitation Results (unconfirmed)**: thông tin được ghi nhận theo định dạng đặc thù của hoạt động elicitation.\n\n**Outputs:**\n- **Elicitation Results (confirmed)**: đầu ra đã tích hợp mà BA và các stakeholder khác đồng ý rằng phản ánh đúng thông tin đã ghi nhận, đồng thời xác nhận thông tin đó là phù hợp và hữu ích làm đầu vào cho công việc tiếp theo."
+    },
+    {
+      "step_id": "BA-U3-L3--s3-3-core-elements",
+      "step_type": "THEORY_CARD",
+      "heading": "3. Core Elements",
+      "heading_vi": "3. Các Thành phần Chính (Core Elements)",
+      "content": "**.1 Compare Elicitation Results Against Source Information**\nTask Conduct Elicitation (p. 61) describes sources from which elicitation results may be derived, including documents and stakeholder knowledge. The business analyst may lead follow-up meetings where stakeholders correct the elicitation results. Stakeholders may also confirm the elicitation results independently.\n\n**.2 Compare Elicitation Results Against Other Elicitation Results**\nBusiness analysts compare results collected through multiple elicitation activities to confirm that the information is consistent and accurately represented. As comparisons are drawn, business analysts identify variations in results and resolve them in collaboration with stakeholders. Comparisons may also be made with historical data to confirm more recent elicitation results. Inconsistencies in elicitation results are often uncovered when business analysts develop specifications and models. These models may be developed during an elicitation activity to improve collaboration.",
+      "content_vi": "**.1 Compare Elicitation Results Against Source Information**\nTask Conduct Elicitation (tr. 61) mô tả các nguồn mà từ đó kết quả elicitation có thể được tạo ra, bao gồm tài liệu và tri thức của stakeholder. BA có thể chủ trì các buổi tiếp theo để stakeholder chỉnh sửa kết quả elicitation. Stakeholder cũng có thể xác nhận kết quả một cách độc lập.\n\n**.2 Compare Elicitation Results Against Other Elicitation Results**\nBA so sánh kết quả thu được từ nhiều hoạt động elicitation để xác nhận thông tin là nhất quán và được biểu diễn chính xác. Trong quá trình so sánh, BA nhận diện các khác biệt và giải quyết chúng cùng với stakeholder. Việc so sánh cũng có thể thực hiện với dữ liệu lịch sử để xác nhận kết quả elicitation gần đây. Sự không nhất quán của kết quả elicitation thường được phát hiện khi BA xây dựng đặc tả và mô hình. Các mô hình này có thể được dựng ngay trong hoạt động elicitation để tăng cường hợp tác."
+    },
+    {
+      "step_id": "BA-U3-L3--s4-4-guidelines-tools-related-stakeholders",
+      "step_type": "THEORY_CARD",
+      "heading": "4. Guidelines, Tools & Related Stakeholders",
+      "heading_vi": "4. Guidelines/Tools & Stakeholders Liên quan",
+      "content": "**Guidelines & Tools:** Elicitation Activity Plan, Existing Business Analysis Information\n\n**Stakeholders:**\n- **Domain Subject Matter Experts**: people with substantial knowledge, experience, or expertise about the business analysis information being elicited, or about the change or the solution, help to confirm that elicitation results are correct, and can help to identify omissions, inconsistencies and conflicts in elicitation results. They can also confirm that the right business analysis information has been elicited.\n- **Any stakeholder**: all types of stakeholders may need to participate in confirming elicitation results.",
+      "content_vi": "**Guidelines & Tools:** Elicitation Activity Plan, Existing Business Analysis Information\n\n**Stakeholders:**\n- **Domain Subject Matter Experts**: người có kiến thức, kinh nghiệm hoặc chuyên môn đáng kể về thông tin đang được khai thác, về thay đổi hoặc về giải pháp, giúp xác nhận kết quả elicitation là đúng và giúp nhận diện thiếu sót, mâu thuẫn, xung đột trong kết quả. Họ cũng có thể xác nhận rằng đúng loại thông tin cần thiết đã được khai thác.\n- **Any stakeholder**: mọi loại stakeholder đều có thể cần tham gia xác nhận kết quả elicitation."
+    },
+    {
+      "step_id": "BA-U3-L3--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U3-L3--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**Two departments, one commission formula, two different answers**\n\n- **Context:** A distribution company pays commission to 1.200 agents. After an elicitation session, the meeting minutes said the commission is “calculated on net revenue after returns”. Sales understood “net revenue = invoiced value minus returns”, Finance understood “net revenue = collected value minus returns and minus bad debt”. The difference was about 3,1 % of the monthly payout, roughly 41.000 USD per month.\n- **BA role:** Business analyst for the incentive-redesign initiative, owner of the confirmed elicitation results.\n- **What I did:**\n  1. Compared the notes against the source information (.1): pulled the actual commission spreadsheet used by the accounting team and 3 months of payout runs, instead of trusting the minutes.\n  2. Compared against other elicitation results (.2): the Finance interview, the Sales interview and the written policy said three different things about bad debt.\n  3. Built a decision table with 4 boundary cases (no returns, partial return, return after payout, bad debt) and marked the exact cell where the two departments diverged.\n  4. Ran a 30-minute confirmation session with both department heads, in front of the table, and asked each to mark the cells they agreed with. The disagreement collapsed to one cell in 12 minutes.\n  5. Recorded the resolution in the confirmed results, with the decision owner's name and the effective date, before any design work started.\n- **Result:** The redesigned rule removed an average 3,1 % monthly dispute and the payout run stopped needing manual corrections (was 40–60 corrections per month). The decision table became the acceptance criterion of the calculation engine.\n- **Lesson:** The meeting minutes were accurate — they faithfully recorded two different sentences. Only the comparison step made the conflict visible, and only a model made it small enough to resolve in 12 minutes.",
+      "content_vi": "**Hai phòng ban, một công thức hoa hồng, hai đáp án khác nhau**\n\n- **Bối cảnh:** Một công ty phân phối trả hoa hồng cho 1.200 đại lý. Sau một buổi elicitation, biên bản ghi rằng hoa hồng được “tính trên doanh thu thuần sau trả hàng”. Kinh doanh hiểu “doanh thu thuần = giá trị xuất hóa đơn trừ trả hàng”, Kế toán hiểu “doanh thu thuần = giá trị đã thu tiền trừ trả hàng và trừ nợ khó đòi”. Chênh lệch khoảng 3,1 % tổng chi trả tháng, tương đương 41.000 USD mỗi tháng.\n- **Vai trò BA:** BA của sáng kiến thiết kế lại cơ chế khuyến khích, chịu trách nhiệm kết quả elicitation đã xác nhận.\n- **Cách xử lý:**\n  1. Đối chiếu ghi chép với thông tin nguồn (.1): lấy chính file Excel tính hoa hồng mà kế toán đang dùng và 3 tháng chi trả thực tế, thay vì tin vào biên bản.\n  2. Đối chiếu với các kết quả elicitation khác (.2): phỏng vấn Kinh doanh, phỏng vấn Kế toán và chính sách bằng văn bản nói ba điều khác nhau về nợ khó đòi.\n  3. Dựng decision table với 4 trường hợp biên (không trả hàng, trả một phần, trả sau khi đã chi trả, nợ khó đòi) và đánh dấu đúng ô mà hai phòng ban khác nhau.\n  4. Chạy buổi xác nhận 30 phút với cả hai trưởng phòng, ngay trước bảng, yêu cầu mỗi người đánh dấu các ô họ đồng ý. Bất đồng thu về đúng một ô trong 12 phút.\n  5. Ghi nhận cách giải quyết vào kết quả đã xác nhận, kèm tên người quyết định và ngày hiệu lực, trước khi bắt đầu bất kỳ công việc thiết kế nào.\n- **Kết quả:** Quy tắc được thiết kế lại loại bỏ trung bình 3,1 % tranh chấp hằng tháng và bảng chi trả không còn phải sửa tay (trước là 40–60 lần/tháng). Decision table trở thành acceptance criteria của engine tính hoa hồng.\n- **Bài học:** Biên bản không sai — nó ghi trung thực hai câu khác nhau. Chỉ bước đối chiếu mới làm xung đột hiện ra, và chỉ mô hình mới làm nó nhỏ đủ để giải quyết trong 12 phút."
+    },
+    {
+      "step_id": "BA-U3-L3--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U3-L3--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

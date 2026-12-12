@@ -1,0 +1,84 @@
+{
+  "lesson_id": "BA-U6-L3",
+  "unit_id": "BA-UNIT-6",
+  "unit_title": "Requirements Analysis and Design Definition",
+  "unit_title_vi": "Phân tích yêu cầu và Định nghĩa thiết kế (BABOK KA-7)",
+  "title": "7.3 Validate Requirements",
+  "title_vi": "Task 7.3: Validate Requirements — Thẩm định yêu cầu (Validate Requirements) có mang lại giá trị kinh doanh không",
+  "mermaid_diagram": "flowchart LR\n    T[\"7.3 Validate Requirements\"]\n    subgraph IN[\"Inputs\"]\n        I0[\"Requirements (specified and modelled)\"]\n    end\n    IN --> T\n    subgraph GT[\"Guidelines & Tools\"]\n        G0[\"Business Objectives\"]\n        G1[\"Future State Description\"]\n        G2[\"Potential Value\"]\n        G3[\"Solution Scope\"]\n    end\n    GT -.-> T\n    subgraph EL[\"Elements\"]\n        E0[\".1 Identify Assumptions\"]\n        E1[\".2 Define Measurable Evaluation Criteria\"]\n        E2[\".3 Evaluate Alignment with Solution Scope\"]\n    end\n    T --- EL\n    subgraph OUT[\"Outputs\"]\n        O0[\"Requirements (validated)\"]\n    end\n    T --> OUT",
+  "key_takeaways": [
+    "Verify asks “is it written correctly”, validate asks “is it the right thing for the business” — a specification can pass the first and fail the second.",
+    "A perfectly specified feature that contributes nothing to a business objective is a candidate for elimination, however well written it is.",
+    "Validation needs measurable evaluation criteria agreed up front: baseline metric, target metric and the moment of measurement.",
+    "Assumptions behind expected benefits must be named, otherwise the benefit cannot be validated and its risk cannot be managed.",
+    "A requirement can benefit a stakeholder and still be outside the solution scope — that is a scope decision, not a quality defect.",
+    "Validation cannot be completed before verification, but it can and should start earlier — the two loops overlap in practice."
+  ],
+  "real_world_example": "**The 3D statistics report that was specified perfectly and delivered no value**\n\n- **Context:** A sales-analytics initiative had one requirement specified in remarkable detail: a “3D visual statistics report” with rotation, drill-down, animation and export. It passed verification with zero defects, had 22 test cases, and consumed 2 months of a 6-month budget — 31 % of the delivery capacity.\n- **BA role:** Business analyst for the sales-analytics initiative, responsible for validation against business requirements.\n- **What I did:**\n  1. Named the assumptions (.1): the requirement assumed that sales managers would use the report weekly to adjust targets, and that seeing 3D trends would change their decisions. Neither assumption had ever been tested.\n  2. Defined measurable evaluation criteria (.2): the business requirement was “increase order-conversion rate from 18 % to 24 % in 2 quarters by giving sales managers actionable pipeline insight”. The measurable test of any feature was whether it changed a manager's decision within a week.\n  3. Evaluated alignment with the solution scope (.3): three weeks after the pilot, usage data showed 6 of 41 managers opened the report more than once, and zero decisions were traceable to it.\n  4. Ran a validation session with 5 managers to find what actually changed their decisions: a morning list of 12 at-risk deals with the next best action. That took 4 days to build from data the team already had.\n- **Result:** The 3D report was dropped from scope after the pilot. The “at-risk deal list” shipped in week 2 of the next quarter, and 19 of 41 managers used it daily; conversion rose from 18 % to 22,4 % in one quarter, and the remaining budget was reallocated to the pricing insight that the team had deferred twice.\n- **Lesson:** Verification would never have caught this — the report was flawless. Only validation against the business requirement, with a measurable test, made the mismatch visible before go-live instead of after.",
+  "steps": [
+    {
+      "step_id": "BA-U6-L3--s1-1-purpose-of-task-7-3-validate-requirements",
+      "step_type": "THEORY_CARD",
+      "heading": "1. Purpose of Task 7.3 — Validate Requirements",
+      "heading_vi": "1. Mục đích (Purpose) của Task 7.3 Validate Requirements",
+      "content": "The purpose of Validate Requirements is to ensure that all requirements and designs align to the business requirements and support the delivery of needed value.",
+      "content_vi": "Mục đích của Validate Requirements là bảo đảm mọi yêu cầu và thiết kế khớp với yêu cầu kinh doanh và hỗ trợ việc bàn giao giá trị cần thiết."
+    },
+    {
+      "step_id": "BA-U6-L3--s2-2-core-inputs-outputs",
+      "step_type": "THEORY_CARD",
+      "heading": "2. Core Inputs & Outputs",
+      "heading_vi": "2. Đầu vào (Inputs) & Đầu ra (Outputs) Cốt lõi",
+      "content": "**Inputs:**\n- **Requirements (specified and modelled)**: any types of requirements and designs can be validated. Validation activities may begin before requirements are completely verified. However, validation activities cannot be completed before requirements are completely verified.\n\n**Outputs:**\n- **Requirements (validated)**: validated requirements and designs are those that can be demonstrated to deliver benefit to stakeholders and align with the business goals and objectives of the change. If a requirement or design cannot be validated, it either does not benefit the organization, does not fall within the solution scope, or both.",
+      "content_vi": "**Inputs:**\n- **Requirements (specified and modelled)**: mọi loại yêu cầu và thiết kế đều có thể được thẩm định. Hoạt động thẩm định có thể bắt đầu trước khi yêu cầu được verification hoàn tất; tuy nhiên không thể hoàn tất thẩm định trước khi yêu cầu được verification đầy đủ.\n\n**Outputs:**\n- **Requirements (validated)**: yêu cầu và thiết kế đã thẩm định là những yêu cầu chứng minh được lợi ích cho stakeholder và khớp với mục tiêu kinh doanh của thay đổi. Nếu một yêu cầu hoặc thiết kế không thể thẩm định được thì nó hoặc không mang lại lợi ích cho tổ chức, hoặc nằm ngoài phạm vi giải pháp, hoặc cả hai."
+    },
+    {
+      "step_id": "BA-U6-L3--s3-3-core-elements",
+      "step_type": "THEORY_CARD",
+      "heading": "3. Core Elements",
+      "heading_vi": "3. Các Thành phần Chính (Core Elements)",
+      "content": "**.1 Identify Assumptions**\nIf an organization is launching an unprecedented product or service, it may be necessary to make assumptions about customer or stakeholder response, as there are no similar previous experiences on which to rely. In other cases, it may be difficult or impossible to prove that a particular problem derives from an identified root cause. Stakeholders may have assumed that certain benefits will result from the implementation of a requirement. These assumptions are identified and defined so that associated risks can be managed.\n\n**.2 Define Measurable Evaluation Criteria**\nWhile the expected benefits are defined as part of the future state, the specific measurement criteria and evaluation process may not have been included. Business analysts define the evaluation criteria that will be used to evaluate how successful the change has been after the solution is implemented. Baseline metrics might be established based on the current state. Target metrics can be developed to reflect the achievement of the business objectives or some other measurement of success.\n\n**.3 Evaluate Alignment with Solution Scope**\nA requirement can be of benefit to a stakeholder and still not be a desirable part of a solution. A requirement that does not deliver benefit to a stakeholder is a strong candidate for elimination. When requirements do not align, either the future state must be re-evaluated and the solution scope changed, or the requirement removed from the solution scope. If a design cannot be validated to support a requirement, there might be a missing or misunderstood requirement, or the design must change.",
+      "content_vi": "**.1 Identify Assumptions**\nNếu tổ chức tung ra một sản phẩm/dịch vụ chưa từng có, có thể phải đưa ra giả định về phản ứng của khách hàng hoặc stakeholder vì không có kinh nghiệm tương tự để dựa vào. Trong các trường hợp khác, có thể khó hoặc không thể chứng minh một vấn đề cụ thể bắt nguồn từ nguyên nhân gốc đã nhận diện. Stakeholder có thể đã giả định rằng một số lợi ích nhất định sẽ đến từ việc triển khai một yêu cầu. Những giả định này được nhận diện và định nghĩa để có thể quản lý rủi ro liên quan.\n\n**.2 Define Measurable Evaluation Criteria**\nLợi ích kỳ vọng được định nghĩa trong phạm vi trạng thái tương lai, nhưng tiêu chí đo lường cụ thể và quá trình đánh giá có thể chưa được đưa vào. BA định nghĩa tiêu chí đánh giá dùng để đánh giá mức thành công của thay đổi sau khi giải pháp được triển khai. Chỉ số đường cơ sở có thể được thiết lập từ hiện trạng; chỉ số mục tiêu được xây dựng để phản ánh việc đạt được mục tiêu kinh doanh hoặc một thước đo thành công khác.\n\n**.3 Evaluate Alignment with Solution Scope**\nMột yêu cầu có thể mang lại lợi ích cho stakeholder mà vẫn không phải là phần mong muốn của giải pháp. Yêu cầu không mang lại lợi ích cho stakeholder là ứng viên mạnh để loại bỏ. Khi yêu cầu không khớp, hoặc phải đánh giá lại trạng thái tương lai và thay đổi phạm vi giải pháp, hoặc phải loại yêu cầu khỏi phạm vi giải pháp. Nếu một thiết kế không thể được thẩm định là hỗ trợ một yêu cầu, có thể đang thiếu hoặc hiểu sai một yêu cầu, hoặc thiết kế phải thay đổi."
+    },
+    {
+      "step_id": "BA-U6-L3--s4-4-guidelines-tools-related-stakeholders",
+      "step_type": "THEORY_CARD",
+      "heading": "4. Guidelines, Tools & Related Stakeholders",
+      "heading_vi": "4. Guidelines/Tools & Stakeholders Liên quan",
+      "content": "**Guidelines & Tools:** Business Objectives, Future State Description, Potential Value, Solution Scope\n\n**Stakeholders:**\n- **All stakeholders**: the business analyst, in conjunction with the customer, end users, and sponsors, has the primary responsibility for determining whether or not requirements are validated. Other stakeholders may discover problematic requirements during requirements communication. Therefore, virtually all project stakeholders are involved in this task.",
+      "content_vi": "**Guidelines & Tools:** Business Objectives, Future State Description, Potential Value, Solution Scope\n\n**Stakeholders:**\n- **All stakeholders**: BA, cùng với khách hàng, người dùng cuối và Sponsor, chịu trách nhiệm chính trong việc xác định yêu cầu có được thẩm định hay không. Stakeholder khác có thể phát hiện yêu cầu có vấn đề trong quá trình truyền đạt yêu cầu, nên gần như mọi stakeholder của dự án đều tham gia task này."
+    },
+    {
+      "step_id": "BA-U6-L3--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U6-L3--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**The 3D statistics report that was specified perfectly and delivered no value**\n\n- **Context:** A sales-analytics initiative had one requirement specified in remarkable detail: a “3D visual statistics report” with rotation, drill-down, animation and export. It passed verification with zero defects, had 22 test cases, and consumed 2 months of a 6-month budget — 31 % of the delivery capacity.\n- **BA role:** Business analyst for the sales-analytics initiative, responsible for validation against business requirements.\n- **What I did:**\n  1. Named the assumptions (.1): the requirement assumed that sales managers would use the report weekly to adjust targets, and that seeing 3D trends would change their decisions. Neither assumption had ever been tested.\n  2. Defined measurable evaluation criteria (.2): the business requirement was “increase order-conversion rate from 18 % to 24 % in 2 quarters by giving sales managers actionable pipeline insight”. The measurable test of any feature was whether it changed a manager's decision within a week.\n  3. Evaluated alignment with the solution scope (.3): three weeks after the pilot, usage data showed 6 of 41 managers opened the report more than once, and zero decisions were traceable to it.\n  4. Ran a validation session with 5 managers to find what actually changed their decisions: a morning list of 12 at-risk deals with the next best action. That took 4 days to build from data the team already had.\n- **Result:** The 3D report was dropped from scope after the pilot. The “at-risk deal list” shipped in week 2 of the next quarter, and 19 of 41 managers used it daily; conversion rose from 18 % to 22,4 % in one quarter, and the remaining budget was reallocated to the pricing insight that the team had deferred twice.\n- **Lesson:** Verification would never have caught this — the report was flawless. Only validation against the business requirement, with a measurable test, made the mismatch visible before go-live instead of after.",
+      "content_vi": "**Báo cáo thống kê 3D được đặc tả hoàn hảo và không mang lại giá trị nào**\n\n- **Bối cảnh:** Một sáng kiến phân tích bán hàng có một yêu cầu được đặc tả cực kỳ chi tiết: “báo cáo thống kê trực quan 3D” với xoay, drill-down, hiệu ứng động và xuất dữ liệu. Nó qua verification với 0 lỗi, có 22 test case, và ngốn 2 tháng của ngân sách 6 tháng — 31 % năng lực bàn giao.\n- **Vai trò BA:** BA của sáng kiến phân tích bán hàng, chịu trách nhiệm validation so với yêu cầu kinh doanh.\n- **Cách xử lý:**\n  1. Nêu tên các giả định (.1): yêu cầu này giả định rằng các trưởng phòng kinh doanh sẽ dùng báo cáo hằng tuần để điều chỉnh chỉ tiêu, và rằng nhìn xu hướng 3D sẽ thay đổi quyết định của họ. Cả hai giả định chưa từng được kiểm chứng.\n  2. Định nghĩa tiêu chí đánh giá đo được (.2): yêu cầu kinh doanh là “tăng tỷ lệ chốt đơn từ 18 % lên 24 % trong 2 quý nhờ cung cấp thông tin pipeline có thể hành động cho trưởng phòng kinh doanh”. Phép thử đo được cho mọi tính năng là: nó có làm thay đổi một quyết định của trưởng phòng trong vòng một tuần hay không.\n  3. Đánh giá mức khớp với phạm vi giải pháp (.3): ba tuần sau thí điểm, dữ liệu sử dụng cho thấy 6/41 trưởng phòng mở báo cáo nhiều hơn một lần, và không có quyết định nào truy được về nó.\n  4. Chạy buổi validation với 5 trưởng phòng để tìm ra thứ thực sự thay đổi quyết định của họ: một danh sách 12 cơ hội đang có nguy cơ mất kèm hành động tiếp theo tốt nhất vào mỗi sáng. Việc này mất 4 ngày để xây từ dữ liệu đội đã có sẵn.\n- **Kết quả:** Báo cáo 3D bị loại khỏi phạm vi sau thí điểm. “Danh sách cơ hội nguy cơ” ra mắt tuần thứ 2 của quý kế tiếp, 19/41 trưởng phòng dùng hằng ngày; tỷ lệ chốt đơn tăng từ 18 % lên 22,4 % trong một quý, và ngân sách còn lại được chuyển sang phần phân tích giá đã bị hoãn hai lần.\n- **Bài học:** Verification sẽ không bao giờ bắt được lỗi này — báo cáo không có lỗi nào. Chỉ validation so với yêu cầu kinh doanh, kèm một phép thử đo được, mới làm lộ ra sự lệch hướng trước khi go-live thay vì sau đó."
+    },
+    {
+      "step_id": "BA-U6-L3--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U6-L3--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "lesson_id": "DOMAIN-U2-L1",
+  "unit_id": "DOMAIN-UNIT-2",
+  "unit_title": "Capital Markets (Trade Lifecycle) & Insurance Domains (Underwriting, PAS, Claims)",
+  "unit_title_vi": "Domain Thị trường Vốn (Capital Markets) & Bảo hiểm (InsurTech: P&C, Life, Health)",
+  "title": "Capital Markets: Financial Instruments & the Securities Trade Lifecycle",
+  "title_vi": "Thị trường Vốn (Capital Markets): Công cụ Tài chính & Vòng đời Giao dịch Chứng khoán (Trade Lifecycle)",
+  "mermaid_diagram": "flowchart LR\n    subgraph FO[\"1. Front Office\"]\n        A1[\"Order Capture<br/>(Market / Limit Order)\"] --> A2[\"Pre-Trade Risk Check<br/>(Buying Power / Margin)\"]\n        A2 --> A3[\"Trade Execution<br/>(FIX Protocol / Exchange)\"]\n    end\n    subgraph MO[\"2. Middle Office\"]\n        B1[\"Trade Capture &<br/>Enrichment\"] --> B2[\"Trade Allocation &<br/>Confirmation\"]\n        B2 --> B3[\"Position & Risk<br/>(Mark-to-Market)\"]\n    end\n    subgraph BO[\"3. Back Office\"]\n        C1[\"Clearing & Netting<br/>(CCP)\"] --> C2[\"DVP Settlement (T+1/T+2)<br/>at the CSD\"]\n        C2 --> C3[\"General Ledger &<br/>Corporate Actions\"]\n    end\n    FO --> MO --> BO",
+  "key_takeaways": [
+    "The primary market raises new capital through issuance underwritten by an investment bank; the secondary market provides liquidity between investors.",
+    "The trade lifecycle splits into front, middle and back office, and each office owns a different control.",
+    "Front office captures the order, checks buying power and executes — often over the FIX protocol.",
+    "Middle office confirms and allocates the trade and manages market risk; back office clears through a CCP and settles DVP at the CSD on T+1 or T+2.",
+    "Settlement date and delivery-versus-payment are requirements, not plumbing: they define when value actually changes hands."
+  ],
+  "real_world_example": "**Context:** A securities firm's new order-management module passes user testing but fails its first reconciliation because trades settle a day late.\n**BA role:** I write the requirements for the trade lifecycle across three offices.\n**What I did:** Specified each office separately: front office order capture with a pre-trade buying-power check, middle office confirmation and allocation with a matching rule, back office clearing through the CCP and DVP settlement at the CSD on T+2. Named the FIX message fields the OMS must send, and made the settlement-date calculation an explicit requirement, including the holiday calendar of the exchange.\n**Outcome:** Settlement failures fell from 4,1 % to 0,6 % of trades; the holiday-calendar requirement alone explained 60 % of the previous failures, which had been treated as an operations issue.\n**Lesson:** In capital markets the requirement is the lifecycle plus the calendar — a business analyst who does not state T+2 and holiday handling has not specified settlement at all.",
+  "steps": [
+    {
+      "step_id": "DOMAIN-U2-L1--s1-primary-market-versus-secondary-market",
+      "step_type": "THEORY_CARD",
+      "heading": "Primary market versus secondary market",
+      "heading_vi": "Primary Market (Sơ cấp) vs Secondary Market (Thứ cấp)",
+      "content": "- **Primary market:** where companies or governments issue securities for the first time (IPO, bond issuance) to raise capital, through an investment bank acting as **underwriter**.\n- **Secondary market** (stock exchange and OTC): where investors trade those securities among themselves, which is what provides **liquidity**.",
+      "content_vi": "Thị trường Sơ cấp (`Primary Market`) là nơi doanh nghiệp/chính phủ phát hành chứng khoán lần đầu (IPO, phát hành trái phiếu) để huy động vốn thông qua Investment Bank (Underwriter). Thị trường Thứ cấp (`Secondary Market` - Sở giao dịch Stock Exchange & OTC) là nơi các nhà đầu tư mua bán lại chứng khoán với nhau để tạo thanh khoản."
+    },
+    {
+      "step_id": "DOMAIN-U2-L1--s2-the-trade-lifecycle-front-middle-and-back-office",
+      "step_type": "THEORY_CARD",
+      "heading": "The trade lifecycle: front, middle and back office",
+      "heading_vi": "Vòng đời Giao dịch (Front Office -> Middle Office -> Back Office)",
+      "content": "- **Front office:** order capture (order management system), **pre-trade risk** check (buying power, margin) and execution over the **FIX protocol**.\n- **Middle office:** trade confirmation/affirmation, account **allocation** and market risk management.\n- **Back office:** clearing through a **central counterparty (CCP)** and settlement **delivery-versus-payment (DVP)** at the central securities depository (**CSD**) on **T+1** or **T+2**.",
+      "content_vi": "`Front Office`: Nhận lệnh (Order Management System - OMS), kiểm tra sức mua (Pre-trade Risk), khớp lệnh qua chuẩn `FIX Protocol`. `Middle Office`: Xác nhận giao dịch (Trade Confirmation/Affirmation), phân bổ tài khoản (Allocation), quản trị rủi ro thị trường. `Back Office`: Bù trừ qua đối tác trung tâm (`CCP - Central Counterparty`) và quyết toán giao hàng nhận tiền (`DVP - Delivery Versus Payment`) tại Trung tâm Lưu ký (`CSD`) vào ngày `T+1` hoặc `T+2`."
+    },
+    {
+      "step_id": "DOMAIN-U2-L1--s3-the-instrument-map-equities-bonds-funds-and-deri",
+      "step_type": "THEORY_CARD",
+      "heading": "The instrument map: equities, bonds, funds and derivatives",
+      "heading_vi": "Bản đồ công cụ: cổ phiếu, trái phiếu, quỹ và phái sinh",
+      "content": "Four families cover almost every capital-markets requirement.\n\n- **Equity** — ownership: shares, with dividends, voting rights and corporate actions (split, bonus issue, rights issue). Price moves with earnings and sentiment; there is no maturity.\n- **Fixed income** — lending: bonds and notes with a coupon, a maturity and a credit rating. Price moves inversely to yield; accrued interest and day-count conventions decide the dirty price.\n- **Funds** — pooled vehicles priced by **NAV** per unit, struck once a day, with subscription and redemption cut-offs.\n- **Derivatives** — contracts whose value derives from an underlying: futures, options, swaps, forwards. They bring margin, expiry and daily mark-to-market.\n\nEach family changes the data model, the settlement cycle and the risk controls. The BA's first question on any trading story is therefore \"which instrument\", because the answer decides everything downstream.",
+      "content_vi": "Bốn họ công cụ bao trùm gần như mọi yêu cầu thị trường vốn.\n\n- **Cổ phiếu** — quyền sở hữu: cổ phần với cổ tức, quyền biểu quyết và các sự kiện doanh nghiệp (chia tách, thưởng, quyền mua). Giá chạy theo lợi nhuận và kỳ vọng; không có ngày đáo hạn.\n- **Thu nhập cố định** — cho vay: trái phiếu với lãi suất coupon, ngày đáo hạn và xếp hạng tín nhiệm. Giá biến động ngược chiều lợi suất; lãi tích luỹ và quy ước đếm ngày quyết định giá gộp.\n- **Quỹ** — phương tiện góp vốn, định giá theo **NAV** trên mỗi đơn vị, chốt mỗi ngày một lần, kèm mốc cắt mua và bán lại.\n- **Phái sinh** — hợp đồng có giá trị dẫn xuất từ tài sản cơ sở: hợp đồng tương lai, quyền chọn, hoán đổi, kỳ hạn. Chúng kéo theo ký quỹ, ngày đáo hạn và đánh giá lại theo thị trường hằng ngày.\n\nMỗi họ thay đổi mô hình dữ liệu, chu kỳ quyết toán và các kiểm soát rủi ro. Vì thế câu hỏi đầu tiên của BA trong mọi câu chuyện giao dịch là \"công cụ nào\", vì câu trả lời quyết định toàn bộ phần sau."
+    },
+    {
+      "step_id": "DOMAIN-U2-L1--s4-order-types-and-the-matching-engine-what-the-ba-",
+      "step_type": "THEORY_CARD",
+      "heading": "Order types and the matching engine: what the BA must specify",
+      "heading_vi": "Loại lệnh và bộ máy khớp lệnh: BA phải đặc tả những gì",
+      "content": "An order is more than a quantity and a price. The requirement must name the type and its behaviour in every state.\n\n- **Market** — executes immediately at the best available price; specify the protection limit that stops a runaway fill.\n- **Limit** — rests in the book until the price is reached; specify time in force (**DAY, GTC, IOC, FOK**).\n- **Stop / stop-limit** — becomes active when a trigger price trades; specify trigger reference (last, bid, ask) and what happens if the market gaps through it.\n- **Iceberg** — shows a small disclosed quantity while holding a larger reserve.\n\nThe engine then applies **price-time priority**, lot and tick sizes, trading halts and self-trade prevention. Every order also needs a lifecycle (`new → partially filled → filled / cancelled / rejected / expired`) with an immutable audit trail, because disputes are settled from that trail, not from memory.",
+      "content_vi": "Một lệnh không chỉ là khối lượng và giá. Yêu cầu phải gọi tên loại lệnh và hành vi của nó trong mọi trạng thái.\n\n- **Thị trường (market)** — khớp ngay ở mức giá tốt nhất hiện có; phải đặc tả giới hạn bảo vệ để chặn việc khớp lan quá xa.\n- **Giới hạn (limit)** — nằm trong sổ lệnh tới khi đạt mức giá; phải nêu thời hạn hiệu lực (**DAY, GTC, IOC, FOK**).\n- **Dừng / dừng-giới hạn** — kích hoạt khi giá chạm ngưỡng; phải nêu giá tham chiếu (giá khớp cuối, giá mua, giá bán) và điều gì xảy ra nếu thị trường nhảy qua ngưỡng.\n- **Iceberg** — chỉ hiển thị một phần nhỏ, giữ phần dự trữ lớn hơn.\n\nSau đó bộ máy áp dụng **ưu tiên giá-thời gian**, bước giá và lô chẵn, tạm dừng giao dịch và chặn tự khớp. Mỗi lệnh cần một vòng đời (`mới → khớp một phần → khớp hết / huỷ / từ chối / hết hạn`) với vết kiểm toán bất biến, vì tranh chấp được phân xử từ vết đó chứ không từ trí nhớ."
+    },
+    {
+      "step_id": "DOMAIN-U2-L1--s5-t-2-dvp-and-the-ccp-who-carries-risk-between-tra",
+      "step_type": "THEORY_CARD",
+      "heading": "T+2, DVP and the CCP: who carries risk between trade and settlement",
+      "heading_vi": "T+2, DVP và CCP: ai gánh rủi ro giữa lúc khớp và lúc quyết toán",
+      "content": "A trade is a promise; settlement is the delivery. Between the two, someone carries risk, and the design must say who.\n\nOn trade date the trade is captured, enriched and confirmed (**T**). On **T+1** it is allocated and matched; on **T+2** cash and securities change hands. Clearing through a **central counterparty (CCP)** novates the trade: the CCP becomes buyer to every seller and seller to every buyer, so each participant faces the CCP rather than an unknown counterparty, backed by margin and a default fund.\n\nSettlement is **DVP (delivery versus payment)** at the **CSD**: the securities leg and the cash leg are linked so one cannot happen without the other. A failed settlement goes to a buy-in or a penalty regime.\n\nRequirements the BA owns: the settlement date rule (which holidays count), the fail handling, the corporate-action adjustment when settlement crosses a record date, and the reconciliation between the trading book and the custodian statement.",
+      "content_vi": "Giao dịch là lời hứa; quyết toán là việc giao hàng. Ở giữa, có người gánh rủi ro, và thiết kế phải nói rõ là ai.\n\nVào ngày giao dịch, lệnh được ghi nhận, làm giàu dữ liệu và xác nhận (**T**). **T+1** thực hiện phân bổ và khớp xác nhận; **T+2** tiền và chứng khoán đổi chủ. Bù trừ qua **đối tác bù trừ trung tâm (CCP)** thay thế hợp đồng: CCP trở thành người mua với mọi người bán và người bán với mọi người mua, nên mỗi thành viên đối diện với CCP thay vì một đối tác vô danh, có ký quỹ và quỹ dự phòng vỡ nợ bảo đảm.\n\nQuyết toán theo **DVP (giao chứng khoán đổi lấy tiền)** tại **CSD**: hai chân chứng khoán và tiền được gắn với nhau để không thể xảy ra chân này mà thiếu chân kia. Lệnh quyết toán thất bại sẽ vào cơ chế mua bắt buộc hoặc chịu phạt.\n\nCác yêu cầu BA sở hữu: quy tắc ngày quyết toán (ngày lễ nào được tính), xử lý lệnh thất bại, điều chỉnh sự kiện doanh nghiệp khi quyết toán vắt qua ngày chốt quyền, và đối soát giữa sổ giao dịch với sao kê của ngân hàng lưu ký."
+    },
+    {
+      "step_id": "DOMAIN-U2-L1--s6-market-vocabulary-bid-ask-spread-margin-nav-and-",
+      "step_type": "THEORY_CARD",
+      "heading": "Market vocabulary: bid/ask, spread, margin, NAV and mark-to-market",
+      "heading_vi": "Từ vựng thị trường: giá mua/bán, chênh lệch, ký quỹ, NAV và đánh giá lại",
+      "content": "Capital-markets requirements are written in this vocabulary; use it precisely.\n\n- **Bid / ask** — the best price a buyer will pay and a seller will accept; **spread** is the gap, and the **mid** is their average.\n- **Margin** — collateral posted against a position. **Initial margin** covers a potential future loss, **maintenance margin** is the level that triggers a **margin call**, and variation margin settles daily P&L.\n- **Leverage** — exposure divided by equity; it magnifies both return and the speed of a wipe-out.\n- **NAV** — assets minus liabilities per unit, the pricing basis for funds.\n- **Mark-to-market** — revaluing positions at market prices, which produces unrealised P&L.\n- **Exposure and limit** — how much risk is open per instrument, counterparty and desk.\n\nEvery one of these becomes a field, a calculation and a control. A requirement that says \"show the client's profit\" is unfinished until it says which of these numbers it means.",
+      "content_vi": "Yêu cầu thị trường vốn được viết bằng chính bộ từ vựng này; hãy dùng thật chính xác.\n\n- **Bid / ask** — giá tốt nhất người mua sẵn trả và người bán sẵn nhận; **spread** là khoảng chênh, **mid** là trung bình hai giá.\n- **Ký quỹ (margin)** — tài sản thế chấp cho một vị thế. **Ký quỹ ban đầu** phủ tổn thất tiềm tàng, **ký quỹ duy trì** là ngưỡng kích hoạt **lệnh gọi ký quỹ**, còn ký quỹ biến đổi quyết toán lãi lỗ hằng ngày.\n- **Đòn bẩy** — tổng vị thế chia vốn chủ; nó khuếch đại cả lợi nhuận lẫn tốc độ cháy tài khoản.\n- **NAV** — tài sản trừ nợ trên mỗi đơn vị, cơ sở định giá của quỹ.\n- **Đánh giá lại theo thị trường** — định giá lại vị thế theo giá thị trường, sinh ra lãi lỗ chưa thực hiện.\n- **Vị thế mở và hạn mức** — mức rủi ro đang mở theo công cụ, đối tác và bàn giao dịch.\n\nMỗi khái niệm trở thành một trường dữ liệu, một phép tính và một kiểm soát. Một yêu cầu kiểu \"hiển thị lợi nhuận của khách\" còn chưa xong cho tới khi nói rõ là con số nào trong những con số trên."
+    },
+    {
+      "step_id": "DOMAIN-U2-L1--s7-five-requirements-a-ba-writes-for-an-oms-or-trad",
+      "step_type": "THEORY_CARD",
+      "heading": "Five requirements a BA writes for an OMS or trading platform",
+      "heading_vi": "Năm yêu cầu BA viết cho OMS hoặc nền tảng giao dịch",
+      "content": "The same five demands recur, whatever the asset class.\n\n1. **Pre-trade risk check** — buying power, position limit, price collar and restricted list, evaluated before the order leaves the system, with a clear rejection reason. *Accept:* an order breaching a limit is rejected in under 100 ms with a reason code.\n2. **Order amendment and cancel** — the original order is never overwritten; each amendment is a new version linked to the parent.\n3. **Allocation and confirmation** — one block trade split across accounts with average price and pro-rata commission, then confirmed to the client.\n4. **Corporate action handling** — dividends, splits and rights applied to positions and open orders on the correct ex-date.\n5. **Statements and reconciliations** — daily position and P&L statement, plus a break queue against the custodian.\n\nAdd non-functionals: order throughput at the open, deterministic sequencing, and a replayable audit log.",
+      "content_vi": "Năm yêu cầu sau tái diễn bất kể loại tài sản nào.\n\n1. **Kiểm tra rủi ro trước giao dịch** — sức mua, hạn mức vị thế, biên giá và danh sách chứng khoán bị hạn chế, được đánh giá trước khi lệnh rời hệ thống, kèm lý do từ chối rõ ràng. *Chấp nhận:* lệnh vượt hạn mức bị từ chối dưới 100 ms kèm mã lý do.\n2. **Sửa và huỷ lệnh** — lệnh gốc không bao giờ bị ghi đè; mỗi lần sửa là một phiên bản mới liên kết với lệnh cha.\n3. **Phân bổ và xác nhận** — một lệnh khối tách cho nhiều tài khoản theo giá bình quân và phí chia theo tỷ lệ, rồi xác nhận cho khách.\n4. **Xử lý sự kiện doanh nghiệp** — cổ tức, chia tách, quyền mua áp lên vị thế và lệnh đang mở đúng ngày giao dịch không hưởng quyền.\n5. **Sao kê và đối soát** — sao kê vị thế và lãi lỗ hằng ngày, cộng hàng đợi chênh lệch với ngân hàng lưu ký.\n\nThêm các yêu cầu phi chức năng: thông lượng lệnh lúc mở cửa, thứ tự xử lý tất định, và nhật ký kiểm toán phát lại được."
+    },
+    {
+      "step_id": "DOMAIN-U2-L1--s8-reference-data-and-market-data-the-quiet-reason-",
+      "step_type": "THEORY_CARD",
+      "heading": "Reference data and market data: the quiet reason trading projects fail",
+      "heading_vi": "Dữ liệu tham chiếu và dữ liệu thị trường: lý do âm thầm khiến dự án giao dịch thất bại",
+      "content": "Most trading defects are data defects wearing a functional costume.\n\n- **Instrument master** — one golden record per security: ISIN, ticker, currency, lot size, tick size, trading calendar, settlement cycle. Duplicates and stale records produce rejected orders and failed settlements.\n- **Market data** — real-time quotes and end-of-day prices, with a source hierarchy, timestamp, and a rule for stale or missing prices. Which price is used for margin and NAV must be written down.\n- **Static rules** — trading calendars, fee and commission tables, FX rate sources, tax rates, restricted lists.\n- **FIX connectivity** — session logon, sequence numbers, resend requests and heartbeat monitoring; a dropped session must be visible before a trader notices.\n\nRequirements should therefore include data ownership, a golden-source rule, four-eyes on manual overrides, and a daily data-quality report with a named owner.",
+      "content_vi": "Phần lớn lỗi giao dịch thực chất là lỗi dữ liệu khoác áo lỗi chức năng.\n\n- **Danh mục công cụ** — một bản ghi chuẩn cho mỗi chứng khoán: ISIN, mã, loại tiền, lô chẵn, bước giá, lịch giao dịch, chu kỳ quyết toán. Bản ghi trùng và bản ghi cũ gây lệnh bị từ chối và quyết toán thất bại.\n- **Dữ liệu thị trường** — báo giá thời gian thực và giá cuối ngày, kèm thứ bậc nguồn, dấu thời gian và quy tắc cho giá cũ hoặc thiếu. Phải ghi rõ giá nào dùng cho ký quỹ và NAV.\n- **Quy tắc tĩnh** — lịch giao dịch, bảng phí và hoa hồng, nguồn tỷ giá, thuế suất, danh sách hạn chế.\n- **Kết nối FIX** — đăng nhập phiên, số thứ tự, yêu cầu gửi lại và giám sát nhịp tim; phiên rớt phải hiển thị trước khi giao dịch viên nhận ra.\n\nVì vậy yêu cầu cần bao gồm chủ sở hữu dữ liệu, quy tắc nguồn chuẩn, kiểm soát bốn mắt khi sửa tay, và báo cáo chất lượng dữ liệu hằng ngày có người chịu trách nhiệm."
+    },
+    {
+      "step_id": "DOMAIN-U2-L1--s9-step-9",
+      "step_type": "DIAGRAM",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DOMAIN-U2-L1--s10-step-10",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "DOMAIN-U2-L1--s11-step-11",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "**Context:** A securities firm's new order-management module passes user testing but fails its first reconciliation because trades settle a day late.\n**BA role:** I write the requirements for the trade lifecycle across three offices.\n**What I did:** Specified each office separately: front office order capture with a pre-trade buying-power check, middle office confirmation and allocation with a matching rule, back office clearing through the CCP and DVP settlement at the CSD on T+2. Named the FIX message fields the OMS must send, and made the settlement-date calculation an explicit requirement, including the holiday calendar of the exchange.\n**Outcome:** Settlement failures fell from 4,1 % to 0,6 % of trades; the holiday-calendar requirement alone explained 60 % of the previous failures, which had been treated as an operations issue.\n**Lesson:** In capital markets the requirement is the lifecycle plus the calendar — a business analyst who does not state T+2 and holiday handling has not specified settlement at all.",
+      "content_vi": "**Bối cảnh:** Phân hệ quản lý lệnh mới của một công ty chứng khoán qua được kiểm thử người dùng nhưng trượt đối chiếu đầu tiên vì giao dịch quyết toán chậm một ngày.\n**Vai trò BA:** Tôi viết yêu cầu cho vòng đời giao dịch qua ba khối.\n**Tôi đã làm gì:** Đặc tả từng khối riêng: front office nhận lệnh với kiểm tra sức mua trước giao dịch, middle office xác nhận và phân bổ kèm quy tắc matching, back office bù trừ qua CCP và quyết toán DVP tại CSD vào T+2. Nêu rõ các trường thông điệp FIX mà OMS phải gửi, và biến việc tính ngày quyết toán thành yêu cầu hiển ngôn, gồm cả lịch nghỉ của sở giao dịch.\n**Kết quả:** Tỷ lệ quyết toán lỗi từ 4,1% xuống 0,6%; riêng yêu cầu về lịch nghỉ giải thích 60% số lỗi trước đó, vốn bị coi là vấn đề vận hành.\n**Bài học:** Trong thị trường vốn, yêu cầu là vòng đời cộng lịch — một BA không nêu T+2 và xử lý ngày nghỉ là chưa đặc tả quyết toán."
+    },
+    {
+      "step_id": "DOMAIN-U2-L1--s12-step-12",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 12",
+      "heading_vi": "Phần 12",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "lesson_id": "PM-U17-L6",
+  "unit_id": "PM-UNIT-17",
+  "unit_title": "PMBOK 8 — The Seven Performance Domains (2.1–2.7)",
+  "unit_title_vi": "PMBOK 8 — Bảy miền hiệu suất (2.1–2.7)",
+  "title": "Domain 2.6 Resources — plan, acquire, lead, monitor",
+  "title_vi": "Miền 2.6 Nguồn lực — lập kế hoạch, thu nhận, dẫn dắt, giám sát",
+  "mermaid_diagram": "flowchart LR\n    S1[\"1 Plan and estimate\"] --> S2[\"2 Acquire\"]\n    S2 --> S3[\"3 Lead\"]\n    S3 --> S4[\"4 Monitor and control\"]\n    S4 --> S1\n    S1 --> RAM[\"Responsibility assignment matrix\"]\n    S1 --> SW[\"SWOT\"]\n    S3 --> MG[\"Management: means\"]\n    S3 --> LD[\"Leadership: people\"]",
+  "key_takeaways": [
+    "Resources include the team, equipment, materials and software — not just people.",
+    "The project manager coaches; the resource manager holds assignment authority — the split defines your negotiation.",
+    "Four steps: plan and estimate, acquire, lead, monitor and control — and the last feeds the first.",
+    "Management focuses on the means, leadership on people; open communication, ownership and trust produce performance.",
+    "Monitoring looks for shortages and surpluses you can reassign, not only for overspend.",
+    "The report card is ownership, high performance and minimal waste — maximising potential, not just managing resources."
+  ],
+  "real_world_example": "**Context:** A bank's digital-onboarding programme needs 6 senior Java engineers, but the platform department owns all of them and releases nobody without a fight.\n**PM role:** I own delivery, hold no line authority, and must lead people assigned to me by someone else.\n**What I did:** Mapped the split explicitly — agreed with the resource manager a written assignment calendar instead of verbal promises, and gave each engineer a named accountable owner in a RACI. Estimated with bottom-up by story, then used a SWOT on the resourcing plan, which surfaced the real weakness: a single person held the payments domain knowledge. Cross-trained two engineers in 4 weeks. In monitoring, spotted a surplus of 1,5 QA engineers after automation, and reassigned them to the regression backlog instead of letting them idle.\n**Outcome:** Zero unplanned resource gaps in 7 months; the bus-factor risk on payments went from 1 to 3; the team reported the highest ownership score in the department's survey.\n**Lesson:** In a matrix organisation the resource step is a negotiation you must document, and the lead step is where a PM without authority actually earns it.",
+  "steps": [
+    {
+      "step_id": "PM-U17-L6--s1-resources-are-more-than-people-and-two-roles-own",
+      "step_type": "THEORY_CARD",
+      "heading": "Resources are more than people, and two roles own them",
+      "heading_vi": "Nguồn lực không chỉ là con người, và có hai vai trò sở hữu",
+      "content": "The domain covers **the whole shebang**: the team, but also **equipment, materials and even software**. Budget, timeline and the brilliant idea all matter, but resources are what hold them together.\n\nTwo roles must be distinguished before any process runs, because the distinction defines how you negotiate:\n- **Project manager** — the team's **coach**: motivation, empowerment, hitting project goals.\n- **Resource manager** — holds the **actual authority** over the resources and is the one who assigns them.\n\nConfusing the two produces the classic failure: a PM who assumes authority they do not have, and a functional manager who is never told what the project actually needs.",
+      "content_vi": "Miền này bao phủ **toàn bộ**: đội ngũ, nhưng cả **thiết bị, vật tư và cả phần mềm**. Ngân sách, tiến độ và ý tưởng hay đều quan trọng, nhưng nguồn lực là thứ giữ chúng lại với nhau.\n\nHai vai trò phải phân biệt trước khi chạy bất kỳ quy trình nào, vì sự phân biệt này định hình cách bạn đàm phán:\n- **Quản lý dự án** — **huấn luyện viên** của đội: tạo động lực, trao quyền, đạt mục tiêu dự án.\n- **Quản lý nguồn lực** — người có **thẩm quyền thật** với nguồn lực và là người phân công.\n\nLẫn hai vai trò này tạo ra thất bại kinh điển: PM tưởng mình có thẩm quyền không có, còn quản lý chức năng thì không ai nói cho biết dự án thực sự cần gì."
+    },
+    {
+      "step_id": "PM-U17-L6--s2-four-steps-plan-and-estimate-acquire-lead-monito",
+      "step_type": "THEORY_CARD",
+      "heading": "Four steps: plan and estimate, acquire, lead, monitor",
+      "heading_vi": "Bốn bước: lập kế hoạch và ước lượng, thu nhận, dẫn dắt, giám sát",
+      "content": "**1. Plan and estimate.** Not a shopping list — it sets how resources will be handled for the whole life of the project. Tools: a **responsibility assignment matrix** so everyone knows who does what, **SWOT** to see strengths, weaknesses and curveballs ahead, then estimators' techniques — expert judgement, bottom-up from the smallest tasks, or analogous from past projects.\n\n**2. Acquire.** The plan meets reality: team members, equipment and materials officially assigned. This requires negotiating for resources **everybody wants**; failing to get the right resources at the right time puts schedule, budget and the whole project at risk.\n\n**3. Lead.** Where success is made or lost. **Management** focuses on the *means* — planning, coordinating, measuring work. **Leadership** focuses on *people* — influencing, motivating and enabling them. You need both. A championship team is not a collection of skilled individuals: it is an environment of **open communication, ownership and trust**, which is what produces resilience and empowerment.\n\n**4. Monitor and control.** The command centre: compare plan to reality, check whether you have the resources needed and whether they are used efficiently, watch the budget, and spot **shortages or surpluses** you can reassign. Catch small problems before they spiral.",
+      "content_vi": "**1. Lập kế hoạch và ước lượng.** Không phải danh sách mua sắm — bước này định cách xử lý nguồn lực cho cả vòng đời dự án. Công cụ: **ma trận phân công trách nhiệm** để mọi người biết ai làm gì, **SWOT** để thấy điểm mạnh, điểm yếu và cú xoay sắp tới, rồi kỹ thuật ước lượng — đánh giá chuyên gia, từ dưới lên theo việc nhỏ nhất, hoặc tương tự theo dự án cũ.\n\n**2. Thu nhận.** Kế hoạch gặp thực tế: thành viên, thiết bị và vật tư được phân công chính thức. Bước này đòi hỏi đàm phán giành nguồn lực mà **ai cũng muốn**; không có đúng nguồn lực đúng lúc sẽ đẩy tiến độ, ngân sách và cả dự án vào nguy hiểm.\n\n**3. Dẫn dắt.** Nơi thành bại được định đoạt. **Quản lý** hướng tới *phương tiện* — lập kế hoạch, điều phối, đo lường công việc. **Lãnh đạo** hướng tới *con người* — gây ảnh hưởng, tạo động lực và tạo điều kiện để họ làm tốt nhất. Cần cả hai. Một đội vô địch không phải tập hợp người giỏi: đó là môi trường **giao tiếp cởi mở, có quyền sở hữu và có niềm tin**, và chính điều đó tạo ra khả năng phục hồi và sự trao quyền.\n\n**4. Giám sát và kiểm soát.** Trung tâm chỉ huy: so kế hoạch với thực tế, kiểm tra xem có đủ nguồn lực cần thiết và dùng có hiệu quả không, theo dõi ngân sách, và phát hiện **thiếu hụt hoặc dư thừa** để điều chuyển. Bắt vấn đề nhỏ trước khi chúng lớn lên."
+    },
+    {
+      "step_id": "PM-U17-L6--s3-tailoring-and-the-report-card-of-success",
+      "step_type": "THEORY_CARD",
+      "heading": "Tailoring and the report card of success",
+      "heading_vi": "Tailoring và bảng điểm của thành công",
+      "content": "The playbook is not a set of rigid rules. The two ends of the spectrum:\n- **Predictive** — building a bridge: almost everything about resources is planned in painstaking detail beforehand.\n- **Adaptive** — software: the team must be flexible and adapt as work proceeds.\nThe choice shapes how you plan, acquire **and lead** resources.\n\nHow do you know it worked? The report card in the source has three questions:\n1. Does the **team own the outcomes**?\n2. Is the team genuinely **high-performing**?\n3. Is **waste kept to a minimum**?\n\nThe framing to remember: it is not about managing resources, it is about **maximising their potential** — that is the difference between a good and a great project manager.",
+      "content_vi": "Cẩm nang này không phải bộ luật cứng. Hai đầu của dải phổ:\n- **Dự báo được** — xây cầu: gần như mọi thứ về nguồn lực được lập kế hoạch chi tiết tới từng điểm trước khi làm.\n- **Thích ứng** — phần mềm: đội phải linh hoạt và thích nghi khi công việc tiến triển.\nLựa chọn này định hình cách bạn lập kế hoạch, thu nhận **và dẫn dắt** nguồn lực.\n\nLàm sao biết đã thành công? Bảng điểm trong nguồn có ba câu hỏi:\n1. **Đội ngũ có sở hữu kết quả** không?\n2. Đội ngũ có thật sự **hiệu suất cao** không?\n3. **Lãng phí có được giữ ở mức tối thiểu** không?\n\nCách diễn đạt cần nhớ: vấn đề không phải quản lý nguồn lực mà là **tối đa hoá tiềm năng** của chúng — đó là khác biệt giữa PM giỏi và PM xuất sắc."
+    },
+    {
+      "step_id": "PM-U17-L6--s4-step-4",
+      "step_type": "DIAGRAM",
+      "heading": "Section 4",
+      "heading_vi": "Phần 4",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L6--s5-step-5",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "**Context:** A bank's digital-onboarding programme needs 6 senior Java engineers, but the platform department owns all of them and releases nobody without a fight.\n**PM role:** I own delivery, hold no line authority, and must lead people assigned to me by someone else.\n**What I did:** Mapped the split explicitly — agreed with the resource manager a written assignment calendar instead of verbal promises, and gave each engineer a named accountable owner in a RACI. Estimated with bottom-up by story, then used a SWOT on the resourcing plan, which surfaced the real weakness: a single person held the payments domain knowledge. Cross-trained two engineers in 4 weeks. In monitoring, spotted a surplus of 1,5 QA engineers after automation, and reassigned them to the regression backlog instead of letting them idle.\n**Outcome:** Zero unplanned resource gaps in 7 months; the bus-factor risk on payments went from 1 to 3; the team reported the highest ownership score in the department's survey.\n**Lesson:** In a matrix organisation the resource step is a negotiation you must document, and the lead step is where a PM without authority actually earns it.",
+      "content_vi": "**Bối cảnh:** Chương trình onboarding số của một ngân hàng cần 6 kỹ sư Java senior, nhưng khối nền tảng sở hữu toàn bộ và không nhả người nếu không tranh đấu.\n**Vai trò PM:** Tôi phụ trách bàn giao, không có quyền quản lý trực tiếp, và phải dẫn dắt những người do người khác phân công.\n**Tôi đã làm gì:** Vạch rõ sự phân tách — thoả thuận với quản lý nguồn lực một lịch phân công bằng văn bản thay vì lời hứa miệng, và gán một người chịu trách nhiệm (A) cho từng hạng mục trong RACI. Ước lượng từ dưới lên theo story, rồi SWOT trên kế hoạch nguồn lực, lộ ra điểm yếu thật: chỉ một người nắm tri thức miền thanh toán. Đào tạo chéo hai kỹ sư trong 4 tuần. Khi giám sát, phát hiện dư 1,5 kỹ sư QA sau tự động hoá và điều chuyển sang backlog hồi quy thay vì để ngồi không.\n**Kết quả:** Không có khoảng trống nguồn lực ngoài kế hoạch trong 7 tháng; rủi ro phụ thuộc một người ở mảng thanh toán giảm từ 1 xuống 3 người nắm; đội ngũ báo điểm quyền sở hữu cao nhất khối trong khảo sát.\n**Bài học:** Trong tổ chức ma trận, bước thu nhận là cuộc đàm phán phải được ghi thành văn bản, còn bước dẫn dắt là nơi một PM không có thẩm quyền thực sự giành được nó."
+    },
+    {
+      "step_id": "PM-U17-L6--s6-step-6",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L6--s7-step-7",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

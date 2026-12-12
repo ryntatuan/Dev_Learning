@@ -1,0 +1,91 @@
+{
+  "lesson_id": "PM-U16-L4",
+  "unit_id": "PM-UNIT-16",
+  "unit_title": "PMBOK 8 — PM Standard & Guide Framework (Principles, Value Delivery, Tailoring, Tools)",
+  "unit_title_vi": "PMBOK 8 — Chuẩn PM & khung Guide (Nguyên lý, Chuyển giao giá trị, Tailoring, Công cụ)",
+  "title": "Tailoring — make the method fit the project, not the reverse",
+  "title_vi": "Tailoring — làm phương pháp vừa với dự án, không phải ngược lại",
+  "mermaid_diagram": "flowchart TD\n    T0[\"Deliberate adaptation\"] --> S1[\"1. Choose initial approach\"]\n    S1 --> S2[\"2. Tailor to the organisation\"]\n    S2 --> S3[\"3. Tailor to this project\"]\n    S3 --> S4[\"4. Improve continuously\"]\n    S4 --> R[\"Retrospectives and reviews\"]\n    R --> S2\n    S3 --> L1[\"Life cycle and development approach\"]\n    S3 --> L2[\"Processes: add, modify, remove, blend\"]\n    S3 --> L3[\"Engagement: skills, empowerment, cohesion\"]",
+  "key_takeaways": [
+    "Tailoring is deliberate adaptation of strategy, rules and processes to this project's goals and environment — not random cutting.",
+    "The payoff is ownership (the team helps build the approach), customer focus, and the Goldilocks zone between bureaucracy and chaos.",
+    "Three levers: life cycle/development approach, processes (add, modify, remove, blend), and engagement (skills, empowerment, cohesion).",
+    "The four steps zoom in from approach, to organisation, to project, and end with continuous improvement.",
+    "Tailoring is a loop fed by retrospectives and reviews, not a box ticked once at kickoff and then forgotten."
+  ],
+  "real_world_example": "**Context:** A 15-person team must deliver a regulatory reporting module in 5 months, but the corporate methodology mandates 14 gates designed for 3-year infrastructure programmes.\n**PM role:** I own delivery and cannot simply ignore the gates — tailoring has to be defensible.\n**What I did:** Ran the four steps explicitly. Chose a hybrid approach (predictive for the regulatory data model, adaptive for the reporting UI). Tailored to the organisation by keeping the 4 gates auditors actually check and replacing the other 10 with a fortnightly review. Tailored to the project by removing the separate requirements sign-off (the regulator was the requirements source) and empowering the tech lead to approve design changes under 3 days of effort.\n**Outcome:** Delivered in 4,5 months; audit findings stayed at zero because the 4 real gates were intact; the team named \"we own the process\" as the top engagement driver in the retrospective.\n**Lesson:** Tailoring works when you can say exactly which control you removed and why the risk stayed covered — that sentence is what turns \"skipping steps\" into engineering judgement.",
+  "steps": [
+    {
+      "step_id": "PM-U16-L4--s1-the-key-word-is-deliberate",
+      "step_type": "THEORY_CARD",
+      "heading": "The key word is deliberate",
+      "heading_vi": "Từ khoá là \"có chủ đích\"",
+      "content": "Tailoring is the **conscious, intentional adaptation** of strategy, rules and processes to the unique goals and environment of a project. The word that carries the weight is *deliberate*: it is not random cutting, and it is not winging it. The analogy in the source is a suit — you do not wear one baggy in the shoulders and long in the sleeves to a big event; you have it fitted.\n\n**Where tailoring sits in the 8th edition matters.** In PMBOK 7 tailoring was a *principle*; here it is **everywhere** — embedded in every performance domain, each of which carries its own tailoring guidance and options. The consequence is liberating: **the 40 processes are not mandatory**. You may build your method from 30 of them, from 20, or from one, as long as the principles are respected.\n\nWhat you buy with the effort:\n- **Ownership.** When the team shapes the approach, they are not following orders — commitment rises.\n- **Customer focus.** Tailoring forces the question \"what does this customer actually need?\" instead of \"what does the template say?\".\n- **The Goldilocks zone.** Too many processes creates wasteful bureaucracy; too few creates chaos. Tailoring is the search for *just right*.",
+      "content_vi": "Tailoring là việc **điều chỉnh có ý thức, có chủ đích** chiến lược, quy tắc và quy trình cho vừa với mục tiêu và môi trường riêng của dự án. Từ mang sức nặng là *có chủ đích*: không phải cắt bớt tuỳ tiện, cũng không phải làm tới đâu hay tới đó. Nguồn dùng hình ảnh bộ com-lê — bạn không mặc bộ rộng vai dài tay tới sự kiện lớn; bạn đi chỉnh cho vừa.\n\n**Vị trí của tailoring trong ấn bản 8 rất quan trọng.** Ở PMBOK 7, tailoring là một *nguyên lý*; ở đây nó **có mặt khắp nơi** — nhúng vào từng miền hiệu suất, mỗi miền mang hướng dẫn tailoring và các lựa chọn riêng. Hệ quả rất giải phóng: **40 quy trình không phải bắt buộc**. Bạn có thể dựng phương pháp của mình từ 30 quy trình, từ 20, hay từ một, miễn là tôn trọng các nguyên lý.\n\nCái bạn nhận lại khi bỏ công sức:\n- **Quyền sở hữu.** Khi đội ngũ cùng định hình cách làm, họ không còn chạy theo mệnh lệnh — cam kết tăng lên.\n- **Hướng khách hàng.** Tailoring buộc phải hỏi \"khách hàng này thật sự cần gì?\" thay vì \"biểu mẫu ghi gì?\".\n- **Vùng Goldilocks.** Quá nhiều quy trình tạo quan liêu lãng phí; quá ít tạo hỗn loạn. Tailoring là đi tìm mức *vừa đúng*."
+    },
+    {
+      "step_id": "PM-U16-L4--s2-three-levers-you-are-allowed-to-turn",
+      "step_type": "THEORY_CARD",
+      "heading": "Three levers you are allowed to turn",
+      "heading_vi": "Ba cần gạt bạn được phép xoay",
+      "content": "1. **Life cycle and development approach.** Well-defined work (building a house) suits a **predictive** approach; discovery work with changing requirements (a brand-new app) suits an **adaptive** one; and mixing them into a **hybrid** is legitimate.\n2. **Processes.** Treat processes as a **toolkit, not a rulebook**. You may **add** a process for more control, **modify** one to fit the team, **remove** one that is pure busy work, or **blend** parts of several into something more valuable.\n3. **Engagement.** The human lever: match the approach to the team's skills and experience, decide **how much to empower** them, and figure out how to bring internal staff, contractors and stakeholders into one cohesive team.\n\nNote the direction of the value: a rigid plan applied to the wrong project burns resources and drops morale, while a tailored plan uses resources wisely and produces a team that is engaged because they helped build the approach.",
+      "content_vi": "1. **Vòng đời và cách tiếp cận phát triển.** Công việc đã rõ (xây nhà) hợp với cách tiếp cận **dự báo được**; công việc khám phá với yêu cầu thay đổi (ứng dụng hoàn toàn mới) hợp với **thích ứng**; và trộn hai cách thành **lai** là hoàn toàn hợp lệ.\n2. **Quy trình.** Hãy coi quy trình là **bộ công cụ, không phải sách luật**. Bạn được phép **thêm** một quy trình để tăng kiểm soát, **sửa** để hợp với đội ngũ, **bỏ** quy trình chỉ tạo việc vô ích, hoặc **pha trộn** nhiều quy trình thành thứ giá trị hơn.\n3. **Thu hút.** Cần gạt con người: chọn cách làm khớp với kỹ năng và kinh nghiệm của đội, quyết định **trao quyền tới đâu**, và tìm cách đưa nhân sự nội bộ, nhà thầu và bên liên quan thành một đội gắn kết.\n\nĐể ý chiều của giá trị: một kế hoạch cứng nhắc áp vào sai dự án sẽ đốt nguồn lực và làm tụt tinh thần, còn kế hoạch được tailoring dùng nguồn lực khôn ngoan và tạo ra đội ngũ gắn bó vì họ được cùng xây cách làm."
+    },
+    {
+      "step_id": "PM-U16-L4--s3-the-four-step-process-and-then-the-loop",
+      "step_type": "THEORY_CARD",
+      "heading": "The four-step process, and then the loop",
+      "heading_vi": "Quy trình bốn bước, rồi vòng lặp",
+      "content": "The source lays tailoring out as four steps that zoom in:\n1. **Choose the initial approach** at the highest level — predictive, adaptive or hybrid.\n2. **Tailor to the organisation** — culture and rules that you cannot ignore.\n3. **Tailor to this project** — its specific size, risk, constraints and stakeholders.\n4. **Improve continuously** — the step that keeps the other three honest.\n\nTailoring is not a box ticked at kickoff; it is a **continuous loop** fed by retrospectives and reviews: inspect what you do, then adapt. Two worked examples from the source:\n- *Approvals are the bottleneck* → do not complain, **streamline the process and empower people** to decide.\n- *Stakeholders are disengaged* → do not send more status reports they will not read; **tailor the communication** to what is relevant to them.",
+      "content_vi": "Nguồn trình bày tailoring thành bốn bước phóng to dần:\n1. **Chọn cách tiếp cận ban đầu** ở mức cao nhất — dự báo được, thích ứng hay lai.\n2. **Tailoring theo tổ chức** — văn hoá và quy định không thể bỏ qua.\n3. **Tailoring theo dự án này** — quy mô, rủi ro, ràng buộc và bên liên quan cụ thể.\n4. **Cải tiến liên tục** — bước giữ cho ba bước kia trung thực.\n\nTailoring không phải ô đánh dấu lúc khởi động; đó là một **vòng lặp liên tục** nuôi bằng hồi tưởng và đánh giá: quan sát điều mình đang làm, rồi thích ứng. Hai ví dụ từ nguồn:\n- *Phê duyệt là nút thắt* → đừng than phiền, hãy **tinh gọn quy trình và trao quyền** để người ta quyết định.\n- *Bên liên quan không mặn mà* → đừng gửi thêm báo cáo họ không đọc; hãy **tailoring truyền thông** theo điều thực sự liên quan tới họ."
+    },
+    {
+      "step_id": "PM-U16-L4--s4-tailoring-is-a-discipline-not-a-shortcut",
+      "step_type": "THEORY_CARD",
+      "heading": "Tailoring is a discipline, not a shortcut",
+      "heading_vi": "Cắt may là kỷ luật, không phải đường tắt",
+      "content": "Tailoring exists so the approach suits the organization, the operating environment and the project - not so it becomes lighter for its own sake. Rigour scales with criticality: a nuclear reactor and an office building do not deserve the same checks, balances and reporting, and a team of 200 needs coordination that would be absurd for 10. Too few processes drop essential activities; too many are costly and wasteful.\n\nThe benefits are concrete: people commit to an approach they helped shape, customer needs shape the design, and resources are used more efficiently. The limits are concrete too - a method mandated by policy or a contract caps how far you may go.\n\nFive things are legitimately on the table: life cycle and development approach, processes, engagement, tools, and methods and artifacts. A hybrid is normal here: one data-centre programme can build predictively while the computing capability is explored iteratively.",
+      "content_vi": "Cắt may tồn tại để cách làm phù hợp tổ chức, môi trường vận hành và dự án - không phải để cách làm nhẹ đi cho có. Mức chặt chẽ tỷ lệ với độ trọng yếu: lò phản ứng hạt nhân và toà nhà văn phòng không xứng đáng cùng một mức kiểm tra, đối trọng và báo cáo, và một đội 200 người cần sự phối hợp mà đội 10 người sẽ thấy vô lý. Quá ít quy trình làm rơi hoạt động thiết yếu; quá nhiều thì tốn kém và lãng phí.\n\nLợi ích rất cụ thể: người ta cam kết với cách làm họ góp phần tạo ra, nhu cầu khách hàng định hình thiết kế, và nguồn lực được dùng hiệu quả hơn. Giới hạn cũng cụ thể - một phương pháp bị chính sách hay hợp đồng bắt buộc sẽ chặn mức độ bạn được đi.\n\nNăm thứ được phép đặt lên bàn: vòng đời và cách tiếp cận phát triển, quy trình, gắn kết, công cụ, và phương pháp cùng tài liệu. Lai hoá ở đây là bình thường: một chương trình trung tâm dữ liệu có thể xây theo hướng truyền thống trong khi năng lực tính toán được khảo sát theo vòng lặp."
+    },
+    {
+      "step_id": "PM-U16-L4--s5-diagnostics-read-the-symptom-before-re-tailoring",
+      "step_type": "THEORY_CARD",
+      "heading": "Diagnostics: read the symptom before re-tailoring",
+      "heading_vi": "Chẩn đoán: đọc triệu chứng trước khi cắt may lại",
+      "content": "Tailoring needs a feedback loop, and most teams already own one: retrospectives and lessons learned show whether the approach is working. Where those do not run, the symptoms surface elsewhere - open issues, threats, quality assurance statistics and stakeholder feedback.\n\nThe diagnostic move is to match symptom to remedy instead of reorganising the process. Poor quality deliverables call for more verification loops and quality assurance steps. Long waits for approvals usually mean too many signatures - fewer decision-makers with value thresholds fix it. Too much work in progress or high scrap rates want visual management, such as value stream mapping or a kanban board. Negative or absent stakeholder feedback needs real engagement, not more broadcast communication. Weak progress visibility means measures are collected but never analysed together. Repeated surprises mean root causes sit in the process, not in the team.",
+      "content_vi": "Cắt may cần một vòng phản hồi, và hầu hết đội đã có sẵn: retrospective và bài học kinh nghiệm cho thấy cách làm có hiệu quả không. Nơi không chạy các buổi đó, triệu chứng nổi lên ở chỗ khác - vấn đề còn mở, mối đe doạ, thống kê đảm bảo chất lượng và phản hồi của bên liên quan.\n\nĐộng tác chẩn đoán là ghép triệu chứng với liều thuốc thay vì đập đi làm lại quy trình. Sản phẩm bàn giao chất lượng kém cần thêm vòng kiểm chứng và bước đảm bảo chất lượng. Chờ duyệt quá lâu thường nghĩa là quá nhiều chữ ký - giảm số người quyết định và đặt ngưỡng giá trị sẽ xử lý được. Quá nhiều việc đang làm dở hoặc tỷ lệ phế phẩm cao cần quản lý trực quan, như sơ đồ dòng giá trị hay bảng kanban. Phản hồi tiêu cực hoặc im lặng cần gắn kết thật, không phải thêm thông báo một chiều. Khả năng thấy tiến độ kém nghĩa là số liệu có được thu nhưng không bao giờ được phân tích cùng nhau. Bất ngờ lặp lại nghĩa là nguyên nhân gốc nằm ở quy trình, không ở đội ngũ."
+    },
+    {
+      "step_id": "PM-U16-L4--s6-step-6",
+      "step_type": "DIAGRAM",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U16-L4--s7-step-7",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "**Context:** A 15-person team must deliver a regulatory reporting module in 5 months, but the corporate methodology mandates 14 gates designed for 3-year infrastructure programmes.\n**PM role:** I own delivery and cannot simply ignore the gates — tailoring has to be defensible.\n**What I did:** Ran the four steps explicitly. Chose a hybrid approach (predictive for the regulatory data model, adaptive for the reporting UI). Tailored to the organisation by keeping the 4 gates auditors actually check and replacing the other 10 with a fortnightly review. Tailored to the project by removing the separate requirements sign-off (the regulator was the requirements source) and empowering the tech lead to approve design changes under 3 days of effort.\n**Outcome:** Delivered in 4,5 months; audit findings stayed at zero because the 4 real gates were intact; the team named \"we own the process\" as the top engagement driver in the retrospective.\n**Lesson:** Tailoring works when you can say exactly which control you removed and why the risk stayed covered — that sentence is what turns \"skipping steps\" into engineering judgement.",
+      "content_vi": "**Bối cảnh:** Một đội 15 người phải bàn giao phân hệ báo cáo tuân thủ trong 5 tháng, nhưng phương pháp luận của tập đoàn yêu cầu 14 cổng thiết kế cho chương trình hạ tầng 3 năm.\n**Vai trò PM:** Tôi phụ trách bàn giao và không thể bỏ qua các cổng — tailoring phải bảo vệ được bằng lý lẽ.\n**Tôi đã làm gì:** Chạy rõ bốn bước. Chọn cách tiếp cận lai (dự báo được cho mô hình dữ liệu tuân thủ, thích ứng cho giao diện báo cáo). Tailoring theo tổ chức bằng cách giữ 4 cổng mà kiểm toán thực sự kiểm, thay 10 cổng còn lại bằng đánh giá hai tuần một lần. Tailoring theo dự án bằng cách bỏ bước ký yêu cầu riêng (cơ quan quản lý chính là nguồn yêu cầu) và trao quyền cho tech lead duyệt thay đổi thiết kế dưới 3 ngày công.\n**Kết quả:** Bàn giao trong 4,5 tháng; phát hiện kiểm toán vẫn bằng 0 vì 4 cổng thật vẫn nguyên; đội ngũ nêu \"chúng tôi sở hữu quy trình\" là động lực gắn kết số một trong buổi hồi tưởng.\n**Bài học:** Tailoring chỉ hiệu quả khi bạn nói được chính xác đã bỏ kiểm soát nào và vì sao rủi ro vẫn được che — chính câu đó biến \"bỏ bước\" thành phán đoán kỹ thuật."
+    },
+    {
+      "step_id": "PM-U16-L4--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U16-L4--s9-step-9",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

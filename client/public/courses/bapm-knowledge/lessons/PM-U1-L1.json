@@ -1,0 +1,124 @@
+{
+  "lesson_id": "PM-U1-L1",
+  "unit_id": "PM-UNIT-1",
+  "unit_title": "PM Foundations: Value Delivery, Environment, Life Cycle & Business Documents (PMBOK 6 & 7)",
+  "unit_title_vi": "Nền tảng Quản lý Dự án: Hệ thống Giá trị, Môi trường, Vòng đời & Tài liệu Kinh doanh (PMBOK 6 & 7)",
+  "title": "Projects, Programs, Portfolios & The Value Delivery System",
+  "title_vi": "Hệ thống Chuyển giao Giá trị: Project, Program, Portfolio & Operations",
+  "mermaid_diagram": "flowchart TD\n    STRAT[\"Organizational Strategy\"] --> PORT[\"Portfolio<br/>doing the right work\"]\n    PORT --> PROG[\"Programs<br/>combined benefits\"]\n    PORT --> PROJ1[\"Standalone projects\"]\n    PROG --> PROJ2[\"Program projects<br/>doing the work right\"]\n    PORT --> OPS[\"Operations<br/>ongoing work\"]\n    PROJ1 --> OUT[\"Outcome + Value\"]\n    PROJ2 --> OUT\n    OPS --> OUT",
+  "key_takeaways": [
+    "Project = a temporary effort that produces a unique result; Program = related projects managed together for combined benefit; Portfolio = a prioritised collection aligned to strategy.",
+    "Three mantras: the Portfolio does the right work — Programs and Projects do the work right.",
+    "PMBOK 6 measures Output (what is delivered); PMBOK 7 measures Outcome (what changed) and Value (when the benefit is realised). Current PMP questions are scored on value thinking.",
+    "Operations is ongoing, repetitive work; when a project ends its product is usually handed over to Operations.",
+    "Benefits can arrive after the project closes: the PM is accountable for delivery, the organisation is accountable for realising the benefit.",
+    "Exam shortcut: “choose the right project to invest in” → Portfolio thinking; “coordinate projects for combined benefit” → Program; “produce a unique product in a temporary effort” → Project."
+  ],
+  "real_world_example": "**One portfolio, two programs, ten projects — and one misunderstood KPI**\n\n- **Context:** A retail bank sets a 2026 strategic goal: “60% of transactions on digital channels”. The investment committee approves USD 210 million for the “Digital Transformation” portfolio.\n- **Structure:** The portfolio holds two programs — P1 “Mobile Banking 2.0” (6 projects) and P2 “Lending Process Digitisation” (4 projects). Each project has its own PM, each program a Program Manager, and a Portfolio Manager reports to the CEO.\n- **PM role:** The eKYC project manager is only accountable for delivering the eKYC system within scope and schedule. But the success metric of P1 (“online account-opening rate”) also depends on the new app and the approval workflow — **no single project can produce it alone**.\n- **Result:** P1 closes after 14 months. 47% of transactions moved to digital; the 60% target lands in the following operating period. Outcome measurement happens six months after the project closes, owned by the Product Owner — not the PM.\n- **Lesson:** A good PM delivers Output; the Program Manager owns the combined Outcome; the Portfolio Manager owns capital allocation. Confusing these three roles is the most common reason project KPIs go green while strategic goals slip.",
+  "steps": [
+    {
+      "step_id": "PM-U1-L1--s1-from-delivering-outputs-to-creating-outcomes-val",
+      "step_type": "THEORY_CARD",
+      "heading": "From Delivering Outputs to Creating Outcomes & Value",
+      "heading_vi": "Sự dịch chuyển từ “Bàn giao Sản phẩm (Outputs)” sang “Tạo Giá trị (Outcomes & Value)”",
+      "content": "PMBOK 6 (Ch.1) and PMBOK 7 (Standard Ch.2) combined: a project does not exist merely to deliver software on time (Output). It is one link in the System for Value Delivery, whose purpose is to produce the intended Outcomes and business Value/Benefits.",
+      "content_vi": "Kết hợp PMBOK 6 (Ch.1) và PMBOK 7 (Standard Ch.2): Dự án không chỉ tồn tại để bàn giao một phần mềm đúng hạn (Output), mà là một mắt xích trong Hệ thống Chuyển giao Giá trị (System for Value Delivery) nhằm tạo ra Kết quả mong đợi (Outcomes) và Giá trị kinh doanh (Value/Benefits)."
+    },
+    {
+      "step_id": "PM-U1-L1--s2-project-vs-program-vs-portfolio",
+      "step_type": "THEORY_CARD",
+      "heading": "Project vs. Program vs. Portfolio",
+      "heading_vi": "Phân biệt Project vs. Program vs. Portfolio",
+      "content": "- **Project:** a temporary effort that creates a unique product, service or result (doing the work right).\n- **Program:** a group of closely related projects managed in a coordinated way to obtain benefits that managing them separately would not produce.\n- **Portfolio:** a collection of projects, programs and operations, prioritised and funded to achieve the organisation's strategic objectives (doing the right work).",
+      "content_vi": "- **Project (Dự án):** Nỗ lực tạm thời tạo ra sản phẩm/dịch vụ/kết quả duy nhất (Làm đúng cách - Doing the work right).\n- **Program (Chương trình):** Nhóm các dự án có liên quan mật thiết được quản lý phối hợp để đạt lợi ích cộng hưởng mà quản lý rời rạc không có được.\n- **Portfolio (Danh mục đầu tư):** Tập hợp các Projects, Programs và Operations được ưu tiên đầu tư để đạt Mục tiêu Chiến lược của tổ chức (Làm đúng việc - Doing the right work)."
+    },
+    {
+      "step_id": "PM-U1-L1--s3-relationships-among-portfolios-programs-projects",
+      "step_type": "THEORY_CARD",
+      "heading": "Relationships among portfolios, programs, projects and products (§1.2, Part 2 §1.2)",
+      "heading_vi": "Quan hệ giữa portfolio, chương trình, dự án và sản phẩm (§1.2, Phần 2 §1.2)",
+      "content": "A **product** outlives the project: it has its own life cycle from idea to retirement, while the project is only the temporary vehicle that creates or changes it. Four tests separate the levels:\n\n- **Time horizon:** the project has a fixed start and end; the product lasts as long as it earns value; a program runs for years; a portfolio is continuous and re-balanced every funding cycle.\n- **Focus:** a project delivers outputs; the product owns the outcome and the roadmap; a program coordinates benefits across its projects; the portfolio selects and balances investments.\n- **Success measure:** project = scope, quality, schedule and cost baselines; product = adoption, revenue, retention; program = benefits realized; portfolio = strategic alignment and return on the whole portfolio.\n- **Typical owner:** project manager; product manager or product owner; program manager; portfolio manager or investment committee.\n\nNesting is normal: a project sits inside a product, the product inside a program (a payments platform), the program inside a portfolio (the bank's digital investment portfolio). Confusing the levels is what produces a \"project\" that never ends and a \"portfolio\" that is really a wish list.",
+      "content_vi": "**Product (sản phẩm)** sống lâu hơn dự án: nó có vòng đời riêng từ ý tưởng đến khi ngừng sử dụng, còn dự án chỉ là phương tiện tạm thời tạo ra hoặc thay đổi sản phẩm đó. Bốn tiêu chí phân biệt các cấp độ:\n\n- **Thời hạn:** dự án có điểm bắt đầu và kết thúc rõ ràng; sản phẩm tồn tại chừng nào còn tạo giá trị; chương trình kéo dài nhiều năm; danh mục đầu tư là liên tục và được tái cân bằng mỗi kỳ phân bổ vốn.\n- **Trọng tâm:** dự án bàn giao đầu ra (output); sản phẩm chịu trách nhiệm về kết quả (outcome) và lộ trình phát triển; chương trình phối hợp lợi ích giữa các dự án; danh mục đầu tư lựa chọn và cân bằng các khoản đầu tư.\n- **Thước đo thành công:** dự án = đường cơ sở phạm vi, chất lượng, tiến độ, chi phí; sản phẩm = mức độ sử dụng, doanh thu, tỷ lệ giữ chân; chương trình = lợi ích được hiện thực hoá; danh mục = mức độ gắn với chiến lược và lợi nhuận của toàn danh mục.\n- **Người sở hữu điển hình:** quản lý dự án; quản lý sản phẩm hoặc product owner; quản lý chương trình; quản lý danh mục hoặc hội đồng đầu tư.\n\nViệc lồng nhau là bình thường: một dự án nằm trong một sản phẩm, sản phẩm nằm trong một chương trình (nền tảng thanh toán), chương trình nằm trong một danh mục (danh mục đầu tư số của ngân hàng). Nhầm lẫn các cấp độ là nguồn gốc của những \"dự án\" không bao giờ kết thúc và những \"danh mục\" thực chất chỉ là danh sách mong muốn."
+    },
+    {
+      "step_id": "PM-U1-L1--s4-pmo-value-delivery-office-and-the-value-stream",
+      "step_type": "THEORY_CARD",
+      "heading": "PMO, Value Delivery Office and the Value Stream",
+      "heading_vi": "PMO, Văn phòng Chuyển giao Giá trị và Dòng giá trị",
+      "content": "The **PMO** is a permanent unit that standardizes how projects are run — methods, templates, coaching, portfolio reporting — and, in its directive form, supplies and controls the project managers. The **value delivery office (VDO)**, or value management office, goes one step further: it owns the benefits register, checks after go-live whether the promised outcomes actually appeared, and challenges investments whose benefit case no longer holds.\n\nA **value stream** is the end-to-end sequence of activities that turns a demand into something a customer values, crossing departmental boundaries. Mapping it is uncomfortable but useful: it exposes where work waits, where approvals pile up, and which projects add steps instead of removing them.\n\nThree questions worth keeping apart:\n- PMO: are we doing projects right?\n- VDO: are the right projects still worth doing?\n- Value stream: where is the value actually delayed?\n\nA PM who understands all three can answer the question executives really ask — not \"is the project green\" but \"what will we get, when, and is it still worth it\".",
+      "content_vi": "**PMO** là đơn vị thường trực chuẩn hoá cách tổ chức chạy dự án — phương pháp, biểu mẫu, huấn luyện, báo cáo danh mục — và ở dạng chỉ đạo thì trực tiếp cung cấp và quản lý các PM. **Văn phòng chuyển giao giá trị (VDO)** hay văn phòng quản lý giá trị đi xa hơn một bước: họ sở hữu sổ đăng ký lợi ích, kiểm tra sau khi go-live xem kết quả cam kết có thực sự xuất hiện hay không, và chất vấn những khoản đầu tư đã hết hợp lý.\n\n**Dòng giá trị (value stream)** là chuỗi hoạt động đầu-cuối biến một nhu cầu thành thứ khách hàng coi là có giá trị, vắt qua nhiều phòng ban. Vẽ ra thì hơi khó chịu nhưng rất hữu ích: nó phơi ra chỗ công việc bị chờ, chỗ phê duyệt chồng chất, và dự án nào đang thêm bước thay vì bớt bước.\n\nBa câu hỏi cần tách bạch:\n- PMO: chúng ta có đang làm dự án đúng cách không?\n- VDO: những dự án đang làm có còn đáng làm không?\n- Dòng giá trị: giá trị đang bị trễ ở đâu?\n\nMột PM hiểu cả ba sẽ trả lời được câu mà lãnh đạo thực sự hỏi — không phải \"dự án có xanh không\" mà \"chúng ta sẽ thu được gì, khi nào, và liệu có còn đáng không\"."
+    },
+    {
+      "step_id": "PM-U1-L1--s5-deliverable-success-vs-outcome-success",
+      "step_type": "THEORY_CARD",
+      "heading": "Deliverable Success vs Outcome Success",
+      "heading_vi": "Thành công theo Bàn giao và Thành công theo Kết quả",
+      "content": "Delivering on time and on budget proves one thing only: the output exists. Success has three layers, measured differently.\n\n- **Project management success** — baselines were met, work was predictable, no surprises. Measured by variance, quality and change data.\n- **Product or deliverable success** — the thing works, is adopted, meets quality and compliance. Measured by acceptance, defect rates and usage.\n- **Business success (outcome)** — the benefit in the business case is realized. Measured by revenue, cost, cycle time, risk removed.\n\nA project can pass the first two and fail the third: the CRM ships perfectly and the sales team keeps using spreadsheets. That is why the outcome must be measurable before the project starts, why benefits are reviewed after closure, and why PMBOK 7 treats baselines as one input into success rather than its definition.\n\nThe practical consequence for reporting: a status color answers \"are we on plan\", never \"are we still worth it\". Both questions belong in the steering committee pack.",
+      "content_vi": "Bàn giao đúng hạn và đúng ngân sách chỉ chứng minh một điều: đầu ra đã tồn tại. Thành công có ba tầng, đo theo ba cách khác nhau.\n\n- **Thành công quản lý dự án** — đạt các đường cơ sở, công việc diễn ra dự đoán được, không có bất ngờ. Đo bằng chênh lệch tiến độ/chi phí, dữ liệu chất lượng và thay đổi.\n- **Thành công của sản phẩm/bàn giao** — thứ đó chạy được, được sử dụng, đạt chất lượng và tuân thủ. Đo bằng nghiệm thu, tỷ lệ lỗi và mức độ sử dụng.\n- **Thành công kinh doanh (outcome)** — lợi ích trong business case được hiện thực hoá. Đo bằng doanh thu, chi phí, thời gian chu kỳ, rủi ro được loại bỏ.\n\nMột dự án có thể đạt hai tầng đầu và thất bại ở tầng thứ ba: CRM bàn giao hoàn hảo nhưng đội kinh doanh vẫn dùng Excel. Vì vậy kết quả phải đo được trước khi dự án bắt đầu, lợi ích phải được rà soát sau khi đóng dự án, và PMBOK 7 coi đường cơ sở chỉ là một đầu vào của thành công chứ không phải định nghĩa của nó.\n\nHệ quả thực tế khi báo cáo: màu trạng thái trả lời câu \"có đúng kế hoạch không\", không bao giờ trả lời câu \"có còn đáng làm không\". Cả hai câu đều phải có trong bộ tài liệu họp ban chỉ đạo."
+    },
+    {
+      "step_id": "PM-U1-L1--s6-business-value-benefits-and-the-benefit-owner",
+      "step_type": "THEORY_CARD",
+      "heading": "Business Value, Benefits and the Benefit Owner",
+      "heading_vi": "Giá trị Kinh doanh, Lợi ích và Người sở hữu Lợi ích",
+      "content": "**Business value** is the net benefit created by the deliverable — tangible (money, time, capacity) or intangible (brand, morale, compliance, risk removed). **Benefits realisation** is the discipline that makes it happen, and it needs four things per benefit: an owner, a metric, a baseline with a target, and measurement dates.\n\n- The **benefit owner** is a business manager, not the PM: the PM delivers the capability, but the business must change behavior for the capability to produce a benefit.\n- Many benefits appear after the project closes, so the benefits management plan names who measures what at 3, 6 and 12 months after go-live.\n- Benefits must be **traceable**: each links to a business objective and to the deliverables that enable it, otherwise the chain is wishful thinking.\n- A benefit with no owner and no metric is an assumption, and assumptions do not survive the first budget review.\n\nOne honest test: if you cannot name who will be embarrassed when the benefit is never measured, nobody owns it.",
+      "content_vi": "**Giá trị kinh doanh** là lợi ích ròng do sản phẩm bàn giao tạo ra — hữu hình (tiền, thời gian, năng lực) hoặc vô hình (thương hiệu, tinh thần, tuân thủ, rủi ro được loại bỏ). **Hiện thực hoá lợi ích** là kỷ luật biến điều đó thành sự thật, và mỗi lợi ích cần bốn thứ: người sở hữu, chỉ số đo, đường cơ sở kèm mục tiêu, và các mốc đo.\n\n- **Người sở hữu lợi ích** là một quản lý kinh doanh, không phải PM: PM bàn giao năng lực, nhưng chính doanh nghiệp phải thay đổi cách làm để năng lực đó sinh ra lợi ích.\n- Nhiều lợi ích chỉ xuất hiện sau khi dự án đóng, nên kế hoạch quản lý lợi ích phải ghi rõ ai đo cái gì ở mốc 3, 6 và 12 tháng sau go-live.\n- Lợi ích phải **truy vết được**: mỗi lợi ích nối với một mục tiêu kinh doanh và với những bàn giao tạo ra nó, nếu không chuỗi lập luận chỉ là mong ước.\n- Một lợi ích không có người sở hữu và không có chỉ số chỉ là giả định, và giả định không sống nổi qua lần rà soát ngân sách đầu tiên.\n\nMột phép thử thẳng thắn: nếu bạn không nói được ai sẽ ngượng khi lợi ích không bao giờ được đo, thì không ai sở hữu nó cả."
+    },
+    {
+      "step_id": "PM-U1-L1--s7-foundational-elements-projects-and-operations-as",
+      "step_type": "THEORY_CARD",
+      "heading": "Foundational elements: projects and operations as two engines of one organisation (§1.2)",
+      "heading_vi": "Các yếu tố nền tảng: dự án và vận hành — hai động cơ của một tổ chức (§1.2)",
+      "content": "Projects and operations pull in opposite directions.\n\n- **Operations** repeat: ongoing work that turns inputs into the same outputs and keeps the current state stable.\n- **Projects** change the state: temporary, unique, finished when the objective is met or the need disappears.\n\nThey intersect when a product is launched or upgraded, when a process is improved, at the end of a product's life and at each phase closeout. Every intersection transfers deliverables, people or knowledge — the handover nobody plans is the one that fails.\n\nTwo life cycles run side by side: the **project life cycle** from authorization to completion, and the **product life cycle** from concept through delivery, growth, maturity and retirement. One product outlives several projects.\n\n**OPM** integrates portfolio, program and project management with organizational enablers so strategy is executed.",
+      "content_vi": "Dự án và vận hành kéo về hai hướng khác nhau.\n\n- **Vận hành** lặp lại: công việc thường xuyên biến đầu vào thành cùng một đầu ra và giữ nguyên trạng thái hiện tại.\n- **Dự án** thay đổi trạng thái: tạm thời, duy nhất, kết thúc khi đạt mục tiêu hoặc khi nhu cầu không còn.\n\nHai bên giao nhau khi ra mắt hay nâng cấp sản phẩm, khi cải tiến quy trình, ở cuối vòng đời sản phẩm và ở mỗi lần đóng pha. Mỗi điểm giao là một lần chuyển giao sản phẩm, con người hoặc tri thức — bàn giao không ai lên kế hoạch chính là bàn giao thất bại.\n\nHai vòng đời chạy song song: **vòng đời dự án** từ khi uỷ quyền đến khi hoàn thành, **vòng đời sản phẩm** từ ý tưởng qua bàn giao, tăng trưởng, chín muồi đến khi ngừng sử dụng. Một sản phẩm có thể sống qua nhiều dự án.\n\n**OPM** gắn quản lý danh mục, chương trình và dự án với các yếu tố hỗ trợ của tổ chức để chiến lược được thực thi."
+    },
+    {
+      "step_id": "PM-U1-L1--s8-organizational-systems-three-levers-that-shape-p",
+      "step_type": "THEORY_CARD",
+      "heading": "Organizational Systems: Three Levers That Shape PM Authority",
+      "heading_vi": "Hệ thống tổ chức: ba đòn bẩy định hình thẩm quyền của PM",
+      "content": "A project runs inside an organizational system, and three factors decide where responsibility, accountability and authority sit.\n\n- **Governance frameworks** — rules, policies, procedures, norms and processes that shape how objectives are set and achieved and how performance is optimized.\n- **Management elements** — general-management principles spread across the hierarchy: division of work, delegated authority, assigned responsibility, unity of command, unity of direction.\n- **Organizational structure types** — who owns people, budget and decisions.\n\nSystems thinking adds a hard rule: a system and its components cannot be optimized at the same time, so a unit that optimizes itself can starve the project. Systems are dynamic and non-linear too — a small input change can produce a large, unpredictable output.",
+      "content_vi": "Dự án chạy trong một hệ thống tổ chức, và ba yếu tố quyết định trách nhiệm, nghĩa vụ giải trình và thẩm quyền nằm ở đâu.\n\n- **Khung quản trị** — luật lệ, chính sách, thủ tục, chuẩn mực và quy trình định hình cách mục tiêu được đặt ra, đạt được và hiệu suất được tối ưu.\n- **Các yếu tố quản lý** — nguyên tắc quản trị chung trải theo cấp bậc: phân chia công việc, uỷ quyền, giao trách nhiệm, thống nhất mệnh lệnh, thống nhất chỉ hướng.\n- **Kiểu cơ cấu tổ chức** — ai sở hữu con người, ngân sách và quyết định.\n\nTư duy hệ thống thêm một quy tắc cứng: hệ thống và các thành phần không thể cùng được tối ưu, nên một đơn vị tối ưu cho mình có thể bóp nghẹt dự án. Hệ thống cũng năng động và phi tuyến: thay đổi đầu vào nhỏ có thể tạo đầu ra lớn, khó đoán."
+    },
+    {
+      "step_id": "PM-U1-L1--s9-pmbok-7-key-terms-and-concepts-project-deliverab",
+      "step_type": "THEORY_CARD",
+      "heading": "PMBOK 7 key terms and concepts: project, deliverable, outcome, product (§1.2)",
+      "heading_vi": "Thuật ngữ và khái niệm PMBOK 7: project, deliverable, outcome, product (§1.2)",
+      "content": "PMBOK 7 sharpens a vocabulary that teams routinely blur. A **project** is a temporary effort to create a unique product, service or result; a **deliverable** is any unique, verifiable item produced to complete a phase; an **outcome** is the end result or consequence of a process or a project; a **product** is something produced that can be quantified and is either an end item or a component of one.\n\nThe practical consequence is uncomfortable: a project ends, a product keeps living. If success is measured only by deliverables accepted, nobody is accountable for whether the outcome happened. Write the outcome and its metric next to every deliverable you sign off.",
+      "content_vi": "PMBOK 7 làm rõ một bộ từ mà các đội hay dùng lẫn. **Project** là nỗ lực có thời hạn để tạo ra một sản phẩm, dịch vụ hoặc kết quả duy nhất; **deliverable** là hạng mục duy nhất, kiểm chứng được, tạo ra để hoàn thành một pha; **outcome** là kết quả cuối cùng hoặc hệ quả của một quá trình hay một dự án; **product** là thứ được tạo ra, đo đếm được, có thể là thành phẩm hoặc một thành phần.\n\nHệ quả thực tế khá khó chịu: dự án kết thúc, sản phẩm vẫn tiếp tục sống. Nếu chỉ đo thành công bằng số deliverable được nghiệm thu thì không ai chịu trách nhiệm xem outcome có xảy ra hay không. Hãy ghi outcome và chỉ số của nó ngay cạnh mỗi deliverable bạn ký."
+    },
+    {
+      "step_id": "PM-U1-L1--s10-step-10",
+      "step_type": "DIAGRAM",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U1-L1--s11-step-11",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 11",
+      "heading_vi": "Phần 11",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U1-L1--s12-step-12",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 12",
+      "heading_vi": "Phần 12",
+      "content": "**One portfolio, two programs, ten projects — and one misunderstood KPI**\n\n- **Context:** A retail bank sets a 2026 strategic goal: “60% of transactions on digital channels”. The investment committee approves USD 210 million for the “Digital Transformation” portfolio.\n- **Structure:** The portfolio holds two programs — P1 “Mobile Banking 2.0” (6 projects) and P2 “Lending Process Digitisation” (4 projects). Each project has its own PM, each program a Program Manager, and a Portfolio Manager reports to the CEO.\n- **PM role:** The eKYC project manager is only accountable for delivering the eKYC system within scope and schedule. But the success metric of P1 (“online account-opening rate”) also depends on the new app and the approval workflow — **no single project can produce it alone**.\n- **Result:** P1 closes after 14 months. 47% of transactions moved to digital; the 60% target lands in the following operating period. Outcome measurement happens six months after the project closes, owned by the Product Owner — not the PM.\n- **Lesson:** A good PM delivers Output; the Program Manager owns the combined Outcome; the Portfolio Manager owns capital allocation. Confusing these three roles is the most common reason project KPIs go green while strategic goals slip.",
+      "content_vi": "**Một Portfolio, hai Program, mười dự án — và một KPI bị hiểu sai**\n\n- **Bối cảnh:** Một ngân hàng bán lẻ đặt mục tiêu chiến lược 2026: “60% giao dịch chuyển sang kênh số”. Hội đồng đầu tư duyệt 5.000 tỷ đồng cho danh mục “Digital Transformation”.\n- **Cơ cấu:** Portfolio gồm 2 Program — P1 “Mobile Banking 2.0” (6 dự án) và P2 “Số hoá quy trình tín dụng” (4 dự án). Mỗi dự án có PM riêng; mỗi Program có Program Manager; Portfolio có Portfolio Manager báo cáo trực tiếp CEO.\n- **Vai trò PM:** PM của dự án “eKYC” chỉ chịu trách nhiệm bàn giao hệ thống eKYC đúng phạm vi, đúng hạn. Nhưng chỉ số thành công của cả P1 (“tỷ lệ mở tài khoản online”) lại phụ thuộc đồng thời vào eKYC + app mới + quy trình phê duyệt — **không dự án đơn lẻ nào tự tạo ra được**.\n- **Kết quả:** P1 đóng sau 14 tháng. 47% giao dịch chuyển sang kênh số (mục tiêu 60% đạt ở giai đoạn vận hành tiếp theo). Việc đo Outcome diễn ra 6 tháng sau khi dự án kết thúc, do Product Owner vận hành — không phải PM.\n- **Bài học:** PM giỏi bàn giao Output; Program Manager chịu trách nhiệm Outcome cộng hưởng; Portfolio Manager chịu trách nhiệm phân bổ vốn đúng chỗ. Nhầm ba vai này là lý do phổ biến khiến KPI dự án đạt nhưng mục tiêu chiến lược trượt."
+    },
+    {
+      "step_id": "PM-U1-L1--s13-step-13",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 13",
+      "heading_vi": "Phần 13",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

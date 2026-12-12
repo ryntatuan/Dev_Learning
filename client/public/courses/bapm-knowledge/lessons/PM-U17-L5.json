@@ -1,0 +1,76 @@
+{
+  "lesson_id": "PM-U17-L5",
+  "unit_id": "PM-UNIT-17",
+  "unit_title": "PMBOK 8 — The Seven Performance Domains (2.1–2.7)",
+  "unit_title_vi": "PMBOK 8 — Bảy miền hiệu suất (2.1–2.7)",
+  "title": "Domain 2.5 Stakeholders — power comes from anywhere",
+  "title_vi": "Miền 2.5 Bên liên quan — quyền lực đến từ mọi phía",
+  "mermaid_diagram": "flowchart LR\n    I[\"1 Identify: register\"] --> P[\"2 Plan: engagement and comms\"]\n    P --> E[\"3 Engage: communicate and negotiate\"]\n    E --> M[\"4 Monitor: feedback and listening\"]\n    M --> I\n    I --> L1[\"Inner: team and sponsor\"]\n    I --> L2[\"Organisational: steering, PMO\"]\n    I --> L3[\"Outer: customers, regulators\"]",
+  "key_takeaways": [
+    "Influence is not limited to the budget owner: a respected engineer, a sceptical user or a regulator can change the outcome.",
+    "Map three layers — inner circle, organisational layer and outer ring — and never manage only the inner one.",
+    "The goal is genuine support, not updates; stakeholder satisfaction is a core project objective.",
+    "An active sponsor is one of the biggest predictors of success, with duties at kickoff, in roadblocks and at final sign-off.",
+    "The four steps are identify, plan, engage and monitor, with the register acting as the project's CRM.",
+    "Measure engagement (surveys, Net Promoter Score) instead of assuming it, and tailor cadence to culture and delivery pace."
+  ],
+  "real_world_example": "**Context:** A hospital information-system rollout where the project had a sponsor on paper, an IT director who signed everything, and 40 doctors who could quietly kill adoption.\n**PM role:** I inherit a stakeholder register with 12 lines — all managers, no clinicians.\n**What I did:** Rebuilt the map into three layers and the register into 63 entries with influence and stance. Discovered the real power centre was a senior cardiologist with no formal role. Negotiated with the CMO to convert the sponsor from a signature into a champion: he now chaired a monthly clinical review and cleared two policy roadblocks the team could not. Replaced the quarterly PDF update with a 15-minute weekly huddle for clinicians and a monthly one-pager for the board, and ran a short NPS survey each month.\n**Outcome:** Clinician NPS moved from -12 to +34 in five months, and adoption at go-live was 78 % against a 45 % benchmark from a sister hospital.\n**Lesson:** The register is only a CRM if it includes the people who are not on the org chart — and turning a sponsor from signatory into champion is a deliberate piece of work, not luck.",
+  "steps": [
+    {
+      "step_id": "PM-U17-L5--s1-map-the-stakeholder-universe-in-three-layers",
+      "step_type": "THEORY_CARD",
+      "heading": "Map the stakeholder universe in three layers",
+      "heading_vi": "Vẽ bản đồ vũ trụ bên liên quan theo ba lớp",
+      "content": "Who holds real power? Broader than the person signing the cheques: a quiet but respected engineer, a sceptical end user, an external regulatory body nobody thought much about.\n\nThree layers to map:\n- **Inner circle** — you, your team, your sponsor.\n- **Organisational layer** — steering committees, the PMO, functional leadership.\n- **Outer ring** — customers, regulators, local communities, anyone affected.\n\nThe takeaway: you cannot focus only on the inner circle. **Anyone on the map can change the project's outcome.** The domain is the framework for finding who can impact the project, analysing them, and engaging them so work keeps moving.",
+      "content_vi": "Ai nắm quyền lực thật? Rộng hơn người ký séc: một kỹ sư trầm tính nhưng được nể trọng, một người dùng cuối hoài nghi, một cơ quan quản lý bên ngoài mà không ai để ý.\n\nBa lớp cần vẽ:\n- **Vòng trong** — bạn, đội ngũ, nhà tài trợ.\n- **Lớp tổ chức** — ban chỉ đạo, PMO, lãnh đạo chức năng.\n- **Vòng ngoài** — khách hàng, cơ quan quản lý, cộng đồng địa phương, bất kỳ ai bị ảnh hưởng.\n\nĐiểm cốt lõi: không thể chỉ tập trung vào vòng trong. **Bất kỳ ai trên bản đồ đều có thể đổi kết cục dự án.** Miền này là khung để tìm ra ai có thể tác động, phân tích họ và thu hút họ để công việc chạy đều."
+    },
+    {
+      "step_id": "PM-U17-L5--s2-engagement-not-updates-and-the-sponsor-is-the-bi",
+      "step_type": "THEORY_CARD",
+      "heading": "Engagement, not updates — and the sponsor is the biggest lever",
+      "heading_vi": "Thu hút, không phải cập nhật — và nhà tài trợ là đòn bẩy lớn nhất",
+      "content": "The mindset shift: the goal is **not to send out updates**, it is to **build genuine support**. Stakeholder satisfaction should be a **core project objective**, as important as being on budget or on schedule.\n\nThe single most important player is the **project sponsor**. The source states the research is clear: an **active, engaged sponsor is one of the biggest predictors of project success**. A sponsor is more than a figurehead, with responsibilities at every stage:\n- **Kick off** the project and **empower the PM**.\n- **Clear roadblocks** when the team cannot.\n- Give the **final sign-off**.\nThey are the project's most powerful champion — which means managing that relationship is part of the PM's job, not an optional courtesy.",
+      "content_vi": "Chuyển dịch tư duy: mục tiêu **không phải gửi cập nhật**, mà là **xây sự ủng hộ thật**. Sự hài lòng của bên liên quan nên là **mục tiêu cốt lõi của dự án**, quan trọng như đúng ngân sách hay đúng tiến độ.\n\nNhân vật quan trọng nhất là **nhà tài trợ dự án**. Nguồn khẳng định nghiên cứu rất rõ: **nhà tài trợ chủ động, gắn kết là một trong những yếu tố dự báo thành công mạnh nhất**. Nhà tài trợ không phải hình thức, họ có trách nhiệm ở mọi giai đoạn:\n- **Khởi động** dự án và **trao quyền cho PM**.\n- **Dọn rào cản** khi đội ngũ không làm được.\n- Đưa ra **phê duyệt cuối cùng**.\nHọ là người ủng hộ mạnh nhất của dự án — nghĩa là quản lý quan hệ đó là phần việc của PM, không phải phép lịch sự tuỳ chọn."
+    },
+    {
+      "step_id": "PM-U17-L5--s3-four-step-loop-tailored-by-culture-and-measurabl",
+      "step_type": "THEORY_CARD",
+      "heading": "Four-step loop, tailored by culture — and measurable success",
+      "heading_vi": "Vòng lặp bốn bước, tailoring theo văn hoá — và thành công đo được",
+      "content": "The guide's processes boil down to a loop you run over and over:\n1. **Identify** — brainstorming, surveys → output: the **stakeholder register**, effectively the project's CRM: who is involved, what they care about, how much influence they have.\n2. **Plan** — prioritise who needs most attention → **engagement plan** and **communications plan**: the right people get the right information at the right time.\n3. **Engage** — put the plan into action with people skills: communication produces clear updates, and **negotiation turns a potential conflict into a productive change request**.\n4. **Monitor** — is the plan working? Feedback and **active listening** produce performance data, which updates the plans.\n\n**Tailoring by culture and pace.** A formal, hierarchical organisation needs structured, official updates; a flat, collaborative one responds better to informal chats and open channels. An agile project needs speed — daily stand-ups and real-time collaboration tools are essential. A large manufacturing project suits a formal cadence: bi-weekly newsletters, monthly town halls reaching from factory floor to executive suite. Modern tools add **sentiment analysis** and predictive analytics to replace guesswork.\n\n**Success is measurable**: engagement surveys and metrics such as **Net Promoter Score** show who your advocates are — not just whether you feel liked.",
+      "content_vi": "Các quy trình của Guide rút lại thành một vòng lặp chạy đi chạy lại:\n1. **Nhận diện** — động não, khảo sát → đầu ra: **sổ đăng ký bên liên quan**, thực chất là CRM của dự án: ai tham gia, họ quan tâm gì, ảnh hưởng tới đâu.\n2. **Lập kế hoạch** — ưu tiên ai cần chú ý nhất → **kế hoạch thu hút** và **kế hoạch truyền thông**: đúng người nhận đúng thông tin đúng lúc.\n3. **Thu hút** — đưa kế hoạch vào hành động bằng kỹ năng con người: truyền thông tạo cập nhật rõ ràng, và **đàm phán biến xung đột tiềm tàng thành một yêu cầu thay đổi hữu ích**.\n4. **Giám sát** — kế hoạch có hiệu quả không? Phản hồi và **lắng nghe chủ động** tạo dữ liệu hiệu suất, dùng để cập nhật kế hoạch.\n\n**Tailoring theo văn hoá và nhịp độ.** Tổ chức chính thức, nhiều cấp bậc cần cập nhật có cấu trúc, trang trọng; tổ chức phẳng, cộng tác tốt phản ứng tốt hơn với trao đổi không chính thức và kênh mở. Dự án agile cần tốc độ — họp đứng hằng ngày và công cụ cộng tác thời gian thực là bắt buộc. Dự án sản xuất lớn hợp nhịp chính thức: bản tin hai tuần, họp toàn công ty hằng tháng phủ từ xưởng tới ban lãnh đạo. Công cụ hiện đại thêm **phân tích sắc thái** và phân tích dự báo thay cho phỏng đoán.\n\n**Thành công đo được**: khảo sát mức gắn kết và các chỉ số như **Net Promoter Score** cho biết ai là người ủng hộ bạn — không chỉ là cảm giác được yêu mến."
+    },
+    {
+      "step_id": "PM-U17-L5--s4-step-4",
+      "step_type": "DIAGRAM",
+      "heading": "Section 4",
+      "heading_vi": "Phần 4",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L5--s5-step-5",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "**Context:** A hospital information-system rollout where the project had a sponsor on paper, an IT director who signed everything, and 40 doctors who could quietly kill adoption.\n**PM role:** I inherit a stakeholder register with 12 lines — all managers, no clinicians.\n**What I did:** Rebuilt the map into three layers and the register into 63 entries with influence and stance. Discovered the real power centre was a senior cardiologist with no formal role. Negotiated with the CMO to convert the sponsor from a signature into a champion: he now chaired a monthly clinical review and cleared two policy roadblocks the team could not. Replaced the quarterly PDF update with a 15-minute weekly huddle for clinicians and a monthly one-pager for the board, and ran a short NPS survey each month.\n**Outcome:** Clinician NPS moved from -12 to +34 in five months, and adoption at go-live was 78 % against a 45 % benchmark from a sister hospital.\n**Lesson:** The register is only a CRM if it includes the people who are not on the org chart — and turning a sponsor from signatory into champion is a deliberate piece of work, not luck.",
+      "content_vi": "**Bối cảnh:** Dự án triển khai hệ thống thông tin bệnh viện có nhà tài trợ trên giấy tờ, một giám đốc CNTT ký mọi thứ, và 40 bác sĩ có thể âm thầm giết chết việc sử dụng.\n**Vai trò PM:** Tôi tiếp nhận sổ đăng ký bên liên quan 12 dòng — toàn quản lý, không có bác sĩ lâm sàng.\n**Tôi đã làm gì:** Dựng lại bản đồ theo ba lớp và sổ thành 63 mục kèm mức ảnh hưởng và thái độ. Phát hiện trung tâm quyền lực thật là một bác sĩ tim mạch lão thành không có chức danh chính thức. Đàm phán với giám đốc y khoa để biến nhà tài trợ từ người ký giấy thành người ủng hộ: ông ấy chủ trì đánh giá lâm sàng hằng tháng và gỡ hai rào cản chính sách mà đội không gỡ được. Thay bản cập nhật PDF hằng quý bằng họp ngắn 15 phút mỗi tuần cho bác sĩ và bản một trang hằng tháng cho hội đồng, đồng thời chạy khảo sát NPS ngắn mỗi tháng.\n**Kết quả:** NPS của bác sĩ từ -12 lên +34 trong 5 tháng, và tỷ lệ sử dụng lúc go-live là 78% so với chuẩn 45% của bệnh viện cùng hệ.\n**Bài học:** Sổ đăng ký chỉ là CRM nếu nó có cả những người không nằm trên sơ đồ tổ chức — và biến nhà tài trợ từ người ký giấy thành người ủng hộ là việc phải làm có chủ đích, không phải may mắn."
+    },
+    {
+      "step_id": "PM-U17-L5--s6-step-6",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U17-L5--s7-step-7",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

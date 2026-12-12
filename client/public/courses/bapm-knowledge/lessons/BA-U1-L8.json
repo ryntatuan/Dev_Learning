@@ -1,0 +1,91 @@
+{
+  "lesson_id": "BA-U1-L8",
+  "unit_id": "BA-UNIT-1",
+  "unit_title": "BABOK Foundations & Core Concepts (Ch. 1 & 2)",
+  "unit_title_vi": "Nền tảng BABOK & Các khái niệm cốt lõi (Chương 1 & 2)",
+  "title": "BABOK key terms, requirements vs designs and how the guide is built",
+  "title_vi": "Thuật ngữ cốt lõi, requirement và design, và cách BABOK được xây dựng",
+  "mermaid_diagram": "flowchart LR\n    B[\"Business requirement: why the change\"] --> S[\"Stakeholder requirement: what they need\"]\n    S --> SR[\"Solution requirement: what the solution must do\"]\n    SR --> T[\"Transition requirement: only while moving\"]\n    B -.-> BD[\"Design: capability model\"]\n    S -.-> SD[\"Design: process model\"]\n    SR -.-> SRD[\"Design: screen mock-up\"]\n    T -.-> TD[\"Design: cutover plan\"]",
+  "key_takeaways": [
+    "BABOK keeps need, requirement, design, value, context, stakeholder, capability, risk and change separate because merging them destroys options.",
+    "A business analyst is defined by the tasks performed, not by a job title; product owners, consultants and systems analysts all qualify.",
+    "The guide is one repeated template: 30 tasks in 6 knowledge areas, each with purpose, inputs, elements, guidelines, techniques, stakeholders and outputs.",
+    "The same artefact is a design at one level and a requirement at the next, so they are two views rather than two kinds of document.",
+    "Read it at three depths: overview, knowledge, ability. Tailor it every time, because using the guide as a checklist is the clearest sign of misuse."
+  ],
+  "real_world_example": "**The credit limit that changed levels**\n\n- **Request:** the head of lending says customers keep calling to ask their limit. The BA writes a business requirement: cut limit enquiries reaching the call centre by 30% within two quarters.\n- **Stakeholder view:** the contact centre manager needs agents to stop quoting limits by hand and reading from three systems. That is a stakeholder requirement.\n- **Solution view:** the customer sees the limit that applies today, in the mobile app, without calling. Now a solution requirement.\n- **Crossing a boundary:** the design team returns a mock-up — limit above the balance, refreshed 04:00, with a \"why did it change?\" link. For the mobile team this mock-up is a requirement; for the data team it is design input, and their design is a nightly feed from the core system.\n- **What the guide adds:** nothing here was invented. The artefact moved from design to requirement when it crossed a team boundary, which is exactly why tasks about requirements also cover designs, and why the BA stays to check the final screen still answers the original need.",
+  "steps": [
+    {
+      "step_id": "BA-U1-L8--s1-nine-terms-the-whole-guide-stands-on",
+      "step_type": "THEORY_CARD",
+      "heading": "Nine terms the whole guide stands on",
+      "heading_vi": "Chín thuật ngữ cả cuốn sách đứng trên",
+      "content": "A **need** is a problem or opportunity a stakeholder wants dealt with, before anyone has chosen a response. A **requirement** is a usable representation of that need: what value would appear if it were satisfied. A **design** is a usable representation of a solution: how that value would actually appear. **Value** is worth as judged by a stakeholder, never by the delivery team. **Context** is the circumstances around the change that decide what is possible. A **stakeholder** is anyone affected by, or able to affect, the work. A **capability** is something the enterprise can do, with or without software. **Risk** is the effect of uncertainty on value. **Change** is a controlled move from current state to future state.\n\nWhy keep them apart: collapsing a need into a solution closes options before they can be compared, and calling a risk an issue hides the part still under your control.",
+      "content_vi": "Một **need** (nhu cầu) là vấn đề hay cơ hội mà stakeholder muốn được xử lý, trước khi ai đó chọn cách phản ứng. Một **requirement** (yêu cầu) là cách biểu diễn dùng được của nhu cầu đó: giá trị nào sẽ xuất hiện nếu nhu cầu được đáp ứng. Một **design** (thiết kế) là cách biểu diễn dùng được của giải pháp: giá trị đó hiện ra cụ thể ra sao. **Value** (giá trị) là mức đáng giá do stakeholder phán xét, không phải do đội dự án. **Context** (bối cảnh) là hoàn cảnh quanh thay đổi, quyết định điều gì khả thi. **Stakeholder** là bất kỳ ai bị ảnh hưởng hoặc có thể ảnh hưởng tới công việc. **Capability** (năng lực) là thứ doanh nghiệp có thể làm, dù có phần mềm hay không. **Risk** (rủi ro) là tác động của sự không chắc chắn lên giá trị. **Change** (thay đổi) là việc chuyển có kiểm soát từ hiện trạng sang trạng thái tương lai.\n\nVì sao phải phân biệt: gộp nhu cầu vào giải pháp là đóng sớm các phương án trước khi kịp so sánh, và gọi rủi ro là vấn đề đang xảy ra sẽ che mất phần vẫn còn trong tầm kiểm soát."
+    },
+    {
+      "step_id": "BA-U1-L8--s2-a-job-title-is-not-a-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "A job title is not a definition",
+      "heading_vi": "Chức danh không phải định nghĩa",
+      "content": "The guide refuses to define the role by job title. A business analyst is anyone who performs the tasks it describes, whatever their title or place on the organisation chart. The usual entry routes are visible in its own list of equivalent titles: business architect, business systems analyst, data analyst, enterprise analyst, management consultant, process analyst, product manager, product owner, requirements engineer, systems analyst.\n\nThat list carries a practical message. People arrive from IT delivery, from product ownership, from consulting, and from the business itself as domain experts. Two consequences follow: nobody can decline a task because their title differs, and a title alone proves nothing, since a person labelled analyst who only transcribes meetings is not performing these tasks. The guide describes the work, and the work is the definition.",
+      "content_vi": "Cuốn sách từ chối định nghĩa vai trò bằng chức danh. Business analyst là bất kỳ ai thực hiện các tác vụ mà sách mô tả, dù chức danh là gì hay đứng ở đâu trên sơ đồ tổ chức. Những con đường vào nghề hiện ngay trong danh sách chức danh tương đương của sách: business architect, business systems analyst, data analyst, enterprise analyst, management consultant, process analyst, product manager, product owner, requirements engineer, systems analyst.\n\nDanh sách đó mang một thông điệp thực dụng. Người ta đến từ đội phát triển IT, từ quản lý sản phẩm, từ tư vấn, và từ chính nghiệp vụ với tư cách chuyên gia lĩnh vực. Hai hệ quả: không ai được từ chối một tác vụ chỉ vì chức danh khác, và chức danh tự nó không chứng minh gì, vì người mang danh analyst mà chỉ ghi biên bản họp thì không làm các tác vụ đó. Sách mô tả công việc, và công việc chính là định nghĩa."
+    },
+    {
+      "step_id": "BA-U1-L8--s3-six-parts-one-repeated-template",
+      "step_type": "THEORY_CARD",
+      "heading": "Six parts, one repeated template",
+      "heading_vi": "Sáu khối, một khuôn lặp lại",
+      "content": "The guide is assembled from a few reusable parts. Its **core** is 30 tasks grouped into 6 knowledge areas: planning and monitoring, elicitation and collaboration, requirements life cycle management, strategy analysis, requirements analysis and design definition, solution evaluation. Every task follows one template — purpose, description, inputs, elements, guidelines and tools, techniques, stakeholders, outputs.\n\nAround that core sit the **extended** parts: 5 key-concept topics, 6 underlying competencies, 50 techniques (purpose, description, elements, usage considerations) and 5 perspectives (change scope, business analysis scope, methodologies, competencies, impact on knowledge areas). The appendices add a glossary and a technique-to-task map.\n\nLearn the template once and every task reads the same way; that is why an unfamiliar chapter is still navigable in five minutes.",
+      "content_vi": "Sách được lắp từ số ít các khối tái sử dụng. **Phần lõi** là 30 tác vụ nhóm trong 6 knowledge area: lập kế hoạch và giám sát, elicitation và hợp tác, quản lý vòng đời yêu cầu, phân tích chiến lược, phân tích yêu cầu và định nghĩa thiết kế, đánh giá giải pháp. Mỗi tác vụ theo một khuôn — mục đích, mô tả, đầu vào, phần tử, hướng dẫn và công cụ, kỹ thuật, stakeholder, đầu ra.\n\nQuanh lõi là **phần mở rộng**: 5 chủ đề khái niệm cốt lõi, 6 năng lực nền, 50 kỹ thuật (mục đích, mô tả, phần tử, lưu ý sử dụng) và 5 perspective (phạm vi thay đổi, phạm vi phân tích nghiệp vụ, phương pháp, năng lực, ảnh hưởng lên các knowledge area). Phụ lục thêm bảng thuật ngữ và bản đồ kỹ thuật ↔ tác vụ.\n\nHọc khuôn một lần là đọc được mọi tác vụ theo cùng cách; vì thế một chương lạ vẫn định vị được trong năm phút."
+    },
+    {
+      "step_id": "BA-U1-L8--s4-one-artefact-two-levels",
+      "step_type": "THEORY_CARD",
+      "heading": "One artefact, two levels",
+      "heading_vi": "Một sản phẩm, hai tầng",
+      "content": "Requirements face the need; designs face the solution. Both are representations, both are produced with the same modelling techniques, and the boundary moves as understanding grows: a requirement produces a design, the design provokes further requirements, and the next level repeats. Tasks that say \"requirements\" in their names are meant to include designs.\n\nA concrete case. \"A customer can see the credit limit that applies to them\" is a requirement. A screen mock-up that places the limit above the balance and refreshes nightly is a design. That mock-up then becomes a requirement for the team building the data feed, whose own design is a nightly batch schedule. The same sentence is design at one level and requirement at the next. When may a BA discuss design? Whenever the decision needs it — the only rule is that the design must still trace back to a need.",
+      "content_vi": "Requirement hướng về nhu cầu; design hướng về giải pháp. Cả hai đều là cách biểu diễn, đều tạo ra bằng cùng những kỹ thuật mô hình hoá, và ranh giới dịch chuyển khi hiểu biết tăng: requirement sinh ra design, design gợi ra requirement mới, rồi tầng tiếp theo lặp lại. Các tác vụ mà tên có chữ requirement đều hàm ý bao gồm cả design.\n\nMột ca cụ thể. \"Khách hàng xem được hạn mức tín dụng áp cho mình\" là requirement. Một bản mock-up đặt hạn mức phía trên số dư và cập nhật hằng đêm là design. Chính mock-up đó lại thành requirement cho đội xây luồng dữ liệu, và design của họ là lịch chạy lô ban đêm. Cùng một câu là design ở tầng này và requirement ở tầng kia. BA được bàn thiết kế khi nào? Khi quyết định cần đến nó — quy tắc duy nhất là design vẫn phải truy vết về một nhu cầu."
+    },
+    {
+      "step_id": "BA-U1-L8--s5-three-depths-of-reading-one-rule-of-tailoring",
+      "step_type": "THEORY_CARD",
+      "heading": "Three depths of reading, one rule of tailoring",
+      "heading_vi": "Ba độ sâu khi đọc, một quy tắc tailoring",
+      "content": "Three depths, useful when planning your own study. **Overview**: you know the chapter exists and which question it answers, so you can find it under pressure. **Knowledge**: you understand purpose, elements and guidelines well enough to explain why the task exists. **Ability**: you can perform it in an unfamiliar domain and adapt it when the situation does not match the book.\n\nTailoring is not optional: the guide states plainly that any set of practices must be tailored to the specific conditions of the work, and that tasks vary in form, order and importance. The warning sign of misuse is treating it as a checklist — running every technique, producing every output, quoting clause numbers in a steering meeting. Good use looks quieter: pick the two or three tasks that answer the sponsor's real question, and say which ones you deliberately skipped.",
+      "content_vi": "Ba độ sâu, hữu ích khi tự hoạch định việc học. **Tổng quan**: bạn biết chương đó tồn tại và trả lời câu hỏi nào, để tìm được nó khi bị hỏi gấp. **Kiến thức**: bạn hiểu mục đích, phần tử và hướng dẫn đủ để giải thích vì sao tác vụ đó tồn tại. **Năng lực**: bạn làm được nó trong lĩnh vực lạ và biết điều chỉnh khi tình huống không giống sách.\n\nTailoring không phải tuỳ chọn: sách nói thẳng rằng mọi bộ thực hành phải được điều chỉnh theo điều kiện cụ thể của công việc, và tác vụ thay đổi về hình thức, thứ tự, mức quan trọng. Dấu hiệu dùng sai là biến nó thành checklist — chạy đủ 50 kỹ thuật, tạo đủ đầu ra, trích số điều khoản trong cuộc họp điều hành. Dùng đúng thì lặng lẽ hơn: chọn hai ba tác vụ trả lời đúng câu hỏi của sponsor và nói rõ mình cố ý bỏ qua tác vụ nào."
+    },
+    {
+      "step_id": "BA-U1-L8--s6-step-6",
+      "step_type": "DIAGRAM",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L8--s7-step-7",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "**The credit limit that changed levels**\n\n- **Request:** the head of lending says customers keep calling to ask their limit. The BA writes a business requirement: cut limit enquiries reaching the call centre by 30% within two quarters.\n- **Stakeholder view:** the contact centre manager needs agents to stop quoting limits by hand and reading from three systems. That is a stakeholder requirement.\n- **Solution view:** the customer sees the limit that applies today, in the mobile app, without calling. Now a solution requirement.\n- **Crossing a boundary:** the design team returns a mock-up — limit above the balance, refreshed 04:00, with a \"why did it change?\" link. For the mobile team this mock-up is a requirement; for the data team it is design input, and their design is a nightly feed from the core system.\n- **What the guide adds:** nothing here was invented. The artefact moved from design to requirement when it crossed a team boundary, which is exactly why tasks about requirements also cover designs, and why the BA stays to check the final screen still answers the original need.",
+      "content_vi": "**Hạn mức tín dụng đổi tầng**\n\n- **Yêu cầu ban đầu:** trưởng khối tín dụng nói khách hàng cứ gọi hỏi hạn mức. BA viết business requirement: giảm 30% cuộc gọi hỏi hạn mức đến tổng đài trong hai quý.\n- **Góc nhìn stakeholder:** quản lý tổng đài cần điện thoại viên thôi đọc hạn mức bằng tay từ ba hệ thống. Đó là stakeholder requirement.\n- **Góc nhìn giải pháp:** khách hàng xem được hạn mức đang áp dụng ngay trong app, không cần gọi. Giờ là solution requirement.\n- **Vượt ranh giới:** đội thiết kế trả về mock-up — hạn mức phía trên số dư, làm mới 04:00, kèm link \"vì sao thay đổi?\". Với đội mobile, mock-up này là requirement; với đội dữ liệu, nó là đầu vào thiết kế, và design của họ là luồng chạy lô ban đêm từ hệ thống lõi.\n- **Sách bổ sung gì:** không có gì bịa ra ở đây. Sản phẩm chuyển từ design sang requirement khi qua ranh giới đội, đúng lý do các tác vụ về requirement cũng bao gồm design, và lý do BA ở lại kiểm tra màn hình cuối vẫn trả lời nhu cầu ban đầu."
+    },
+    {
+      "step_id": "BA-U1-L8--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L8--s9-step-9",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

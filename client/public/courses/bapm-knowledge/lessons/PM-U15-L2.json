@@ -1,0 +1,83 @@
+{
+  "lesson_id": "PM-U15-L2",
+  "unit_id": "PM-UNIT-15",
+  "unit_title": "PMBOK 8th Edition — 40 Processes in 5 Process Groups",
+  "unit_title_vi": "PMBOK 8 — 40 quy trình trong 5 nhóm quy trình",
+  "title": "Initiating (2) and Planning part 1: from charter to scope baseline",
+  "title_vi": "Khởi tạo (2) và Lập kế hoạch phần 1: từ hiến chương đến đường cơ sở phạm vi",
+  "mermaid_diagram": "flowchart TD\n    CH[\"Project charter\"] --> IS[\"Identify Stakeholders\"]\n    IS --> IA[\"Integrate and Align Project Plan\"]\n    IA --> SRC[\"Plan Sourcing Strategy\"]\n    IA --> SE[\"Plan Stakeholder Engagement\"]\n    IA --> CM[\"Plan Communications Management\"]\n    IA --> SM[\"Plan Scope Management\"]\n    SM --> ER[\"Elicit and Analyze Requirements\"]\n    ER --> DS[\"Define Scope\"]\n    DS --> DSS[\"Develop Scope Structure\"]\n    DSS --> BASE[\"Scope baseline\"]",
+  "key_takeaways": [
+    "Initiating holds only two processes: authorise the work with the charter, then identify stakeholders.",
+    "Integrate and Align Project Plan is the governance process — alignment of subsidiary plans outranks document volume.",
+    "Plan Sourcing Strategy is the 8th edition's procurement process: make-or-buy, contract type, source selection criteria.",
+    "Scope is built by four processes in strict order: plan, elicit requirements, define scope, structure scope.",
+    "The requirements management plan is effectively the business analysis plan — a useful bridge for BA readers."
+  ],
+  "real_world_example": "**Context:** A 9-month core-banking replacement for a mid-size bank: 14 systems, 3 vendors, and an unhappy operations director who was never consulted in the previous failed attempt.\n**PM role:** I run initiating and scope planning and must prevent the classic failure — a charter signed without the operations director, then scope discovered during delivery.\n**What I did:** Ran a two-day facilitated workshop to elicit requirements (42 requirements, traced in an RTM), wrote the scope statement with explicit exclusions (no card-issuing migration in phase 1), built a WBS to work-package level with 118 packages, and used Plan Sourcing Strategy to decide make-or-buy for three subsystems: two bought, one built in-house.\n**Outcome:** The scope baseline survived change control with 6 approved changes in 9 months instead of the 30+ of the previous project; the operations director signed the charter this time.\n**Lesson:** Exclusions written down early are cheaper than scope creep discovered late — and the sourcing decision belongs in planning, not in the middle of delivery.",
+  "steps": [
+    {
+      "step_id": "PM-U15-L2--s1-initiating-a-project-or-phase",
+      "step_type": "THEORY_CARD",
+      "heading": "Initiating a project or phase",
+      "heading_vi": "Khởi tạo dự án hoặc giai đoạn",
+      "content": "The first process authorises the work. Inputs are the business documents — **business case**, benefits management plan and agreements. Tools are expert judgement, data gathering, interpersonal and team skills, and meetings. The headline output is the **project charter**, supported by the **assumption log**.\n\nExam angle: the charter is the only document that formally names the project manager and grants authority. Nothing in Planning is legitimate until the charter exists.",
+      "content_vi": "Quy trình đầu tiên cho phép công việc được thực hiện. Đầu vào là các tài liệu kinh doanh — **hồ sơ kinh doanh (business case)**, kế hoạch quản lý lợi ích và các thỏa thuận. Công cụ là đánh giá chuyên gia, thu thập dữ liệu, kỹ năng giao tiếp và làm việc nhóm, và các cuộc họp. Đầu ra chính là **hiến chương dự án**, kèm **nhật ký giả định**.\n\nGóc thi: hiến chương là tài liệu duy nhất chính thức nêu tên quản lý dự án và trao quyền. Chưa có hiến chương thì mọi thứ trong Lập kế hoạch đều chưa hợp lệ."
+    },
+    {
+      "step_id": "PM-U15-L2--s2-identify-stakeholders-then-align-the-plan",
+      "step_type": "THEORY_CARD",
+      "heading": "Identify stakeholders, then align the plan",
+      "heading_vi": "Nhận diện bên liên quan, rồi căn chỉnh kế hoạch",
+      "content": "**Identify Stakeholders** produces the **stakeholder register**; the lecture stresses that this register is a living artifact revisited in Monitoring and Controlling, not a one-off list.\n\n**Integrate and Align Project Plan** is the governance heart of the edition. It develops the project management plan, consolidates every subsidiary plan so they point at the same objectives, and introduces the **project canvas** — a single-page view of the project's context, benefits, stakeholders and success measures. Alignment, not document production, is the graded idea: a plan whose scope, schedule, finance and risk components contradict each other is a failing plan.",
+      "content_vi": "**Nhận diện Bên liên quan** tạo ra **sổ đăng ký bên liên quan**; bài giảng nhấn mạnh đây là hiện vật sống, được xem lại trong Giám sát và Kiểm soát, chứ không phải danh sách làm một lần.\n\n**Tích hợp và Căn chỉnh Kế hoạch dự án** là trái tim quản trị của ấn bản này. Quy trình này xây dựng kế hoạch quản lý dự án, hợp nhất mọi kế hoạch con để chúng cùng hướng về một mục tiêu, và giới thiệu **project canvas** — bản một trang nhìn thấy bối cảnh, lợi ích, bên liên quan và thước đo thành công. Ý được chấm điểm là *căn chỉnh*, không phải số lượng tài liệu: một kế hoạch mà phạm vi, tiến độ, tài chính và rủi ro mâu thuẫn nhau là kế hoạch hỏng."
+    },
+    {
+      "step_id": "PM-U15-L2--s3-sourcing-and-engagement-planning",
+      "step_type": "THEORY_CARD",
+      "heading": "Sourcing and engagement planning",
+      "heading_vi": "Lập kế hoạch nguồn cung và thu hút bên liên quan",
+      "content": "**Plan Sourcing Strategy** replaces procurement planning. It answers *who does the work and under what agreement*: insourcing versus outsourcing, make-or-buy analysis, source selection criteria, contract type selection (fixed price versus cost reimbursable versus time and materials), and the bid documents (RFI, RFP, RFQ).\n\n**Plan Stakeholder Engagement** turns analysis into action: a stakeholder engagement plan built from the power/interest grid and the engagement assessment matrix, moving each key stakeholder from current to desired engagement (unaware → resistant → neutral → supportive → leading).\n\n**Plan Communications Management** decides what information, in what format, at what frequency, through which channel — using communication requirements analysis and communication models.",
+      "content_vi": "**Lập Chiến lược Nguồn cung** thay cho lập kế hoạch mua sắm. Quy trình trả lời *ai làm việc và theo thỏa thuận nào*: tự làm hay thuê ngoài, phân tích make-or-buy, tiêu chí chọn nguồn, chọn loại hợp đồng (giá cố định / hoàn lại chi phí / thời gian và vật tư), và hồ sơ mời thầu (RFI, RFP, RFQ).\n\n**Lập Kế hoạch Thu hút Bên liên quan** biến phân tích thành hành động: kế hoạch thu hút xây từ ma trận quyền lực/ quan tâm và ma trận đánh giá mức độ thu hút, đưa từng bên liên quan trọng yếu từ mức hiện tại tới mức mong muốn (không biết → phản đối → trung lập → ủng hộ → dẫn dắt).\n\n**Lập Kế hoạch Quản lý Truyền thông** quyết định thông tin gì, định dạng nào, tần suất nào, qua kênh nào — dựa trên phân tích yêu cầu truyền thông và các mô hình truyền thông."
+    },
+    {
+      "step_id": "PM-U15-L2--s4-scope-from-requirements-to-a-scope-baseline",
+      "step_type": "THEORY_CARD",
+      "heading": "Scope: from requirements to a scope baseline",
+      "heading_vi": "Phạm vi: từ yêu cầu đến đường cơ sở phạm vi",
+      "content": "Four planning processes build scope in sequence:\n1. **Plan Scope Management** — the scope management plan plus the **requirements management plan**, which the lecture notes could equally be called the *business analysis plan*.\n2. **Elicit and Analyze Requirements** — interviews, focus groups, facilitated workshops, brainstorming and brainwriting, surveys, benchmarking, document analysis, observation and prototypes; outputs are requirements documentation and the **requirements traceability matrix**.\n3. **Define Scope** — the project scope statement with deliverables, acceptance criteria, exclusions, constraints and assumptions.\n4. **Develop Scope Structure** — the WBS, WBS dictionary and work packages, together forming the **scope baseline** with the scope statement.",
+      "content_vi": "Bốn quy trình lập kế hoạch dựng phạm vi theo trình tự:\n1. **Lập Kế hoạch Quản lý Phạm vi** — kế hoạch quản lý phạm vi và **kế hoạch quản lý yêu cầu**, mà bài giảng lưu ý hoàn toàn có thể gọi là *kế hoạch phân tích nghiệp vụ*.\n2. **Khai thác và Phân tích Yêu cầu** — phỏng vấn, thảo luận nhóm tập trung, hội thảo có điều phối, động não và brainwriting, khảo sát, so sánh chuẩn, phân tích tài liệu, quan sát và nguyên mẫu; đầu ra là tài liệu yêu cầu và **ma trận truy vết yêu cầu**.\n3. **Định nghĩa Phạm vi** — tuyên bố phạm vi dự án gồm sản phẩm bàn giao, tiêu chí nghiệm thu, phần loại trừ, ràng buộc và giả định.\n4. **Xây dựng Cấu trúc Phạm vi** — WBS, từ điển WBS và các gói công việc, cùng với tuyên bố phạm vi tạo thành **đường cơ sở phạm vi**."
+    },
+    {
+      "step_id": "PM-U15-L2--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U15-L2--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**Context:** A 9-month core-banking replacement for a mid-size bank: 14 systems, 3 vendors, and an unhappy operations director who was never consulted in the previous failed attempt.\n**PM role:** I run initiating and scope planning and must prevent the classic failure — a charter signed without the operations director, then scope discovered during delivery.\n**What I did:** Ran a two-day facilitated workshop to elicit requirements (42 requirements, traced in an RTM), wrote the scope statement with explicit exclusions (no card-issuing migration in phase 1), built a WBS to work-package level with 118 packages, and used Plan Sourcing Strategy to decide make-or-buy for three subsystems: two bought, one built in-house.\n**Outcome:** The scope baseline survived change control with 6 approved changes in 9 months instead of the 30+ of the previous project; the operations director signed the charter this time.\n**Lesson:** Exclusions written down early are cheaper than scope creep discovered late — and the sourcing decision belongs in planning, not in the middle of delivery.",
+      "content_vi": "**Bối cảnh:** Dự án thay thế hệ thống ngân hàng lõi 9 tháng cho một ngân hàng tầm trung: 14 hệ thống, 3 nhà cung cấp, và một giám đốc vận hành chưa từng được hỏi ý kiến trong lần thất bại trước.\n**Vai trò PM:** Tôi phụ trách khởi tạo và lập kế hoạch phạm vi, phải ngăn lỗi kinh điển — hiến chương ký mà thiếu giám đốc vận hành, rồi phạm vi lộ ra giữa lúc triển khai.\n**Tôi đã làm gì:** Tổ chức hội thảo có điều phối 2 ngày để khai thác yêu cầu (42 yêu cầu, truy vết bằng RTM), viết tuyên bố phạm vi với phần loại trừ rõ ràng (không gồm chuyển đổi phát hành thẻ ở giai đoạn 1), dựng WBS tới cấp gói công việc với 118 gói, và dùng Lập Chiến lược Nguồn cung để quyết định make-or-buy cho 3 phân hệ: mua 2, tự làm 1.\n**Kết quả:** Đường cơ sở phạm vi chỉ có 6 thay đổi được duyệt trong 9 tháng, thay vì hơn 30 như dự án trước; giám đốc vận hành lần này đã ký hiến chương.\n**Bài học:** Ghi phần loại trừ từ sớm rẻ hơn nhiều so với phát hiện phạm vi phình muộn — và quyết định nguồn cung thuộc về giai đoạn lập kế hoạch, không phải giữa lúc triển khai."
+    },
+    {
+      "step_id": "PM-U15-L2--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U15-L2--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

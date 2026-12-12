@@ -1,0 +1,84 @@
+{
+  "lesson_id": "BA-U4-L2",
+  "unit_id": "BA-UNIT-4",
+  "unit_title": "Requirements Life Cycle Management",
+  "unit_title_vi": "Quản lý vòng đời yêu cầu (BABOK KA-5)",
+  "title": "5.2 Maintain Requirements",
+  "title_vi": "Task 5.2: Maintain Requirements — Tái sử dụng yêu cầu (Maintain Requirements) cho các dự án tiếp theo",
+  "mermaid_diagram": "flowchart LR\n    T[\"5.2 Maintain Requirements\"]\n    subgraph IN[\"Inputs\"]\n        I0[\"Requirements\"]\n        I1[\"Designs\"]\n    end\n    IN --> T\n    subgraph GT[\"Guidelines & Tools\"]\n        G0[\"Information Management Approach\"]\n    end\n    GT -.-> T\n    subgraph EL[\"Elements\"]\n        E0[\".1 Maintain Requirements\"]\n        E1[\".2 Maintain Attributes\"]\n        E2[\".3 Reusing Requirements\"]\n    end\n    T --- EL\n    subgraph OUT[\"Outputs\"]\n        O0[\"Requirements (maintained)\"]\n        O1[\"Designs (maintained)\"]\n    end\n    T --> OUT",
+  "key_takeaways": [
+    "Requirements do not die at go-live: a maintained set is the cheapest analysis an organization can reuse, and a neglected set is the most expensive archaeology.",
+    "Maintain requires three things: clear naming, a definition that still reflects intent, and availability to the people who need it.",
+    "Attributes drift even when the requirement does not — priority, owner, status and version change constantly and must be maintained deliberately.",
+    "Preserve the context and original intent, not only the sentence: a requirement without its rationale is a rule nobody will dare to change.",
+    "Reusable candidates are the ones the organization must meet on an ongoing basis: regulatory, contractual, business rules, shared services.",
+    "A requirement that was rejected or never implemented is still worth maintaining if it is likely to return — that is how the second project gets cheaper."
+  ],
+  "real_world_example": "**SSO and RBAC re-analysed four times — then turned into reusable components**\n\n- **Context:** A group with 6 subsidiaries launched 6 products over 3 years. Every product needed single sign-on and role-based access control. Every product re-elicited the same requirements from scratch: 3–4 weeks of workshops each time, with 3 different interpretations of “role expiry” and 2 different password policies. Total duplicated effort: roughly 96 BA-days.\n- **BA role:** Enterprise BA supporting the group architecture board.\n- **What I did:**\n  1. Maintained the requirement set (.1) for SSO/RBAC from the two most recent products: renamed every requirement to a stable ID with an unambiguous definition and a link to the original rationale.\n  2. Maintained the attributes (.2): source, owner, priority, security classification, and the version of the identity platform each requirement was validated against.\n  3. Identified the reusable candidates (.3): 34 requirements the group must meet on an ongoing basis — authentication, authorisation, session, audit trail, password policy — and stored them as a reusable component in the group repository, with a “tailoring guide” listing what each subsidiary may legitimately change.\n  4. Added a maintenance step to the release checklist: after each go-live, the requirement set is reviewed and the version attribute updated.\n- **Result:** The next two products reused 31 of 34 requirements and needed 3 days of workshops instead of 4 weeks each. Inconsistent role-expiry behaviour disappeared (was 3 variants, now 1 with documented tailoring points), and the security audit found a complete requirement history instead of a reconstructed narrative.\n- **Lesson:** The saving did not come from a better template; it came from somebody being accountable for keeping the set current after go-live.",
+  "steps": [
+    {
+      "step_id": "BA-U4-L2--s1-1-purpose-of-task-5-2-maintain-requirements",
+      "step_type": "THEORY_CARD",
+      "heading": "1. Purpose of Task 5.2 — Maintain Requirements",
+      "heading_vi": "1. Mục đích (Purpose) của Task 5.2 Maintain Requirements",
+      "content": "The purpose of Maintain Requirements is to retain requirement accuracy and consistency throughout and beyond the change during the entire requirements life cycle, and to support reuse of requirements in other solutions.",
+      "content_vi": "Mục đích của Maintain Requirements là giữ cho yêu cầu chính xác và nhất quán trong suốt và sau khi thay đổi, xuyên suốt vòng đời yêu cầu, đồng thời hỗ trợ tái sử dụng yêu cầu trong các giải pháp khác."
+    },
+    {
+      "step_id": "BA-U4-L2--s2-2-core-inputs-outputs",
+      "step_type": "THEORY_CARD",
+      "heading": "2. Core Inputs & Outputs",
+      "heading_vi": "2. Đầu vào (Inputs) & Đầu ra (Outputs) Cốt lõi",
+      "content": "**Inputs:**\n- **Requirements**: include goals, objectives, business requirements, stakeholder requirements, solution requirements, and transition requirements. These should be maintained throughout their life cycle.\n- **Designs**: can be maintained throughout their life cycle, as needed.\n\n**Outputs:**\n- **Requirements (maintained)**: defined once and available for long-term usage by the organization. They may become organizational process assets or be used in future initiatives. In some cases, a requirement that was not approved or implemented may be maintained for a possible future initiative.\n- **Designs (maintained)**: may be reusable once defined. For example, as a self- contained component that can be made available for possible future use.",
+      "content_vi": "**Inputs:**\n- **Requirements**: bao gồm mục tiêu, mục tiêu cụ thể, yêu cầu kinh doanh, yêu cầu stakeholder, yêu cầu giải pháp và yêu cầu chuyển đổi.\n- **Designs**: có thể được duy trì trong suốt vòng đời khi cần.\n\n**Outputs:**\n- **Requirements (maintained)**: được định nghĩa một lần và sẵn có để tổ chức dùng lâu dài. Chúng có thể trở thành tài sản quy trình của tổ chức hoặc được dùng cho các sáng kiến sau. Trong một số trường hợp, yêu cầu không được phê duyệt hoặc không được triển khai vẫn được duy trì cho một sáng kiến tương lai.\n- **Designs (maintained)**: có thể tái sử dụng sau khi được định nghĩa, ví dụ như một thành phần độc lập có thể đưa vào dùng cho tương lai."
+    },
+    {
+      "step_id": "BA-U4-L2--s3-3-core-elements",
+      "step_type": "THEORY_CARD",
+      "heading": "3. Core Elements",
+      "heading_vi": "3. Các Thành phần Chính (Core Elements)",
+      "content": "**.1 Maintain Requirements**\nRequirements are maintained so that they remain correct and current after an approved change. Business analysts are responsible for conducting maintenance to ensure this level of accuracy is retained. For requirements to be properly maintained they must be clearly named and defined, and easily available to stakeholders. Business analysts also maintain the relationships among requirements, sets of requirements, and associated business analysis information to ensure the context and original intent of the requirement is preserved. Repositories with accepted taxonomies assist in establishing and maintaining links between maintained requirements, and facilitate requirements and designs traceability.\n\n**.2 Maintain Attributes**\nWhile eliciting requirements, business analysts elicit requirement attributes. Information such as the requirement's source, priority, and complexity aid in managing each requirement throughout the life cycle. Some attributes change as the business analyst uncovers more information and conducts further analysis. An attribute may change even though the requirement does not.\n\n**.3 Reusing Requirements**\nThere are situations in which requirements can be reused. Requirements that are candidates for long-term use by the organization are identified, clearly named, defined, and stored in a manner that makes them easily retrievable by other stakeholders. Depending on the level of abstraction and intended need being addressed, requirements can be reused:\n- Across initiatives, when the same capability is needed again.\n- Across business units, when a shared service or standard component is built once.\n- As regulatory or contractual requirements that the organization must keep meeting.\n- As business rules and policies that do not change from project to project.\n- As requirements that were deferred, not rejected, and are likely to return.",
+      "content_vi": "**.1 Maintain Requirements**\nYêu cầu được duy trì để vẫn đúng và còn hiện hành sau một thay đổi đã được phê duyệt. BA chịu trách nhiệm thực hiện việc duy trì để giữ được mức chính xác này. Để được duy trì đúng cách, yêu cầu phải được đặt tên và định nghĩa rõ ràng, và dễ tiếp cận với stakeholder. BA cũng duy trì quan hệ giữa các yêu cầu, giữa các bộ yêu cầu và thông tin phân tích nghiệp vụ liên quan để bảo toàn bối cảnh và ý định gốc của yêu cầu. Kho lưu trữ có taxonomy được chấp nhận giúp thiết lập và duy trì các link giữa những yêu cầu được duy trì, đồng thời hỗ trợ truy vết yêu cầu và thiết kế.\n\n**.2 Maintain Attributes**\nTrong quá trình elicitation, BA khai thác cả thuộc tính của yêu cầu. Các thông tin như nguồn, mức ưu tiên và độ phức tạp giúp quản lý từng yêu cầu trong suốt vòng đời. Một số thuộc tính thay đổi khi BA phát hiện thêm thông tin và phân tích sâu hơn. Thuộc tính có thể thay đổi trong khi bản thân yêu cầu không đổi.\n\n**.3 Reusing Requirements**\nCó những tình huống yêu cầu có thể được tái sử dụng. Những yêu cầu có tiềm năng dùng lâu dài được nhận diện, đặt tên rõ ràng, định nghĩa và lưu trữ sao cho stakeholder khác dễ truy xuất. Tùy theo mức trừu tượng và nhu cầu cần đáp ứng, yêu cầu có thể được tái sử dụng:\n- Giữa các sáng kiến, khi cùng một năng lực lại cần đến.\n- Giữa các đơn vị, khi một dịch vụ dùng chung hoặc thành phần chuẩn được xây một lần.\n- Như các yêu cầu pháp lý hoặc hợp đồng mà tổ chức phải tiếp tục đáp ứng.\n- Như các quy tắc nghiệp vụ và chính sách không thay đổi theo từng dự án.\n- Như các yêu cầu bị hoãn (không phải bị từ chối) và có khả năng quay lại."
+    },
+    {
+      "step_id": "BA-U4-L2--s4-4-guidelines-tools-related-stakeholders",
+      "step_type": "THEORY_CARD",
+      "heading": "4. Guidelines, Tools & Related Stakeholders",
+      "heading_vi": "4. Guidelines/Tools & Stakeholders Liên quan",
+      "content": "**Guidelines & Tools:** Information Management Approach\n\n**Stakeholders:**\n- **Domain Subject Matter Expert**: references maintained requirements on a regular basis to ensure they are accurately reflecting stated needs.\n- **Implementation Subject Matter Expert**: utilizes maintained requirements when developing regression tests and conducting impact analysis for an enhancement.\n- **Operational Support**: maintained requirements are likely to be referenced to confirm the current state.\n- **Regulator**: maintained requirements are likely to be referenced to confirm compliance to standards.\n- **Tester**: maintained requirements are used by testers to aid in test plan and test case creation.",
+      "content_vi": "**Guidelines & Tools:** Information Management Approach\n\n**Stakeholders:**\n- **Domain Subject Matter Expert**: thường xuyên tham chiếu bộ yêu cầu được duy trì để bảo đảm chúng phản ánh đúng nhu cầu đã nêu.\n- **Implementation Subject Matter Expert**: dùng bộ yêu cầu được duy trì khi xây regression test và phân tích tác động cho một nâng cấp.\n- **Operational Support**: nhiều khả năng tham chiếu bộ yêu cầu được duy trì để xác nhận trạng thái hiện tại.\n- **Regulator**: nhiều khả năng tham chiếu bộ yêu cầu được duy trì để xác nhận tuân thủ tiêu chuẩn.\n- **Tester**: dùng bộ yêu cầu được duy trì để hỗ trợ lập kế hoạch kiểm thử và tạo test case."
+    },
+    {
+      "step_id": "BA-U4-L2--s5-step-5",
+      "step_type": "DIAGRAM",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U4-L2--s6-step-6",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "**SSO and RBAC re-analysed four times — then turned into reusable components**\n\n- **Context:** A group with 6 subsidiaries launched 6 products over 3 years. Every product needed single sign-on and role-based access control. Every product re-elicited the same requirements from scratch: 3–4 weeks of workshops each time, with 3 different interpretations of “role expiry” and 2 different password policies. Total duplicated effort: roughly 96 BA-days.\n- **BA role:** Enterprise BA supporting the group architecture board.\n- **What I did:**\n  1. Maintained the requirement set (.1) for SSO/RBAC from the two most recent products: renamed every requirement to a stable ID with an unambiguous definition and a link to the original rationale.\n  2. Maintained the attributes (.2): source, owner, priority, security classification, and the version of the identity platform each requirement was validated against.\n  3. Identified the reusable candidates (.3): 34 requirements the group must meet on an ongoing basis — authentication, authorisation, session, audit trail, password policy — and stored them as a reusable component in the group repository, with a “tailoring guide” listing what each subsidiary may legitimately change.\n  4. Added a maintenance step to the release checklist: after each go-live, the requirement set is reviewed and the version attribute updated.\n- **Result:** The next two products reused 31 of 34 requirements and needed 3 days of workshops instead of 4 weeks each. Inconsistent role-expiry behaviour disappeared (was 3 variants, now 1 with documented tailoring points), and the security audit found a complete requirement history instead of a reconstructed narrative.\n- **Lesson:** The saving did not come from a better template; it came from somebody being accountable for keeping the set current after go-live.",
+      "content_vi": "**SSO và RBAC bị phân tích lại bốn lần — rồi được biến thành component tái sử dụng**\n\n- **Bối cảnh:** Một tập đoàn có 6 công ty con ra mắt 6 sản phẩm trong 3 năm. Sản phẩm nào cũng cần đăng nhập một lần (SSO) và phân quyền theo vai trò (RBAC). Sản phẩm nào cũng elicitation lại từ đầu: 3–4 tuần workshop mỗi lần, với 3 cách hiểu khác nhau về “hết hạn vai trò” và 2 chính sách mật khẩu khác nhau. Tổng công sức trùng lặp: khoảng 96 ngày công BA.\n- **Vai trò BA:** Enterprise BA hỗ trợ hội đồng kiến trúc tập đoàn.\n- **Cách xử lý:**\n  1. Duy trì bộ yêu cầu (.1) cho SSO/RBAC từ hai sản phẩm gần nhất: đổi tên mọi yêu cầu về mã ổn định, định nghĩa không mơ hồ và link tới lý do gốc.\n  2. Duy trì thuộc tính (.2): nguồn, người sở hữu, ưu tiên, phân loại bảo mật, và phiên bản nền tảng định danh mà yêu cầu đã được kiểm chứng.\n  3. Nhận diện ứng viên tái sử dụng (.3): 34 yêu cầu tập đoàn phải đáp ứng thường xuyên — xác thực, phân quyền, phiên, audit trail, chính sách mật khẩu — và lưu thành một component tái sử dụng trong kho của tập đoàn, kèm “tailoring guide” nêu rõ công ty con được phép thay đổi gì.\n  4. Thêm một bước duy trì vào checklist phát hành: sau mỗi go-live, bộ yêu cầu được review và cập nhật thuộc tính phiên bản.\n- **Kết quả:** Hai sản phẩm tiếp theo tái sử dụng 31/34 yêu cầu và chỉ cần 3 ngày workshop thay vì 4 tuần mỗi sản phẩm. Hành vi hết hạn vai trò không còn khác nhau (trước có 3 biến thể, nay còn 1 kèm các điểm tailoring được ghi rõ), và đợt kiểm toán bảo mật có được lịch sử yêu cầu đầy đủ thay vì một câu chuyện tái dựng.\n- **Bài học:** Khoản tiết kiệm không đến từ template tốt hơn; nó đến từ việc có một người chịu trách nhiệm giữ bộ yêu cầu luôn hiện hành sau go-live."
+    },
+    {
+      "step_id": "BA-U4-L2--s7-step-7",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U4-L2--s8-step-8",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

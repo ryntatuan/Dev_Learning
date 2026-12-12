@@ -1,12 +1,16 @@
 {
-  "name": "js-learning-hub",
-  "version": "1.0.0",
-  "description": "Interactive 30 Days Of JavaScript learning platform with step-by-step focus, sandbox, auto-grader, quizzes, and DOM live studio.",
+  "name": "dev-learning-hub",
+  "version": "2.0.0",
+  "description": "Multi-course interactive developer learning hub with cloud sync, XP ledger, leagues, and spaced repetition.",
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "node scripts/serve.mjs",
-    "start": "node scripts/serve.mjs"
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "lint": "npm --prefix client run lint",
+    "test": "npm --prefix client run test",
+    "validate:content": "node scripts/validate-content.mjs",
+    "etl:bapm": "node scripts/etl-bapm.mjs"
   },
   "engines": {
     "node": ">=18"

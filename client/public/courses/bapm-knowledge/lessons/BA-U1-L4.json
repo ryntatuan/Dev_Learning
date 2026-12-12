@@ -1,0 +1,100 @@
+{
+  "lesson_id": "BA-U1-L4",
+  "unit_id": "BA-UNIT-1",
+  "unit_title": "BABOK Foundations & Core Concepts (Ch. 1 & 2)",
+  "unit_title_vi": "Nền tảng BABOK & Các khái niệm cốt lõi (Chương 1 & 2)",
+  "title": "The 11 Standard Stakeholder Roles & Requirements vs. Designs",
+  "title_vi": "11 Vai trò Stakeholder chuẩn & Ranh giới giữa Requirement - Design",
+  "mermaid_diagram": "flowchart TD\n    subgraph GOV[\"Governance & Sponsorship\"]\n        SP[\"Sponsor (Budget & Final Approval)\"]\n        REG[\"Regulator (Compliance & Rules)\"]\n        PM[\"Project Manager (Project Delivery)\"]\n    end\n    subgraph BIZ[\"Business & Usage\"]\n        CUST[\"Customer\"]\n        EU[\"End User\"]\n        DSME[\"Domain SME\"]\n        SUP[\"Supplier\"]\n    end\n    subgraph TECH[\"Delivery & Operations\"]\n        BA[\"Business Analyst\"]\n        ISME[\"Implementation SME (Dev/Arch)\"]\n        TEST[\"Tester (QA)\"]\n        OPS[\"Operational Support\"]\n    end\n    GOV <--> BA\n    BIZ <--> BA\n    BA <--> TECH",
+  "key_takeaways": [
+    "BABOK defines 11 standard stakeholder roles, and exam questions test whether you can label a person in a scenario correctly.",
+    "Sponsor funds and gives final approval; Regulator sets rules and compliance; PM manages schedule, scope, budget and risk.",
+    "Domain SME knows the business rules; End User operates the solution daily — one person can hold both roles.",
+    "Implementation SME covers developers, DBA, solution architect and UX; Operational Support keeps the solution running after go-live.",
+    "A requirement is about the NEED, a design is about the SOLUTION — but the boundary is relative: a high-level design becomes a requirement for the next level down.",
+    "In a scenario, map each named person to a role by what they DO, not by their job title on the org chart."
+  ],
+  "real_world_example": "**Assigning stakeholder roles in a hospital management system**\n\n- **Context:** Building a hospital management system. A doctor enters prescriptions directly in the software; the Head of Pharmacy explains the Ministry of Health's rules on antibiotic prescribing; the hospital director signs the budget; QA tests the release.\n- **BA role:** Lead BA running stakeholder analysis before writing a single requirement.\n- **What I did:** Mapped each person to a BABOK role by behaviour: the doctor is both End User (operates the screen) and Domain SME (knows clinical practice); the Head of Pharmacy is Domain SME; the Ministry of Health is Regulator; the hospital director is Sponsor; QA is Tester.\n- **Outcome:** The map exposed a missing role — no Operational Support was involved, so nobody owned post-go-live incidents. We added the IT helpdesk lead before design started, and the cut-over plan gained an owner.\n- **Lesson:** One real person often holds several stakeholder roles at once; conversely, a role with no named person is a risk you have not yet booked.",
+  "steps": [
+    {
+      "step_id": "BA-U1-L4--s1-the-11-standard-stakeholder-roles-tested-in-ecba",
+      "step_type": "THEORY_CARD",
+      "heading": "The 11 standard stakeholder roles tested in ECBA / CCBA / CBAP",
+      "heading_vi": "11 Vai trò Stakeholder chuẩn trong mọi bài thi ECBA / CCBA / CBAP",
+      "content": "1. Business Analyst\n2. Customer (buys or uses the enterprise's product)\n3. Domain Subject Matter Expert — Domain SME (expert in the business domain)\n4. End User (works directly in the solution)\n5. Implementation SME (developer, DBA, solution architect, UX designer)\n6. Operational Support (helpdesk, DevOps, system administration)\n7. Project Manager (schedule, scope, budget, project risk)\n8. Regulator (government body, auditor, standards issuer)\n9. Sponsor (initiates, funds and gives final approval)\n10. Supplier (external vendor of software or services)\n11. Tester (QA/QC of the solution)",
+      "content_vi": "1. Business Analyst\n2. Customer (Người mua/sử dụng sản phẩm của doanh nghiệp)\n3. Domain Subject Matter Expert - Domain SME (Chuyên gia nghiệp vụ)\n4. End User (Người trực tiếp thao tác trên giải pháp)\n5. Implementation SME (Developer, DBA, Solution Architect, UX Designer)\n6. Operational Support (Helpdesk, DevOps, SysAdmin vận hành)\n7. Project Manager (Quản lý tiến độ, phạm vi, ngân sách, rủi ro dự án)\n8. Regulator (Cơ quan nhà nước, kiểm toán, tổ chức ban hành quy chuẩn)\n9. Sponsor (Người khởi xướng, cấp ngân sách và phê duyệt cuối cùng)\n10. Supplier (Nhà cung cấp phần mềm/dịch vụ bên ngoài)\n11. Tester (QA/QC kiểm thử chất lượng giải pháp)"
+    },
+    {
+      "step_id": "BA-U1-L4--s2-requirements-vs-designs",
+      "step_type": "THEORY_CARD",
+      "heading": "Requirements vs. Designs",
+      "heading_vi": "Requirements vs. Designs",
+      "content": "A requirement focuses on the NEED; a design focuses on the SOLUTION. The boundary is relative: a high-level design (for example the overall architecture) becomes an input requirement for the more detailed level below it.",
+      "content_vi": "Requirement tập trung vào NHU CẦU (Need), còn Design tập trung vào GIẢI PHÁP (Solution). Tuy nhiên ranh giới này mang tính tương đối: Một Design ở tầng cao (VD: Kiến trúc tổng thể) lại trở thành Requirement đầu vào cho tầng thực thi chi tiết hơn."
+    },
+    {
+      "step_id": "BA-U1-L4--s3-step-3",
+      "step_type": "DIAGRAM",
+      "heading": "Section 3",
+      "heading_vi": "Phần 3",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L4--s4-step-4",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 4",
+      "heading_vi": "Phần 4",
+      "content": "**Assigning stakeholder roles in a hospital management system**\n\n- **Context:** Building a hospital management system. A doctor enters prescriptions directly in the software; the Head of Pharmacy explains the Ministry of Health's rules on antibiotic prescribing; the hospital director signs the budget; QA tests the release.\n- **BA role:** Lead BA running stakeholder analysis before writing a single requirement.\n- **What I did:** Mapped each person to a BABOK role by behaviour: the doctor is both End User (operates the screen) and Domain SME (knows clinical practice); the Head of Pharmacy is Domain SME; the Ministry of Health is Regulator; the hospital director is Sponsor; QA is Tester.\n- **Outcome:** The map exposed a missing role — no Operational Support was involved, so nobody owned post-go-live incidents. We added the IT helpdesk lead before design started, and the cut-over plan gained an owner.\n- **Lesson:** One real person often holds several stakeholder roles at once; conversely, a role with no named person is a risk you have not yet booked.",
+      "content_vi": "**Xác định đúng vai trò stakeholder trong dự án bệnh viện**\n\n- **Bối cảnh:** Xây dựng phần mềm quản lý bệnh viện. Bác sĩ nhập đơn thuốc trực tiếp trên phần mềm; Trưởng khoa Dược giải thích quy định kê đơn kháng sinh của Bộ Y tế; Giám đốc bệnh viện ký ngân sách; QA kiểm thử bản phát hành.\n- **Vai trò BA:** Lead BA chạy phân tích stakeholder trước khi viết yêu cầu đầu tiên.\n- **Cách xử lý:** Gán vai trò theo hành vi: Bác sĩ vừa là End User (thao tác trực tiếp) vừa là Domain SME (hiểu thực hành lâm sàng); Trưởng khoa Dược là Domain SME; Bộ Y tế là Regulator; Giám đốc bệnh viện là Sponsor; QA là Tester.\n- **Kết quả:** Bản đồ vai trò lộ ra một vai còn thiếu — chưa có Operational Support, nên không ai sở hữu sự cố sau go-live. Nhóm bổ sung trưởng bộ phận IT helpdesk trước khi thiết kế, và cut-over plan có người chịu trách nhiệm.\n- **Bài học:** Một cá nhân ngoài đời thực có thể đảm nhiệm nhiều vai trò stakeholder cùng lúc; ngược lại, một vai trò không có người cụ thể là rủi ro chưa được ghi nhận."
+    },
+    {
+      "step_id": "BA-U1-L4--s5-the-11-stakeholder-roles-grouped-by-contribution",
+      "step_type": "THEORY_CARD",
+      "heading": "The 11 stakeholder roles, grouped by contribution",
+      "heading_vi": "11 vai trò stakeholder, nhóm theo đóng góp",
+      "content": "BABOK names eleven stakeholder roles. Grouping them by what they contribute makes them usable in a kick-off:\n\n- **Direction & authority** — sponsor, project manager: fund, prioritise, arbitrate, deliver.\n- **Knowledge of the work** — business subject matter expert, end user, customer, operational support: describe how work is really done and what hurts.\n- **Knowledge of the build** — implementation subject matter expert, supplier, tester: say what is feasible, at what cost and how it will be verified.\n- **External constraint** — regulator: defines limits nobody in the room can negotiate.\n\nThe business analyst is the eleventh role — the one connecting the other ten.",
+      "content_vi": "BABOK nêu tên 11 vai trò stakeholder. Nhóm chúng theo đóng góp giúp dùng được ngay trong buổi kick-off:\n\n- **Định hướng & thẩm quyền** — sponsor, project manager: cấp vốn, ưu tiên, phân xử, bàn giao.\n- **Hiểu biết công việc** — chuyên gia nghiệp vụ, người dùng cuối, khách hàng, hỗ trợ vận hành: mô tả công việc thật sự diễn ra thế nào và chỗ nào đang đau.\n- **Hiểu biết về xây dựng** — chuyên gia triển khai, nhà cung cấp, kiểm thử: nói cái gì khả thi, chi phí bao nhiêu và kiểm chứng ra sao.\n- **Ràng buộc bên ngoài** — cơ quan quản lý: đặt giới hạn mà không ai trong phòng họp thương lượng được.\n\nBusiness analyst là vai trò thứ 11 — người nối mười vai trò còn lại."
+    },
+    {
+      "step_id": "BA-U1-L4--s6-requirement-vs-design-four-tests",
+      "step_type": "THEORY_CARD",
+      "heading": "Requirement vs design — four tests",
+      "heading_vi": "Yêu cầu và thiết kế — bốn phép thử",
+      "content": "A **requirement** is a capability needed by a stakeholder to solve a problem or achieve an objective. A **design** is a specific realisation of that capability. Four practical tests:\n\n1. **Substitution** — can you swap the technology and the statement still holds?\n2. **Multiple answers** — can two different solutions satisfy it? (designs usually allow only one)\n3. **Testability** — can it be verified without naming a component?\n4. **Ownership** — is it validated by a stakeholder, or by an architect?\n\nIf a sentence fails tests 1 and 2, it is a design decision wearing a requirement's clothes.",
+      "content_vi": "**Requirement** là năng lực mà stakeholder cần để giải quyết vấn đề hoặc đạt mục tiêu. **Design** là một cách hiện thực hoá cụ thể năng lực đó. Bốn phép thử thực dụng:\n\n1. **Thay thế** — đổi công nghệ mà câu yêu cầu vẫn đúng?\n2. **Nhiều đáp án** — có thể có hai giải pháp khác nhau cùng thoả mãn? (design thường chỉ cho một)\n3. **Kiểm chứng** — có thể xác minh mà không cần nêu tên một thành phần hệ thống?\n4. **Ai xác nhận** — stakeholder xác nhận, hay kiến trúc sư xác nhận?\n\nNếu một câu trượt phép thử 1 và 2, đó là một quyết định thiết kế đang mặc áo của yêu cầu."
+    },
+    {
+      "step_id": "BA-U1-L4--s7-why-an-early-design-decision-is-expensive",
+      "step_type": "THEORY_CARD",
+      "heading": "Why an early design decision is expensive",
+      "heading_vi": "Vì sao quyết định thiết kế sớm lại đắt",
+      "content": "When a solution shape is fixed before the need is understood, every later requirement is written to defend that shape. Options disappear, estimates collapse onto one option, and the team stops analysing — it starts justifying.\n\nThe cost is not only money. Once users see a mock-up they answer questions about the mock-up instead of about their work; once a vendor is chosen, \"requirements\" are whatever the contract covers. A BA's job in the first weeks is to keep two or three viable options alive until value, cost and risk can actually be compared.",
+      "content_vi": "Khi hình dạng giải pháp được chốt trước khi hiểu nhu cầu, mọi yêu cầu về sau đều được viết ra để bảo vệ hình dạng đó. Các phương án biến mất, ước lượng dồn về một lựa chọn, và đội dự án thôi phân tích — họ bắt đầu biện minh.\n\nCái giá không chỉ là tiền. Khi người dùng đã thấy mock-up, họ trả lời câu hỏi về mock-up thay vì về công việc của họ; khi nhà cung cấp đã được chọn, \"yêu cầu\" trở thành bất cứ thứ gì hợp đồng bao gồm. Nhiệm vụ của BA trong những tuần đầu là giữ cho hai hoặc ba phương án khả thi còn sống, cho tới khi thực sự so sánh được giá trị, chi phí và rủi ro."
+    },
+    {
+      "step_id": "BA-U1-L4--s8-making-the-roles-real-a-lightweight-responsibili",
+      "step_type": "THEORY_CARD",
+      "heading": "Making the roles real: a lightweight responsibility map",
+      "heading_vi": "Biến vai trò thành thật: bảng trách nhiệm gọn nhẹ",
+      "content": "A list of eleven roles is documentation; a responsibility map is management. Keep a one-page table: role → what they decide → what they must be consulted on → what they only need to be informed about. Review it at every major decision point.\n\nTwo rules keep it honest: every decision has exactly one accountable role (shared accountability is no accountability), and every artefact has a named validator. On regulated projects add the regulator to the table explicitly — a role that is absent from the map will still appear at the gate, and it will appear as a blocker.",
+      "content_vi": "Danh sách 11 vai trò chỉ là tài liệu; bảng trách nhiệm mới là quản lý. Giữ một bảng một trang: vai trò → quyết định điều gì → bắt buộc phải được hỏi ý kiến về điều gì → chỉ cần được thông báo điều gì. Rà lại bảng này ở mỗi điểm quyết định lớn.\n\nHai nguyên tắc giữ bảng trung thực: mỗi quyết định có đúng một vai trò chịu trách nhiệm (trách nhiệm chia sẻ là không có trách nhiệm), và mỗi sản phẩm bàn giao có một người xác nhận được nêu tên. Với dự án chịu quản lý, hãy đưa cơ quan quản lý vào bảng một cách tường minh — vai trò vắng mặt trên bảng vẫn sẽ xuất hiện ở cổng phê duyệt, và nó sẽ xuất hiện dưới dạng vật cản."
+    },
+    {
+      "step_id": "BA-U1-L4--s9-step-9",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U1-L4--s10-step-10",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 10",
+      "heading_vi": "Phần 10",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

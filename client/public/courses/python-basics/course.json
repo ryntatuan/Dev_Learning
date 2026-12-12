@@ -1,0 +1,47 @@
+{
+  "id": "python-basics",
+  "title": "Python Fundamentals",
+  "subtitle": "3 Core Starter Lessons • Variables, Collections, Functions with In-Browser Pyodide",
+  "format": "markdown",
+  "contentLang": "en",
+  "runnerType": "pyodide",
+  "hasExercises": true,
+  "hasQuizzes": true,
+  "hasDomStudio": false,
+  "hasCapstone": false,
+  "hasGlossary": false,
+  "attribution": {
+    "author": "Dev Learning Hub",
+    "license": "MIT",
+    "sourceUrl": ""
+  },
+  "tracks": [
+    { "id": "py-foundations", "title": "Python Foundations" }
+  ],
+  "lessons": [
+    {
+      "id": "py-01-variables",
+      "order": 1,
+      "trackId": "py-foundations",
+      "title": "Variables, Types & F-Strings",
+      "sourcePath": "lessons/01_variables.md",
+      "tags": ["variables", "types", "f-strings"]
+    },
+    {
+      "id": "py-02-lists-dicts",
+      "order": 2,
+      "trackId": "py-foundations",
+      "title": "Lists, Dictionaries & Comprehensions",
+      "sourcePath": "lessons/02_lists_dicts.md",
+      "tags": ["lists", "dicts", "comprehensions"]
+    },
+    {
+      "id": "py-03-functions",
+      "order": 3,
+      "trackId": "py-foundations",
+      "title": "Functions, Type Hints & Error Handling",
+      "sourcePath": "lessons/03_functions.md",
+      "tags": ["functions", "typing", "exceptions"]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "lesson_id": "BA-U8-L4",
+  "unit_id": "BA-UNIT-8",
+  "unit_title": "Underlying Competencies (6 Categories, 29 Competencies)",
+  "unit_title_vi": "Năng lực nền tảng (Underlying Competencies) — 6 nhóm, 29 năng lực",
+  "title": "9.4 Communication Skills",
+  "title_vi": "Năng lực nền tảng 9.4: Communication Skills",
+  "mermaid_diagram": "flowchart TD\n    CAT[\"9.4 Communication Skills\"]\n    SC0[\"9.4.1 Verbal Communication\"]\n    CAT --> SC0\n    SC1[\"9.4.2 Non-Verbal Communication\"]\n    CAT --> SC1\n    SC2[\"9.4.3 Written Communication\"]\n    CAT --> SC2\n    SC3[\"9.4.4 Listening\"]\n    CAT --> SC3",
+  "key_takeaways": [
+    "9.4 covers four channels: verbal, non-verbal, written and listening — an analyst who only masters written requirements will still be misread in a workshop.",
+    "Verbal communication carries emotional and non-verbal cues; word choice and tone decide whether the same sentence opens a discussion or closes it.",
+    "Non-verbal signals are indicators, not facts: when a stakeholder's body language contradicts their words, explore the gap instead of assuming you know it.",
+    "Written communication is read far from the moment it was created — which is why it needs a defined audience, deliberate structure and vocabulary the reader owns.",
+    "Listening is not hearing: active listening means summarising back in different words and deferring judgement until the speaker has finished.",
+    "The effectiveness test is identical for all four channels — can the receiver paraphrase what you meant, rather than repeat what you said?"
+  ],
+  "real_world_example": "**The stakeholder who nodded through three sprints and never agreed**\n\n- **Context:** A logistics company replacing its transport-management system. Six workshops over six weeks with the head of the Hanoi depot. He attended every session, nodded, said \"that is fine\", and signed the minutes. At the sprint-3 demo the solution was rejected in four minutes: \"this is not how we load trucks\".\n- **BA role:** Business analyst for the depot-operations stream, responsible for the requirements and for facilitating the workshops.\n- **What I did:**\n  1. **Listening:** Replayed all six sets of minutes against my own notes and found he had never once described the loading process — he had only agreed with my description of it. I had been summarising my model, not his work.\n  2. **Non-verbal communication:** In the next session I watched for the signal I had been ignoring — he looked at his phone every time I said \"the system will suggest the load plan\" — and stopped the workshop on that exact sentence.\n  3. **Verbal communication:** Replaced the slide deck with a 20-minute truck-loading walk-through at the bay, in his language and his terms (lệnh điều xe, chuyến, cân tải), and asked him to correct me line by line.\n  4. **Written communication:** Rewrote the load-plan requirement as a one-page process narrative with a photo of the actual loading sheet, instead of the 12-line use case I had written before, and re-circulated it for sign-off within 24 hours.\n- **Result:** The real rule surfaced: the depot overrides the system load plan for 30 % of trucks because of weighbridge sequencing — a constraint no workshop question had asked about. Scope grew by 6 story points; rejection at the next demo dropped to zero.\n- **Lesson:** Silence is not consent. All four channels of 9.4 have to agree before a requirement is understood, and the cheapest place to find the disagreement is in what the stakeholder does not say.",
+  "steps": [
+    {
+      "step_id": "BA-U8-L4--s1-verbal-communication-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Verbal Communication — Purpose",
+      "heading_vi": "Verbal Communication — Mục đích",
+      "content": "Business analysts use verbal communication to convey ideas, concepts, facts, and opinions to a variety of stakeholders.",
+      "content_vi": "BA dùng giao tiếp lời nói để truyền đạt ý tưởng, khái niệm, sự kiện và ý kiến tới nhiều stakeholder khác nhau."
+    },
+    {
+      "step_id": "BA-U8-L4--s2-verbal-communication-description",
+      "step_type": "THEORY_CARD",
+      "heading": "Verbal Communication — Description",
+      "heading_vi": "Verbal Communication — Mô tả",
+      "content": "Verbal communication uses spoken words to convey information from the sender to the receiver. Verbal communication skills are used to express business analysis information, ideas, concepts, facts, and opinions. It allows for the efficient transfer of information, including emotional and other non-verbal cues. It can be paired with both written and non-verbal communication. Verbal communication deals specifically with the sender's choice of words and the tone of voice. When the receiver is able to see the sender, the sender's non-verbal communication impacts the meaning of the message being understood by the receiver. When the sender is able to see the receiver, the receiver is providing a response and both the sender and receiver are engaged in a dialogue, even though the receiver may not be speaking verbally. Monitoring the receiver's non-verbal communication allows the sender to consider adapting the message for the receiver. Having an understanding of the tone of the communication and how it can positively or negatively influence the listener allows the business analyst to more effectively communicate verbally. Effective verbal communication skills include the ability to make the message clear, to adjust the tone to the audience and the situation, and to keep the content concise enough to be retained.",
+      "content_vi": "Giao tiếp lời nói dùng từ ngữ nói để chuyển thông tin từ người gửi tới người nhận. Kỹ năng giao tiếp lời nói được dùng để diễn đạt thông tin phân tích nghiệp vụ, ý tưởng, khái niệm, sự kiện và ý kiến. Nó cho phép chuyển thông tin hiệu quả, bao gồm cả các tín hiệu cảm xúc và tín hiệu phi ngôn từ. Nó có thể đi kèm với cả giao tiếp bằng văn bản và phi ngôn từ. Giao tiếp lời nói liên quan trực tiếp tới cách người gửi chọn từ và giọng điệu. Khi người nhận nhìn thấy được người gửi, giao tiếp phi ngôn từ của người gửi ảnh hưởng tới ý nghĩa mà người nhận hiểu được. Khi người gửi nhìn thấy được người nhận, người nhận đang phản hồi và cả hai đang ở trong một cuộc đối thoại, dù người nhận có thể không nói ra lời. Theo dõi giao tiếp phi ngôn từ của người nhận giúp người gửi cân nhắc điều chỉnh thông điệp cho phù hợp. Hiểu được giọng điệu của cuộc giao tiếp và cách nó tác động tích cực hay tiêu cực tới người nghe giúp BA giao tiếp bằng lời hiệu quả hơn. Kỹ năng giao tiếp lời nói hiệu quả gồm khả năng làm thông điệp rõ ràng, điều chỉnh giọng điệu theo người nghe và tình huống, và giữ nội dung đủ súc tích để người nghe còn nhớ được."
+    },
+    {
+      "step_id": "BA-U8-L4--s3-verbal-communication-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Verbal Communication — Effectiveness Measures",
+      "heading_vi": "Verbal Communication — Thước đo hiệu quả",
+      "content": "Measures of effective verbal communication include:\n- restating concepts to ensure all stakeholders clearly understand the same information,\n- assisting conversations to reach productive conclusions,\n- delivering effective presentations by designing and positioning content and objectives appropriately, and\n- communicating an issue's important points in a calm and rational manner, and presenting solution options.",
+      "content_vi": "Thước đo của giao tiếp lời nói hiệu quả gồm:\n- diễn đạt lại khái niệm để bảo đảm mọi stakeholder hiểu thống nhất cùng một thông tin,\n- hỗ trợ để cuộc trao đổi đi tới kết luận có ích,\n- thuyết trình hiệu quả nhờ thiết kế và sắp đặt nội dung, mục tiêu phù hợp, và\n- truyền đạt những điểm quan trọng của một vấn đề một cách bình tĩnh, lý trí, kèm theo các phương án giải pháp."
+    },
+    {
+      "step_id": "BA-U8-L4--s4-non-verbal-communication-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Non-Verbal Communication — Purpose",
+      "heading_vi": "Non-Verbal Communication — Mục đích",
+      "content": "Non-verbal communication skills enable the effective sending and receiving of messages through—but not limited to—body movement, posture, facial expressions, gestures, and eye contact.",
+      "content_vi": "Kỹ năng giao tiếp phi ngôn từ cho phép gửi và nhận thông điệp hiệu quả qua — nhưng không giới hạn ở — chuyển động cơ thể, tư thế, nét mặt, cử chỉ và ánh mắt."
+    },
+    {
+      "step_id": "BA-U8-L4--s5-non-verbal-communication-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Non-Verbal Communication — Definition",
+      "heading_vi": "Non-Verbal Communication — Định nghĩa",
+      "content": "Communication is typically focused upon words that are written or spoken. Non- verbal communication, however, is believed to convey much more meaning than words alone. Moods, attitudes, and feelings impact body movement and facial expressions. Non-verbal communication begins immediately when one person is able to see another. The effective use of non-verbal communication skills can present a trustworthy, confident, and capable demeanor. Being aware of non- verbal communication provides the opportunity to be aware and address the feelings of others that are not expressed verbally. Observing gestures or expressions cannot provide a complete understanding of the message being expressed by these non-verbal cues. These cues are indicators of the feelings and intent of the communicator. For example, when a stakeholder's non-verbal communication does not agree with their verbal message, the business analyst may want to explore the conversation further to uncover the source of this disagreement.",
+      "content_vi": "Giao tiếp thường được chú ý vào từ ngữ viết hoặc nói. Tuy nhiên, giao tiếp phi ngôn từ được cho là truyền tải nhiều ý nghĩa hơn hẳn chỉ từ ngữ. Tâm trạng, thái độ và cảm xúc ảnh hưởng tới chuyển động cơ thể và nét mặt. Giao tiếp phi ngôn từ bắt đầu ngay khi một người có thể nhìn thấy người khác. Sử dụng hiệu quả kỹ năng giao tiếp phi ngôn từ có thể thể hiện phong thái đáng tin cậy, tự tin và có năng lực. Nhận biết giao tiếp phi ngôn từ tạo cơ hội nhận ra và xử lý những cảm xúc mà người khác không nói ra bằng lời. Quan sát cử chỉ hay nét mặt không thể cho hiểu biết đầy đủ về thông điệp mà các tín hiệu phi ngôn từ đó thể hiện. Những tín hiệu này là chỉ dấu về cảm xúc và ý định của người giao tiếp. Ví dụ, khi giao tiếp phi ngôn từ của stakeholder không khớp với thông điệp lời nói của họ, BA nên khám phá cuộc trao đổi sâu hơn để tìm ra nguồn gốc của sự không khớp đó."
+    },
+    {
+      "step_id": "BA-U8-L4--s6-non-verbal-communication-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Non-Verbal Communication — Effectiveness Measures",
+      "heading_vi": "Non-Verbal Communication — Thước đo hiệu quả",
+      "content": "Measures of effective non-verbal communication include:\n- being aware of body language in others, but not assuming a complete understanding through non-verbal communication,\n- intentional awareness of personal non-verbal communication,\n- improving trust and communication as a result of non-verbal communication, and\n- effectively addressing and resolving situations when a stakeholder's non-verbal communication does not agree with their verbal message.",
+      "content_vi": "Thước đo của giao tiếp phi ngôn từ hiệu quả gồm:\n- nhận biết ngôn ngữ cơ thể của người khác nhưng không cho rằng mình đã hiểu đầy đủ chỉ qua phi ngôn từ,\n- có ý thức chủ động về giao tiếp phi ngôn từ của chính mình,\n- cải thiện sự tin cậy và giao tiếp nhờ giao tiếp phi ngôn từ, và\n- xử lý và giải quyết hiệu quả các tình huống khi giao tiếp phi ngôn từ của stakeholder không khớp với thông điệp lời nói của họ."
+    },
+    {
+      "step_id": "BA-U8-L4--s7-written-communication-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Written Communication — Purpose",
+      "heading_vi": "Written Communication — Mục đích",
+      "content": "Business analysts use written communication to convey ideas, concepts, facts, and opinions to a variety of stakeholders.",
+      "content_vi": "BA dùng giao tiếp bằng văn bản để truyền đạt ý tưởng, khái niệm, sự kiện và ý kiến tới nhiều stakeholder khác nhau."
+    },
+    {
+      "step_id": "BA-U8-L4--s8-written-communication-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Written Communication — Definition",
+      "heading_vi": "Written Communication — Định nghĩa",
+      "content": "Written communication is the practice of using text, symbols, models (formal or informal), and sketches to convey and share information. An understanding of the audience is beneficial to effectively use written communication. Presenting information and ideas requires selecting the correct words so the audience will understand the intended meaning. Written communication has the added challenge of presenting information at a time or place that is remote from the time and place it was created. Effective written communication requires a broad vocabulary, strong grasp of grammar and style, and an understanding of the terms which will be understood by the audience. Written communication has the potential to convey a great deal of information; however, conveying information effectively is a skill which must be developed.",
+      "content_vi": "Giao tiếp bằng văn bản là việc dùng chữ, ký hiệu, mô hình (chính thức hoặc không chính thức) và phác thảo để truyền đạt và chia sẻ thông tin. Hiểu người đọc là điều có lợi để sử dụng giao tiếp bằng văn bản hiệu quả. Trình bày thông tin và ý tưởng đòi hỏi chọn đúng từ để người đọc hiểu được ý định. Giao tiếp bằng văn bản có thêm thách thức là phải trình bày thông tin ở thời điểm hoặc địa điểm khác xa nơi và lúc nó được tạo ra. Giao tiếp bằng văn bản hiệu quả đòi hỏi vốn từ rộng, nắm chắc ngữ pháp và phong cách, và hiểu các thuật ngữ mà người đọc sẽ hiểu. Giao tiếp bằng văn bản có khả năng truyền tải lượng thông tin lớn; tuy nhiên truyền đạt thông tin hiệu quả là một kỹ năng phải được rèn luyện."
+    },
+    {
+      "step_id": "BA-U8-L4--s9-written-communication-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Written Communication — Effectiveness Measures",
+      "heading_vi": "Written Communication — Thước đo hiệu quả",
+      "content": "Measures of effective written communication include:\n- adjusting the style of writing for the needs of the audience,\n- proper use of grammar and style,\n- choosing words the audience will understand the intended meaning of, and\n- ability of the reader to paraphrase and describe the content of the written communication.",
+      "content_vi": "Thước đo của giao tiếp bằng văn bản hiệu quả gồm:\n- điều chỉnh văn phong theo nhu cầu của người đọc,\n- sử dụng đúng ngữ pháp và phong cách,\n- chọn từ mà người đọc hiểu đúng ý định, và\n- người đọc có khả năng diễn giải lại và mô tả được nội dung của văn bản."
+    },
+    {
+      "step_id": "BA-U8-L4--s10-listening-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Listening — Purpose",
+      "heading_vi": "Listening — Mục đích",
+      "content": "Effective listening allows the business analyst to accurately understand information that is communicated verbally.",
+      "content_vi": "Lắng nghe hiệu quả giúp BA hiểu chính xác thông tin được truyền đạt bằng lời."
+    },
+    {
+      "step_id": "BA-U8-L4--s11-listening-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Listening — Definition",
+      "heading_vi": "Listening — Định nghĩa",
+      "content": "Listening is the process of not just hearing words but understanding their meaning in context. By exhibiting effective listening skills, business analysts not only have a greater opportunity to accurately understand what is being communicated, but also to demonstrate that they think what the speaker is saying is important. Active listening involves both listening and interpreting what the other person is trying to communicate beyond the words used in order to understand the essence of the message. Active listening includes summarizing and repeating what was stated in different terms in order to ensure that both the listener and the speaker have the same understanding.",
+      "content_vi": "Lắng nghe là quá trình không chỉ nghe thấy từ ngữ mà còn hiểu ý nghĩa của chúng trong bối cảnh. Bằng việc thể hiện kỹ năng lắng nghe hiệu quả, BA không chỉ có cơ hội lớn hơn để hiểu chính xác điều đang được truyền đạt mà còn thể hiện rằng họ coi trọng điều người nói đang nói. Lắng nghe chủ động bao gồm cả việc nghe và diễn giải điều người kia đang cố truyền đạt vượt ra ngoài từ ngữ được dùng, để hiểu được bản chất của thông điệp. Lắng nghe chủ động bao gồm việc tóm tắt và nhắc lại điều đã được nói bằng cách diễn đạt khác để bảo đảm cả người nghe và người nói có cùng một hiểu biết."
+    },
+    {
+      "step_id": "BA-U8-L4--s12-listening-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Listening — Effectiveness Measures",
+      "heading_vi": "Listening — Thước đo hiệu quả",
+      "content": "Measures of effective listening include:\n- giving the speaker undivided attention,\n- acknowledging the speaker with verbal or non-verbal encouragement,\n- providing feedback to the person or the group that is speaking to ensure there is an understanding, and\n- using active listening skills by deferring judgment and responding appropriately.",
+      "content_vi": "Thước đo của lắng nghe hiệu quả gồm:\n- dành cho người nói sự chú ý trọn vẹn, không chia sẻ,\n- ghi nhận người nói bằng khuyến khích lời nói hoặc phi ngôn từ,\n- phản hồi lại cho cá nhân hoặc nhóm đang nói để bảo đảm có sự hiểu nhau, và\n- sử dụng kỹ năng lắng nghe chủ động bằng cách hoãn phán xét và phản hồi phù hợp."
+    },
+    {
+      "step_id": "BA-U8-L4--s13-step-13",
+      "step_type": "DIAGRAM",
+      "heading": "Section 13",
+      "heading_vi": "Phần 13",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U8-L4--s14-step-14",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 14",
+      "heading_vi": "Phần 14",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U8-L4--s15-step-15",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 15",
+      "heading_vi": "Phần 15",
+      "content": "**The stakeholder who nodded through three sprints and never agreed**\n\n- **Context:** A logistics company replacing its transport-management system. Six workshops over six weeks with the head of the Hanoi depot. He attended every session, nodded, said \"that is fine\", and signed the minutes. At the sprint-3 demo the solution was rejected in four minutes: \"this is not how we load trucks\".\n- **BA role:** Business analyst for the depot-operations stream, responsible for the requirements and for facilitating the workshops.\n- **What I did:**\n  1. **Listening:** Replayed all six sets of minutes against my own notes and found he had never once described the loading process — he had only agreed with my description of it. I had been summarising my model, not his work.\n  2. **Non-verbal communication:** In the next session I watched for the signal I had been ignoring — he looked at his phone every time I said \"the system will suggest the load plan\" — and stopped the workshop on that exact sentence.\n  3. **Verbal communication:** Replaced the slide deck with a 20-minute truck-loading walk-through at the bay, in his language and his terms (lệnh điều xe, chuyến, cân tải), and asked him to correct me line by line.\n  4. **Written communication:** Rewrote the load-plan requirement as a one-page process narrative with a photo of the actual loading sheet, instead of the 12-line use case I had written before, and re-circulated it for sign-off within 24 hours.\n- **Result:** The real rule surfaced: the depot overrides the system load plan for 30 % of trucks because of weighbridge sequencing — a constraint no workshop question had asked about. Scope grew by 6 story points; rejection at the next demo dropped to zero.\n- **Lesson:** Silence is not consent. All four channels of 9.4 have to agree before a requirement is understood, and the cheapest place to find the disagreement is in what the stakeholder does not say.",
+      "content_vi": "**Stakeholder gật đầu suốt ba sprint và chưa bao giờ đồng ý**\n\n- **Bối cảnh:** Một công ty logistics thay hệ thống quản lý vận tải. Sáu buổi workshop trong sáu tuần với trưởng kho Hà Nội. Anh ấy dự đủ mọi buổi, gật đầu, nói \"vậy được\", và ký biên bản. Đến buổi demo sprint 3, giải pháp bị từ chối trong bốn phút: \"chúng tôi không xếp hàng lên xe như thế này\".\n- **Vai trò BA:** BA phụ trách luồng vận hành kho bãi, chịu trách nhiệm về yêu cầu và điều hành các buổi workshop.\n- **Cách xử lý:**\n  1. **Listening:** Đối chiếu lại sáu bộ biên bản với ghi chép của mình và phát hiện anh ấy chưa một lần mô tả quy trình xếp hàng — anh chỉ đồng ý với mô tả của tôi về quy trình đó. Tôi đã tóm tắt mô hình của tôi, không phải công việc của anh.\n  2. **Non-verbal communication:** Buổi tiếp theo, tôi để ý tín hiệu tôi đã bỏ qua — anh nhìn điện thoại mỗi khi tôi nói \"hệ thống sẽ đề xuất kế hoạch xếp hàng\" — và dừng workshop ngay ở đúng câu đó.\n  3. **Verbal communication:** Thay bộ slide bằng 20 phút đi bộ quan sát quy trình xếp hàng tại bãi, bằng ngôn ngữ và thuật ngữ của anh (lệnh điều xe, chuyến, cân tải), và nhờ anh sửa từng dòng.\n  4. **Written communication:** Viết lại yêu cầu về kế hoạch xếp hàng thành bản tường thuật quy trình một trang kèm ảnh phiếu xếp hàng thật, thay cho use case 12 dòng viết trước đó, và gửi lại để ký duyệt trong 24 giờ.\n- **Kết quả:** Quy tắc thật lộ ra: kho phải ghi đè kế hoạch xếp hàng của hệ thống với 30 % số xe vì thứ tự qua cầu cân — ràng buộc mà không câu hỏi nào trong workshop đề cập. Phạm vi tăng 6 story point; buổi demo sau đó không còn bị từ chối lần nào.\n- **Bài học:** Im lặng không phải là đồng ý. Cả bốn kênh của 9.4 phải khớp nhau thì yêu cầu mới thực sự được hiểu, và nơi rẻ nhất để tìm ra chỗ không khớp là điều stakeholder không nói."
+    },
+    {
+      "step_id": "BA-U8-L4--s16-step-16",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 16",
+      "heading_vi": "Phần 16",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

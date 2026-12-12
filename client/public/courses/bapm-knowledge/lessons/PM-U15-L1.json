@@ -1,0 +1,75 @@
+{
+  "lesson_id": "PM-U15-L1",
+  "unit_id": "PM-UNIT-15",
+  "unit_title": "PMBOK 8th Edition — 40 Processes in 5 Process Groups",
+  "unit_title_vi": "PMBOK 8 — 40 quy trình trong 5 nhóm quy trình",
+  "title": "PMBOK 8 at a glance: process groups return, 40 processes",
+  "title_vi": "Toàn cảnh PMBOK 8: nhóm quy trình quay lại, 40 quy trình",
+  "mermaid_diagram": "flowchart LR\n    G0[\"PMBOK 8 — 40 processes\"]\n    G0 --> INIT[\"Initiating (2)\"]\n    G0 --> PLAN[\"Planning (19)\"]\n    G0 --> EXEC[\"Executing (8)\"]\n    G0 --> MC[\"Monitoring and Controlling (10)\"]\n    G0 --> CLOSE[\"Closing (1)\"]\n    INIT --> INIT2[\"Project charter, stakeholder register\"]\n    PLAN --> PLAN2[\"Baselines: scope, schedule, cost, plus finance and risk plans\"]\n    EXEC --> EXEC2[\"Deliverables, quality assurance, team leadership\"]\n    MC --> MC2[\"Performance data, change decisions, forecasts\"]\n    CLOSE --> CLOSE2[\"Acceptance, handover, lessons learned, archive\"]",
+  "key_takeaways": [
+    "PMBOK 8 puts the process groups back and holds 40 processes — 9 fewer than the 49 of PMBOK 6.",
+    "Planning is the heaviest group with 19 processes; Executing has 8; Monitoring and Controlling has 10.",
+    "Per the lecture, PMBOK 8-aligned exam content starts after July 2026, so plan your exam date deliberately.",
+    "Procurement becomes sourcing, cost becomes finance, and schedule planning collapses into one process.",
+    "Memorise the group totals first, then the renamed processes: exam questions often test recognition, not recall of all 40."
+  ],
+  "real_world_example": "**Context:** A bank in Ho Chi Minh City is upgrading its loan-origination platform; the PMO still runs PMBOK 6 templates and asks me to brief 12 project managers on what changes.\n**PM role:** I own the methodology update and must not promise anything the official 8th edition has not confirmed to us yet — we have no copy of it.\n**What I did:** I rebuilt the 49-process checklist into a 40-process checklist grouped by process group, marked the six renamed/merged processes in red, and added a column \"do we already have a template?\".\n**Outcome:** 31 of our templates survive untouched, 9 need renaming, and 3 new ones are required (sourcing strategy, financial management plan, change assessment log).\n**Lesson:** A crosswalk beats a rewrite — the delta between editions is small enough to map process by process, and stating your source limits protects you when the official text lands.",
+  "steps": [
+    {
+      "step_id": "PM-U15-L1--s1-why-pmbok-8-matters-for-your-exam-plan",
+      "step_type": "THEORY_CARD",
+      "heading": "Why PMBOK 8 matters for your exam plan",
+      "heading_vi": "Vì sao PMBOK 8 quan trọng với kế hoạch thi của bạn",
+      "content": "The 8th edition is a **structural reversal**: PMBOK 7 replaced processes with 12 principles and 8 performance domains, while PMBOK 8 brings the **process groups back** as the organising spine. According to the lecture, the new exam content based on PMBOK 8 applies to candidates testing **after July 2026**; before that date the 7th-edition-aligned exam is what you sit for.\n\nPractical consequence: PMBOK 6 (49 processes, 10 knowledge areas) is still the closest reference you own for the ITTO logic — the 8th edition renames, merges and adds processes, but the underlying flow of inputs → tools → outputs survives.",
+      "content_vi": "Ấn bản 8 là một **đảo chiều về cấu trúc**: PMBOK 7 thay quy trình bằng 12 nguyên lý và 8 miền hiệu suất, còn PMBOK 8 đưa **nhóm quy trình quay lại** làm xương sống. Theo bài giảng, nội dung thi mới dựa trên PMBOK 8 áp dụng cho thí sinh thi **sau tháng 7/2026**; trước mốc đó bạn vẫn thi theo nội dung gắn với ấn bản 7.\n\nHệ quả thực tế: PMBOK 6 (49 quy trình, 10 lĩnh vực kiến thức) vẫn là tài liệu gần nhất bạn đang có để hiểu logic ITTO — ấn bản 8 đổi tên, gộp và thêm quy trình, nhưng dòng chảy đầu vào → công cụ → đầu ra vẫn giữ nguyên."
+    },
+    {
+      "step_id": "PM-U15-L1--s2-the-40-processes-by-process-group",
+      "step_type": "THEORY_CARD",
+      "heading": "The 40 processes by process group",
+      "heading_vi": "40 quy trình phân theo nhóm quy trình",
+      "content": "- **Initiating — 2:** Initiating a Project or Phase; Identify Stakeholders.\n- **Planning — 19:** Integrate and Align Project Plan; Plan Sourcing Strategy; Plan Stakeholder Engagement; Plan Communications Management; Plan Scope Management; Elicit and Analyze Requirements; Define Scope; Develop Scope Structure; Plan Resource Management; Estimate Resources; Plan Schedule Management; Develop Schedule; Plan Financial Management; Estimate Costs; Develop Budget; Plan Risk Management; Identify Risks; Perform Risk Analysis; Plan Risk Responses.\n- **Executing — 8:** Manage Project Execution; Manage Quality Assurance; Manage Project Knowledge; Manage Stakeholder Engagement; Manage Communications; Acquire Resources; Lead the Team; Implement Risk Responses.\n- **Monitoring & Controlling — 10:** Monitor and Control Project Performance; Assess and Implement Changes; Monitor Stakeholder Engagement; Monitor Communications; Monitor and Control Scope; Validate Scope; Monitor and Control Resourcing; Monitor and Control Schedule; Monitor and Control Finance; Monitor Risks.\n- **Closing — 1:** Close Project or Phase.\nTotal **2 + 19 + 8 + 10 + 1 = 40**. Count carefully in the exam: the lecture walks the processes in lifecycle order and covers Closing at the very end of the session.",
+      "content_vi": "- **Khởi tạo — 2:** Khởi tạo Dự án hoặc Giai đoạn; Nhận diện các Bên liên quan.\n- **Lập kế hoạch — 19:** Tích hợp và Căn chỉnh Kế hoạch dự án; Lập Chiến lược Nguồn cung; Lập Kế hoạch Thu hút Bên liên quan; Lập Kế hoạch Quản lý Truyền thông; Lập Kế hoạch Quản lý Phạm vi; Khai thác và Phân tích Yêu cầu; Định nghĩa Phạm vi; Xây dựng Cấu trúc Phạm vi; Lập Kế hoạch Quản lý Nguồn lực; Ước lượng Nguồn lực; Lập Kế hoạch Quản lý Tiến độ; Xây dựng Tiến độ; Lập Kế hoạch Quản lý Tài chính; Ước lượng Chi phí; Xây dựng Ngân sách; Lập Kế hoạch Quản lý Rủi ro; Nhận diện Rủi ro; Thực hiện Phân tích Rủi ro; Lập Kế hoạch Ứng phó Rủi ro.\n- **Thực hiện — 8:** Quản lý Thực thi Dự án; Quản lý Đảm bảo Chất lượng; Quản lý Tri thức Dự án; Quản lý Thu hút Bên liên quan; Quản lý Truyền thông; Thu nhận Nguồn lực; Dẫn dắt Đội ngũ; Triển khai Ứng phó Rủi ro.\n- **Giám sát & Kiểm soát — 10:** Giám sát và Kiểm soát Hiệu suất Dự án; Đánh giá và Triển khai Thay đổi; Giám sát Thu hút Bên liên quan; Giám sát Truyền thông; Giám sát và Kiểm soát Phạm vi; Nghiệm thu Phạm vi; Giám sát và Kiểm soát Nguồn lực; Giám sát và Kiểm soát Tiến độ; Giám sát và Kiểm soát Tài chính; Giám sát Rủi ro.\n- **Kết thúc — 1:** Kết thúc Dự án hoặc Giai đoạn.\nTổng **2 + 19 + 8 + 10 + 1 = 40**. Hãy đếm cẩn thận khi thi: bài giảng đi theo đúng thứ tự vòng đời và phần Kết thúc được trình bày ở cuối buổi."
+    },
+    {
+      "step_id": "PM-U15-L1--s3-six-naming-changes-worth-memorising",
+      "step_type": "THEORY_CARD",
+      "heading": "Six naming changes worth memorising",
+      "heading_vi": "Sáu thay đổi tên cần nhớ",
+      "content": "1. **Procurement → Sourcing.** The procurement knowledge area is reframed as *Plan Sourcing Strategy* (insourcing versus outsourcing, make-or-buy, source selection criteria).\n2. **Cost → Finance.** *Plan Financial Management* is a new planning process (funding strategy); *Monitor and Control Finance* replaces cost control.\n3. **Schedule consolidation.** Sequencing, duration estimating and schedule development are folded into **one** process, *Develop Schedule*, instead of the 3–4 processes in PMBOK 6.\n4. **Requirements wording.** *Collect Requirements* becomes *Elicit and Analyze Requirements*; *Create WBS* becomes *Develop Scope Structure*.\n5. **Risk analysis merged.** Qualitative and quantitative analysis collapse into a single *Perform Risk Analysis* process.\n6. **Team building merged.** *Develop Team* + *Manage Team* become **Lead the Team**; integrated change control becomes *Assess and Implement Changes*.",
+      "content_vi": "1. **Mua sắm → Nguồn cung.** Lĩnh vực mua sắm được diễn đạt lại thành *Lập Chiến lược Nguồn cung* (tự làm hay thuê ngoài, make-or-buy, tiêu chí chọn nguồn).\n2. **Chi phí → Tài chính.** *Lập Kế hoạch Quản lý Tài chính* là quy trình lập kế hoạch mới (chiến lược huy động vốn); *Giám sát và Kiểm soát Tài chính* thay cho kiểm soát chi phí.\n3. **Gộp tiến độ.** Sắp xếp trình tự, ước lượng thời lượng và xây dựng tiến độ được gộp vào **một** quy trình *Xây dựng Tiến độ*, thay vì 3–4 quy trình như PMBOK 6.\n4. **Cách gọi về yêu cầu.** *Thu thập Yêu cầu* thành *Khai thác và Phân tích Yêu cầu*; *Tạo WBS* thành *Xây dựng Cấu trúc Phạm vi*.\n5. **Gộp phân tích rủi ro.** Phân tích định tính và định lượng gộp thành một quy trình *Thực hiện Phân tích Rủi ro*.\n6. **Gộp xây dựng đội ngũ.** *Phát triển Đội ngũ* + *Quản lý Đội ngũ* thành **Dẫn dắt Đội ngũ**; kiểm soát thay đổi tích hợp thành *Đánh giá và Triển khai Thay đổi*."
+    },
+    {
+      "step_id": "PM-U15-L1--s4-step-4",
+      "step_type": "DIAGRAM",
+      "heading": "Section 4",
+      "heading_vi": "Phần 4",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U15-L1--s5-step-5",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 5",
+      "heading_vi": "Phần 5",
+      "content": "**Context:** A bank in Ho Chi Minh City is upgrading its loan-origination platform; the PMO still runs PMBOK 6 templates and asks me to brief 12 project managers on what changes.\n**PM role:** I own the methodology update and must not promise anything the official 8th edition has not confirmed to us yet — we have no copy of it.\n**What I did:** I rebuilt the 49-process checklist into a 40-process checklist grouped by process group, marked the six renamed/merged processes in red, and added a column \"do we already have a template?\".\n**Outcome:** 31 of our templates survive untouched, 9 need renaming, and 3 new ones are required (sourcing strategy, financial management plan, change assessment log).\n**Lesson:** A crosswalk beats a rewrite — the delta between editions is small enough to map process by process, and stating your source limits protects you when the official text lands.",
+      "content_vi": "**Bối cảnh:** Một ngân hàng tại TP.HCM đang nâng cấp nền tảng khởi tạo khoản vay; PMO vẫn dùng biểu mẫu PMBOK 6 và giao tôi tóm tắt cho 12 quản lý dự án biết điều gì thay đổi.\n**Vai trò PM:** Tôi phụ trách cập nhật phương pháp luận và không được hứa hẹn điều gì mà ấn bản 8 chính thức chưa xác nhận với chúng tôi — chúng tôi chưa có bản PDF 8.\n**Tôi đã làm gì:** Tôi dựng lại danh mục 49 quy trình thành danh mục 40 quy trình theo nhóm quy trình, đánh dấu đỏ 6 quy trình đổi tên/gộp, và thêm cột \"ta đã có biểu mẫu chưa?\".\n**Kết quả:** 31 biểu mẫu giữ nguyên, 9 biểu mẫu cần đổi tên, 3 biểu mẫu mới phải tạo (chiến lược nguồn cung, kế hoạch quản lý tài chính, sổ đánh giá thay đổi).\n**Bài học:** Bảng đối chiếu tốt hơn việc viết lại — khác biệt giữa hai ấn bản đủ nhỏ để ánh xạ từng quy trình, và việc nói rõ giới hạn nguồn giúp bạn an toàn khi tài liệu chính thức được ban hành."
+    },
+    {
+      "step_id": "PM-U15-L1--s6-step-6",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "PM-U15-L1--s7-step-7",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

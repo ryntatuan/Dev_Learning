@@ -1,0 +1,221 @@
+{
+  "lesson_id": "BA-U8-L1",
+  "unit_id": "BA-UNIT-8",
+  "unit_title": "Underlying Competencies (6 Categories, 29 Competencies)",
+  "unit_title_vi": "Năng lực nền tảng (Underlying Competencies) — 6 nhóm, 29 năng lực",
+  "title": "9.1 Analytical Thinking and Problem Solving",
+  "title_vi": "Năng lực nền tảng 9.1: Analytical Thinking and Problem Solving",
+  "mermaid_diagram": "flowchart TD\n    P[\"Problem / Opportunity\"] --> CT[\"Creative Thinking<br/>generate many options\"]\n    CT --> PS[\"Problem Solving + Systems Thinking<br/>root cause and ripple effects\"]\n    PS --> CC[\"Conceptual Thinking<br/>abstract into a model\"]\n    CC --> VT[\"Visual Thinking<br/>make it visible\"]\n    VT --> DM[\"Decision Making<br/>decide with stakeholders\"]\n    DM --> L[\"Learning<br/>update understanding each loop\"]\n    L --> P",
+  "key_takeaways": [
+    "Section 9.1 has 7 thinking competencies: Creative Thinking, Decision Making, Learning, Problem Solving, Systems Thinking, Conceptual Thinking, Visual Thinking — used across all 6 Knowledge Areas.",
+    "Creative Thinking produces options; Decision Making picks one. Without the second half, a workshop is just “brainstorm and forget”.",
+    "A decision meets the bar when the right stakeholders take part, they understand the process and its rationale, and they can see the pros and cons of every option.",
+    "Learning in BABOK is not about certificates — it is continuously updating your grasp of the domain, the organisation and the technology so you can judge the impact of a change.",
+    "Systems Thinking: a change in one department ripples through others — map the impact before choosing a solution.",
+    "Conceptual Thinking abstracts to find the underlying pattern; Visual Thinking turns abstract ideas into pictures so stakeholders can see the problem.",
+    "Never treat a request as an order: “add two people” is a solution, not a problem — trace it back to the root cause."
+  ],
+  "real_world_example": "**Refund process turnaround at an e-commerce marketplace**\n\n- **Context:** The marketplace handles 120,000 orders/month. Customer Service reports that 30% of all tickets are “refund is slow”. The request on the table is already a solution: “hire 2 more CS agents” — decided before any analysis.\n- **BA role:** Use section 9.1 — *Systems Thinking* to map the end-to-end flow (order → payment → reconciliation → refund via the payment gateway), *Creative Thinking* to generate 5 options, *Decision Making* to converge with the stakeholders.\n- **What I did:**\n  1. Drew a 4-lane swimlane (Customer – OMS – Payment gateway – Finance). The real bottleneck surfaced: 70% of the elapsed time sits in manual reconciliation in spreadsheets, **not** in headcount.\n  2. Produced 5 options: (a) hire more agents, (b) automate reconciliation via API, (c) renegotiate the gateway SLA, (d) instant refund for small orders, (e) combine (b) + (d).\n  3. Ran a 90-minute workshop presenting pros, cons, cost and risk per option so the Head of CS, the Chief Accountant and the Product Owner could decide together — exactly the “right people, rationale, trade-offs visible” test.\n- **Result:** Option (e) approved. Average refund time dropped from 4.2 days to 6 hours; CS tickets fell 65%; no new hires (~USD 17,000/year saved).\n- **Lesson:** “Hire more people” is a *solution*, not a *problem*. When a BA uses all 7 competencies of 9.1 — especially Systems Thinking and Decision Making — the cost of solving the problem is usually far lower than accepting the request as an order.",
+  "steps": [
+    {
+      "step_id": "BA-U8-L1--s1-creative-thinking-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Creative Thinking — Purpose",
+      "heading_vi": "Creative Thinking — Mục đích",
+      "content": "Thinking creatively and helping others to apply creative thinking helps business analysts to be effective in generating new ideas, approaches, and alternatives to problem solving and opportunities.",
+      "content_vi": "Tư duy sáng tạo, và giúp người khác áp dụng tư duy sáng tạo, giúp BA tạo ra ý tưởng, cách tiếp cận và phương án mới để giải quyết vấn đề và nắm bắt cơ hội."
+    },
+    {
+      "step_id": "BA-U8-L1--s2-creative-thinking-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Creative Thinking — Definition",
+      "heading_vi": "Creative Thinking — Định nghĩa",
+      "content": "Creative thinking involves generating new ideas and concepts as well as finding new or different associations between existing ideas and concepts. It helps overcome rigid approaches to problem solving by questioning conventional approaches and encouraging new ideas and innovations that are appropriate to the situation. Creative thinking may involve combining, changing, and reapplying existing concepts or ideas. Business analysts can be effective in promoting creative thinking in others by identifying and proposing alternatives, and by asking questions and challenging assumptions.",
+      "content_vi": "Tư duy sáng tạo bao gồm việc tạo ra ý tưởng và khái niệm mới, đồng thời tìm những liên hệ mới hoặc khác biệt giữa các ý tưởng, khái niệm đã có. Nó giúp phá bỏ cách tiếp cận cứng nhắc khi giải quyết vấn đề bằng cách đặt câu hỏi với lối mòn quen thuộc, khuyến khích ý tưởng mới và sáng kiến phù hợp bối cảnh. Tư duy sáng tạo có thể gồm việc kết hợp, thay đổi và tái áp dụng các khái niệm/ý tưởng sẵn có. BA có thể thúc đẩy tư duy sáng tạo ở người khác bằng cách đề xuất phương án thay thế, đặt câu hỏi và thách thức các giả định."
+    },
+    {
+      "step_id": "BA-U8-L1--s3-creative-thinking-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Creative Thinking — Effectiveness Measures",
+      "heading_vi": "Creative Thinking — Thước đo hiệu quả",
+      "content": "Measures of effective creative thinking include: generating and productively considering new ideas; exploring concepts and ideas that are new; exploring changes to existing concepts and ideas; generating creativity for self and others; applying new ideas to resolve existing problems.",
+      "content_vi": "Thước đo của tư duy sáng tạo hiệu quả gồm: tạo ra và cân nhắc một cách hiệu quả các ý tưởng mới; khám phá các khái niệm, ý tưởng mới; khám phá những thay đổi của khái niệm, ý tưởng hiện có; tạo cảm hứng sáng tạo cho bản thân và người khác; áp dụng ý tưởng mới để giải quyết vấn đề hiện tại."
+    },
+    {
+      "step_id": "BA-U8-L1--s4-decision-making-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Decision Making — Purpose",
+      "heading_vi": "Decision Making — Mục đích",
+      "content": "Business analysts must be effective in understanding the criteria involved in making a decision, and in assisting others to make better decisions.",
+      "content_vi": "BA phải hiểu rõ các tiêu chí của một quyết định và hỗ trợ người khác ra quyết định tốt hơn."
+    },
+    {
+      "step_id": "BA-U8-L1--s5-decision-making-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Decision Making — Definition",
+      "heading_vi": "Decision Making — Định nghĩa",
+      "content": "When a business analyst or a group of stakeholders is faced with having to select an option from a set of alternatives, a decision must be made on which is the most advantageous for the stakeholders and the enterprise. Determining this involves gathering the information that is relevant to the decision, analyzing the relevant information, making comparisons and trade-offs between similar and dissimilar options, and identifying the most desirable option. Business analysts document decisions (and the rationale supporting those decisions) to use them as a reference in the event a similar decision is required in the future or if they are required to explain why a decision was made.",
+      "content_vi": "Khi BA hoặc một nhóm stakeholder phải chọn một phương án trong một tập phương án, cần xác định phương án có lợi nhất cho stakeholder và tổ chức. Việc này gồm: thu thập thông tin liên quan đến quyết định, phân tích thông tin đó, so sánh và đánh đổi giữa các phương án tương đồng lẫn khác biệt, rồi xác định phương án mong muốn nhất. BA ghi lại quyết định (kèm lý do) để làm tham chiếu khi gặp quyết định tương tự trong tương lai, hoặc khi cần giải thích vì sao quyết định đó được đưa ra."
+    },
+    {
+      "step_id": "BA-U8-L1--s6-decision-making-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Decision Making — Effectiveness Measures",
+      "heading_vi": "Decision Making — Thước đo hiệu quả",
+      "content": "Measures of effective decision making include: the right stakeholders take part in the decision-making process; stakeholders understand the process and the rationale behind the decision; the pros and cons of all available options are clearly communicated to stakeholders.",
+      "content_vi": "Thước đo của việc ra quyết định hiệu quả gồm: các stakeholder liên quan đều tham gia quá trình ra quyết định; stakeholder hiểu quy trình và lý do của quyết định; ưu/nhược điểm của mọi phương án được truyền đạt rõ ràng tới stakeholder."
+    },
+    {
+      "step_id": "BA-U8-L1--s7-learning-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Learning — Purpose",
+      "heading_vi": "Learning — Mục đích",
+      "content": "The ability to quickly absorb new and different types of information and also modify and adapt existing knowledge allows business analysts to work effectively in rapidly changing and evolving environments.",
+      "content_vi": "Khả năng tiếp thu nhanh các loại thông tin mới và khác biệt, đồng thời điều chỉnh và thích nghi kiến thức sẵn có, giúp BA làm việc hiệu quả trong môi trường thay đổi nhanh và liên tục biến động."
+    },
+    {
+      "step_id": "BA-U8-L1--s8-learning-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Learning — Definition",
+      "heading_vi": "Learning — Định nghĩa",
+      "content": "Learning is the process of gaining knowledge or skills. Learning about a domain passes through a set of stages, from initial acquisition and learning of raw facts, through comprehension of their meaning, to applying the knowledge in day-to-day work, and finally analysis, synthesis, and evaluation. Business analysts must be able to describe their level of understanding of the business domain and be capable of applying that level of understanding to determine which analysis activities need to be performed in a given situation. Once learning about a domain has reached the point where analysis is complete, business analysts must be able to synthesize the information to identify opportunities to create new solutions and evaluate those solutions to ensure that they are effective. Learning is improved when the learning technique is selected based on the required learning outcomes. Learning techniques to consider include:\n- **Visual:** learning through the presentation of pictures, photographs, diagrams, models, and videos.\n- **Auditory:** learning through verbal and written language and text.\n- **Kinesthetic:** learning by doing. Most people experience faster understanding and longer retention of information when more than one learning technique is used.",
+      "content_vi": "Học (Learning) là quá trình tiếp nhận kiến thức hoặc kỹ năng. Việc học về một domain trải qua các giai đoạn: tiếp nhận ban đầu và học các dữ kiện thô; hiểu ý nghĩa của chúng; áp dụng kiến thức vào công việc hằng ngày; và cuối cùng là phân tích, tổng hợp và đánh giá. BA phải mô tả được mức độ hiểu biết của mình về domain nghiệp vụ và biết áp dụng mức hiểu đó để xác định hoạt động phân tích nào cần thực hiện trong từng tình huống. Khi việc học về domain đã đủ để phân tích, BA phải tổng hợp thông tin để nhận ra cơ hội tạo giải pháp mới và đánh giá các giải pháp đó có hiệu quả không. Việc học hiệu quả hơn khi kỹ thuật học được chọn dựa trên kết quả học tập cần đạt.\n\nCác kỹ thuật học cần xem xét gồm:\n- **Visual:** học qua hình ảnh, ảnh chụp, sơ đồ, mô hình và video.\n- **Auditory:** học qua ngôn ngữ nói và viết, qua văn bản.\n- **Kinesthetic:** học bằng cách làm. Phần lớn người hiểu nhanh hơn và nhớ lâu hơn khi dùng nhiều hơn một kỹ thuật học."
+    },
+    {
+      "step_id": "BA-U8-L1--s9-learning-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Learning — Effectiveness Measures",
+      "heading_vi": "Learning — Thước đo hiệu quả",
+      "content": "Measures of effective learning include:\n- understanding that learning is a process for all stakeholders,\n- learning the concepts presented and then demonstrating an understanding of them,\n- demonstrating the ability to apply concepts to new areas or relationships,\n- rapidly absorbing new facts, ideas, concepts, and opinions, and\n- effectively presenting new facts, ideas, concepts, and opinions to others.",
+      "content_vi": "Thước đo của việc học hiệu quả gồm:\n- hiểu rằng học là một quá trình đối với mọi stakeholder,\n- học các khái niệm được trình bày và chứng minh mình hiểu chúng,\n- chứng minh khả năng áp dụng khái niệm vào lĩnh vực hoặc mối quan hệ mới,\n- tiếp thu nhanh các sự kiện, ý tưởng, khái niệm và ý kiến mới, và\n- trình bày hiệu quả các sự kiện, ý tưởng, khái niệm và ý kiến mới cho người khác."
+    },
+    {
+      "step_id": "BA-U8-L1--s10-problem-solving-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Problem Solving — Purpose",
+      "heading_vi": "Problem Solving — Mục đích",
+      "content": "Business analysts define and solve problems in order to ensure that the real, underlying root cause of a problem is understood by all stakeholders and that solution options address that root cause.",
+      "content_vi": "BA định nghĩa và giải quyết vấn đề nhằm đảm bảo mọi stakeholder hiểu đúng nguyên nhân gốc thực sự, và các phương án giải pháp nhắm đúng nguyên nhân đó."
+    },
+    {
+      "step_id": "BA-U8-L1--s11-problem-solving-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Problem Solving — Definition",
+      "heading_vi": "Problem Solving — Định nghĩa",
+      "content": "Defining a problem involves ensuring that the nature of the problem and any underlying issues are clearly understood by all stakeholders. Stakeholder points of view are articulated and addressed to understand any conflicts between the goals and objectives of different groups of stakeholders. Assumptions are identified and validated. The objectives that will be met once the problem is solved are clearly specified, and alternative solutions are considered and possibly developed. Alternatives are measured against the objectives to determine which possible solution is best, and identify the value and trade-offs that may exist between solutions.",
+      "content_vi": "Định nghĩa vấn đề là đảm bảo bản chất vấn đề và các vấn đề nền tảng được mọi stakeholder hiểu rõ. Quan điểm của từng stakeholder được nêu rõ và xử lý để nhận diện xung đột giữa mục tiêu của các nhóm khác nhau. Các giả định được nhận diện và kiểm chứng. Mục tiêu sẽ đạt được sau khi giải quyết vấn đề được nêu rõ, các phương án thay thế được cân nhắc và có thể được phát triển. Các phương án được đo với mục tiêu để xác định phương án tốt nhất, đồng thời nhận diện giá trị và đánh đổi giữa các phương án."
+    },
+    {
+      "step_id": "BA-U8-L1--s12-problem-solving-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Problem Solving — Effectiveness Measures",
+      "heading_vi": "Problem Solving — Thước đo hiệu quả",
+      "content": "Measures of effective problem solving include:\n- confidence of the participants in the problem solving process,\n- selected solutions meet the defined objectives and solve the root cause of the problem,\n- new solution options can be evaluated effectively using the problem solving framework, and\n- the problem solving process avoids making decisions based on unvalidated assumptions, preconceived notions, or other traps that may cause a sub-optimal solution to be selected.",
+      "content_vi": "Thước đo của việc giải quyết vấn đề hiệu quả gồm:\n- sự tin tưởng của người tham gia vào quá trình giải quyết vấn đề,\n- giải pháp được chọn đạt mục tiêu đề ra và xử lý đúng nguyên nhân gốc,\n- các phương án mới có thể được đánh giá hiệu quả bằng khung giải quyết vấn đề, và\n- quá trình giải quyết vấn đề tránh ra quyết định dựa trên giả định chưa kiểm chứng, định kiến sẵn có hay các bẫy khác khiến chọn phải giải pháp dưới mức tối ưu."
+    },
+    {
+      "step_id": "BA-U8-L1--s13-systems-thinking-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Systems Thinking — Purpose",
+      "heading_vi": "Systems Thinking — Mục đích",
+      "content": "Understanding how the people, processes, and technology within an organization interact allows business analysts to understand the enterprise from a holistic point of view.",
+      "content_vi": "Hiểu cách con người, quy trình và công nghệ trong một tổ chức tương tác với nhau giúp BA nhìn doanh nghiệp từ góc độ tổng thể."
+    },
+    {
+      "step_id": "BA-U8-L1--s14-systems-thinking-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Systems Thinking — Definition",
+      "heading_vi": "Systems Thinking — Định nghĩa",
+      "content": "Systems theory and systems thinking suggest that a system as a whole has properties, behaviours, and characteristics that emerge from the interaction of the components of that system. These factors are not predictable from an understanding of the components alone. For example, just because a business analyst knows that a customer may return an item they purchased doesn't give the business analyst the full picture. The analyst must analyze the impact the return has on such items as inventory, finance, and store clerk training. In the context of systems theory, the term system includes the people involved, the interactions between them, the external forces affecting their behaviour, and all other relevant elements and factors.",
+      "content_vi": "Lý thuyết hệ thống và tư duy hệ thống cho rằng một hệ thống, như một tổng thể, có những thuộc tính, hành vi và đặc điểm nảy sinh từ tương tác giữa các thành phần — không thể dự đoán chỉ từ việc hiểu từng thành phần riêng lẻ. Ví dụ: chỉ biết rằng khách hàng có thể trả lại hàng đã mua là chưa đủ; BA phải phân tích tác động của việc trả hàng lên tồn kho, tài chính và việc đào tạo nhân viên. Trong lý thuyết hệ thống, “hệ thống” bao gồm con người, tương tác giữa họ, các lực bên ngoài ảnh hưởng đến hành vi của họ, và mọi yếu tố liên quan khác."
+    },
+    {
+      "step_id": "BA-U8-L1--s15-systems-thinking-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Systems Thinking — Effectiveness Measures",
+      "heading_vi": "Systems Thinking — Thước đo hiệu quả",
+      "content": "Measures of effective systems thinking include:\n- communicating how a change to a component affects the system as a whole,\n- communicating how a change to a system affects the environment it is in, and\n- communicating how systems adapt to internal and/or external pressures and changes.",
+      "content_vi": "Thước đo của tư duy hệ thống hiệu quả gồm:\n- truyền đạt được thay đổi ở một thành phần ảnh hưởng thế nào tới toàn hệ thống,\n- truyền đạt được thay đổi của hệ thống ảnh hưởng thế nào tới môi trường bao quanh, và\n- truyền đạt được cách hệ thống thích nghi với áp lực và thay đổi bên trong/bên ngoài."
+    },
+    {
+      "step_id": "BA-U8-L1--s16-conceptual-thinking-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Conceptual Thinking — Purpose",
+      "heading_vi": "Conceptual Thinking — Mục đích",
+      "content": "Business analysts routinely receive large amounts of detailed and potentially disparate information. They apply conceptual thinking skills to find ways to understand how that information fits into a larger picture and what details are important, and to connect seemingly abstract information.",
+      "content_vi": "BA thường xuyên nhận được lượng lớn thông tin chi tiết và rời rạc. Họ dùng tư duy khái niệm để hiểu thông tin đó khớp vào bức tranh lớn thế nào, chi tiết nào là quan trọng, và để kết nối những thông tin trông có vẻ trừu tượng."
+    },
+    {
+      "step_id": "BA-U8-L1--s17-conceptual-thinking-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Conceptual Thinking — Definition",
+      "heading_vi": "Conceptual Thinking — Định nghĩa",
+      "content": "Conceptual thinking is about understanding the linkage between contexts, solutions, needs, changes, stakeholders, and value abstractly and in the big picture. It involves understanding and connecting information and patterns that may not be obviously related. Conceptual thinking involves understanding where details fit into a larger context. It involves using past experiences, knowledge, creativity, intuition, and abstract thinking to generate alternatives, options, and ideas that are not easily defined or related. Conceptual thinking in business analysis is specifically about linking factors not easily defined to the underlying problem or opportunity, models, or frameworks that help stakeholders understand and facilitate themselves and others through change. It is needed to connect disparate information from a multitude of stakeholders, objectives, risks, details, and other factors. With this information it generates options and alternatives for a solution, and communicates this information to others while encouraging them to generate ideas of their own.",
+      "content_vi": "Tư duy khái niệm là hiểu mối liên kết giữa bối cảnh, giải pháp, nhu cầu, thay đổi, stakeholder và giá trị một cách trừu tượng và ở tầm bức tranh lớn. Nó gồm việc hiểu và kết nối những thông tin, mẫu hình có thể không liên quan rõ ràng, và hiểu chi tiết khớp vào bối cảnh lớn ra sao. Nó dùng kinh nghiệm quá khứ, kiến thức, sáng tạo, trực giác và tư duy trừu tượng để tạo ra phương án, lựa chọn, ý tưởng khó định nghĩa hoặc khó liên hệ. Trong phân tích nghiệp vụ, tư duy khái niệm đặc biệt là việc nối các yếu tố khó định nghĩa với vấn đề/cơ hội gốc và với các mô hình, khung làm việc giúp stakeholder hiểu và dẫn dắt bản thân cùng người khác đi qua thay đổi. Nó cần thiết để kết nối thông tin rời rạc từ nhiều stakeholder, mục tiêu, rủi ro và chi tiết; từ đó tạo ra phương án cho giải pháp, truyền đạt lại và khuyến khích người khác tự tạo ý tưởng."
+    },
+    {
+      "step_id": "BA-U8-L1--s18-conceptual-thinking-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Conceptual Thinking — Effectiveness Measures",
+      "heading_vi": "Conceptual Thinking — Thước đo hiệu quả",
+      "content": "Measures of effective conceptual thinking include:\n- connecting disparate information and acting to better understand the relationship,\n- confirming the confidence and understanding of the concept being communicated with stakeholders,\n- formulating abstract concepts using a combination of information and uncertainty, and\n- drawing on past experiences to understand the situation.",
+      "content_vi": "Thước đo của tư duy khái niệm hiệu quả gồm:\n- kết nối những thông tin rời rạc và hành động để hiểu rõ hơn mối quan hệ giữa chúng,\n- xác nhận mức độ tự tin và mức hiểu của stakeholder về khái niệm đang được truyền đạt,\n- hình thành khái niệm trừu tượng từ sự kết hợp giữa thông tin và bất định, và\n- dựa vào kinh nghiệm quá khứ để hiểu tình huống hiện tại."
+    },
+    {
+      "step_id": "BA-U8-L1--s19-visual-thinking-purpose",
+      "step_type": "THEORY_CARD",
+      "heading": "Visual Thinking — Purpose",
+      "heading_vi": "Visual Thinking — Mục đích",
+      "content": "The ability to communicate complex concepts and models into understandable visual representations allows business analysts to engage stakeholders and help them understand the concepts being presented.",
+      "content_vi": "Khả năng chuyển các khái niệm và mô hình phức tạp thành biểu diễn trực quan dễ hiểu giúp BA thu hút stakeholder và giúp họ hiểu nội dung đang được trình bày."
+    },
+    {
+      "step_id": "BA-U8-L1--s20-visual-thinking-definition",
+      "step_type": "THEORY_CARD",
+      "heading": "Visual Thinking — Definition",
+      "heading_vi": "Visual Thinking — Định nghĩa",
+      "content": "Visual thinking skills allow business analysts to create graphical representations of the concepts or systems being discussed. The goal of these graphical representations is to allow stakeholders to easily understand the concepts being presented, and then provide input. Visual thinking requires that the analyst make abstractions and then find suitable graphic devices to represent them. Visual thinking is visualizing and creating simple visual concepts, graphics, models, diagrams, and constructs to convey and integrate non-visual information. In performing business analysis, large amounts of information and complex connections between contexts, stakeholders, needs, solutions, changes, and value are communicated. Visuals represent this information and its complexities, allowing stakeholders and audiences to learn more quickly, process the information, and connect points from each of their contexts. Visual thinking also allows the audience to engage and connect concepts more quickly and freely into their context, as well as understand and appreciate others' contexts more clearly.",
+      "content_vi": "Kỹ năng tư duy trực quan cho phép BA tạo ra biểu diễn đồ hoạ của các khái niệm hoặc hệ thống đang được thảo luận. Mục tiêu của biểu diễn đồ hoạ là giúp stakeholder dễ hiểu nội dung đang trình bày và từ đó đóng góp ý kiến. Tư duy trực quan đòi hỏi BA phải trừu tượng hoá rồi tìm công cụ đồ hoạ phù hợp để biểu diễn. Đó là việc hình ảnh hoá và tạo ra các khái niệm trực quan đơn giản, đồ hoạ, mô hình, sơ đồ và cấu trúc nhằm truyền đạt và tích hợp thông tin phi trực quan. Trong phân tích nghiệp vụ, một lượng lớn thông tin và các liên kết phức tạp giữa bối cảnh, stakeholder, nhu cầu, giải pháp, thay đổi và giá trị được truyền đạt. Hình ảnh biểu diễn thông tin và độ phức tạp đó, giúp stakeholder tiếp thu nhanh hơn, xử lý thông tin và kết nối các điểm trong bối cảnh của chính họ. Tư duy trực quan cũng giúp người nghe tham gia và kết nối các khái niệm nhanh hơn, tự do hơn vào bối cảnh của họ, đồng thời hiểu và trân trọng bối cảnh của người khác rõ hơn."
+    },
+    {
+      "step_id": "BA-U8-L1--s21-visual-thinking-effectiveness-measures",
+      "step_type": "THEORY_CARD",
+      "heading": "Visual Thinking — Effectiveness Measures",
+      "heading_vi": "Visual Thinking — Thước đo hiệu quả",
+      "content": "Measures of effective visual thinking include:\n- complex information is communicated in a visual model which is understandable by stakeholders,\n- visuals allow for comparisons, pattern finding, and idea mapping with participants,\n- productivity increases due to increased learning, quick memory, and follow through from effective visuals,\n- stakeholders are engaged at a deeper level than with text alone, and\n- stakeholders understand critical information which may have been missed if presented in textual content alone.",
+      "content_vi": "Thước đo của tư duy trực quan hiệu quả gồm:\n- thông tin phức tạp được truyền đạt bằng mô hình trực quan mà stakeholder hiểu được,\n- hình ảnh cho phép so sánh, tìm mẫu hình và lập bản đồ ý tưởng cùng người tham gia,\n- năng suất tăng nhờ học nhanh hơn, nhớ nhanh hơn và làm theo tốt hơn từ hình ảnh hiệu quả,\n- stakeholder tham gia ở mức sâu hơn so với chỉ đọc văn bản, và\n- stakeholder hiểu được thông tin quan trọng mà nếu chỉ trình bày bằng văn bản có thể bị bỏ sót."
+    },
+    {
+      "step_id": "BA-U8-L1--s22-step-22",
+      "step_type": "DIAGRAM",
+      "heading": "Section 22",
+      "heading_vi": "Phần 22",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U8-L1--s23-step-23",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 23",
+      "heading_vi": "Phần 23",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U8-L1--s24-step-24",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 24",
+      "heading_vi": "Phần 24",
+      "content": "**Refund process turnaround at an e-commerce marketplace**\n\n- **Context:** The marketplace handles 120,000 orders/month. Customer Service reports that 30% of all tickets are “refund is slow”. The request on the table is already a solution: “hire 2 more CS agents” — decided before any analysis.\n- **BA role:** Use section 9.1 — *Systems Thinking* to map the end-to-end flow (order → payment → reconciliation → refund via the payment gateway), *Creative Thinking* to generate 5 options, *Decision Making* to converge with the stakeholders.\n- **What I did:**\n  1. Drew a 4-lane swimlane (Customer – OMS – Payment gateway – Finance). The real bottleneck surfaced: 70% of the elapsed time sits in manual reconciliation in spreadsheets, **not** in headcount.\n  2. Produced 5 options: (a) hire more agents, (b) automate reconciliation via API, (c) renegotiate the gateway SLA, (d) instant refund for small orders, (e) combine (b) + (d).\n  3. Ran a 90-minute workshop presenting pros, cons, cost and risk per option so the Head of CS, the Chief Accountant and the Product Owner could decide together — exactly the “right people, rationale, trade-offs visible” test.\n- **Result:** Option (e) approved. Average refund time dropped from 4.2 days to 6 hours; CS tickets fell 65%; no new hires (~USD 17,000/year saved).\n- **Lesson:** “Hire more people” is a *solution*, not a *problem*. When a BA uses all 7 competencies of 9.1 — especially Systems Thinking and Decision Making — the cost of solving the problem is usually far lower than accepting the request as an order.",
+      "content_vi": "**Tối ưu quy trình hoàn tiền (Refund) cho một sàn thương mại điện tử**\n\n- **Bối cảnh:** Sàn có 120.000 đơn/tháng. Bộ phận CSKH báo 30% ticket là “hoàn tiền chậm”. Yêu cầu ban đầu được đặt lên bàn là “tuyển thêm 2 nhân viên CSKH” — tức một giải pháp đã bị chốt trước khi phân tích.\n- **Vai trò BA:** Dùng nhóm 9.1 — *Systems Thinking* để vẽ luồng end-to-end (đặt hàng → thanh toán → đối soát → hoàn tiền qua cổng thanh toán), *Creative Thinking* để tạo 5 phương án, *Decision Making* để chốt cùng stakeholder.\n- **Cách xử lý:**\n  1. Vẽ swimlane 4 làn (Khách hàng – OMS – Cổng thanh toán – Kế toán). Nút thắt thật sự lộ ra: 70% thời gian nằm ở bước đối soát thủ công bằng Excel, **không phải** ở thiếu người.\n  2. Đưa 5 phương án: (a) tuyển thêm người, (b) tự động đối soát qua API, (c) đàm phán lại SLA với cổng thanh toán, (d) hoàn tiền tạm ứng (instant refund) cho đơn nhỏ, (e) gộp (b)+(d).\n  3. Tổ chức workshop 90 phút, trình bày ưu/nhược điểm + chi phí + rủi ro của từng phương án để Trưởng CSKH, Kế toán trưởng và Product Owner cùng chốt — đúng tiêu chí “đúng người, hiểu lý do, thấy rõ đánh đổi”.\n- **Kết quả:** Chọn (e). Thời gian hoàn tiền trung bình giảm từ 4,2 ngày xuống 6 giờ; ticket CSKH giảm 65%; không tuyển thêm người (tiết kiệm ~420 triệu/năm).\n- **Bài học:** “Thêm người” là một *giải pháp*, không phải *vấn đề*. Khi BA dùng đủ 7 năng lực của 9.1 — đặc biệt Systems Thinking và Decision Making — chi phí giải quyết vấn đề thường thấp hơn nhiều so với việc nhận yêu cầu như một mệnh lệnh."
+    },
+    {
+      "step_id": "BA-U8-L1--s25-step-25",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 25",
+      "heading_vi": "Phần 25",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}

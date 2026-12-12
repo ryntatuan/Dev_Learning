@@ -1,0 +1,91 @@
+{
+  "lesson_id": "BA-U9-L6",
+  "unit_id": "BA-UNIT-9",
+  "unit_title": "The 50 BABOK v3 Techniques Encyclopedia",
+  "unit_title_vi": "Bộ 50 kỹ thuật BABOK (Techniques Encyclopedia)",
+  "title": "Techniques to task map: reading BABOK Appendix B",
+  "title_vi": "Bản đồ kỹ thuật ↔ tác vụ: đọc Phụ lục B của BABOK",
+  "mermaid_diagram": "flowchart LR\n    KA3[\"KA3 Planning and Monitoring\"] --> T3[\"Interviews, Workshops, Estimation\"]\n    KA4[\"KA4 Elicitation and Collaboration\"] --> T4[\"Observation, Survey, Collaborative Games\"]\n    KA5[\"KA5 Requirements Life Cycle\"] --> T5[\"Item Tracking, Prioritization, Reviews\"]\n    KA6[\"KA6 Strategy Analysis\"] --> T6[\"SWOT, Business Capability, Balanced Scorecard\"]\n    KA7[\"KA7 Analysis and Design Definition\"] --> T7[\"Data Modelling, State Modelling, Use Cases\"]\n    KA8[\"KA8 Solution Evaluation\"] --> T8[\"Metrics and KPIs, Data Mining, Root Cause\"]",
+  "key_takeaways": [
+    "Appendix B maps 50 techniques against 30 tasks in six columns; rows answer where a technique fits, columns answer what a task accepts.",
+    "The mapping is reference only: using a technique outside its listed tasks is legitimate, it is simply not documented there.",
+    "Contact techniques dominate the table: interviews cover 21 tasks, workshops 19, while modelling techniques cluster inside one knowledge area.",
+    "Technique choice follows the decision, the stakeholders, the time available and the cost of being wrong, never familiarity.",
+    "For least-appropriate questions, remove options that cannot produce the task's output and prefer the technique mapped to that task."
+  ],
+  "real_world_example": "**Choosing techniques for a claims-handling redesign**\n\n- **Situation:** an insurer wants claim cycle time down from nine days to three. You have one sponsor, four regional claims managers, 300 handlers in five offices, and a regulator who audits written procedure.\n- **Read the map first:** Appendix B sets the territory before anything is booked. Strategy analysis owns current state and the value of the change, so benchmarking and SWOT are on the table; the planning column tells you that interviews and workshops will also be needed to agree the approach.\n- **Then choose:** one interview per regional manager (their judgement, low volume), observation in two offices (handlers describe a process they do not follow), a workshop to agree the future state (four managers must commit in public), a survey to size the pain across 300 handlers, and document analysis of the regulator's clauses.\n- **Deliberately skipped:** prototyping of the workflow tool. It sits in analysis and design definition, and the tool decision is already made; running it would cost three weeks and change no decision.\n- **Lesson:** the map did not choose for you. It showed that five techniques covered six tasks here, and that two more would have been theatre.",
+  "steps": [
+    {
+      "step_id": "BA-U9-L6--s1-one-table-two-reading-directions",
+      "step_type": "THEORY_CARD",
+      "heading": "One table, two reading directions",
+      "heading_vi": "Một bảng, hai chiều đọc",
+      "content": "Appendix B is a single table: a row for each of the 50 techniques and six columns, one per knowledge area. Each cell lists the tasks where that technique appears in the task chapters. Interviews, for instance, appear against 21 of the 30 tasks and touch every area.\n\nRead it in two directions. Row-wise it answers \"where can I use this technique?\", which is how you reach for a familiar tool when a new situation appears. Column-wise it answers \"what does this task accept?\", which is how you choose when the task page is not in front of you. The note above the table matters for exams: the mapping is reference, not restriction. Using a technique outside its listed tasks is legitimate; it is simply not what the guide documents.",
+      "content_vi": "Phụ lục B là một bảng duy nhất: mỗi dòng là một trong 50 kỹ thuật, sáu cột là sáu knowledge area. Mỗi ô liệt kê những tác vụ mà kỹ thuật đó xuất hiện trong chương tác vụ. Ví dụ Interviews đứng cạnh 21 trong 30 tác vụ và chạm tới cả sáu vùng.\n\nĐọc theo hai chiều. Theo dòng, bảng trả lời \"kỹ thuật này dùng được ở đâu\", cách bạn với tới một công cụ quen tay khi gặp tình huống mới. Theo cột, bảng trả lời \"tác vụ này nhận những kỹ thuật nào\", cách bạn chọn khi không mở được trang tác vụ. Lời dẫn trên bảng quan trọng khi thi: bản đồ chỉ để tham khảo, không phải rào chắn. Dùng kỹ thuật ngoài danh sách của tác vụ là hợp lệ; chỉ là sách không tài liệu hoá nó."
+    },
+    {
+      "step_id": "BA-U9-L6--s2-the-contact-techniques-cover-almost-everything",
+      "step_type": "THEORY_CARD",
+      "heading": "The contact techniques cover almost everything",
+      "heading_vi": "Nhóm kỹ thuật tiếp xúc phủ gần hết bản đồ",
+      "content": "A handful of techniques are near-universal in the mapping: interviews (21 tasks), workshops (19), survey or questionnaire (15), risk analysis and management (14), brainstorming (13), document analysis (13), item tracking (13), reviews (8).\n\nWhy these rather than the modelling techniques? Because they are contact techniques: they move information between people. Planning needs interviews and workshops; elicitation needs them again; confirming, communicating, approving and validating all reuse them. Modelling techniques cluster far more tightly — data modelling, state modelling or sequence diagrams usually appear in two to four tasks of a single knowledge area. The asymmetry is the lesson: communication scales across the whole guide, specialisation does not. A BA who can run a good interview and a disciplined workshop is employable in every knowledge area.",
+      "content_vi": "Một số ít kỹ thuật gần như phổ quát trong bản đồ: interviews (21 tác vụ), workshops (19), survey or questionnaire (15), risk analysis and management (14), brainstorming (13), document analysis (13), item tracking (13), reviews (8).\n\nVì sao là những kỹ thuật này chứ không phải nhóm mô hình hoá? Vì chúng là kỹ thuật tiếp xúc: chúng chuyển thông tin giữa người với người. Lập kế hoạch cần phỏng vấn và workshop; elicitation cần lại; xác nhận, truyền đạt, phê duyệt và kiểm chứng đều dùng lại. Kỹ thuật mô hình hoá co cụm chặt hơn nhiều — data modelling, state modelling hay sequence diagrams thường chỉ nằm trong hai đến bốn tác vụ của một knowledge area. Sự bất đối xứng đó là bài học: giao tiếp mở rộng khắp sách, chuyên môn hoá thì không. Một BA phỏng vấn giỏi và điều workshop kỷ luật thì dùng được ở mọi knowledge area."
+    },
+    {
+      "step_id": "BA-U9-L6--s3-one-shortlist-per-knowledge-area",
+      "step_type": "THEORY_CARD",
+      "heading": "One shortlist per knowledge area",
+      "heading_vi": "Mỗi knowledge area một danh sách ngắn",
+      "content": "Grouping the rows by knowledge area gives a working shortlist:\n\n- **Planning and monitoring** — brainstorming, interviews, workshops, document analysis, estimation.\n- **Elicitation and collaboration** — interviews, observation, workshops, survey or questionnaire, collaborative games.\n- **Requirements life cycle** — item tracking, prioritization, reviews, decision analysis, business rules analysis.\n- **Strategy analysis** — SWOT, business capability, balanced scorecard, business model canvas, risk analysis and management.\n- **Analysis and design** — data modelling, process modelling, state modelling, use cases and scenarios, non-functional requirements analysis.\n- **Solution evaluation** — metrics and KPIs, data mining, observation, acceptance and evaluation criteria, root cause analysis.\n\nEach line is a default, not a rule: it tells you which family a question is fishing in.",
+      "content_vi": "Nhóm các dòng theo knowledge area cho ta danh sách ngắn dùng được ngay:\n\n- **Lập kế hoạch và giám sát** — brainstorming, interviews, workshops, document analysis, estimation.\n- **Elicitation và hợp tác** — interviews, observation, workshops, survey or questionnaire, collaborative games.\n- **Quản lý vòng đời yêu cầu** — item tracking, prioritization, reviews, decision analysis, business rules analysis.\n- **Phân tích chiến lược** — SWOT, business capability, balanced scorecard, business model canvas, risk analysis and management.\n- **Phân tích yêu cầu và thiết kế** — data modelling, process modelling, state modelling, use cases and scenarios, non-functional requirements analysis.\n- **Đánh giá giải pháp** — metrics và KPI, data mining, observation, acceptance and evaluation criteria, root cause analysis.\n\nMỗi dòng là mặc định, không phải luật: nó cho biết câu hỏi đang đánh vào họ kỹ thuật nào."
+    },
+    {
+      "step_id": "BA-U9-L6--s4-four-variables-that-pick-the-technique",
+      "step_type": "THEORY_CARD",
+      "heading": "Four variables that pick the technique",
+      "heading_vi": "Bốn biến số chọn kỹ thuật",
+      "content": "Four variables decide the technique, and familiarity is not one of them.\n\n**The decision type.** One person's judgement calls for an interview or decision analysis. Group agreement calls for a workshop. A comparison against the market calls for benchmarking. A rule that must hold for years calls for business rules analysis.\n\n**The stakeholders.** Twelve people in one room take a workshop. Two hundred across five countries take a survey first, then a workshop. People who cannot describe their own work need observation.\n\n**Time.** A workshop costs a day from many calendars; a survey costs a week of design and a month of chasing. Match the cost of the technique to the cost of the decision.\n\n**The cost of being wrong.** Cheap, reversible errors tolerate one fast technique. Irreversible or regulated decisions justify two independent techniques whose answers can be compared.",
+      "content_vi": "Bốn biến số quyết định kỹ thuật, và sự quen tay không nằm trong số đó.\n\n**Loại quyết định.** Phán đoán của một người cần phỏng vấn hoặc decision analysis. Cần cả nhóm đồng thuận thì dùng workshop. Cần so với thị trường thì benchmarking. Một quy tắc phải đúng nhiều năm thì business rules analysis.\n\n**Stakeholder.** Mười hai người trong một phòng thì workshop. Hai trăm người ở năm nước thì survey trước, workshop sau. Người không mô tả được việc mình làm thì phải observation.\n\n**Thời gian.** Một workshop tốn một ngày của nhiều lịch; một survey tốn một tuần thiết kế và một tháng đôn đốc. Cân chi phí kỹ thuật với chi phí của quyết định.\n\n**Chi phí khi sai.** Sai rẻ và đảo ngược được thì một kỹ thuật nhanh là đủ. Quyết định không đảo ngược hoặc bị quản lý chặt thì cần hai kỹ thuật độc lập để đối chiếu câu trả lời."
+    },
+    {
+      "step_id": "BA-U9-L6--s5-exam-trap-the-technique-that-does-not-fit",
+      "step_type": "THEORY_CARD",
+      "heading": "Exam trap: the technique that does not fit",
+      "heading_vi": "Bẫy thi: kỹ thuật không phù hợp",
+      "content": "Questions of the form \"which technique is least appropriate for task X\" are answered by the task, never by the technique.\n\n1. State the task's purpose in one sentence: what must exist afterwards that did not exist before?\n2. Eliminate any option that cannot produce that kind of output. A workshop cannot produce a statistical baseline; document analysis cannot show what people actually do when nobody is watching.\n3. Prefer the option that appears in that task's row in Appendix B.\n4. Expect distractors that are correct for a neighbouring task — estimation tasks attract estimation and financial analysis, not prototyping.\n5. Watch the reverse trap as well: \"not listed for this task\" is not \"forbidden\", so when two options are equally plausible, the mapped one is the expected answer.",
+      "content_vi": "Câu hỏi dạng \"kỹ thuật nào kém phù hợp nhất với tác vụ X\" phải được trả lời bằng chính tác vụ, không bằng kỹ thuật.\n\n1. Phát biểu mục đích tác vụ trong một câu: sau đó phải có thứ gì mà trước đó chưa có?\n2. Loại mọi lựa chọn không tạo ra được loại đầu ra đó. Workshop không tạo được đường cơ sở thống kê; document analysis không cho thấy người ta thật sự làm gì khi không bị quan sát.\n3. Ưu tiên lựa chọn xuất hiện ở dòng của tác vụ đó trong Phụ lục B.\n4. Đề phòng phương án nhiễu vốn đúng cho tác vụ lân cận — tác vụ ước lượng hút estimation và financial analysis, không phải prototyping.\n5. Cẩn thận cả bẫy ngược: \"không được liệt kê cho tác vụ này\" không đồng nghĩa \"bị cấm\", nên khi hai lựa chọn cùng hợp lý thì lựa chọn có trong bản đồ là đáp án mong đợi."
+    },
+    {
+      "step_id": "BA-U9-L6--s6-step-6",
+      "step_type": "DIAGRAM",
+      "heading": "Section 6",
+      "heading_vi": "Phần 6",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U9-L6--s7-step-7",
+      "step_type": "REAL_WORLD_EXAMPLE",
+      "heading": "Section 7",
+      "heading_vi": "Phần 7",
+      "content": "**Choosing techniques for a claims-handling redesign**\n\n- **Situation:** an insurer wants claim cycle time down from nine days to three. You have one sponsor, four regional claims managers, 300 handlers in five offices, and a regulator who audits written procedure.\n- **Read the map first:** Appendix B sets the territory before anything is booked. Strategy analysis owns current state and the value of the change, so benchmarking and SWOT are on the table; the planning column tells you that interviews and workshops will also be needed to agree the approach.\n- **Then choose:** one interview per regional manager (their judgement, low volume), observation in two offices (handlers describe a process they do not follow), a workshop to agree the future state (four managers must commit in public), a survey to size the pain across 300 handlers, and document analysis of the regulator's clauses.\n- **Deliberately skipped:** prototyping of the workflow tool. It sits in analysis and design definition, and the tool decision is already made; running it would cost three weeks and change no decision.\n- **Lesson:** the map did not choose for you. It showed that five techniques covered six tasks here, and that two more would have been theatre.",
+      "content_vi": "**Chọn kỹ thuật cho dự án thiết kế lại xử lý bồi thường**\n\n- **Tình huống:** một hãng bảo hiểm muốn giảm thời gian xử lý hồ sơ từ chín ngày xuống ba ngày. Bạn có một sponsor, bốn trưởng phòng bồi thường khu vực, 300 nhân viên ở năm văn phòng, và một cơ quan quản lý chuyên kiểm tra quy trình bằng văn bản.\n- **Đọc bản đồ trước:** Phụ lục B vạch lãnh thổ trước khi đặt bất kỳ cuộc hẹn nào. Phân tích chiến lược sở hữu hiện trạng và giá trị của thay đổi, nên benchmarking và SWOT vào danh sách; cột lập kế hoạch nhắc rằng còn cần phỏng vấn và workshop để thống nhất cách làm.\n- **Rồi mới chọn:** mỗi trưởng phòng khu vực một cuộc phỏng vấn (phán đoán của họ, số lượng ít), observation ở hai văn phòng (nhân viên mô tả một quy trình họ không làm theo), một workshop chốt trạng thái tương lai (bốn trưởng phòng phải cam kết trước mặt nhau), một survey để đo mức đau trên 300 người, và document analysis các điều khoản của cơ quan quản lý.\n- **Cố ý bỏ:** prototyping công cụ workflow. Nó thuộc phân tích và định nghĩa thiết kế, mà quyết định về công cụ đã chốt; chạy nó tốn ba tuần và không đổi quyết định nào.\n- **Bài học:** bản đồ không chọn thay bạn. Nó cho thấy năm kỹ thuật phủ sáu tác vụ ở đây, và thêm hai kỹ thuật nữa chỉ là diễn."
+    },
+    {
+      "step_id": "BA-U9-L6--s8-step-8",
+      "step_type": "KEY_TAKEAWAY",
+      "heading": "Section 8",
+      "heading_vi": "Phần 8",
+      "content": "",
+      "content_vi": ""
+    },
+    {
+      "step_id": "BA-U9-L6--s9-step-9",
+      "step_type": "QUESTION_SET",
+      "heading": "Section 9",
+      "heading_vi": "Phần 9",
+      "content": "",
+      "content_vi": ""
+    }
+  ]
+}
