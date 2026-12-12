@@ -7,10 +7,18 @@ const lessonViewModelCache = new Map();
 const jsonAssetCache = new Map();
 const textAssetCache = new Map();
 
+function assertNotHtmlResponse(res, label) {
+  const ct = (res.headers?.get?.('content-type') || '').toLowerCase();
+  if (ct.includes('text/html')) {
+    throw new Error(`${label} returned HTML instead of expected course asset (404)`);
+  }
+}
+
 export async function fetchRegistry() {
   if (registryCache) return registryCache;
   const res = await fetch(registryUrl());
   if (!res.ok) throw new Error(`Failed to load registry.json (HTTP ${res.status})`);
+  assertNotHtmlResponse(res, 'registry.json');
   const data = await res.json();
   registryCache = data.courses || [];
   return registryCache;
@@ -20,6 +28,7 @@ export async function fetchCourse(courseId) {
   if (courseCache.has(courseId)) return courseCache.get(courseId);
   const res = await fetch(courseAssetUrl(courseId, 'course.json'));
   if (!res.ok) throw new Error(`Course "${courseId}" not found (HTTP ${res.status})`);
+  assertNotHtmlResponse(res, `Course "${courseId}"`);
   const course = await res.json();
   courseCache.set(courseId, course);
   return course;
@@ -31,6 +40,7 @@ export async function fetchLessonViewModel(course, lesson) {
 
   const res = await fetch(courseAssetUrl(course.id, lesson.sourcePath));
   if (!res.ok) throw new Error(`Failed to load lesson "${lesson.title}" (HTTP ${res.status})`);
+  assertNotHtmlResponse(res, lesson.sourcePath);
 
   let viewModel;
   if (course.format === 'structured-json') {
@@ -54,6 +64,7 @@ async function fetchOptionalJson(courseId, relPath, fallback) {
       jsonAssetCache.set(key, fallback);
       return fallback;
     }
+    assertNotHtmlResponse(res, relPath);
     const data = await res.json();
     jsonAssetCache.set(key, data);
     return data;
@@ -75,16 +86,13 @@ export function fetchCourseDomTemplates(courseId) {
   return fetchOptionalJson(courseId, 'dom-templates.json', {});
 }
 
-export function fetchCourseGlossary(courseId) {
-  return fetchOptionalJson(courseId, 'glossary.json', []);
-}
-
 export async function fetchCourseDataset(courseId, relPath) {
   const key = `${courseId}:${relPath}`;
   if (textAssetCache.has(key)) return textAssetCache.get(key);
   try {
     const res = await fetch(courseAssetUrl(courseId, relPath));
     if (!res.ok) return '';
+    assertNotHtmlResponse(res, relPath);
     const txt = await res.text();
     textAssetCache.set(key, txt);
     return txt;

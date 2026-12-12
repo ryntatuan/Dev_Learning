@@ -35,14 +35,14 @@ export function mergeCourseBuckets(base = {}, incoming = {}) {
     new Set([...(base.completedExercises || []), ...(incoming.completedExercises || [])])
   );
 
-  const completedSteps = { ...(base.completedSteps || {}) };
+  const completedSteps = { ...base.completedSteps };
   for (const [lid, arr] of Object.entries(incoming.completedSteps || {})) {
     completedSteps[lid] = Array.from(new Set([...(completedSteps[lid] || []), ...(arr || [])]));
   }
 
-  const stepProgress = { ...(base.stepProgress || {}), ...(incoming.stepProgress || {}) };
+  const stepProgress = { ...base.stepProgress, ...incoming.stepProgress };
 
-  const quizScores = { ...(base.quizScores || {}) };
+  const quizScores = { ...base.quizScores };
   for (const [lid, q] of Object.entries(incoming.quizScores || {})) {
     const prev = quizScores[lid];
     const qBest = q?.bestScore ?? q?.score ?? 0;
@@ -65,7 +65,7 @@ export function mergeCourseBuckets(base = {}, incoming = {}) {
     bmMap.set(`${bm.lessonId}::${bm.stepId}`, bm);
   }
 
-  const capstoneMilestones = { ...(base.capstoneMilestones || {}) };
+  const capstoneMilestones = { ...base.capstoneMilestones };
   for (const [k, v] of Object.entries(incoming.capstoneMilestones || {})) {
     capstoneMilestones[k] = Boolean(capstoneMilestones[k] || v);
   }

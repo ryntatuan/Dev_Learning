@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LogIn, X } from 'lucide-react';
 import { isCloudEnabled } from '../../config/supabase.js';
 import { useAuthStore } from '../../store/useAuthStore.js';
@@ -13,9 +13,21 @@ export function AuthModal({ open, onClose }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
 
+  const authError = useAuthStore((s) => s.authError);
   const signInWithGoogle = useAuthStore((s) => s.signInWithGoogle);
   const signInWithEmail = useAuthStore((s) => s.signInWithEmail);
   const signUpWithEmail = useAuthStore((s) => s.signUpWithEmail);
+
+  useEffect(() => {
+    if (!open) return;
+    setMsg('');
+    useAuthStore.setState({ authError: null });
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -29,21 +41,29 @@ export function AuthModal({ open, onClose }) {
         onClose();
       } else {
         await signUpWithEmail(email, password, name);
-        setMsg('Account created! Check your email or sign in now.');
+        setMsg(t('authSignupSuccess'));
       }
     } catch (err) {
-      setMsg(err.message || 'Authentication failed.');
+      setMsg(err.message || t('authFailed'));
     } finally {
       setBusy(false);
     }
   };
 
+  const displayError = msg || authError;
+
   return (
-    <div className="modal-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()} role="dialog" aria-modal="true">
+    <div
+      className="modal-backdrop"
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-modal-title"
+    >
       <div className="modal-card" style={{ maxWidth: 440 }}>
         <div className="modal-header">
-          <strong>{mode === 'login' ? t('authTitleSignIn') : t('authTitleSignUp')}</strong>
-          <button type="button" className="icon-btn" aria-label="Close" onClick={onClose}>
+          <strong id="auth-modal-title">{mode === 'login' ? t('authTitleSignIn') : t('authTitleSignUp')}</strong>
+          <button type="button" className="icon-btn" aria-label={t('closeLabel')} onClick={onClose}>
             <X size={16} />
           </button>
         </div>
@@ -62,7 +82,7 @@ export function AuthModal({ open, onClose }) {
                 style={{ width: '100%', justifyContent: 'center', marginBottom: 14 }}
                 onClick={signInWithGoogle}
               >
-                <LogIn size={15} /> Continue with Google
+                <LogIn size={15} /> {t('authContinueGoogle')}
               </button>
 
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -87,13 +107,13 @@ export function AuthModal({ open, onClose }) {
                 <input
                   className="auth-input"
                   type="password"
-                  placeholder={`${t('authPassword')} (>= 6 chars)`}
+                  placeholder={t('authPasswordHint')}
                   minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
                 />
-                {msg && <div className="badge-muted" style={{ color: 'var(--warning)' }}>{msg}</div>}
+                {displayError && <div className="badge-muted" style={{ color: 'var(--warning)' }}>{displayError}</div>}
                 <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center' }} disabled={busy}>
                   {busy ? '...' : mode === 'login' ? t('signIn') : t('authTitleSignUp')}
                 </button>

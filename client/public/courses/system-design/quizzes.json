@@ -1,0 +1,1926 @@
+{
+  "sd-00-interview-playbook": [
+    {
+      "id": "sd-00-interview-playbook-q1",
+      "question": "What is the very first step recommended in any system design interview?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Start drawing microservices immediately"
+        },
+        {
+          "id": "b",
+          "text": "Clarify functional requirements, constraints, and use cases instead of assuming"
+        },
+        {
+          "id": "c",
+          "text": "Pick a specific NoSQL vendor"
+        },
+        {
+          "id": "d",
+          "text": "Optimize SQL queries"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Scoping requirements and constraints first avoids over-engineering or solving the wrong problem."
+    },
+    {
+      "id": "sd-00-interview-playbook-q2",
+      "question": "Why do we perform back-of-the-envelope capacity estimations before designing storage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To memorize hardware prices"
+        },
+        {
+          "id": "b",
+          "text": "To gauge QPS, read/write ratio, bandwidth, and storage size so architecture choices are grounded"
+        },
+        {
+          "id": "c",
+          "text": "To replace load testing"
+        },
+        {
+          "id": "d",
+          "text": "To avoid caching"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Rough traffic/storage estimates reveal whether a single DB suffices or sharding/caching is mandatory."
+    },
+    {
+      "id": "sd-00-interview-playbook-q3",
+      "question": "After sketching the abstract high-level components, what should happen next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop immediately"
+        },
+        {
+          "id": "b",
+          "text": "Identify bottlenecks, single points of failure, and discuss architectural trade-offs"
+        },
+        {
+          "id": "c",
+          "text": "Rewrite in assembly"
+        },
+        {
+          "id": "d",
+          "text": "Remove load balancers"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Surfacing bottlenecks (hot keys, DB locks, SPOFs) and justifying trade-offs is the core signal of seniority."
+    }
+  ],
+  "sd-01-key-characteristics": [
+    {
+      "id": "sd-01-key-characteristics-q1",
+      "question": "What is the difference between vertical scaling and horizontal scaling?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vertical adds more machines; horizontal upgrades one server CPU"
+        },
+        {
+          "id": "b",
+          "text": "Vertical adds stronger hardware (CPU/RAM) to one node; horizontal adds more nodes to a pool"
+        },
+        {
+          "id": "c",
+          "text": "They are synonyms"
+        },
+        {
+          "id": "d",
+          "text": "Horizontal only works for SQL"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Vertical scaling hits hardware limits quickly; horizontal scaling distributes load across commodity machines."
+    },
+    {
+      "id": "sd-01-key-characteristics-q2",
+      "question": "Why is high reliability important in distributed storage systems?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes CSS load faster"
+        },
+        {
+          "id": "b",
+          "text": "It ensures data remains safe and the system works as expected even when individual nodes fail"
+        },
+        {
+          "id": "c",
+          "text": "It eliminates DNS lookups"
+        },
+        {
+          "id": "d",
+          "text": "It lowers read latency to zero"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Reliability guarantees tolerance to component failures without losing user data."
+    },
+    {
+      "id": "sd-01-key-characteristics-q3",
+      "question": "Which formula measures Availability in production SLAs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Writes / Reads"
+        },
+        {
+          "id": "b",
+          "text": "Uptime / (Uptime + Downtime)"
+        },
+        {
+          "id": "c",
+          "text": "CPU * Memory"
+        },
+        {
+          "id": "d",
+          "text": "Latency / Throughput"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Availability (e.g., 99.99% \"four nines\") reflects total uptime percentage over total time."
+    }
+  ],
+  "sd-02-load-balancing": [
+    {
+      "id": "sd-02-load-balancing-q1",
+      "question": "What is the primary purpose of placing a Load Balancer in front of application servers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Encrypt database rows"
+        },
+        {
+          "id": "b",
+          "text": "Distribute incoming client requests across healthy servers and avoid routing to failed nodes"
+        },
+        {
+          "id": "c",
+          "text": "Replace DNS completely"
+        },
+        {
+          "id": "d",
+          "text": "Store user passwords"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Load balancers perform health checks and balance traffic across healthy backend instances."
+    },
+    {
+      "id": "sd-02-load-balancing-q2",
+      "question": "Which algorithm sends each new request sequentially around the server pool?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Consistent hashing"
+        },
+        {
+          "id": "b",
+          "text": "Round Robin"
+        },
+        {
+          "id": "c",
+          "text": "Bloom filtering"
+        },
+        {
+          "id": "d",
+          "text": "QuickSort"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Round Robin cycles evenly across servers (Weighted Round Robin accounts for server capacity)."
+    },
+    {
+      "id": "sd-02-load-balancing-q3",
+      "question": "Where else besides Client <-> Web Server can Load Balancers be placed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Between Web Servers <-> App Servers, and App Servers <-> Cache/DB tiers"
+        },
+        {
+          "id": "b",
+          "text": "Only inside browsers"
+        },
+        {
+          "id": "c",
+          "text": "Only inside SQL tables"
+        },
+        {
+          "id": "d",
+          "text": "Nowhere else"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Multi-tier load balancing prevents bottlenecks between application, cache, and database layers."
+    }
+  ],
+  "sd-03-caching": [
+    {
+      "id": "sd-03-caching-q1",
+      "question": "Which fundamental principle explains why caching dramatically speeds up web apps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Locality of reference (recently requested data is likely requested again soon)"
+        },
+        {
+          "id": "b",
+          "text": "ACID isolation"
+        },
+        {
+          "id": "c",
+          "text": "CAP theorem partition"
+        },
+        {
+          "id": "d",
+          "text": "Two-phase commit"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The 80/20 rule shows a small fraction of hot items serves the majority of read traffic."
+    },
+    {
+      "id": "sd-03-caching-q2",
+      "question": "What happens on a Cache Miss under Cache-Aside?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Returns HTTP 500"
+        },
+        {
+          "id": "b",
+          "text": "Application/cache fetches from the DB, populates the cache, and returns the value"
+        },
+        {
+          "id": "c",
+          "text": "Deletes the database row"
+        },
+        {
+          "id": "d",
+          "text": "Restarts the load balancer"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "On cache miss, the value is read from backing store and written into the cache for subsequent reads."
+    },
+    {
+      "id": "sd-03-caching-q3",
+      "question": "Which eviction policy removes the item that has gone unused for the longest time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "FIFO"
+        },
+        {
+          "id": "b",
+          "text": "LRU (Least Recently Used)"
+        },
+        {
+          "id": "c",
+          "text": "Random"
+        },
+        {
+          "id": "d",
+          "text": "LIFO"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "LRU keeps hot data in memory while evicting cold entries first."
+    }
+  ],
+  "sd-04-sharding": [
+    {
+      "id": "sd-04-sharding-q1",
+      "question": "What is Horizontal Partitioning (Sharding)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Splitting columns into separate tables"
+        },
+        {
+          "id": "b",
+          "text": "Splitting different rows of the same table across multiple database servers/shards"
+        },
+        {
+          "id": "c",
+          "text": "Storing JSON in Redis"
+        },
+        {
+          "id": "d",
+          "text": "Adding B-Tree indexes"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Sharding distributes table rows across nodes so no single DB exceeds disk or QPS limits."
+    },
+    {
+      "id": "sd-04-sharding-q2",
+      "question": "What is a key risk of naive Range-Based Partitioning (e.g., A–Z first letter)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It cannot support SQL"
+        },
+        {
+          "id": "b",
+          "text": "Data skew / unbalanced hotspots when one range receives disproportionately heavy traffic"
+        },
+        {
+          "id": "c",
+          "text": "Too many backups"
+        },
+        {
+          "id": "d",
+          "text": "Zero disk usage"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Skewed key distributions overload one shard while leaving others mostly idle."
+    },
+    {
+      "id": "sd-04-sharding-q3",
+      "question": "What problem does a Directory-Based Partitioning lookup service risk introducing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Higher storage size"
+        },
+        {
+          "id": "b",
+          "text": "The lookup directory itself can become a single point of failure or latency bottleneck unless replicated/cached"
+        },
+        {
+          "id": "c",
+          "text": "Incompatible with HTTP"
+        },
+        {
+          "id": "d",
+          "text": "Inability to add servers"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Every request depends on the lookup directory, so it must be replicated and cached."
+    }
+  ],
+  "sd-05-indexes": [
+    {
+      "id": "sd-05-indexes-q1",
+      "question": "How do database indexes improve query read speed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "By compressing images"
+        },
+        {
+          "id": "b",
+          "text": "By maintaining sorted lookup structures (e.g., B-Trees) that locate rows without full table scans"
+        },
+        {
+          "id": "c",
+          "text": "By removing primary keys"
+        },
+        {
+          "id": "d",
+          "text": "By caching HTML"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Indexes trade extra disk space and slower writes for dramatically faster read lookups."
+    },
+    {
+      "id": "sd-05-indexes-q2",
+      "question": "Why shouldn't you add an index on every single column of a write-heavy table?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SQL forbids > 3 indexes"
+        },
+        {
+          "id": "b",
+          "text": "Every INSERT/UPDATE/DELETE must also update all associated indexes, slowing writes and using memory"
+        },
+        {
+          "id": "c",
+          "text": "Indexes break ACID transactions"
+        },
+        {
+          "id": "d",
+          "text": "Indexes prevent JOINs"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Maintaining extra index trees adds CPU and disk overhead on every write mutation."
+    },
+    {
+      "id": "sd-05-indexes-q3",
+      "question": "Which data structure commonly backs ordered range-query indexes in SQL databases?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stack"
+        },
+        {
+          "id": "b",
+          "text": "B-Tree / B+Tree"
+        },
+        {
+          "id": "c",
+          "text": "Bloom Filter"
+        },
+        {
+          "id": "d",
+          "text": "Queue"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "B+Trees keep keys sorted in balanced multi-way pages ideal for disk/SSD range scans."
+    }
+  ],
+  "sd-06-proxies": [
+    {
+      "id": "sd-06-proxies-q1",
+      "question": "What distinguishes a Reverse Proxy from a Forward Proxy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reverse proxies sit in front of clients; forward proxies sit in front of DBs"
+        },
+        {
+          "id": "b",
+          "text": "Forward proxies act on behalf of clients; Reverse proxies sit in front of backend servers routing, caching, and terminating SSL"
+        },
+        {
+          "id": "c",
+          "text": "There is no difference"
+        },
+        {
+          "id": "d",
+          "text": "Forward proxies only cache CSS"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Clients talk to a reverse proxy thinking it is the origin server (e.g., Nginx/Cloudflare)."
+    },
+    {
+      "id": "sd-06-proxies-q2",
+      "question": "What is \"Collapsed Forwarding\" in a caching proxy layer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compressing PNGs"
+        },
+        {
+          "id": "b",
+          "text": "Merging multiple concurrent requests for the same uncached URI into a single backend request"
+        },
+        {
+          "id": "c",
+          "text": "Dropping slow requests"
+        },
+        {
+          "id": "d",
+          "text": "Deleting expired rows"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Collapsed forwarding prevents cache stampedes (\"thundering herd\") on the origin DB."
+    },
+    {
+      "id": "sd-06-proxies-q3",
+      "question": "Besides load distribution, what cross-cutting tasks can a Proxy Server offload?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Request logging, TLS/SSL termination, compression, and caching"
+        },
+        {
+          "id": "b",
+          "text": "Running React hooks"
+        },
+        {
+          "id": "c",
+          "text": "Managing user passwords in plaintext"
+        },
+        {
+          "id": "d",
+          "text": "Writing migrations"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Proxies centralize TLS, gzip compression, rate limiting, and access logging."
+    }
+  ],
+  "sd-07-queues": [
+    {
+      "id": "sd-07-queues-q1",
+      "question": "Why are Message Queues heavily used in distributed architectures?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To decouple producers from consumers asynchronously and absorb traffic bursts safely"
+        },
+        {
+          "id": "b",
+          "text": "To enforce synchronous blocking HTTP calls"
+        },
+        {
+          "id": "c",
+          "text": "To replace relational databases"
+        },
+        {
+          "id": "d",
+          "text": "To resize browser windows"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Queues buffer spikes and let background workers process tasks independently without dropping requests."
+    },
+    {
+      "id": "sd-07-queues-q2",
+      "question": "When a client submits a long-running job (e.g., video encoding) to a queue, what happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The HTTP thread hangs for 10 minutes"
+        },
+        {
+          "id": "b",
+          "text": "The request acknowledges immediately and workers process the job asynchronously"
+        },
+        {
+          "id": "c",
+          "text": "The server shuts down"
+        },
+        {
+          "id": "d",
+          "text": "The client opens SQL directly"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Async queuing keeps API latency low while workers handle heavy tasks cleanly."
+    },
+    {
+      "id": "sd-07-queues-q3",
+      "question": "How do queues protect systems during downstream outages?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They drop all data immediately"
+        },
+        {
+          "id": "b",
+          "text": "Messages stay durably buffered in the queue until downstream consumers recover"
+        },
+        {
+          "id": "c",
+          "text": "They convert SQL to NoSQL"
+        },
+        {
+          "id": "d",
+          "text": "They bypass authentication"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Persistent queues ensure zero lost jobs when consumers restart or scale out."
+    }
+  ],
+  "sd-08-redundancy": [
+    {
+      "id": "sd-08-redundancy-q1",
+      "question": "What is Redundancy in system design?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Writing duplicate CSS rules"
+        },
+        {
+          "id": "b",
+          "text": "Duplicating critical data or services to eliminate Single Points of Failure (SPOF) and ensure failover"
+        },
+        {
+          "id": "c",
+          "text": "Deleting backup replicas"
+        },
+        {
+          "id": "d",
+          "text": "Using a single monolith server"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Active-active or active-passive replicas keep traffic flowing when hardware fails."
+    },
+    {
+      "id": "sd-08-redundancy-q2",
+      "question": "What defines a Shared-Nothing Architecture?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All servers share one local hard drive"
+        },
+        {
+          "id": "b",
+          "text": "Each node operates independently with its own memory/disk, avoiding central state bottlenecks or SPOFs"
+        },
+        {
+          "id": "c",
+          "text": "Zero servers are used"
+        },
+        {
+          "id": "d",
+          "text": "Clients talk directly to disk"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Shared-nothing nodes scale horizontally cleanly without shared-lock contention."
+    },
+    {
+      "id": "sd-08-redundancy-q3",
+      "question": "Why must failover be tested regularly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only in local dev"
+        },
+        {
+          "id": "b",
+          "text": "Untested standbys often fail during real outages due to config drift or replication lag"
+        },
+        {
+          "id": "c",
+          "text": "To increase downtime"
+        },
+        {
+          "id": "d",
+          "text": "To remove indexes"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Chaos/failover drills verify standby nodes actually promote smoothly under load."
+    }
+  ],
+  "sd-09-sql-vs-nosql": [
+    {
+      "id": "sd-09-sql-vs-nosql-q1",
+      "question": "Which NoSQL family models entities as nodes connected by typed relationship edges (e.g., Neo4j)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Key-Value Store"
+        },
+        {
+          "id": "b",
+          "text": "Document Store"
+        },
+        {
+          "id": "c",
+          "text": "Wide-Column Store"
+        },
+        {
+          "id": "d",
+          "text": "Graph Database"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Graph databases optimize multi-hop social/recommendation traversals."
+    },
+    {
+      "id": "sd-09-sql-vs-nosql-q2",
+      "question": "Which scaling pattern is traditionally easier for Cassandra/MongoDB compared to monolithic SQL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only vertical scaling"
+        },
+        {
+          "id": "b",
+          "text": "Horizontal scaling across distributed commodity partitions out of the box"
+        },
+        {
+          "id": "c",
+          "text": "Single-core execution"
+        },
+        {
+          "id": "d",
+          "text": "In-browser storage"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Many NoSQL stores embed sharding and replication natively for horizontal write scaling."
+    },
+    {
+      "id": "sd-09-sql-vs-nosql-q3",
+      "question": "When is a Relational (SQL) database strongly preferred over NoSQL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Storing unstructured server logs only"
+        },
+        {
+          "id": "b",
+          "text": "When strict ACID transactions, structured relations, and complex ad-hoc JOINs are critical (e.g., banking/payments)"
+        },
+        {
+          "id": "c",
+          "text": "Caching ephemeral session keys"
+        },
+        {
+          "id": "d",
+          "text": "Serving static CDN blobs"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "ACID financial ledgers and relational integrity are classic SQL strengths."
+    }
+  ],
+  "sd-10-cap-theorem": [
+    {
+      "id": "sd-10-cap-theorem-q1",
+      "question": "According to CAP Theorem, what choice must a distributed datastore make ONLY when a network partition (P) occurs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Latency vs Throughput"
+        },
+        {
+          "id": "b",
+          "text": "Consistency (C) vs Availability (A)"
+        },
+        {
+          "id": "c",
+          "text": "SQL vs NoSQL"
+        },
+        {
+          "id": "d",
+          "text": "RAM vs SSD"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Under normal healthy networking, systems can offer both C and A; partitions force choosing CP or AP."
+    },
+    {
+      "id": "sd-10-cap-theorem-q2",
+      "question": "Which consistency model prioritizes Availability over immediate linearizable Consistency (used by Cassandra/Dynamo)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ACID"
+        },
+        {
+          "id": "b",
+          "text": "BASE (Basically Available, Soft state, Eventual consistency)"
+        },
+        {
+          "id": "c",
+          "text": "Two-Phase Locking"
+        },
+        {
+          "id": "d",
+          "text": "Serializable SQL"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "BASE embraces eventual consistency so writes/reads stay available across partitioned regions."
+    },
+    {
+      "id": "sd-10-cap-theorem-q3",
+      "question": "ACID transactions primarily emphasize which CAP trade-off under network partitions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Availability (AP)"
+        },
+        {
+          "id": "b",
+          "text": "Consistency (CP)"
+        },
+        {
+          "id": "c",
+          "text": "Partitionless storage (CA)"
+        },
+        {
+          "id": "d",
+          "text": "Zero persistence"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Strict ACID systems reject potentially stale operations to guarantee linearizable consistency."
+    }
+  ],
+  "sd-11-consistent-hashing": [
+    {
+      "id": "sd-11-consistent-hashing-q1",
+      "question": "Why does simple modular hashing `hash(key) % N` cause massive disruption when scaling cache nodes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It cannot hash strings"
+        },
+        {
+          "id": "b",
+          "text": "Changing N shifts nearly every key to a different server, triggering widespread cache misses/rebalancing"
+        },
+        {
+          "id": "c",
+          "text": "It only works with Python"
+        },
+        {
+          "id": "d",
+          "text": "It encrypts URLs"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Almost 100% of keys remap when `N` changes to `N+1`."
+    },
+    {
+      "id": "sd-11-consistent-hashing-q2",
+      "question": "Roughly what fraction of keys needs to move when adding/removing 1 server in Consistent Hashing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "100% of keys"
+        },
+        {
+          "id": "b",
+          "text": "Only ~K / N keys (those owned by the adjacent hash ring arc)"
+        },
+        {
+          "id": "c",
+          "text": "50% of keys always"
+        },
+        {
+          "id": "d",
+          "text": "0 keys ever"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Consistent hashing limits remapping solely to the adjacent segment on the hash ring."
+    },
+    {
+      "id": "sd-11-consistent-hashing-q3",
+      "question": "How do Virtual Nodes (vnodes) improve a Consistent Hashing ring?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They make servers physically virtual"
+        },
+        {
+          "id": "b",
+          "text": "Assigning multiple ring positions per physical machine prevents uneven data skew across nodes"
+        },
+        {
+          "id": "c",
+          "text": "They disable hashing"
+        },
+        {
+          "id": "d",
+          "text": "They replace DNS"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Multiple virtual tokens per server balance key distribution cleanly even with small cluster sizes."
+    }
+  ],
+  "sd-12-client-server-comm": [
+    {
+      "id": "sd-12-client-server-comm-q1",
+      "question": "What is the main drawback of frequent Ajax Short Polling?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Browsers forbid HTTP GET"
+        },
+        {
+          "id": "b",
+          "text": "Clients repeatedly open requests every interval even when no updates exist, wasting bandwidth/connections"
+        },
+        {
+          "id": "c",
+          "text": "It requires WebSockets"
+        },
+        {
+          "id": "d",
+          "text": "Servers push binary frames"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Most polling responses come back empty, adding unnecessary HTTP header overhead."
+    },
+    {
+      "id": "sd-12-client-server-comm-q2",
+      "question": "How does HTTP Long-Polling differ from standard Polling?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Server holds the request open until new data arrives (or timeout) before responding"
+        },
+        {
+          "id": "b",
+          "text": "Server never responds"
+        },
+        {
+          "id": "c",
+          "text": "Client connects directly to PostgreSQL"
+        },
+        {
+          "id": "d",
+          "text": "Only works over UDP"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Long-polling removes empty-response churn by waiting server-side until an update is ready."
+    },
+    {
+      "id": "sd-12-client-server-comm-q3",
+      "question": "Which protocol enables full-duplex bidirectional messaging over a single long-lived TCP connection?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ajax Polling"
+        },
+        {
+          "id": "b",
+          "text": "WebSockets"
+        },
+        {
+          "id": "c",
+          "text": "HTTP 302 Redirect"
+        },
+        {
+          "id": "d",
+          "text": "FTP"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "WebSockets upgrade HTTP once to keep an open, low-overhead bidirectional pipe for chat/games/tickers."
+    }
+  ],
+  "sd-13-short-url": [
+    {
+      "id": "sd-13-short-url-q1",
+      "question": "Why does TinyURL use a 100:1 Read:Write estimation to size caching?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Writes happen 100x more often"
+        },
+        {
+          "id": "b",
+          "text": "Redirection reads vastly outnumber URL creation writes, making cache hits critical for low latency"
+        },
+        {
+          "id": "c",
+          "text": "Users never click links"
+        },
+        {
+          "id": "d",
+          "text": "SQL caches automatically"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Read-heavy workloads benefit enormously from keeping the hottest 20% of short keys in RAM cache."
+    },
+    {
+      "id": "sd-13-short-url-q2",
+      "question": "What advantage does a standalone Key Generation Service (KGS) provide over hashing URLs on the fly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Avoids hash collisions when two users shorten the exact same URL and ensures O(1) pre-generated unique keys"
+        },
+        {
+          "id": "b",
+          "text": "Eliminates databases completely"
+        },
+        {
+          "id": "c",
+          "text": "Encrypts HTML templates"
+        },
+        {
+          "id": "d",
+          "text": "Replaces load balancers"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Pre-generating unused keys avoids collision checks and concurrency races under heavy writes."
+    },
+    {
+      "id": "sd-13-short-url-q3",
+      "question": "Which HTTP status code is typically used for analytics-tracked short URL redirection?",
+      "options": [
+        {
+          "id": "a",
+          "text": "200 OK"
+        },
+        {
+          "id": "b",
+          "text": "302 Found (temporary redirect so browsers still hit the shortener for analytics)"
+        },
+        {
+          "id": "c",
+          "text": "404 Not Found"
+        },
+        {
+          "id": "d",
+          "text": "503 Unavailable"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "301 gets permanently cached by browsers (bypassing analytics), whereas 302 ensures analytics count every click."
+    }
+  ],
+  "sd-14-pastebin": [
+    {
+      "id": "sd-14-pastebin-q1",
+      "question": "Where should multi-megabyte Pastebin text blobs be stored rather than inside a relational table?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Browser localStorage"
+        },
+        {
+          "id": "b",
+          "text": "Distributed Object Storage (e.g., S3) while SQL/NoSQL holds short key/expiration metadata"
+        },
+        {
+          "id": "c",
+          "text": "DNS TXT records"
+        },
+        {
+          "id": "d",
+          "text": "HTTP cookies"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Separating metadata DB from cheap blob storage keeps DB indexes fast and compact."
+    },
+    {
+      "id": "sd-14-pastebin-q2",
+      "question": "What keeps Pastebin from running out of storage over years of expiring links?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disabling writes"
+        },
+        {
+          "id": "b",
+          "text": "A periodic background Cleanup Service sweeping expired keys from metadata DB, cache, and object store"
+        },
+        {
+          "id": "c",
+          "text": "Client polling"
+        },
+        {
+          "id": "d",
+          "text": "Turning off backups"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Lazy expiration on read + periodic batch sweeping reclaims expired storage safely."
+    },
+    {
+      "id": "sd-14-pastebin-q3",
+      "question": "Why must Pastebin enforce per-API-key rate limiting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To slow normal reads"
+        },
+        {
+          "id": "b",
+          "text": "To stop abuse/bots from exhausting the finite pool of short keys and storage quota"
+        },
+        {
+          "id": "c",
+          "text": "To replace HTTPS"
+        },
+        {
+          "id": "d",
+          "text": "To skip caching"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Throttling by `api_dev_key` protects KGS key exhaustion and storage capacity."
+    }
+  ],
+  "sd-15-instagram": [
+    {
+      "id": "sd-15-instagram-q1",
+      "question": "Why do systems like Instagram use 64-bit Snowflake IDs containing a timestamp prefix instead of separate `created_at` indexes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They save CSS bytes"
+        },
+        {
+          "id": "b",
+          "text": "IDs become naturally time-sortable, allowing pagination directly by Primary Key without extra secondary index lookups"
+        },
+        {
+          "id": "c",
+          "text": "SQL forbids timestamps"
+        },
+        {
+          "id": "d",
+          "text": "Images shrink automatically"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Embedding epoch time in the high bits guarantees lexicographical sorting matches chronological order."
+    },
+    {
+      "id": "sd-15-instagram-q2",
+      "question": "Where are Instagram photos and videos served from to guarantee low global latency?",
+      "options": [
+        {
+          "id": "a",
+          "text": "App server local RAM"
+        },
+        {
+          "id": "b",
+          "text": "Edge CDN servers backed by replicated Object Storage (S3)"
+        },
+        {
+          "id": "c",
+          "text": "Metadata PostgreSQL BLOBs"
+        },
+        {
+          "id": "d",
+          "text": "Browser sessionStorage"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Static media assets belong in Object Storage + globally distributed CDNs."
+    },
+    {
+      "id": "sd-15-instagram-q3",
+      "question": "How do photo feeds scale smoothly when a celebrity with 50M followers posts an image?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fan-out-on-write to 50M feeds synchronously"
+        },
+        {
+          "id": "b",
+          "text": "Hybrid Fan-out: pre-push for normal users, merge celebrity posts dynamically on read"
+        },
+        {
+          "id": "c",
+          "text": "Store feeds on the user phone only"
+        },
+        {
+          "id": "d",
+          "text": "Disable caching"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Pulling celebrity posts at read time prevents massive write-amplification storms."
+    }
+  ],
+  "sd-16-dropbox": [
+    {
+      "id": "sd-16-dropbox-q1",
+      "question": "Why does Dropbox split large files into fixed ~4 MB chunks instead of uploading whole files on every edit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Browsers forbid 10 MB files"
+        },
+        {
+          "id": "b",
+          "text": "Only modified chunks need to re-upload (deduplicated via SHA-256), saving bandwidth and enabling resumable sync"
+        },
+        {
+          "id": "c",
+          "text": "Chunking doubles file size"
+        },
+        {
+          "id": "d",
+          "text": "It removes metadata DBs"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Chunk-level deduplication and delta sync cut network traffic dramatically."
+    },
+    {
+      "id": "sd-16-dropbox-q2",
+      "question": "Why does Dropbox require strict ACID consistency on its Metadata DB?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To sync color themes"
+        },
+        {
+          "id": "b",
+          "text": "Because every connected client must see identical canonical file versions and chunk lists without corruption"
+        },
+        {
+          "id": "c",
+          "text": "Because S3 is single-threaded"
+        },
+        {
+          "id": "d",
+          "text": "To avoid TCP"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Eventual consistency in file metadata could cause conflicting or missing file blocks across devices."
+    },
+    {
+      "id": "sd-16-dropbox-q3",
+      "question": "How do desktop sync clients stay notified immediately when another device edits a file?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Polling every 1 millisecond"
+        },
+        {
+          "id": "b",
+          "text": "Receiving push change events over long-polling / WebSockets from the Synchronization/Notification Service"
+        },
+        {
+          "id": "c",
+          "text": "Email alerts"
+        },
+        {
+          "id": "d",
+          "text": "Restarting the OS"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Persistent notification channels deliver metadata deltas immediately without wasteful polling."
+    }
+  ],
+  "sd-17-twitter": [
+    {
+      "id": "sd-17-twitter-q1",
+      "question": "What makes a pure Fan-Out-on-Write (push) strategy break down for accounts with 30M+ followers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Redis refuses strings"
+        },
+        {
+          "id": "b",
+          "text": "Publishing 1 tweet requires 30M cache writes, causing extreme queue lag and hot-shard contention"
+        },
+        {
+          "id": "c",
+          "text": "Tweets exceed 280 chars"
+        },
+        {
+          "id": "d",
+          "text": "DNS expires"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Hybrid Fan-Out skips pushing for mega-influencers and merges their tweets at read time."
+    },
+    {
+      "id": "sd-17-twitter-q2",
+      "question": "Why do systems keep the newest ~800 TweetIDs per active user inside Redis RAM instead of scanning SQL on every feed load?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SQL cannot sort numbers"
+        },
+        {
+          "id": "b",
+          "text": "Serving home timelines directly from pre-computed in-memory lists hits sub-50ms latency even at 30B reads/day"
+        },
+        {
+          "id": "c",
+          "text": "Redis replaces object storage"
+        },
+        {
+          "id": "d",
+          "text": "It deletes older tweets"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "RAM reads avoid expensive multi-table `JOIN`s across millions of follow edges."
+    },
+    {
+      "id": "sd-17-twitter-q3",
+      "question": "Which data model works well when storing `user_id -> follower_ids` lookups at scale?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Browser cookies"
+        },
+        {
+          "id": "b",
+          "text": "Partitioned Key-Value / Graph or Social Edge store cached in memory"
+        },
+        {
+          "id": "c",
+          "text": "CSV flat files"
+        },
+        {
+          "id": "d",
+          "text": "FTP directories"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Fast follower edge lookups power both fan-out routing and hybrid timeline merges."
+    }
+  ],
+  "sd-18-youtube": [
+    {
+      "id": "sd-18-youtube-q1",
+      "question": "Why does YouTube transcode every uploaded video into multiple bitrates and segmented chunks (HLS/DASH)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To consume more disk"
+        },
+        {
+          "id": "b",
+          "text": "So players can adapt resolution mid-stream seamlessly based on each viewer’s real-time bandwidth"
+        },
+        {
+          "id": "c",
+          "text": "To prevent audio playback"
+        },
+        {
+          "id": "d",
+          "text": "To disable caching"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Adaptive bitrate streaming eliminates buffering stalls on fluctuating networks."
+    },
+    {
+      "id": "sd-18-youtube-q2",
+      "question": "Where should the hottest 20% of videos driving ~80% of views be served from?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single origin DB"
+        },
+        {
+          "id": "b",
+          "text": "Regional Edge CDN PoPs located close to end viewers"
+        },
+        {
+          "id": "c",
+          "text": "User local disk"
+        },
+        {
+          "id": "d",
+          "text": "Message queue workers"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "CDNs offload origin storage egress and minimize round-trip latency globally."
+    },
+    {
+      "id": "sd-18-youtube-q3",
+      "question": "Why are video encoding tasks executed via an asynchronous DAG worker pipeline?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So HTTP uploads hang for hours"
+        },
+        {
+          "id": "b",
+          "text": "Transcoding is CPU-intensive; queuing chunks lets parallel workers finish encoding without blocking clients"
+        },
+        {
+          "id": "c",
+          "text": "To bypass load balancers"
+        },
+        {
+          "id": "d",
+          "text": "To compress metadata JSON"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Splitting a video into GOP segments lets dozens of workers transcode sections concurrently."
+    }
+  ],
+  "sd-19-twitter-search": [
+    {
+      "id": "sd-19-twitter-search-q1",
+      "question": "Why does Twitter Search partition its Inverted Index by `TweetID` rather than by keyword (`term`)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single hot words like \"the\" or breaking hashtags would overload 1 shard, and multi-word intersections would require costly cross-network shuffles"
+        },
+        {
+          "id": "b",
+          "text": "Keywords cannot be hashed"
+        },
+        {
+          "id": "c",
+          "text": "SQL forbids text indexes"
+        },
+        {
+          "id": "d",
+          "text": "Tweets have no words"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Document/TweetID partitioning parallelizes multi-term AND/OR intersections locally on every shard."
+    },
+    {
+      "id": "sd-19-twitter-search-q2",
+      "question": "What pattern combines ranked partial search results from all index shards?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single-node scan"
+        },
+        {
+          "id": "b",
+          "text": "Scatter-Gather via an Aggregator server merging top-K results from each shard"
+        },
+        {
+          "id": "c",
+          "text": "Two-Phase Commit"
+        },
+        {
+          "id": "d",
+          "text": "DNS Round Robin"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Aggregators broadcast queries to all shards (or active fault-tolerant replicas) and merge sorted candidates."
+    },
+    {
+      "id": "sd-19-twitter-search-q3",
+      "question": "Why must the Twitter Search index primarily live in distributed RAM?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disks cannot read text"
+        },
+        {
+          "id": "b",
+          "text": "Disk random seeks across billions of posting lists cannot satisfy <100ms P99 search latency under high QPS"
+        },
+        {
+          "id": "c",
+          "text": "RAM is permanent"
+        },
+        {
+          "id": "d",
+          "text": "To skip Tokenization"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "In-memory inverted indexes guarantee low-latency real-time indexing and querying."
+    }
+  ],
+  "sd-20-web-crawler": [
+    {
+      "id": "sd-20-web-crawler-q1",
+      "question": "Why does the URL Frontier split queues into \"Front Priority Queues\" and \"Back Politeness Queues\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To crawl 1 website with 100 threads at once"
+        },
+        {
+          "id": "b",
+          "text": "Front queues schedule high-value pages first, while Back queues enforce strict 1-host-per-queue delays so target sites aren’t DoS’d"
+        },
+        {
+          "id": "c",
+          "text": "To delete HTML tags"
+        },
+        {
+          "id": "d",
+          "text": "To bypass DNS"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Separating priority from host-level politeness prevents overloading small web servers."
+    },
+    {
+      "id": "sd-20-web-crawler-q2",
+      "question": "Which space-efficient probabilistic data structure checks whether a URL or content fingerprint has already been seen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Linked List"
+        },
+        {
+          "id": "b",
+          "text": "Bloom Filter (plus checksum/SimHash)"
+        },
+        {
+          "id": "c",
+          "text": "Bubble Sort"
+        },
+        {
+          "id": "d",
+          "text": "Stack"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Bloom filters store membership for billions of URLs in minimal RAM with zero false negatives."
+    },
+    {
+      "id": "sd-20-web-crawler-q3",
+      "question": "Why do production crawlers maintain their own local caching DNS Resolver?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Browsers force it"
+        },
+        {
+          "id": "b",
+          "text": "Standard OS synchronous DNS lookups stall crawler threads for tens/hundreds of milliseconds per domain"
+        },
+        {
+          "id": "c",
+          "text": "DNS caches HTML images"
+        },
+        {
+          "id": "d",
+          "text": "To replace TCP"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Async local DNS caching prevents name resolution from choking massive fetch concurrency."
+    }
+  ],
+  "sd-21-facebook-newsfeed": [
+    {
+      "id": "sd-21-facebook-newsfeed-q1",
+      "question": "Which components collaborate inside Facebook Newsfeed ranking?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CSS Modules only"
+        },
+        {
+          "id": "b",
+          "text": "Friend Graph lookup, affinity/weight/time-decay Ranking Engine, and pre-computed in-memory Feed Store"
+        },
+        {
+          "id": "c",
+          "text": "Single SQL table scan"
+        },
+        {
+          "id": "d",
+          "text": "Browser indexedDB"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Pre-computing ranked feed references balances relevance quality against fast page loads."
+    },
+    {
+      "id": "sd-21-facebook-newsfeed-q2",
+      "question": "Why do Feed responses return cursor pagination (`before_cursor`) instead of SQL `OFFSET 500`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Offsets skip or duplicate items when new posts arrive at the top of a live feed, and scan skipped rows"
+        },
+        {
+          "id": "b",
+          "text": "SQL has no LIMIT keyword"
+        },
+        {
+          "id": "c",
+          "text": "Cursors compress images"
+        },
+        {
+          "id": "d",
+          "text": "Browsers require cursors"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Keyset/cursor pagination stays stable under live inserts and indexes directly to the next timestamp/ID."
+    },
+    {
+      "id": "sd-21-facebook-newsfeed-q3",
+      "question": "How are media thumbnails inside Newsfeed posts hydrated cleanly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stored inline inside FeedItemID cache"
+        },
+        {
+          "id": "b",
+          "text": "Pre-signed CDN URLs resolved cleanly via Metadata Cache so RAM cache only holds compact IDs"
+        },
+        {
+          "id": "c",
+          "text": "Downloaded via FTP"
+        },
+        {
+          "id": "d",
+          "text": "Rendered via WebSockets"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Keeping cache entries tiny (~12–24 bytes per reference) maximizes cache capacity in RAM."
+    }
+  ],
+  "sd-22-facebook-messenger": [
+    {
+      "id": "sd-22-facebook-messenger-q1",
+      "question": "Why do Chat Gateways maintain stateful persistent WebSockets (or MQTT) rather than stateless HTTP requests?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To deliver incoming messages and typing/read receipts to clients instantaneously (<200ms)"
+        },
+        {
+          "id": "b",
+          "text": "Because HTTP cannot send JSON"
+        },
+        {
+          "id": "c",
+          "text": "To avoid authentication"
+        },
+        {
+          "id": "d",
+          "text": "To compress PNGs"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Push delivery requires long-lived connections mapped in a fast user->gateway session lookup cache."
+    },
+    {
+      "id": "sd-22-facebook-messenger-q2",
+      "question": "Which storage architecture fits 20B+ daily chat messages queried sequentially per conversation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Static JSON files"
+        },
+        {
+          "id": "b",
+          "text": "Wide-Column store (HBase/Cassandra) partitioned by `channel_id` and clustered by monotonic `message_seq`"
+        },
+        {
+          "id": "c",
+          "text": "Graph Database"
+        },
+        {
+          "id": "d",
+          "text": "Browser cookies"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Wide-column partitions keep recent messages in a chat contiguous on disk for fast pagination."
+    },
+    {
+      "id": "sd-22-facebook-messenger-q3",
+      "question": "How can a Chat App guarantee clean chronological order even if two messages cross the network simultaneously?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use client clock only"
+        },
+        {
+          "id": "b",
+          "text": "Assign monotonic server sequence IDs / Snowflake IDs per conversation shard"
+        },
+        {
+          "id": "c",
+          "text": "Sort alphabetically"
+        },
+        {
+          "id": "d",
+          "text": "Drop the older message"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Client clocks drift; server-assigned per-channel sequence numbers establish unambiguous ordering."
+    }
+  ],
+  "sd-23-yelp": [
+    {
+      "id": "sd-23-yelp-q1",
+      "question": "Why does a QuadTree outperform uniform fixed-size grid cells for Yelp location search?",
+      "options": [
+        {
+          "id": "a",
+          "text": "QuadTrees recursively subdivide dense cities into smaller cells while keeping sparse oceans/deserts coarse"
+        },
+        {
+          "id": "b",
+          "text": "Grids cannot store latitudes"
+        },
+        {
+          "id": "c",
+          "text": "QuadTrees require zero RAM"
+        },
+        {
+          "id": "d",
+          "text": "QuadTrees sort strings"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Adaptive cell splitting ensures every leaf holds <= ~500 places regardless of urban density."
+    },
+    {
+      "id": "sd-23-yelp-q2",
+      "question": "Why is it risky to shard Yelp’s spatial DB purely by `zipcode` or `region_id`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Zipcodes change every hour"
+        },
+        {
+          "id": "b",
+          "text": "Ultra-dense metro regions become massive hotspots compared to rural shards (partitioning by `PlaceID` or replicated read-heavy QuadTrees avoids hot shards)"
+        },
+        {
+          "id": "c",
+          "text": "Users never travel"
+        },
+        {
+          "id": "d",
+          "text": "NoSQL forbids geography"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Sharding by `PlaceID` spreads write load evenly while in-memory spatial QuadTree replicas serve fast reads."
+    },
+    {
+      "id": "sd-23-yelp-q3",
+      "question": "Roughly how much RAM holds a QuadTree index for 500M places `(place_id, lat, lon)`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "50 PB"
+        },
+        {
+          "id": "b",
+          "text": "~12–20 GB (easily fits in memory on modern servers)"
+        },
+        {
+          "id": "c",
+          "text": "500 TB"
+        },
+        {
+          "id": "d",
+          "text": "10 KB"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Keeping compact coordinates in RAM enables sub-50ms radius queries before fetching full details."
+    }
+  ],
+  "sd-24-uber-backend": [
+    {
+      "id": "sd-24-uber-backend-q1",
+      "question": "Why is Uber’s workload far more write-heavy for GPS updates than Yelp’s static place directory?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cars never move"
+        },
+        {
+          "id": "b",
+          "text": "Hundreds of thousands of active drivers broadcast updated coordinates every 3–5 seconds (~250K+ QPS)"
+        },
+        {
+          "id": "c",
+          "text": "Yelp deletes places daily"
+        },
+        {
+          "id": "d",
+          "text": "Uber serves 4K video"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "High-frequency moving coordinates require an in-memory location structure rather than heavy disk DB writes on every ping."
+    },
+    {
+      "id": "sd-24-uber-backend-q2",
+      "question": "Why must Uber’s Dispatch Service hold an atomic lock when offering a trip to a driver?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To keep drivers moving slowly"
+        },
+        {
+          "id": "b",
+          "text": "To prevent two nearby riders from simultaneously getting matched to the exact same driver"
+        },
+        {
+          "id": "c",
+          "text": "To resize map tiles"
+        },
+        {
+          "id": "d",
+          "text": "To save battery"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Atomic lock/state transitions (`AVAILABLE -> DISPATCHED`) eliminate double-booking race conditions."
+    },
+    {
+      "id": "sd-24-uber-backend-q3",
+      "question": "What geometric indexing scheme partitions the globe into hierarchical cells for fast nearby-driver lookups?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Binary Search Tree only"
+        },
+        {
+          "id": "b",
+          "text": "QuadTree or Google S2 / H3 spatial cell indexes"
+        },
+        {
+          "id": "c",
+          "text": "Bubble Sort"
+        },
+        {
+          "id": "d",
+          "text": "MIME types"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Spatial cell indexes let dispatchers gather candidate drivers across adjacent cells in milliseconds."
+    }
+  ],
+  "sd-25-ticketmaster": [
+    {
+      "id": "sd-25-ticketmaster-q1",
+      "question": "What makes seat booking during blockbuster concert launches uniquely challenging?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Zero users visit at launch"
+        },
+        {
+          "id": "b",
+          "text": "Extreme write contention on shared seats requiring strict ACID isolation to prevent double-selling the same seat"
+        },
+        {
+          "id": "c",
+          "text": "Seats move geographically"
+        },
+        {
+          "id": "d",
+          "text": "Images are 8K"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Millions of concurrent buyers competing for ~50K seats demands serialization locks and virtual queuing."
+    },
+    {
+      "id": "sd-25-ticketmaster-q2",
+      "question": "How does Ticketmaster let users enter payment details without locking a seat forever if they abandon checkout?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No timeout at all"
+        },
+        {
+          "id": "b",
+          "text": "Active Reservations Service holds seats via a short TTL lock (e.g., Redis/DB status + 5-min expiration) before releasing unconfirmed holds"
+        },
+        {
+          "id": "c",
+          "text": "Sell the seat twice and refund one"
+        },
+        {
+          "id": "d",
+          "text": "Disable checkout"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Time-bounded `RESERVED` holds balance fair checkout time with seat availability."
+    },
+    {
+      "id": "sd-25-ticketmaster-q3",
+      "question": "Which database isolation/locking mechanism guarantees two transactions cannot confirm the same seat simultaneously?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eventual BASE without locks"
+        },
+        {
+          "id": "b",
+          "text": "SQL ACID transaction with pessimistic row lock (`SELECT ... FOR UPDATE`) or `SERIALIZABLE` constraint"
+        },
+        {
+          "id": "c",
+          "text": "Client localStorage"
+        },
+        {
+          "id": "d",
+          "text": "CDN edge cache"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Strict row-level locking on `(show_id, seat_id)` enforces one winner per seat cleanly."
+    }
+  ]
+}

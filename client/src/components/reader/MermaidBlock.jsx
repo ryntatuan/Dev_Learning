@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react';
+import DOMPurify from 'dompurify';
 import { useT } from '../../config/i18n.js';
 
 /**
@@ -22,9 +23,10 @@ export function MermaidBlock({ code }) {
         const mod = await import(/* @vite-ignore */ 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
         const mermaid = mod.default;
         const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
-        mermaid.initialize({ startOnLoad: false, theme, securityLevel: 'loose' });
+        mermaid.initialize({ startOnLoad: false, theme, securityLevel: 'strict' });
         const { svg: rendered } = await mermaid.render(`mmd_${rawId}`, code);
-        if (!cancelled) setSvg(rendered);
+        const safeSvg = DOMPurify.sanitize(rendered, { USE_PROFILES: { svg: true } });
+        if (!cancelled) setSvg(safeSvg);
       } catch {
         if (!cancelled) setFailed(true);
       }

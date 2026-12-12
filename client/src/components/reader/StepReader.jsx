@@ -138,7 +138,7 @@ export function StepReader({
           <span className="group-badge">{step.group || lesson.title}</span>
           <select
             className="step-select"
-            aria-label="Chọn bước học"
+            aria-label={t('selectStepAria')}
             value={currentStepIdx}
             onChange={(e) => onSelectStepIdx(Number(e.target.value))}
           >
@@ -209,7 +209,7 @@ export function StepReader({
           <button
             key={s.stepId}
             type="button"
-            title={`Step ${idx + 1}: ${s.title}`}
+            title={`${t('stepCounter', { cur: idx + 1, total: steps.length })}: ${s.title}`}
             className={`seg-dot${visitedSet.has(s.stepId) ? ' visited' : ''}${idx === currentStepIdx ? ' active' : ''}`}
             onClick={() => onSelectStepIdx(idx)}
           />
@@ -223,7 +223,7 @@ export function StepReader({
 
         <div className="step-heading-row">
           <span className="step-counter-pill">
-            Step {currentStepIdx + 1} / {steps.length}
+            {t('stepCounter', { cur: currentStepIdx + 1, total: steps.length })}
           </span>
           <h2 className="step-title">{showVi && step.titleVi ? step.titleVi : step.title}</h2>
           {preferredLang === 'bilingual' && step.titleVi && step.title !== step.titleVi && (

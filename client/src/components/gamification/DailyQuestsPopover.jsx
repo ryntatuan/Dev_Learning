@@ -38,7 +38,7 @@ export function DailyQuestsCard({ dailyQuests, onClaimChest }) {
         </div>
         <div className={`quest-row${practiceDone >= 1 ? ' done' : ''}`}>
           <CheckCircle2 size={14} />
-          <span>{t('questsQuizzes')} ({Math.min(practiceDone, 1)}/1)</span>
+          <span>{t('questsOrChallenges')} ({Math.min(practiceDone, 1)}/1)</span>
         </div>
       </div>
     </div>

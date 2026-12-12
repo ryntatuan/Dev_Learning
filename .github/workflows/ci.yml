@@ -35,3 +35,72 @@ jobs:
       - name: Build production bundle
         working-directory: client
         run: npm run build
+
+  db-migrations:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: dev_hub_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Apply Supabase schema & smoke-test RPCs
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d dev_hub_test -v ON_ERROR_STOP=1 -c "
+            CREATE SCHEMA IF NOT EXISTS auth;
+            CREATE ROLE anon NOLOGIN;
+            CREATE ROLE authenticated NOLOGIN;
+            CREATE ROLE authenticator NOLOGIN;
+            CREATE ROLE service_role NOLOGIN;
+            CREATE TABLE IF NOT EXISTS auth.users (id UUID PRIMARY KEY, email TEXT, raw_user_meta_data JSONB);
+            CREATE OR REPLACE FUNCTION auth.uid() RETURNS UUID LANGUAGE sql STABLE AS \$\$ SELECT '00000000-0000-0000-0000-000000000001'::uuid; \$\$;
+            INSERT INTO auth.users (id, email) VALUES ('00000000-0000-0000-0000-000000000001', 'ci@test.local');
+          "
+          psql -h localhost -U postgres -d dev_hub_test -v ON_ERROR_STOP=1 -f supabase/migrations/0001_core_and_stats.sql
+          psql -h localhost -U postgres -d dev_hub_test -v ON_ERROR_STOP=1 -f supabase/migrations/0002_ledger_and_shop.sql
+          psql -h localhost -U postgres -d dev_hub_test -v ON_ERROR_STOP=1 -f supabase/migrations/0003_leagues_rollover.sql
+          psql -h localhost -U postgres -d dev_hub_test -v ON_ERROR_STOP=1 -f supabase/migrations/0004_fix_rpc_and_title_guard.sql
+          # 0004 must be safe to re-run on top of itself
+          psql -h localhost -U postgres -d dev_hub_test -v ON_ERROR_STOP=1 -f supabase/migrations/0004_fix_rpc_and_title_guard.sql
+          psql -h localhost -U postgres -d dev_hub_test -v ON_ERROR_STOP=1 -c "
+            INSERT INTO dev_hub.profiles (id) VALUES ('00000000-0000-0000-0000-000000000001');
+            INSERT INTO dev_hub.user_stats (user_id) VALUES ('00000000-0000-0000-0000-000000000001');
+            UPDATE dev_hub.profiles SET display_name = 'CI Learner' WHERE id = '00000000-0000-0000-0000-000000000001';
+            SELECT * FROM dev_hub.award_learning_event('step_read', 'js-30-days', 'day-01--s1');
+            SELECT * FROM dev_hub.submit_quiz_attempt('js-30-days', 'day-01', 3, 3, '[]'::jsonb);
+            UPDATE dev_hub.user_stats SET credits = 100 WHERE user_id = '00000000-0000-0000-0000-000000000001';
+            SELECT * FROM dev_hub.purchase_shop_item('streak_freeze');
+          "
+          psql -h localhost -U postgres -d dev_hub_test -v ON_ERROR_STOP=1 -c "
+            DO \$\$
+            BEGIN
+              BEGIN
+                PERFORM dev_hub.award_learning_event('step_read', NULL, 'invalid-course');
+                RAISE EXCEPTION 'award_learning_event accepted NULL course_id';
+              EXCEPTION WHEN invalid_parameter_value THEN NULL;
+              END;
+              BEGIN
+                PERFORM dev_hub.submit_quiz_attempt('js-30-days', 'day-01', 99, 1, '[]'::jsonb);
+                RAISE EXCEPTION 'submit_quiz_attempt accepted out-of-range score';
+              EXCEPTION WHEN invalid_parameter_value THEN NULL;
+              END;
+            END \$\$;
+          "
+          psql -h localhost -U postgres -d dev_hub_test -v ON_ERROR_STOP=1 -f scripts/test-rls.sql

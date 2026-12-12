@@ -32,8 +32,8 @@ export function BookTaskPanel({
   if (tasks.length === 0) {
     return (
       <div className="empty-state-card">
-        <h3>No separate exercises in source material</h3>
-        <p>Review the Theory tab or take the Quick Quiz for this lesson.</p>
+        <h3>{t('bookNoExercisesTitle')}</h3>
+        <p>{t('bookNoExercisesSub')}</p>
       </div>
     );
   }
@@ -67,10 +67,10 @@ export function BookTaskPanel({
 
         <div className="view-mode-switch">
           <button type="button" className={`mode-btn${!showAll ? ' active' : ''}`} onClick={() => setShowAll(false)}>
-            1 Task / View
+            {t('bookViewSingle')}
           </button>
           <button type="button" className={`mode-btn${showAll ? ' active' : ''}`} onClick={() => setShowAll(true)}>
-            All ({tasks.length})
+            {t('bookViewAll', { count: tasks.length })}
           </button>
         </div>
       </div>
@@ -79,7 +79,9 @@ export function BookTaskPanel({
         <div className="step-card-wrap">
           <div className="step-heading-row exercise-header-row">
             <div>
-              <span className="step-counter-pill">Task {idx + 1} / {tasks.length}</span>
+              <span className="step-counter-pill">
+                {t('bookTaskCounter', { index: idx + 1, total: tasks.length })}
+              </span>
               <h2 className="step-title">{task.level} — {task.title}</h2>
             </div>
             <button

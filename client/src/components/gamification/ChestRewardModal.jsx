@@ -1,25 +1,39 @@
 import { useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { Gift, X } from 'lucide-react';
+import { REWARD_SCHEDULE } from '../../config/gamificationRules.js';
 import { useT } from '../../config/i18n.js';
 
 export function ChestRewardModal({ open, onClose }) {
   const { t } = useT();
+  const reward = REWARD_SCHEDULE.daily_chest;
+
   useEffect(() => {
     if (!open) return;
     try {
       confetti({ particleCount: 70, spread: 65, origin: { y: 0.6 } });
     } catch {}
-  }, [open]);
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
 
   if (!open) return null;
 
   return (
-    <div className="modal-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()} role="dialog" aria-modal="true">
+    <div
+      className="modal-backdrop"
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="chest-modal-title"
+    >
       <div className="modal-card" style={{ maxWidth: 400, textAlign: 'center' }}>
         <div className="modal-header">
-          <strong>{t('chestModalTitle')}</strong>
-          <button type="button" className="icon-btn" onClick={onClose}>
+          <strong id="chest-modal-title">{t('chestModalTitle')}</strong>
+          <button type="button" className="icon-btn" aria-label={t('closeLabel')} onClick={onClose}>
             <X size={16} />
           </button>
         </div>
@@ -27,7 +41,7 @@ export function ChestRewardModal({ open, onClose }) {
           <div style={{ color: 'var(--warning)', marginBottom: 10 }}>
             <Gift size={44} />
           </div>
-          <h2 style={{ margin: '0 0 8px' }}>+60 XP &amp; +25 Credits</h2>
+          <h2 style={{ margin: '0 0 8px' }}>+{reward.xp} XP &amp; +{reward.credits} Credits</h2>
           <p className="quiz-sub">{t('chestModalSub')}</p>
           <button type="button" className="btn btn-primary" style={{ marginTop: 18 }} onClick={onClose}>
             {t('chestCollect')}

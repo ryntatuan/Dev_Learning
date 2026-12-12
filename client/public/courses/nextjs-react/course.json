@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "id": "nextjs-react",
+  "title": "Next.js & React — Complete Guide",
+  "subtitle": "14 Fullstack Modules • React Refresher, File Routing, SSG/ISR/SSR, API Routes, MongoDB, Context & NextAuth",
+  "format": "markdown",
+  "contentLang": "en",
+  "runnerType": "js-worker",
+  "hasAutoGrader": true,
+  "hasExercises": true,
+  "hasQuizzes": true,
+  "hasDomStudio": false,
+  "hasCapstone": false,
+  "hasGlossary": false,
+  "markdownConventions": {
+    "exerciseHeadingPattern": "^#{1,2}\\s*Exercises?\\b.*$"
+  },
+  "attribution": {
+    "author": "Maximilian Schwarzmüller (Academind Reference Syllabus)",
+    "sourceName": "Next.js & React - The Complete Guide",
+    "license": "Educational Reference"
+  },
+  "tracks": [
+    {
+      "id": "nr-foundations",
+      "title": "Track 1: Intro & React Refresher (01–02)"
+    },
+    {
+      "id": "nr-routing-data",
+      "title": "Track 2: Routing & Pre-Rendering (03–06)"
+    },
+    {
+      "id": "nr-fullstack-state",
+      "title": "Track 3: Optimization, APIs & Context (07–10)"
+    },
+    {
+      "id": "nr-production",
+      "title": "Track 4: Blog, Deployment & Auth (11–14)"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "nr-01-intro-nextjs",
+      "order": 1,
+      "trackId": "nr-foundations",
+      "title": "What Is Next.js & Fullstack React Architecture",
+      "sourcePath": "lessons/01_intro_nextjs.md",
+      "tags": [
+        "nextjs",
+        "ssr",
+        "seo",
+        "fullstack-react"
+      ]
+    },
+    {
+      "id": "nr-02-react-refresher",
+      "order": 2,
+      "trackId": "nr-foundations",
+      "title": "React Refresher: Components, Props, State, Effects & Context",
+      "sourcePath": "lessons/02_react_refresher.md",
+      "tags": [
+        "react",
+        "components",
+        "props",
+        "usestate",
+        "useeffect",
+        "context"
+      ]
+    },
+    {
+      "id": "nr-03-file-routing",
+      "order": 3,
+      "trackId": "nr-routing-data",
+      "title": "Pages & File-Based Routing (Static, Dynamic, Catch-All & 404)",
+      "sourcePath": "lessons/03_file_routing.md",
+      "tags": [
+        "routing",
+        "dynamic-routes",
+        "catch-all",
+        "next-link",
+        "useRouter"
+      ]
+    },
+    {
+      "id": "nr-04-project-routing",
+      "order": 4,
+      "trackId": "nr-routing-data",
+      "title": "Project Practice: Events App Routing, Layouts & Filters",
+      "sourcePath": "lessons/04_project_routing.md",
+      "tags": [
+        "events-app",
+        "layout",
+        "filter-form",
+        "catch-all"
+      ]
+    },
+    {
+      "id": "nr-05-prerendering-data",
+      "order": 5,
+      "trackId": "nr-routing-data",
+      "title": "Page Pre-Rendering: SSG, ISR, SSR & Client Fetching (SWR)",
+      "sourcePath": "lessons/05_prerendering_data.md",
+      "tags": [
+        "ssg",
+        "isr",
+        "ssr",
+        "getStaticProps",
+        "getStaticPaths",
+        "getServerSideProps",
+        "swr"
+      ]
+    },
+    {
+      "id": "nr-06-project-prerendering",
+      "order": 6,
+      "trackId": "nr-routing-data",
+      "title": "Project Practice: Combining SSG, ISR, SSR & Client Data",
+      "sourcePath": "lessons/06_project_prerendering.md",
+      "tags": [
+        "ssg",
+        "isr",
+        "ssr",
+        "optimization",
+        "firebase"
+      ]
+    },
+    {
+      "id": "nr-07-optimizing-nextjs",
+      "order": 7,
+      "trackId": "nr-fullstack-state",
+      "title": "Optimizing Next.js Apps: Head, _app, _document & next/image",
+      "sourcePath": "lessons/07_optimizing_nextjs.md",
+      "tags": [
+        "next-head",
+        "next-image",
+        "_app",
+        "_document",
+        "seo"
+      ]
+    },
+    {
+      "id": "nr-08-api-routes",
+      "order": 8,
+      "trackId": "nr-fullstack-state",
+      "title": "Adding Backend Code with API Routes (Fullstack React)",
+      "sourcePath": "lessons/08_api_routes.md",
+      "tags": [
+        "api-routes",
+        "fullstack",
+        "rest",
+        "dynamic-api"
+      ]
+    },
+    {
+      "id": "nr-09-project-api-mongodb",
+      "order": 9,
+      "trackId": "nr-fullstack-state",
+      "title": "Project Practice: Newsletter & Comments API with MongoDB",
+      "sourcePath": "lessons/09_project_api_mongodb.md",
+      "tags": [
+        "mongodb",
+        "api-routes",
+        "error-handling",
+        "validation"
+      ]
+    },
+    {
+      "id": "nr-10-react-context",
+      "order": 10,
+      "trackId": "nr-fullstack-state",
+      "title": "App-Wide State Management with React Context",
+      "sourcePath": "lessons/10_react_context.md",
+      "tags": [
+        "react-context",
+        "notifications",
+        "state",
+        "provider"
+      ]
+    },
+    {
+      "id": "nr-11-fullstack-blog",
+      "order": 11,
+      "trackId": "nr-production",
+      "title": "Complete Blog Project: Markdown Posts, Portals & Contact API",
+      "sourcePath": "lessons/11_fullstack_blog.md",
+      "tags": [
+        "markdown",
+        "gray-matter",
+        "portals",
+        "blog"
+      ]
+    },
+    {
+      "id": "nr-12-deploying-nextjs",
+      "order": 12,
+      "trackId": "nr-production",
+      "title": "Deploying Next.js Apps: Config, Env Vars & Vercel",
+      "sourcePath": "lessons/12_deploying_nextjs.md",
+      "tags": [
+        "deployment",
+        "vercel",
+        "env-vars",
+        "next-config"
+      ]
+    },
+    {
+      "id": "nr-13-authentication",
+      "order": 13,
+      "trackId": "nr-production",
+      "title": "Authentication with NextAuth.js, Sessions & Route Guards",
+      "sourcePath": "lessons/13_authentication.md",
+      "tags": [
+        "authentication",
+        "next-auth",
+        "jwt",
+        "security",
+        "guards"
+      ]
+    },
+    {
+      "id": "nr-14-summary-patterns",
+      "order": 14,
+      "trackId": "nr-production",
+      "title": "Next.js & React Architecture Summary & Production Patterns",
+      "sourcePath": "lessons/14_summary_patterns.md",
+      "tags": [
+        "architecture",
+        "meetups",
+        "summary",
+        "best-practices"
+      ]
+    }
+  ]
+}

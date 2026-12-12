@@ -43,7 +43,9 @@ export function HubHomePage() {
   const dailyQuests = useLearningStore((s) => s.dailyQuests);
   const mistakes = useLearningStore((s) => s.mistakes);
   const activityLog = useLearningStore((s) => s.activityLog);
+  const syncStatus = useLearningStore((s) => s.syncStatus);
   const claimLocalDailyChest = useLearningStore((s) => s.claimLocalDailyChest);
+  const markDailyChestClaimedFromServer = useLearningStore((s) => s.markDailyChestClaimedFromServer);
   const theme = useLearningStore((s) => s.theme);
   const toggleTheme = useLearningStore((s) => s.toggleTheme);
 
@@ -70,10 +72,15 @@ export function HubHomePage() {
   const handleClaimChest = async () => {
     if (user) {
       try {
-        await rpcClaimDailyChest();
-      } catch {
-        return;
+        const rpcRes = await rpcClaimDailyChest();
+        markDailyChestClaimedFromServer(rpcRes);
+        setChestOpen(true);
+      } catch (err) {
+        if ((err?.message || '').toLowerCase().includes('already claimed')) {
+          markDailyChestClaimedFromServer(null);
+        }
       }
+      return;
     }
     if (claimLocalDailyChest()) {
       setChestOpen(true);
@@ -104,6 +111,18 @@ export function HubHomePage() {
           </Link>
 
           <LanguageSwitcher />
+
+          {user && (
+            <span className="track-pill" title="Cloud Sync Status">
+              {syncStatus === 'syncing'
+                ? t('syncingLabel')
+                : syncStatus === 'offline'
+                  ? t('syncOffline')
+                  : syncStatus === 'synced'
+                    ? t('cloudSyncLabel')
+                    : t('syncingLabel')}
+            </span>
+          )}
 
           {user ? (
             <button type="button" className="btn btn-ghost btn-sm" onClick={signOut}>
@@ -190,7 +209,7 @@ export function HubHomePage() {
                   <div className="course-card-top">
                     <span className="track-pill">{item.category}</span>
                     <span className="badge-muted">
-                      {isPlanned ? 'Coming Soon' : `${doneCount}/${total} (${pct}%)`}
+                      {isPlanned ? t('comingSoon') : `${doneCount}/${total} (${pct}%)`}
                     </span>
                   </div>
 
@@ -220,7 +239,7 @@ export function HubHomePage() {
 
                     {isPlanned ? (
                       <button type="button" className="btn btn-outline btn-sm" disabled>
-                        Coming Soon
+                        {t('comingSoon')}
                       </button>
                     ) : (
                       <Link to={targetUrl} className="btn btn-primary btn-sm">

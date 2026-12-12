@@ -15,6 +15,14 @@ export function xpForLevel(level = 1) {
   return 100 * Math.pow(Math.max(1, level) - 1, 2);
 }
 
+export function getTitleDisplayName(codeOrName) {
+  if (!codeOrName || codeOrName === 'apprentice' || codeOrName === 'Apprentice') {
+    return 'Apprentice';
+  }
+  const found = SHOP_ITEMS.find((i) => i.code === codeOrName || i.name === codeOrName);
+  return found ? found.name : codeOrName;
+}
+
 export const LEAGUE_TIERS = [
   { id: 'bronze', name: 'Bronze', emoji: '🥉', color: '#cd7f32' },
   { id: 'silver', name: 'Silver', emoji: '🥈', color: '#94a3b8' },

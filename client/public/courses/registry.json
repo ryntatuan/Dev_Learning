@@ -48,6 +48,34 @@
       "estimatedHours": 36,
       "description": "16 practical modules from core syntax, collections, sorting algorithms & OOP to File I/O, SymPy, Matplotlib, PyGame, Scrapy, PostgreSQL, Flask & Git.",
       "descriptionVi": "16 chuyên đề Python ứng dụng thực tế từ cú pháp, tập hợp, thuật toán sắp xếp & OOP đến File I/O, SymPy, Matplotlib, PyGame, Scrapy, CSDL, Flask & Git."
+    },
+    {
+      "id": "system-design",
+      "status": "published",
+      "title": "Grokking System Design",
+      "shortTitle": "System Design",
+      "category": "Architecture",
+      "contentLang": "en",
+      "runnerType": "none",
+      "accentColor": "#a855f7",
+      "totalLessons": 26,
+      "estimatedHours": 40,
+      "description": "Interview playbook, 12 distributed systems fundamentals (Caching, Sharding, CAP, Hashing, Queues), and 13 visual architecture case studies.",
+      "descriptionVi": "Cẩm nang phỏng vấn, 12 nền tảng hệ thống phân tán (Caching, Sharding, CAP, Consistent Hashing, Queues) và 13 case study kiến trúc thực tế."
+    },
+    {
+      "id": "nextjs-react",
+      "status": "published",
+      "title": "Next.js & React — Complete Guide",
+      "shortTitle": "Next.js & React",
+      "category": "Web & Frontend",
+      "contentLang": "en",
+      "runnerType": "js-worker",
+      "accentColor": "#38bdf8",
+      "totalLessons": 14,
+      "estimatedHours": 32,
+      "description": "Fullstack React + Next.js curriculum: React Refresher & Context, File-Based Routing, SSG/ISR/SSR Pre-Rendering, API Routes, MongoDB, Deployment & NextAuth.",
+      "descriptionVi": "Lộ trình Fullstack React + Next.js: Ôn tập React & Context, File Routing, Pre-Rendering (SSG/ISR/SSR), API Routes, MongoDB, Deploy & NextAuth."
     }
   ]
 }

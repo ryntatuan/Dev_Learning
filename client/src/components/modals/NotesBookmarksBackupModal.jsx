@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Download, Trash2, Upload, X } from 'lucide-react';
 import { exportHubBackup } from '../../utils/backupBridge.js';
+import { useLearningStore } from '../../store/useLearningStore.js';
+import { flushPendingSyncs } from '../../services/syncService.js';
 import { useT } from '../../config/i18n.js';
 
 export function NotesBookmarksBackupModal({
@@ -8,7 +10,7 @@ export function NotesBookmarksBackupModal({
   initialTab = 'notes',
   course,
   lesson,
-  storeState,
+  courseProgress,
   onClose,
   onSaveNote,
   onJumpBookmark,
@@ -21,8 +23,7 @@ export function NotesBookmarksBackupModal({
   const [noteText, setNoteText] = useState('');
   const [backupStatus, setBackupStatus] = useState('');
 
-  const courseProgress = course ? storeState.courses?.[course.id] || {} : {};
-  const bookmarks = courseProgress.bookmarks || [];
+  const bookmarks = courseProgress?.bookmarks || [];
 
   useEffect(() => {
     setTab(initialTab);
@@ -30,16 +31,33 @@ export function NotesBookmarksBackupModal({
 
   useEffect(() => {
     if (!course || !lesson) return;
-    const raw = courseProgress.notes?.[lesson.id];
+    const raw = courseProgress?.notes?.[lesson.id];
     const txt = typeof raw === 'string' ? raw : raw?.text || '';
     setNoteText(txt);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [course?.id, lesson?.id, open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        flushPendingSyncs();
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
+  const handleClose = () => {
+    flushPendingSyncs();
+    onClose?.();
+  };
+
   const handleExport = () => {
-    const json = exportHubBackup(storeState);
+    const json = exportHubBackup(useLearningStore.getState());
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -47,7 +65,7 @@ export function NotesBookmarksBackupModal({
     a.download = `dev-learning-hub-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setBackupStatus('Downloaded v2 JSON backup.');
+    setBackupStatus(t('backupExportSuccess'));
   };
 
   const handleImportFile = async (e) => {
@@ -65,10 +83,16 @@ export function NotesBookmarksBackupModal({
   };
 
   return (
-    <div className="modal-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()} role="dialog" aria-modal="true">
+    <div
+      className="modal-backdrop"
+      onClick={(e) => e.target === e.currentTarget && handleClose()}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t('notesModalTitle')}
+    >
       <div className="modal-card">
         <div className="modal-header">
-          <div className="modal-tabs">
+          <div className="modal-tabs" role="tablist">
             <button
               type="button"
               className={`modal-tab-btn${tab === 'notes' ? ' active' : ''}`}
@@ -91,7 +115,7 @@ export function NotesBookmarksBackupModal({
               {t('backupTab')}
             </button>
           </div>
-          <button type="button" className="icon-btn" aria-label="Close" onClick={onClose}>
+          <button type="button" className="icon-btn" aria-label={t('closeLabel')} onClick={handleClose}>
             <X size={16} />
           </button>
         </div>
@@ -109,6 +133,7 @@ export function NotesBookmarksBackupModal({
                     className="notes-textarea"
                     value={noteText}
                     placeholder={t('notesPlaceholder')}
+                    onBlur={() => flushPendingSyncs()}
                     onChange={(e) => {
                       setNoteText(e.target.value);
                       onSaveNote?.(course.id, lesson.id, e.target.value);
@@ -116,7 +141,7 @@ export function NotesBookmarksBackupModal({
                   />
                 </>
               ) : (
-                <div className="empty-state-card">Open any lesson to write notes.</div>
+                <div className="empty-state-card">{t('notesNoLesson')}</div>
               )}
             </div>
           )}
@@ -133,7 +158,7 @@ export function NotesBookmarksBackupModal({
                       className="bookmark-jump-btn"
                       onClick={() => {
                         onJumpBookmark?.(course.id, bm.lessonId, bm.stepId);
-                        onClose();
+                        handleClose();
                       }}
                     >
                       <span className="track-pill">{bm.lessonId}</span>
@@ -160,7 +185,7 @@ export function NotesBookmarksBackupModal({
                   <Download size={14} /> {t('backupExportBtn')}
                 </button>
                 <label className="btn btn-outline" style={{ cursor: 'pointer' }}>
-                  <Upload size={14} /> Import JSON (v1 / v2)
+                  <Upload size={14} /> {t('backupImportBtn')}
                   <input type="file" accept=".json,application/json" className="hidden" onChange={handleImportFile} />
                 </label>
                 <button
@@ -168,13 +193,13 @@ export function NotesBookmarksBackupModal({
                   className="btn btn-ghost"
                   style={{ color: 'var(--danger)' }}
                   onClick={() => {
-                    if (window.confirm('Clear all local progress in this browser?')) {
+                    if (window.confirm(t('backupResetConfirm'))) {
                       onResetAll?.();
-                      setBackupStatus('Local progress reset.');
+                      setBackupStatus(t('backupResetSuccess'));
                     }
                   }}
                 >
-                  <Trash2 size={14} /> Reset Local
+                  <Trash2 size={14} /> {t('backupResetBtn')}
                 </button>
               </div>
               {backupStatus && (

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play, RotateCcw, Trash2 } from 'lucide-react';
 import { fetchCourseDataset } from '../../services/courseService.js';
+import { useT } from '../../config/i18n.js';
 
 export function DomLiveStudio({
   course,
@@ -10,6 +11,7 @@ export function DomLiveStudio({
   onSaveBuffers,
   onResetBuffers,
 }) {
+  const { t } = useT();
   const [lang, setLang] = useState('js');
   const [buffers, setBuffers] = useState({ html: '', css: '', js: '' });
   const [logs, setLogs] = useState([]);
@@ -18,6 +20,7 @@ export function DomLiveStudio({
   const tokenRef = useRef(0);
   const taRef = useRef(null);
   const lnRef = useRef(null);
+  const iframeRef = useRef(null);
 
   useEffect(() => {
     if (!template) return;
@@ -33,6 +36,7 @@ export function DomLiveStudio({
   useEffect(() => {
     const onMsg = (e) => {
       const msg = e.data;
+      if (e.source !== iframeRef.current?.contentWindow) return;
       if (!msg || msg.source !== 'dev-hub-dom-preview' || msg.token !== tokenRef.current) return;
       setLogs((prev) => [...prev, { level: msg.level || 'log', text: msg.text }]);
     };
@@ -99,7 +103,7 @@ try { ${safeJs} } catch (err) { console.error(err.name + ': ' + err.message); }
         </div>
         <div className="dom-studio-actions">
           <button type="button" className="btn btn-success btn-sm" onClick={() => runPreview(buffers)}>
-            <Play size={14} /> Run Preview (Ctrl+Enter)
+            <Play size={14} /> {t('domRunPreview')} (Ctrl+Enter)
           </button>
           <button
             type="button"
@@ -111,7 +115,7 @@ try { ${safeJs} } catch (err) { console.error(err.name + ': ' + err.message); }
               runPreview(resetBuf);
             }}
           >
-            <RotateCcw size={14} /> Reset
+            <RotateCcw size={14} /> {t('domResetTemplate')}
           </button>
         </div>
       </div>
@@ -154,18 +158,18 @@ try { ${safeJs} } catch (err) { console.error(err.name + ': ' + err.message); }
         </div>
 
         <div className="dom-preview-pane">
-          <div className="console-header"><span>Live Preview</span></div>
-          <iframe className="dom-preview-iframe" sandbox="allow-scripts" title="DOM Live Preview" srcDoc={srcdoc} />
+          <div className="console-header"><span>{t('domPreviewLabel')}</span></div>
+          <iframe ref={iframeRef} className="dom-preview-iframe" sandbox="allow-scripts" title="DOM Live Preview" srcDoc={srcdoc} />
           <div className="dom-mini-console">
             <div className="console-header">
-              <span>Preview Console</span>
+              <span>{t('domPreviewConsole')}</span>
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => setLogs([])}>
                 <Trash2 size={13} />
               </button>
             </div>
             <div className="console-output">
               {logs.length === 0 ? (
-                <div className="console-placeholder">Console output từ preview hiển thị ở đây.</div>
+                <div className="console-placeholder">{t('domPreviewEmpty')}</div>
               ) : (
                 logs.map((l, i) => (
                   <div key={i} className={`console-line ${l.level}`}>{l.text}</div>

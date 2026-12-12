@@ -3,10 +3,15 @@ import { isCloudEnabled, supabase } from '../config/supabase.js';
 import { useLearningStore } from './useLearningStore.js';
 import {
   clearGuestDraftStorage,
+  clearPendingGuestState,
   fetchCloudSnapshot,
+  flushPendingSyncs,
   mergeGuestIntoCloud,
   readUnmergedGuestState,
+  setSyncStatusListener,
 } from '../services/syncService.js';
+
+let authSubscription = null;
 
 export const useAuthStore = create((set, get) => ({
   user: null,
@@ -16,9 +21,13 @@ export const useAuthStore = create((set, get) => ({
   authError: null,
 
   initAuth: async () => {
+    setSyncStatusListener((status) => {
+      useLearningStore.getState().setSyncStatus(status);
+    });
+
     if (!isCloudEnabled || !supabase) {
       set({ loading: false });
-      return;
+      return () => {};
     }
 
     const { data } = await supabase.auth.getSession();
@@ -28,15 +37,29 @@ export const useAuthStore = create((set, get) => ({
       set({ loading: false });
     }
 
-    supabase.auth.onAuthStateChange(async (event, session) => {
-      if (event === 'SIGNED_IN' && session?.user) {
-        await get().handleSignedInUser(session.user);
-      } else if (event === 'SIGNED_OUT') {
-        const prevUid = get().user?.id || null;
-        useLearningStore.getState().switchNamespace(null, prevUid);
-        set({ user: null, profile: null, pendingGuestMerge: null, loading: false });
-      }
+    if (authSubscription) {
+      authSubscription.unsubscribe();
+      authSubscription = null;
+    }
+
+    // Avoid async Supabase calls directly inside onAuthStateChange callback (deadlock risk)
+    const { data: listenerData } = supabase.auth.onAuthStateChange((event, session) => {
+      setTimeout(() => {
+        if (event === 'SIGNED_IN' && session?.user) {
+          get().handleSignedInUser(session.user);
+        } else if (event === 'SIGNED_OUT') {
+          const prevUid = get().user?.id || null;
+          useLearningStore.getState().switchNamespace(null, prevUid);
+          set({ user: null, profile: null, pendingGuestMerge: null, loading: false });
+        }
+      }, 0);
     });
+
+    authSubscription = listenerData?.subscription || null;
+    return () => {
+      authSubscription?.unsubscribe();
+      authSubscription = null;
+    };
   },
 
   handleSignedInUser: async (user) => {
@@ -46,12 +69,16 @@ export const useAuthStore = create((set, get) => ({
       const snapshot = await fetchCloudSnapshot(user.id);
       if (snapshot) {
         useLearningStore.getState().hydrateFromCloudSnapshot(snapshot);
+      } else {
+        useLearningStore.getState().setSyncStatus('offline');
       }
       set({
         user,
         profile: snapshot?.profile || null,
         loading: false,
-        pendingGuestMerge: guestDraft ? { guestState: guestDraft, cloudSnapshot: snapshot } : null,
+        authError: null,
+        pendingGuestMerge:
+          guestDraft && snapshot ? { guestState: guestDraft, cloudSnapshot: snapshot } : null,
       });
     } catch (err) {
       set({ user, loading: false, authError: err.message });
@@ -74,6 +101,7 @@ export const useAuthStore = create((set, get) => ({
 
   discardGuestMerge: () => {
     clearGuestDraftStorage();
+    clearPendingGuestState();
     set({ pendingGuestMerge: null });
   },
 
@@ -91,7 +119,10 @@ export const useAuthStore = create((set, get) => ({
     if (!supabase) return;
     set({ authError: null });
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) throw error;
+    if (error) {
+      set({ authError: error.message });
+      throw error;
+    }
   },
 
   signUpWithEmail: async (email, password, displayName) => {
@@ -100,15 +131,22 @@ export const useAuthStore = create((set, get) => ({
     const { error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { full_name: displayName || 'Learner' } },
+      options: {
+        data: { full_name: displayName || 'Learner' },
+        emailRedirectTo: window.location.origin,
+      },
     });
-    if (error) throw error;
+    if (error) {
+      set({ authError: error.message });
+      throw error;
+    }
   },
 
   signOut: async () => {
     const prevUid = get().user?.id || null;
+    await flushPendingSyncs();
     if (supabase) await supabase.auth.signOut();
     useLearningStore.getState().switchNamespace(null, prevUid);
-    set({ user: null, profile: null, pendingGuestMerge: null });
+    set({ user: null, profile: null, pendingGuestMerge: null, authError: null });
   },
 }));

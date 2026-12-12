@@ -1,8 +1,22 @@
 {
   "version": 2,
-  "buildCommand": "cd client && npm install && npm run build",
+  "buildCommand": "cd client && npm ci && npm run build",
   "outputDirectory": "client/dist",
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/courses/:courseId", "destination": "/index.html" },
+    { "source": "/courses/:courseId/lessons/:lessonId", "destination": "/index.html" },
+    { "source": "/courses/:courseId/capstone", "destination": "/index.html" },
+    { "source": "/leaderboard", "destination": "/index.html" },
+    { "source": "/review", "destination": "/index.html" },
+    { "source": "/profile", "destination": "/index.html" }
   ]
 }

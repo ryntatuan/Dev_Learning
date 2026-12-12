@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Award, Coins, ShoppingBag } from 'lucide-react';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { BADGE_CATALOG, SHOP_ITEMS } from '../config/gamificationRules.js';
+import { BADGE_CATALOG, getTitleDisplayName, SHOP_ITEMS } from '../config/gamificationRules.js';
 import { fetchRegistry } from '../services/courseService.js';
 import { rpcPurchaseShopItem, updateProfileDisplay } from '../services/rpcService.js';
 import { useAuthStore } from '../store/useAuthStore.js';
@@ -22,6 +22,7 @@ export function ShopProfilePage() {
   const activeTitle = useLearningStore((s) => s.activeTitle);
   const setActiveTitle = useLearningStore((s) => s.setActiveTitle);
   const purchaseLocalItem = useLearningStore((s) => s.purchaseLocalItem);
+  const applyServerPurchase = useLearningStore((s) => s.applyServerPurchase);
 
   const [registry, setRegistry] = useState([]);
   const [shopMsg, setShopMsg] = useState('');
@@ -45,19 +46,23 @@ export function ShopProfilePage() {
     setShopMsg('');
     if (user) {
       try {
-        await rpcPurchaseShopItem(item.code);
+        const rpcRes = await rpcPurchaseShopItem(item.code);
+        if (rpcRes) {
+          applyServerPurchase(rpcRes);
+          setShopMsg(t('shopPurchased', { name: item.name }));
+        }
       } catch (err) {
-        setShopMsg(err.message || 'Purchase failed.');
-        return;
+        setShopMsg(err.message || t('shopPurchaseFailed'));
       }
+      return;
     }
     const res = purchaseLocalItem(item.code);
     if (!res.ok) setShopMsg(res.error);
-    else setShopMsg(`Purchased: ${item.name}!`);
+    else setShopMsg(t('shopPurchased', { name: item.name }));
   };
 
-  const handleEquipTitle = async (code, name) => {
-    setActiveTitle(name);
+  const handleEquipTitle = async (code) => {
+    setActiveTitle(code);
     if (user) {
       try {
         await updateProfileDisplay({ activeTitle: code });
@@ -90,10 +95,12 @@ export function ShopProfilePage() {
           </div>
           <div className="hub-kpi-card">
             <div className="hub-kpi-label">{t('shopEquipped')}</div>
-            <div className="hub-kpi-value" style={{ fontSize: '1.15rem', marginTop: 8 }}>{activeTitle}</div>
+            <div className="hub-kpi-value" style={{ fontSize: '1.15rem', marginTop: 8 }}>
+              {getTitleDisplayName(activeTitle)}
+            </div>
           </div>
           <div className="hub-kpi-card">
-            <div className="hub-kpi-label">Streak Freezes</div>
+            <div className="hub-kpi-label">{t('shopStreakFreezes')}</div>
             <div className="hub-kpi-value">{stats?.streak_freezes || 0} / 2</div>
           </div>
         </div>
@@ -124,7 +131,7 @@ export function ShopProfilePage() {
           <div className="courses-grid">
             {SHOP_ITEMS.map((item) => {
               const owned = item.kind === 'title' && inventory.includes(item.code);
-              const equipped = activeTitle === item.name;
+              const equipped = activeTitle === item.code || activeTitle === item.name;
               const desc = uiLang === 'vi' && item.descriptionVi ? item.descriptionVi : item.description;
               return (
                 <div key={item.code} className="course-card">
@@ -139,7 +146,7 @@ export function ShopProfilePage() {
                         type="button"
                         className="btn btn-outline btn-sm"
                         disabled={equipped}
-                        onClick={() => handleEquipTitle(item.code, item.name)}
+                        onClick={() => handleEquipTitle(item.code)}
                       >
                         {equipped ? t('shopEquipped') : t('shopEquip')}
                       </button>
@@ -157,10 +164,10 @@ export function ShopProfilePage() {
 
         <section className="section-card" style={{ marginTop: 20 }}>
           <h3 style={{ marginTop: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Award size={18} /> Badges ({achievements.length})
+            <Award size={18} /> {t('shopBadgesTitle')} ({achievements.length})
           </h3>
           {achievements.length === 0 ? (
-            <p className="quiz-sub">Complete your first lesson or 7-day streak to unlock badges.</p>
+            <p className="quiz-sub">{t('shopBadgesEmpty')}</p>
           ) : (
             <div className="courses-grid">
               {achievements.map((a) => {

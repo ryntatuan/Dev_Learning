@@ -1,0 +1,1038 @@
+{
+  "nr-01-intro-nextjs": [
+    {
+      "id": "nr-01-intro-nextjs-q1",
+      "question": "Which three core production features does Next.js add on top of React?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only CSS styling"
+        },
+        {
+          "id": "b",
+          "text": "Built-in page pre-rendering, file-based routing, and fullstack API routes"
+        },
+        {
+          "id": "c",
+          "text": "SQL database hosting only"
+        },
+        {
+          "id": "d",
+          "text": "Mobile iOS compilation"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Next.js extends React with pre-rendering (SSG/ISR/SSR), file routing, and API routes."
+    },
+    {
+      "id": "nr-01-intro-nextjs-q2",
+      "question": "Why does Next.js improve SEO compared to a pure client-side React SPA?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It hides HTML from bots"
+        },
+        {
+          "id": "b",
+          "text": "It delivers pre-rendered HTML containing actual page content on the very first response"
+        },
+        {
+          "id": "c",
+          "text": "It removes JavaScript"
+        },
+        {
+          "id": "d",
+          "text": "It compresses images to BMP"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Search crawlers immediately read pre-rendered HTML without waiting for client fetch waterfalls."
+    },
+    {
+      "id": "nr-01-intro-nextjs-q3",
+      "question": "Where do static public files (like `/images/logo.png`) live in a Next.js project?",
+      "options": [
+        {
+          "id": "a",
+          "text": "src/assets/"
+        },
+        {
+          "id": "b",
+          "text": "public/"
+        },
+        {
+          "id": "c",
+          "text": "pages/api/"
+        },
+        {
+          "id": "d",
+          "text": "styles/"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Files inside `public/` are served directly from the root `/` path."
+    }
+  ],
+  "nr-02-react-refresher": [
+    {
+      "id": "nr-02-react-refresher-q1",
+      "question": "Why should you pass a callback `setCount(prev => prev + 1)` when new React state depends on old state?",
+      "options": [
+        {
+          "id": "a",
+          "text": "React forbids numbers in useState"
+        },
+        {
+          "id": "b",
+          "text": "It guarantees you always compute from the latest queued state snapshot rather than a stale closure"
+        },
+        {
+          "id": "c",
+          "text": "It skips re-rendering"
+        },
+        {
+          "id": "d",
+          "text": "It persists to localStorage"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Functional state updaters avoid stale closure races during batched updates."
+    },
+    {
+      "id": "nr-02-react-refresher-q2",
+      "question": "What is the main benefit of CSS Modules (`Card.module.css`) in React & Next.js?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Global cascade conflicts are prevented by automatically scoping class names uniquely per component"
+        },
+        {
+          "id": "b",
+          "text": "They execute SQL queries"
+        },
+        {
+          "id": "c",
+          "text": "They replace HTML"
+        },
+        {
+          "id": "d",
+          "text": "They disable Flexbox"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "CSS Modules hash class names locally so styles never leak across unrelated components."
+    },
+    {
+      "id": "nr-02-react-refresher-q3",
+      "question": "What happens if you fetch data directly inside `useEffect(() => { fetch(...).then(setData); })` WITHOUT a dependency array?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Runs once on mount"
+        },
+        {
+          "id": "b",
+          "text": "Triggers an infinite re-render & fetch loop on every state update"
+        },
+        {
+          "id": "c",
+          "text": "Never executes"
+        },
+        {
+          "id": "d",
+          "text": "Throws a syntax error"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Omitting the dependency array runs the effect after every render; pass `[]` to run once on mount."
+    }
+  ],
+  "nr-03-file-routing": [
+    {
+      "id": "nr-03-file-routing-q1",
+      "question": "Which file path in Next.js Pages Router matches `/blog/2026/12/intro` as a catch-all route?",
+      "options": [
+        {
+          "id": "a",
+          "text": "pages/blog/[slug].js"
+        },
+        {
+          "id": "b",
+          "text": "pages/blog/[...slug].js"
+        },
+        {
+          "id": "c",
+          "text": "pages/blog/slug.js"
+        },
+        {
+          "id": "d",
+          "text": "pages/blog/*.js"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The `[...slug].js` spread syntax captures any number of nested segments into `router.query.slug` array."
+    },
+    {
+      "id": "nr-03-file-routing-q2",
+      "question": "Why is `<Link href=\"/about\">` preferred over `<a href=\"/about\">` for internal Next.js routes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`<Link>` performs client-side transitions without full-page reload and preserves app state"
+        },
+        {
+          "id": "b",
+          "text": "`<a>` is invalid in JSX"
+        },
+        {
+          "id": "c",
+          "text": "`<Link>` executes SQL"
+        },
+        {
+          "id": "d",
+          "text": "`<a>` cannot style text"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Next.js `<Link>` prefetches code chunks and transitions client-side instantaneously."
+    },
+    {
+      "id": "nr-03-file-routing-q3",
+      "question": "How do you create a custom 404 page in Next.js Pages Router?",
+      "options": [
+        {
+          "id": "a",
+          "text": "pages/not-found.html"
+        },
+        {
+          "id": "b",
+          "text": "pages/404.js"
+        },
+        {
+          "id": "c",
+          "text": "public/404.json"
+        },
+        {
+          "id": "d",
+          "text": "pages/api/404.js"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Next.js automatically serves `pages/404.js` statically for unmatched routes."
+    }
+  ],
+  "nr-04-project-routing": [
+    {
+      "id": "nr-04-project-routing-q1",
+      "question": "Where should a shared `<Layout>` component (wrapping header + navigation) be placed so it persists across all pages?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inside every individual button"
+        },
+        {
+          "id": "b",
+          "text": "Inside `pages/_app.js` wrapping `<Component {...pageProps} />`"
+        },
+        {
+          "id": "c",
+          "text": "Inside `public/`"
+        },
+        {
+          "id": "d",
+          "text": "Inside `pages/api/`"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Wrapping `<Component />` in `_app.js` applies one unified layout across every route."
+    },
+    {
+      "id": "nr-04-project-routing-q2",
+      "question": "How do you navigate programmatically after submitting a filter form in Next.js Pages Router?",
+      "options": [
+        {
+          "id": "a",
+          "text": "window.reload()"
+        },
+        {
+          "id": "b",
+          "text": "router.push(`/events/${year}/${month}`)"
+        },
+        {
+          "id": "c",
+          "text": "next.redirect()"
+        },
+        {
+          "id": "d",
+          "text": "document.write()"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`useRouter().push()` triggers a smooth client-side navigation to the target URL."
+    },
+    {
+      "id": "nr-04-project-routing-q3",
+      "question": "Why must numeric segments from `router.query.slug` be validated before querying events?",
+      "options": [
+        {
+          "id": "a",
+          "text": "URL segments are always strings and users can type arbitrary invalid paths like `/events/abc/99`"
+        },
+        {
+          "id": "b",
+          "text": "Numbers cannot exist in URLs"
+        },
+        {
+          "id": "c",
+          "text": "React converts strings to NaN automatically"
+        },
+        {
+          "id": "d",
+          "text": "JSON forbids integers"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Always parse with `Number()` and check bounds (`1..12`) before rendering filtered results."
+    }
+  ],
+  "nr-05-prerendering-data": [
+    {
+      "id": "nr-05-prerendering-data-q1",
+      "question": "When does `getStaticProps` execute in production?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inside the user browser on every click"
+        },
+        {
+          "id": "b",
+          "text": "At build time on the server (and optionally in the background via ISR `revalidate`)"
+        },
+        {
+          "id": "c",
+          "text": "Only on 404 errors"
+        },
+        {
+          "id": "d",
+          "text": "Inside CSS files"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`getStaticProps` is stripped from client bundles and runs exclusively on the server."
+    },
+    {
+      "id": "nr-05-prerendering-data-q2",
+      "question": "What does returning `revalidate: 60` from `getStaticProps` enable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Client polling every 60ms"
+        },
+        {
+          "id": "b",
+          "text": "Incremental Static Regeneration (ISR) — regenerating a static page at most once per 60 seconds on incoming traffic"
+        },
+        {
+          "id": "c",
+          "text": "Disabling caching"
+        },
+        {
+          "id": "d",
+          "text": "Server shutdown after 60s"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "ISR combines static CDN speed with automatic background freshness updates."
+    },
+    {
+      "id": "nr-05-prerendering-data-q3",
+      "question": "When must you use `getServerSideProps` instead of `getStaticProps`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For a static marketing About page"
+        },
+        {
+          "id": "b",
+          "text": "When you need access to the incoming HTTP `req`/`res` (e.g., auth cookies) or fresh data on every single request"
+        },
+        {
+          "id": "c",
+          "text": "When rendering an SVG icon"
+        },
+        {
+          "id": "d",
+          "text": "When using CSS Modules"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`getServerSideProps` runs on every request with access to request headers and cookies."
+    }
+  ],
+  "nr-06-project-prerendering": [
+    {
+      "id": "nr-06-project-prerendering-q1",
+      "question": "What should `getStaticProps` return if a requested dynamic `[eventId]` does not exist in the database?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`{ props: null }`"
+        },
+        {
+          "id": "b",
+          "text": "`{ notFound: true }`"
+        },
+        {
+          "id": "c",
+          "text": "`throw \"404\"`"
+        },
+        {
+          "id": "d",
+          "text": "`return false`"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Returning `{ notFound: true }` cleanly renders the 404 page with HTTP 404 status."
+    },
+    {
+      "id": "nr-06-project-prerendering-q2",
+      "question": "Why is pre-generating only featured event IDs in `getStaticPaths` with `fallback: \"blocking\"` a good optimization?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It deletes non-featured events"
+        },
+        {
+          "id": "b",
+          "text": "It keeps build times fast while generating long-tail pages on demand and caching them afterwards"
+        },
+        {
+          "id": "c",
+          "text": "It forces client-side rendering only"
+        },
+        {
+          "id": "d",
+          "text": "It disables SEO"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "On-demand ISR balances fast CI builds with full SEO HTML for every event page."
+    },
+    {
+      "id": "nr-06-project-prerendering-q3",
+      "question": "Why might you combine `getStaticProps` initial data with client-side `useSWR`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To duplicate network calls unnecessarily"
+        },
+        {
+          "id": "b",
+          "text": "To serve instant SEO-friendly HTML immediately while refreshing live changing metrics in the browser"
+        },
+        {
+          "id": "c",
+          "text": "Because `useSWR` replaces React"
+        },
+        {
+          "id": "d",
+          "text": "To remove TypeScript"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Hybrid pre-rendering + SWR gives both fast initial paint and real-time freshness."
+    }
+  ],
+  "nr-07-optimizing-nextjs": [
+    {
+      "id": "nr-07-optimizing-nextjs-q1",
+      "question": "What is the purpose of `pages/_document.js`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Handling REST POST requests"
+        },
+        {
+          "id": "b",
+          "text": "Customizing the outer HTML document structure (`<Html>`, `<Head>`, `<Main>`, `<NextScript>`) on the server"
+        },
+        {
+          "id": "c",
+          "text": "Managing React Context state"
+        },
+        {
+          "id": "d",
+          "text": "Storing user sessions"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`_document.js` augments the base HTML document (e.g. `lang=\"en\"` and portal mount `<div>`s)."
+    },
+    {
+      "id": "nr-07-optimizing-nextjs-q2",
+      "question": "Which optimization does `next/image` perform automatically?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Converts images to modern WebP/AVIF, generates responsive sizes, lazy-loads, and prevents layout shift"
+        },
+        {
+          "id": "b",
+          "text": "Stores images in localStorage"
+        },
+        {
+          "id": "c",
+          "text": "Removes alt attributes"
+        },
+        {
+          "id": "d",
+          "text": "Disables browser caching"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The Next.js `<Image>` component dramatically reduces image payload bytes and CLS."
+    },
+    {
+      "id": "nr-07-optimizing-nextjs-q3",
+      "question": "If both `_app.js` and a child page render `<Head><title>...</title></Head>`, which title wins?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both concatenate together"
+        },
+        {
+          "id": "b",
+          "text": "The more specific child page `<title>` overrides the default in `_app.js`"
+        },
+        {
+          "id": "c",
+          "text": "Neither renders"
+        },
+        {
+          "id": "d",
+          "text": "Build fails"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Next.js deduplicates `<Head>` tags cleanly using the innermost page definition."
+    }
+  ],
+  "nr-08-api-routes": [
+    {
+      "id": "nr-08-api-routes-q1",
+      "question": "Is code inside `pages/api/*.js` ever included in the client-side browser JavaScript bundle?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, always"
+        },
+        {
+          "id": "b",
+          "text": "No — API routes run exclusively on the server/serverless runtime"
+        },
+        {
+          "id": "c",
+          "text": "Only on GET requests"
+        },
+        {
+          "id": "d",
+          "text": "Only in development"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "API routes stay 100% server-side, making them safe for DB queries and private keys."
+    },
+    {
+      "id": "nr-08-api-routes-q2",
+      "question": "Why should `getStaticProps` NOT `fetch()` your own `/api/...` route during build?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because the server may not be running at build time; import and call the shared server logic directly instead"
+        },
+        {
+          "id": "b",
+          "text": "Fetch does not exist in Node"
+        },
+        {
+          "id": "c",
+          "text": "API routes cannot return JSON"
+        },
+        {
+          "id": "d",
+          "text": "Next.js forbids imports"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Sharing a helper module between `getStaticProps` and `pages/api/` avoids fragile loopback HTTP calls."
+    },
+    {
+      "id": "nr-08-api-routes-q3",
+      "question": "How do you read a dynamic segment from `pages/api/feedback/[feedbackId].js`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "req.body.feedbackId"
+        },
+        {
+          "id": "b",
+          "text": "req.query.feedbackId"
+        },
+        {
+          "id": "c",
+          "text": "res.params.feedbackId"
+        },
+        {
+          "id": "d",
+          "text": "window.location"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Next.js exposes dynamic API route segments on `req.query`."
+    }
+  ],
+  "nr-09-project-api-mongodb": [
+    {
+      "id": "nr-09-project-api-mongodb-q1",
+      "question": "Why must API routes validate email/name/text on the server even when the React form already validates them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "React forms cannot check strings"
+        },
+        {
+          "id": "b",
+          "text": "Anyone can send raw HTTP requests via curl/Postman bypassing browser UI validation"
+        },
+        {
+          "id": "c",
+          "text": "MongoDB only accepts empty strings"
+        },
+        {
+          "id": "d",
+          "text": "HTTP 201 requires it"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Server-side validation is the real security boundary against malformed or malicious payloads."
+    },
+    {
+      "id": "nr-09-project-api-mongodb-q2",
+      "question": "Which HTTP status code cleanly signals invalid user input on a `POST` API route?",
+      "options": [
+        {
+          "id": "a",
+          "text": "200 OK"
+        },
+        {
+          "id": "b",
+          "text": "422 Unprocessable Entity (or 400 Bad Request)"
+        },
+        {
+          "id": "c",
+          "text": "201 Created"
+        },
+        {
+          "id": "d",
+          "text": "301 Moved Permanently"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Returning 400/422 distinguishes client validation errors from 500 server/DB outages."
+    },
+    {
+      "id": "nr-09-project-api-mongodb-q3",
+      "question": "How do you sort MongoDB comments newest-first using the default ObjectId?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`.sort({ _id: 1 })`"
+        },
+        {
+          "id": "b",
+          "text": "`.sort({ _id: -1 })`"
+        },
+        {
+          "id": "c",
+          "text": "`.reverse()`"
+        },
+        {
+          "id": "d",
+          "text": "`.orderBy(\"asc\")`"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "MongoDB `_id` embeds a timestamp prefix, so descending `-1` returns newest comments first."
+    }
+  ],
+  "nr-10-react-context": [
+    {
+      "id": "nr-10-react-context-q1",
+      "question": "What problem does React Context solve for app-wide UI notifications?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eliminates prop-drilling notification callbacks through every intermediate component"
+        },
+        {
+          "id": "b",
+          "text": "Replaces MongoDB"
+        },
+        {
+          "id": "c",
+          "text": "Compiles CSS"
+        },
+        {
+          "id": "d",
+          "text": "Handles server routing"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Context lets any deeply nested component trigger a global banner rendered once in `<Layout>`."
+    },
+    {
+      "id": "nr-10-react-context-q2",
+      "question": "Why should the `useEffect` auto-dismiss timer return `() => clearTimeout(timer)`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To cancel stale timers if the notification changes or component unmounts early"
+        },
+        {
+          "id": "b",
+          "text": "Because `setTimeout` is synchronous"
+        },
+        {
+          "id": "c",
+          "text": "To keep the banner open forever"
+        },
+        {
+          "id": "d",
+          "text": "To reload the page"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Cleaning up timers prevents memory leaks and prevents a previous timer from dismissing a newer toast."
+    },
+    {
+      "id": "nr-10-react-context-q3",
+      "question": "Which notification status should stay visible until the async request finishes instead of auto-hiding?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`success`"
+        },
+        {
+          "id": "b",
+          "text": "`pending`"
+        },
+        {
+          "id": "c",
+          "text": "`error`"
+        },
+        {
+          "id": "d",
+          "text": "All of them"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`pending` indicates work in progress and transitions to `success` or `error` once the promise settles."
+    }
+  ],
+  "nr-11-fullstack-blog": [
+    {
+      "id": "nr-11-fullstack-blog-q1",
+      "question": "Why does a Markdown blog parse `.md` files inside `getStaticProps` using Node `fs`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Browsers have direct access to server folders"
+        },
+        {
+          "id": "b",
+          "text": "Reading and parsing Markdown at build time ships lightweight pre-rendered HTML with zero runtime disk overhead"
+        },
+        {
+          "id": "c",
+          "text": "Markdown cannot run in JS"
+        },
+        {
+          "id": "d",
+          "text": "It avoids Git"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Build-time parsing produces fast static blog pages that cache effortlessly on CDNs."
+    },
+    {
+      "id": "nr-11-fullstack-blog-q2",
+      "question": "What is the purpose of `ReactDOM.createPortal` for notifications or modals?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fetches remote APIs"
+        },
+        {
+          "id": "b",
+          "text": "Renders a component DOM node into a top-level container (e.g. `#notifications`) outside parent overflow/stacking contexts"
+        },
+        {
+          "id": "c",
+          "text": "Creates a new browser tab"
+        },
+        {
+          "id": "d",
+          "text": "Compresses Markdown"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Portals keep modals/toasts cleanly positioned above nested layouts while preserving React Context/events."
+    },
+    {
+      "id": "nr-11-fullstack-blog-q3",
+      "question": "What metadata typically lives at the top of a blog Markdown file inside `---` fences?",
+      "options": [
+        {
+          "id": "a",
+          "text": "YAML frontmatter (`title`, `date`, `excerpt`, `isFeatured`, `image`)"
+        },
+        {
+          "id": "b",
+          "text": "SQL schema"
+        },
+        {
+          "id": "c",
+          "text": "Package lockfile"
+        },
+        {
+          "id": "d",
+          "text": "Binary PNG bytes"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Frontmatter cleanly separates structured post metadata from the Markdown body."
+    }
+  ],
+  "nr-12-deploying-nextjs": [
+    {
+      "id": "nr-12-deploying-nextjs-q1",
+      "question": "Which environment variable prefix exposes a value to client-side browser bundles in Next.js?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`SERVER_`"
+        },
+        {
+          "id": "b",
+          "text": "`NEXT_PUBLIC_`"
+        },
+        {
+          "id": "c",
+          "text": "`PRIVATE_`"
+        },
+        {
+          "id": "d",
+          "text": "`NODE_`"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Only variables prefixed with `NEXT_PUBLIC_` are inlined into browser JavaScript; all others remain server-only."
+    },
+    {
+      "id": "nr-12-deploying-nextjs-q2",
+      "question": "Which Next.js features require a Node/serverless host (like Vercel) rather than a pure static HTML export?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CSS Modules"
+        },
+        {
+          "id": "b",
+          "text": "API routes, `getServerSideProps`, and on-demand ISR"
+        },
+        {
+          "id": "c",
+          "text": "Static `pages/about.js`"
+        },
+        {
+          "id": "d",
+          "text": "JSX syntax"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Pure static exports serve fixed files only and cannot run server-side handlers."
+    },
+    {
+      "id": "nr-12-deploying-nextjs-q3",
+      "question": "Where should production secrets (`MONGODB_URI`, `NEXTAUTH_SECRET`) be stored when deploying from GitHub to Vercel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hardcoded in `next.config.js`"
+        },
+        {
+          "id": "b",
+          "text": "Inside Vercel Project Environment Variables (never committed to Git)"
+        },
+        {
+          "id": "c",
+          "text": "In `public/secrets.json`"
+        },
+        {
+          "id": "d",
+          "text": "In `README.md`"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Keeping secrets out of Git prevents credential leaks even in private repos."
+    }
+  ],
+  "nr-13-authentication": [
+    {
+      "id": "nr-13-authentication-q1",
+      "question": "Why must passwords be hashed with `bcryptjs` (or Argon2) before storing in MongoDB?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To make passwords shorter"
+        },
+        {
+          "id": "b",
+          "text": "So even if the database leaks, attackers cannot read plaintext user passwords"
+        },
+        {
+          "id": "c",
+          "text": "Because MongoDB rejects strings"
+        },
+        {
+          "id": "d",
+          "text": "To speed up CSS"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "One-way salted hashing protects user credentials against database compromise."
+    },
+    {
+      "id": "nr-13-authentication-q2",
+      "question": "Why is checking `getSession({ req })` inside `getServerSideProps` often better than a client-side `useEffect` redirect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It redirects before sending protected page HTML, preventing any flash of unauthorized UI"
+        },
+        {
+          "id": "b",
+          "text": "It avoids HTTP"
+        },
+        {
+          "id": "c",
+          "text": "It runs in CSS"
+        },
+        {
+          "id": "d",
+          "text": "It skips password hashing"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Server-side guards block unauthenticated access cleanly on the very first response."
+    },
+    {
+      "id": "nr-13-authentication-q3",
+      "question": "What HTTP status code should a protected API route return when no valid session exists?",
+      "options": [
+        {
+          "id": "a",
+          "text": "200 OK"
+        },
+        {
+          "id": "b",
+          "text": "401 Unauthorized"
+        },
+        {
+          "id": "c",
+          "text": "201 Created"
+        },
+        {
+          "id": "d",
+          "text": "302 Found"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`401 Unauthorized` explicitly indicates missing or invalid authentication credentials."
+    }
+  ],
+  "nr-14-summary-patterns": [
+    {
+      "id": "nr-14-summary-patterns-q1",
+      "question": "Which rendering mode best fits an authenticated user profile dashboard with private real-time data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Static Export"
+        },
+        {
+          "id": "b",
+          "text": "SSR (`getServerSideProps`) checking session on every request"
+        },
+        {
+          "id": "c",
+          "text": "Hardcoded HTML in `public/`"
+        },
+        {
+          "id": "d",
+          "text": "CSS Modules"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Private per-user data must be verified and rendered per request on the server (or fetched with auth tokens)."
+    },
+    {
+      "id": "nr-14-summary-patterns-q2",
+      "question": "Which combination powers a public catalog of 5,000 meetup detail pages with fast builds and strong SEO?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`getStaticProps` + `getStaticPaths` (pre-rendering hot pages + `fallback: \"blocking\"` + `revalidate`)"
+        },
+        {
+          "id": "b",
+          "text": "Only client-side `useEffect`"
+        },
+        {
+          "id": "c",
+          "text": "No routing"
+        },
+        {
+          "id": "d",
+          "text": "Plain `<a>` tags"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Incremental Static Regeneration with blocking fallback scales cleanly to thousands of SEO pages."
+    },
+    {
+      "id": "nr-14-summary-patterns-q3",
+      "question": "In fullstack Next.js, what is the cleanest path to submit a new Meetup form and update the database?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Connect to MongoDB directly from React `onClick`"
+        },
+        {
+          "id": "b",
+          "text": "POST validated JSON to `/api/new-meetup`, insert on the server, and redirect on `201 Created`"
+        },
+        {
+          "id": "c",
+          "text": "Write directly to `public/db.json` from the browser"
+        },
+        {
+          "id": "d",
+          "text": "Use `window.alert()`"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "API routes keep DB credentials server-side while handling validation and persistence cleanly."
+    }
+  ]
+}

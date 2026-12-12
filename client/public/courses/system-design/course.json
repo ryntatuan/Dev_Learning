@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "id": "system-design",
+  "title": "Grokking System Design",
+  "subtitle": "26 Modules • Distributed Systems Foundations & 13 Real-World Architecture Case Studies",
+  "format": "markdown",
+  "contentLang": "en",
+  "runnerType": "none",
+  "hasExercises": false,
+  "hasQuizzes": true,
+  "hasDomStudio": false,
+  "hasCapstone": false,
+  "hasGlossary": false,
+  "attribution": {
+    "author": "Grokking System Design Reference",
+    "sourceName": "Grokking-System-Design",
+    "license": "Educational Reference"
+  },
+  "tracks": [
+    {
+      "id": "sd-playbook",
+      "title": "Track 1: Interview Playbook"
+    },
+    {
+      "id": "sd-basics",
+      "title": "Track 2: Distributed Systems Basics (12)"
+    },
+    {
+      "id": "sd-designs",
+      "title": "Track 3: Real-World Case Studies (13)"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "sd-00-interview-playbook",
+      "order": 1,
+      "trackId": "sd-playbook",
+      "title": "System Design Interview Playbook",
+      "sourcePath": "lessons/interview-playbook.md",
+      "tags": [
+        "playbook",
+        "estimation",
+        "bottlenecks"
+      ]
+    },
+    {
+      "id": "sd-01-key-characteristics",
+      "order": 2,
+      "trackId": "sd-basics",
+      "title": "Key Characteristics of Distributed Systems",
+      "sourcePath": "lessons/basics/key-characteristics.md",
+      "tags": [
+        "scalability",
+        "reliability",
+        "availability"
+      ]
+    },
+    {
+      "id": "sd-02-load-balancing",
+      "order": 3,
+      "trackId": "sd-basics",
+      "title": "Load Balancing",
+      "sourcePath": "lessons/basics/load-balancing.md",
+      "tags": [
+        "load-balancer",
+        "traffic",
+        "health-check"
+      ]
+    },
+    {
+      "id": "sd-03-caching",
+      "order": 4,
+      "trackId": "sd-basics",
+      "title": "Caching & CDN Strategies",
+      "sourcePath": "lessons/basics/caching.md",
+      "tags": [
+        "caching",
+        "cdn",
+        "eviction",
+        "lru"
+      ]
+    },
+    {
+      "id": "sd-04-sharding",
+      "order": 5,
+      "trackId": "sd-basics",
+      "title": "Sharding & Data Partitioning",
+      "sourcePath": "lessons/basics/sharding.md",
+      "tags": [
+        "sharding",
+        "partitioning",
+        "hash"
+      ]
+    },
+    {
+      "id": "sd-05-indexes",
+      "order": 6,
+      "trackId": "sd-basics",
+      "title": "Database Indexes",
+      "sourcePath": "lessons/basics/indexes.md",
+      "tags": [
+        "indexes",
+        "b-tree",
+        "lookup"
+      ]
+    },
+    {
+      "id": "sd-06-proxies",
+      "order": 7,
+      "trackId": "sd-basics",
+      "title": "Forward & Reverse Proxies",
+      "sourcePath": "lessons/basics/proxies.md",
+      "tags": [
+        "proxy",
+        "reverse-proxy",
+        "collapsed-forwarding"
+      ]
+    },
+    {
+      "id": "sd-07-queues",
+      "order": 8,
+      "trackId": "sd-basics",
+      "title": "Message Queues & Async Processing",
+      "sourcePath": "lessons/basics/queues.md",
+      "tags": [
+        "queues",
+        "async",
+        "decoupling"
+      ]
+    },
+    {
+      "id": "sd-08-redundancy",
+      "order": 9,
+      "trackId": "sd-basics",
+      "title": "Redundancy & Failover",
+      "sourcePath": "lessons/basics/redundancy.md",
+      "tags": [
+        "redundancy",
+        "failover",
+        "shared-nothing"
+      ]
+    },
+    {
+      "id": "sd-09-sql-vs-nosql",
+      "order": 10,
+      "trackId": "sd-basics",
+      "title": "SQL vs. NoSQL Databases",
+      "sourcePath": "lessons/basics/sql-vs-nosql.md",
+      "tags": [
+        "sql",
+        "nosql",
+        "storage"
+      ]
+    },
+    {
+      "id": "sd-10-cap-theorem",
+      "order": 11,
+      "trackId": "sd-basics",
+      "title": "CAP Theorem, ACID & BASE",
+      "sourcePath": "lessons/basics/cap-theorem.md",
+      "tags": [
+        "cap",
+        "acid",
+        "base",
+        "consistency"
+      ]
+    },
+    {
+      "id": "sd-11-consistent-hashing",
+      "order": 12,
+      "trackId": "sd-basics",
+      "title": "Consistent Hashing",
+      "sourcePath": "lessons/basics/consistent-hashing.md",
+      "tags": [
+        "consistent-hashing",
+        "hash-ring"
+      ]
+    },
+    {
+      "id": "sd-12-client-server-comm",
+      "order": 13,
+      "trackId": "sd-basics",
+      "title": "Client-Server Communication Patterns",
+      "sourcePath": "lessons/basics/client-server-communication.md",
+      "tags": [
+        "http",
+        "polling",
+        "websockets",
+        "sse"
+      ]
+    },
+    {
+      "id": "sd-13-short-url",
+      "order": 14,
+      "trackId": "sd-designs",
+      "title": "Design a URL Shortener (TinyURL)",
+      "sourcePath": "lessons/designs/short-url.md",
+      "tags": [
+        "short-url",
+        "kgs",
+        "hashing"
+      ]
+    },
+    {
+      "id": "sd-14-pastebin",
+      "order": 15,
+      "trackId": "sd-designs",
+      "title": "Design Pastebin",
+      "sourcePath": "lessons/designs/pastebin.md",
+      "tags": [
+        "pastebin",
+        "kgs",
+        "object-storage"
+      ]
+    },
+    {
+      "id": "sd-15-instagram",
+      "order": 16,
+      "trackId": "sd-designs",
+      "title": "Design Instagram",
+      "sourcePath": "lessons/designs/instagram.md",
+      "tags": [
+        "instagram",
+        "cdn",
+        "snowflake-id",
+        "newsfeed"
+      ]
+    },
+    {
+      "id": "sd-16-dropbox",
+      "order": 17,
+      "trackId": "sd-designs",
+      "title": "Design Dropbox (Cloud Storage & Sync)",
+      "sourcePath": "lessons/designs/dropbox.md",
+      "tags": [
+        "dropbox",
+        "chunking",
+        "sync",
+        "metadata-db"
+      ]
+    },
+    {
+      "id": "sd-17-twitter",
+      "order": 18,
+      "trackId": "sd-designs",
+      "title": "Design Twitter (Microblogging & Fan-Out)",
+      "sourcePath": "lessons/designs/twitter.md",
+      "tags": [
+        "twitter",
+        "fan-out",
+        "redis",
+        "timeline"
+      ]
+    },
+    {
+      "id": "sd-18-youtube",
+      "order": 19,
+      "trackId": "sd-designs",
+      "title": "Design YouTube (Video Streaming)",
+      "sourcePath": "lessons/designs/youtube.md",
+      "tags": [
+        "youtube",
+        "cdn",
+        "transcoding",
+        "hls"
+      ]
+    },
+    {
+      "id": "sd-19-twitter-search",
+      "order": 20,
+      "trackId": "sd-designs",
+      "title": "Design Twitter Search (Inverted Index)",
+      "sourcePath": "lessons/designs/twitter-search.md",
+      "tags": [
+        "search",
+        "inverted-index",
+        "scatter-gather"
+      ]
+    },
+    {
+      "id": "sd-20-web-crawler",
+      "order": 21,
+      "trackId": "sd-designs",
+      "title": "Design a Distributed Web Crawler",
+      "sourcePath": "lessons/designs/web-crawler.md",
+      "tags": [
+        "crawler",
+        "url-frontier",
+        "bloom-filter"
+      ]
+    },
+    {
+      "id": "sd-21-facebook-newsfeed",
+      "order": 22,
+      "trackId": "sd-designs",
+      "title": "Design Facebook Newsfeed",
+      "sourcePath": "lessons/designs/facebook-newsfeed.md",
+      "tags": [
+        "newsfeed",
+        "ranking",
+        "fan-out",
+        "graph"
+      ]
+    },
+    {
+      "id": "sd-22-facebook-messenger",
+      "order": 23,
+      "trackId": "sd-designs",
+      "title": "Design Facebook Messenger (1:1 & Group Chat)",
+      "sourcePath": "lessons/designs/facebook-messenger.md",
+      "tags": [
+        "chat",
+        "websockets",
+        "hbase",
+        "presence"
+      ]
+    },
+    {
+      "id": "sd-23-yelp",
+      "order": 24,
+      "trackId": "sd-designs",
+      "title": "Design Yelp (Proximity Search)",
+      "sourcePath": "lessons/designs/yelp.md",
+      "tags": [
+        "yelp",
+        "quadtree",
+        "geohash",
+        "location"
+      ]
+    },
+    {
+      "id": "sd-24-uber-backend",
+      "order": 25,
+      "trackId": "sd-designs",
+      "title": "Design Uber Backend (Ride Matching)",
+      "sourcePath": "lessons/designs/uber-backend.md",
+      "tags": [
+        "uber",
+        "dispatch",
+        "s2-cells",
+        "real-time-location"
+      ]
+    },
+    {
+      "id": "sd-25-ticketmaster",
+      "order": 26,
+      "trackId": "sd-designs",
+      "title": "Design Ticketmaster (Concurrency & Seat Booking)",
+      "sourcePath": "lessons/designs/ticketmaster.md",
+      "tags": [
+        "ticketmaster",
+        "concurrency",
+        "locking",
+        "acid"
+      ]
+    }
+  ]
+}

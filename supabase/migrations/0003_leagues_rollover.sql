@@ -1,29 +1,32 @@
+CREATE SCHEMA IF NOT EXISTS dev_hub;
+SET search_path = dev_hub, public;
+
 -- ============================================================================
 -- 0003_leagues_rollover.sql
 -- Weekly leaderboard with (entry_id, week_key) PK, cohort support, and
 -- idempotent lazy rollover.
 -- ============================================================================
 
-CREATE TABLE IF NOT EXISTS public.league_weeks (
+CREATE TABLE IF NOT EXISTS dev_hub.league_weeks (
   week_key TEXT PRIMARY KEY,
   settled BOOLEAN NOT NULL DEFAULT FALSE,
   settled_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-ALTER TABLE public.league_weeks ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "league_weeks_select_all" ON public.league_weeks;
-CREATE POLICY "league_weeks_select_all" ON public.league_weeks FOR SELECT USING (true);
+ALTER TABLE dev_hub.league_weeks ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "league_weeks_select_all" ON dev_hub.league_weeks;
+CREATE POLICY "league_weeks_select_all" ON dev_hub.league_weeks FOR SELECT USING (true);
 
-CREATE TABLE IF NOT EXISTS public.weekly_leaderboard (
+CREATE TABLE IF NOT EXISTS dev_hub.weekly_leaderboard (
   entry_id TEXT NOT NULL,
-  week_key TEXT NOT NULL REFERENCES public.league_weeks(week_key) ON DELETE CASCADE,
-  user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,
+  week_key TEXT NOT NULL REFERENCES dev_hub.league_weeks(week_key) ON DELETE CASCADE,
+  user_id UUID REFERENCES dev_hub.profiles(id) ON DELETE CASCADE,
   cohort_id INT NOT NULL DEFAULT 1,
   tier TEXT NOT NULL CHECK (tier IN ('bronze', 'silver', 'gold', 'diamond', 'master')),
   display_name TEXT NOT NULL,
   avatar_url TEXT,
-  active_title TEXT NOT NULL DEFAULT 'Apprentice',
+  active_title TEXT NOT NULL DEFAULT 'apprentice',
   weekly_xp INT NOT NULL DEFAULT 0 CHECK (weekly_xp >= 0),
   is_bot BOOLEAN NOT NULL DEFAULT FALSE,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -32,17 +35,17 @@ CREATE TABLE IF NOT EXISTS public.weekly_leaderboard (
 );
 
 CREATE INDEX IF NOT EXISTS weekly_leaderboard_rank_idx
-  ON public.weekly_leaderboard (week_key, tier, cohort_id, weekly_xp DESC, updated_at ASC);
+  ON dev_hub.weekly_leaderboard (week_key, tier, cohort_id, weekly_xp DESC, updated_at ASC);
 
-ALTER TABLE public.weekly_leaderboard ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "weekly_leaderboard_select_all" ON public.weekly_leaderboard;
-CREATE POLICY "weekly_leaderboard_select_all" ON public.weekly_leaderboard FOR SELECT USING (true);
+ALTER TABLE dev_hub.weekly_leaderboard ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "weekly_leaderboard_select_all" ON dev_hub.weekly_leaderboard;
+CREATE POLICY "weekly_leaderboard_select_all" ON dev_hub.weekly_leaderboard FOR SELECT USING (true);
 
-CREATE OR REPLACE FUNCTION public.ensure_week_rollover(p_current_week TEXT)
+CREATE OR REPLACE FUNCTION dev_hub.ensure_week_rollover(p_current_week TEXT)
 RETURNS VOID
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, pg_temp
+SET search_path = dev_hub, public, pg_temp
 AS $$
 DECLARE
   v_prev RECORD;
@@ -56,7 +59,7 @@ BEGIN
 
   -- 1. Settle any previous unsettled weeks idempotently
   FOR v_prev IN
-    SELECT week_key FROM public.league_weeks
+    SELECT week_key FROM dev_hub.league_weeks
     WHERE week_key < p_current_week AND settled = FALSE
     ORDER BY week_key ASC
   LOOP
@@ -69,8 +72,9 @@ BEGIN
         is_bot,
         ROW_NUMBER() OVER (PARTITION BY tier, cohort_id ORDER BY weekly_xp DESC, updated_at ASC) AS rk,
         COUNT(*) OVER (PARTITION BY tier, cohort_id) AS cohort_size
-      FROM public.weekly_leaderboard
+      FROM dev_hub.weekly_leaderboard
       WHERE week_key = v_prev.week_key
+        AND is_bot = FALSE
     ),
     real_updates AS (
       SELECT
@@ -100,12 +104,12 @@ BEGIN
       FROM ranked
       WHERE is_bot = FALSE AND user_id IS NOT NULL
     )
-    UPDATE public.user_stats s
+    UPDATE dev_hub.user_stats s
     SET league_tier = r.next_tier, updated_at = now()
     FROM real_updates r
     WHERE s.user_id = r.user_id;
 
-    INSERT INTO public.user_achievements (user_id, badge_code, metadata)
+    INSERT INTO dev_hub.user_achievements (user_id, badge_code, metadata)
     SELECT
       user_id,
       'weekly_top3_' || v_prev.week_key,
@@ -114,23 +118,24 @@ BEGIN
       SELECT
         user_id, tier, is_bot, weekly_xp,
         ROW_NUMBER() OVER (PARTITION BY tier, cohort_id ORDER BY weekly_xp DESC, updated_at ASC) AS rk
-      FROM public.weekly_leaderboard
+      FROM dev_hub.weekly_leaderboard
       WHERE week_key = v_prev.week_key
+        AND is_bot = FALSE
     ) t
-    WHERE is_bot = FALSE AND user_id IS NOT NULL AND weekly_xp > 0 AND rk <= 3
+    WHERE user_id IS NOT NULL AND weekly_xp > 0 AND rk <= 3
     ON CONFLICT DO NOTHING;
 
-    UPDATE public.league_weeks
+    UPDATE dev_hub.league_weeks
     SET settled = TRUE, settled_at = now()
     WHERE week_key = v_prev.week_key;
   END LOOP;
 
   -- 2. Ensure current week exists & seed [Pacer] bots if freshly created
-  INSERT INTO public.league_weeks (week_key)
+  INSERT INTO dev_hub.league_weeks (week_key)
   VALUES (p_current_week)
   ON CONFLICT (week_key) DO NOTHING;
 
-  IF NOT EXISTS (SELECT 1 FROM public.weekly_leaderboard WHERE week_key = p_current_week AND is_bot = TRUE) THEN
+  IF NOT EXISTS (SELECT 1 FROM dev_hub.weekly_leaderboard WHERE week_key = p_current_week AND is_bot = TRUE) THEN
     FOREACH v_tier IN ARRAY v_tiers LOOP
       v_base_xp := CASE v_tier
         WHEN 'bronze' THEN 60
@@ -140,7 +145,7 @@ BEGIN
         ELSE 520
       END;
       FOR v_i IN 1..8 LOOP
-        INSERT INTO public.weekly_leaderboard (
+        INSERT INTO dev_hub.weekly_leaderboard (
           entry_id, week_key, user_id, cohort_id, tier, display_name, active_title, weekly_xp, is_bot
         )
         VALUES (
@@ -161,7 +166,7 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE FUNCTION public.sync_user_weekly_xp(
+CREATE OR REPLACE FUNCTION dev_hub.sync_user_weekly_xp(
   p_user_id UUID,
   p_week_key TEXT,
   p_xp_delta INT
@@ -169,18 +174,18 @@ CREATE OR REPLACE FUNCTION public.sync_user_weekly_xp(
 RETURNS VOID
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, pg_temp
+SET search_path = dev_hub, public, pg_temp
 AS $$
 DECLARE
-  v_prof public.profiles%ROWTYPE;
-  v_stats public.user_stats%ROWTYPE;
+  v_prof dev_hub.profiles%ROWTYPE;
+  v_stats dev_hub.user_stats%ROWTYPE;
 BEGIN
-  PERFORM public.ensure_week_rollover(p_week_key);
+  PERFORM dev_hub.ensure_week_rollover(p_week_key);
 
-  SELECT * INTO v_prof FROM public.profiles WHERE id = p_user_id;
-  SELECT * INTO v_stats FROM public.user_stats WHERE user_id = p_user_id;
+  SELECT * INTO v_prof FROM dev_hub.profiles WHERE id = p_user_id;
+  SELECT * INTO v_stats FROM dev_hub.user_stats WHERE user_id = p_user_id;
 
-  INSERT INTO public.weekly_leaderboard (
+  INSERT INTO dev_hub.weekly_leaderboard (
     entry_id, week_key, user_id, cohort_id, tier, display_name, avatar_url, active_title, weekly_xp, is_bot, updated_at
   )
   VALUES (
@@ -205,5 +210,5 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.ensure_week_rollover(TEXT) FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.sync_user_weekly_xp(UUID, TEXT, INT) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION dev_hub.ensure_week_rollover(TEXT) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION dev_hub.sync_user_weekly_xp(UUID, TEXT, INT) FROM PUBLIC, anon, authenticated;

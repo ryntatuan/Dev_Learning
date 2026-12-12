@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   fetchCourse,
@@ -9,7 +9,7 @@ import {
   fetchRegistry,
 } from '../services/courseService.js';
 import { rpcAwardLearningEvent, rpcSubmitQuizAttempt } from '../services/rpcService.js';
-import { pushCourseProgress } from '../services/syncService.js';
+import { queueCourseProgressSync } from '../services/syncService.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { useLearningStore } from '../store/useLearningStore.js';
 import { Sidebar } from '../components/layout/Sidebar.jsx';
@@ -25,6 +25,8 @@ import { DomLiveStudio } from '../components/practice/DomLiveStudio.jsx';
 import { NotesBookmarksBackupModal } from '../components/modals/NotesBookmarksBackupModal.jsx';
 import { NotFoundPage } from './NotFoundPage.jsx';
 import { useT } from '../config/i18n.js';
+
+const EMPTY_COURSE_PROGRESS = {};
 
 export function CourseLearnPage() {
   const { t } = useT();
@@ -56,48 +58,55 @@ export function CourseLearnPage() {
     autoRunSignal: 0,
   });
 
-  const storeState = useLearningStore();
-  const {
-    theme,
-    toggleTheme,
-    sidebarCollapsed,
-    toggleSidebarCollapsed,
-    viewMode,
-    setViewMode,
-    preferredLang,
-    setPreferredLang,
-    courses: coursesMap,
-    stats,
-    setCurrentLesson,
-    markStepVisited,
-    toggleLessonCompleted,
-    toggleBookmark,
-    saveNote,
-    saveCode,
-    clearSavedCode,
-    markExerciseSolved,
-    saveQuizScore,
-    awardLocalEvent,
-    recordMistakes,
-    importBackupState,
-    resetAllLocalProgress,
-  } = storeState;
+  const theme = useLearningStore((s) => s.theme);
+  const toggleTheme = useLearningStore((s) => s.toggleTheme);
+  const sidebarCollapsed = useLearningStore((s) => s.sidebarCollapsed);
+  const toggleSidebarCollapsed = useLearningStore((s) => s.toggleSidebarCollapsed);
+  const viewMode = useLearningStore((s) => s.viewMode);
+  const setViewMode = useLearningStore((s) => s.setViewMode);
+  const preferredLang = useLearningStore((s) => s.preferredLang);
+  const setPreferredLang = useLearningStore((s) => s.setPreferredLang);
+  const courseProgressRaw = useLearningStore((s) => s.courses?.[courseId]);
+  const courseProgress = courseProgressRaw || EMPTY_COURSE_PROGRESS;
+  const stats = useLearningStore((s) => s.stats);
+  const setCurrentLesson = useLearningStore((s) => s.setCurrentLesson);
+  const markStepVisited = useLearningStore((s) => s.markStepVisited);
+  const toggleLessonCompleted = useLearningStore((s) => s.toggleLessonCompleted);
+  const toggleBookmark = useLearningStore((s) => s.toggleBookmark);
+  const saveNote = useLearningStore((s) => s.saveNote);
+  const saveCode = useLearningStore((s) => s.saveCode);
+  const clearSavedCode = useLearningStore((s) => s.clearSavedCode);
+  const markExerciseSolved = useLearningStore((s) => s.markExerciseSolved);
+  const saveQuizScore = useLearningStore((s) => s.saveQuizScore);
+  const awardLocalEvent = useLearningStore((s) => s.awardLocalEvent);
+  const reconcileServerStats = useLearningStore((s) => s.reconcileServerStats);
+  const recordMistakes = useLearningStore((s) => s.recordMistakes);
+  const importBackupState = useLearningStore((s) => s.importBackupState);
+  const resetAllLocalProgress = useLearningStore((s) => s.resetAllLocalProgress);
 
-  const courseProgress = coursesMap?.[courseId] || {};
   const registryEntry = registry.find((c) => c.id === courseId);
 
-  const syncProgressToCloud = (cid) => {
-    if (!user) return;
-    const updated = useLearningStore.getState().courses?.[cid];
-    if (updated) pushCourseProgress(user.id, cid, updated).catch(() => {});
-  };
+  const syncProgressToCloud = useCallback(
+    (cid) => {
+      if (!user) return;
+      const updated = useLearningStore.getState().courses?.[cid];
+      if (updated) queueCourseProgressSync(user.id, cid, updated);
+    },
+    [user]
+  );
 
-  const triggerEventReward = (eventType, refId) => {
-    const res = awardLocalEvent(eventType, refId);
-    if (user && res.awarded) {
-      rpcAwardLearningEvent(eventType, courseId, refId).catch(() => {});
-    }
-  };
+  const triggerEventReward = useCallback(
+    (eventType, refId) => {
+      const res = awardLocalEvent(eventType, refId, courseId);
+      if (user && res.awarded) {
+        const creditsGuard = useLearningStore.getState().purchaseVersion || 0;
+        rpcAwardLearningEvent(eventType, courseId, refId)
+          .then((rpcRes) => reconcileServerStats(rpcRes, { creditsGuard }))
+          .catch(() => {});
+      }
+    },
+    [awardLocalEvent, courseId, reconcileServerStats, user]
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -259,7 +268,23 @@ export function CourseLearnPage() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  });
+  }, [activeTab, viewMode, resolvedStepIdx, steps, course, activeLesson, markStepVisited, triggerEventReward]);
+
+  const handleTryIt = useCallback(
+    (snippet) => {
+      const curStep = viewModel?.theorySteps?.[resolvedStepIdx];
+      setPlaygroundOpen(true);
+      setSandboxState((prev) => ({
+        ...prev,
+        contextKey: curStep ? `snippet:${curStep.stepId}` : 'snippet:default',
+        label: 'Snippet Try-It',
+        starterCode: snippet,
+        code: snippet,
+        autoRunSignal: prev.autoRunSignal + 1,
+      }));
+    },
+    [resolvedStepIdx, viewModel?.theorySteps]
+  );
 
   if (notFound) return <NotFoundPage />;
 
@@ -357,16 +382,7 @@ export function CourseLearnPage() {
                             toggleBookmark(course.id, entry);
                             syncProgressToCloud(course.id);
                           }}
-                          onTryIt={(snippet) => {
-                            setPlaygroundOpen(true);
-                            setSandboxState((prev) => ({
-                              ...prev,
-                              label: 'Snippet Try-It',
-                              starterCode: snippet,
-                              code: snippet,
-                              autoRunSignal: prev.autoRunSignal + 1,
-                            }));
-                          }}
+                          onTryIt={handleTryIt}
                           onGoNextLesson={handleGoNextLesson}
                         />
                       ) : (
@@ -392,7 +408,7 @@ export function CourseLearnPage() {
                               className={`mode-btn${exerciseSubMode === 'auto' ? ' active' : ''}`}
                               onClick={() => setExerciseSubMode('auto')}
                             >
-                              Auto-Grade ({lessonChallenges.length})
+                              {t('autoGradeTabTitle')} ({lessonChallenges.length})
                             </button>
                           )}
                           {lessonDomTemplate && (
@@ -401,7 +417,7 @@ export function CourseLearnPage() {
                               className={`mode-btn${exerciseSubMode === 'dom' ? ' active' : ''}`}
                               onClick={() => setExerciseSubMode('dom')}
                             >
-                              DOM Studio
+                              {t('domStudioTitle')}
                             </button>
                           )}
                           <button
@@ -444,9 +460,11 @@ export function CourseLearnPage() {
                           savedBuffers={courseProgress.savedCode?.[`${activeLesson.id}-dom`]?.code}
                           onSaveBuffers={(buf) => {
                             saveCode(course.id, `${activeLesson.id}-dom`, buf);
+                            syncProgressToCloud(course.id);
                           }}
                           onResetBuffers={() => {
                             clearSavedCode(course.id, `${activeLesson.id}-dom`);
+                            syncProgressToCloud(course.id);
                           }}
                         />
                       )}
@@ -487,7 +505,10 @@ export function CourseLearnPage() {
                           triggerEventReward('quiz_pass', `${course.id}:${activeLesson.id}`);
                         }
                         if (user) {
-                          rpcSubmitQuizAttempt(course.id, activeLesson.id, correct, total, wrongList).catch(() => {});
+                          const creditsGuard = useLearningStore.getState().purchaseVersion || 0;
+                          rpcSubmitQuizAttempt(course.id, activeLesson.id, correct, total, wrongList)
+                            .then((rpcRes) => reconcileServerStats(rpcRes, { creditsGuard }))
+                            .catch(() => {});
                         }
                         syncProgressToCloud(course.id);
                       }}
@@ -507,11 +528,17 @@ export function CourseLearnPage() {
             autoRunSignal={sandboxState.autoRunSignal}
             onChangeCode={(nextCode) => {
               setSandboxState((prev) => ({ ...prev, code: nextCode }));
-              if (course) saveCode(course.id, sandboxState.contextKey, nextCode);
+              if (course) {
+                saveCode(course.id, sandboxState.contextKey, nextCode);
+                syncProgressToCloud(course.id);
+              }
             }}
             onResetCode={(starter) => {
               setSandboxState((prev) => ({ ...prev, code: starter }));
-              if (course) clearSavedCode(course.id, sandboxState.contextKey);
+              if (course) {
+                clearSavedCode(course.id, sandboxState.contextKey);
+                syncProgressToCloud(course.id);
+              }
             }}
             onClose={() => setPlaygroundOpen(false)}
           />
@@ -522,7 +549,7 @@ export function CourseLearnPage() {
         open={notesOpen}
         course={course}
         lesson={activeLesson}
-        storeState={storeState}
+        courseProgress={courseProgress}
         onClose={() => setNotesOpen(false)}
         onSaveNote={(cid, lid, txt) => {
           saveNote(cid, lid, txt);

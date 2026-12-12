@@ -1,0 +1,296 @@
+[
+  {
+    "id": "nr-ch-01",
+    "lessonId": "nr-01-intro-nextjs",
+    "title": "Classify Render Strategy",
+    "prompt": "<p>Write <code>classifyRenderStrategy({ seoCritical, changesEveryRequest })</code> returning <code>\"CSR\"</code> if not SEO-critical, <code>\"SSR\"</code> if SEO-critical and changes every request, else <code>\"SSG\"</code>.</p>",
+    "starterCode": "function classifyRenderStrategy({ seoCritical, changesEveryRequest }) {\n  // return \"CSR\" | \"SSR\" | \"SSG\"\n}\n",
+    "solution": "function classifyRenderStrategy({ seoCritical, changesEveryRequest }) {\n  if (!seoCritical) return \"CSR\";\n  return changesEveryRequest ? \"SSR\" : \"SSG\";\n}\n",
+    "hints": [
+      "Check !seoCritical first, then ternary on changesEveryRequest."
+    ],
+    "tests": [
+      {
+        "name": "Returns SSG for static SEO pages",
+        "check": "assertEqual(classifyRenderStrategy({ seoCritical: true, changesEveryRequest: false }), \"SSG\");"
+      },
+      {
+        "name": "Returns SSR and CSR accurately",
+        "check": "assertEqual(classifyRenderStrategy({ seoCritical: true, changesEveryRequest: true }), \"SSR\"); assertEqual(classifyRenderStrategy({ seoCritical: false, changesEveryRequest: true }), \"CSR\");"
+      }
+    ]
+  },
+  {
+    "id": "nr-ch-02",
+    "lessonId": "nr-02-react-refresher",
+    "title": "Immutable Favorites Toggle",
+    "prompt": "<p>Write <code>toggleFavorite(prevList, itemId)</code> returning a <strong>new array</strong> with <code>itemId</code> removed if present or appended if absent (without mutating <code>prevList</code>).</p>",
+    "starterCode": "function toggleFavorite(prevList, itemId) {\n  \n}\n",
+    "solution": "function toggleFavorite(prevList, itemId) {\n  return prevList.includes(itemId)\n    ? prevList.filter((id) => id !== itemId)\n    : [...prevList, itemId];\n}\n",
+    "hints": [
+      "Use .filter() to remove and [...prevList, itemId] to add immutably."
+    ],
+    "tests": [
+      {
+        "name": "Adds missing item without mutating input",
+        "check": "const src = [\"a\"]; const out = toggleFavorite(src, \"b\"); assertDeepEqual(out, [\"a\", \"b\"]); assertDeepEqual(src, [\"a\"]);"
+      },
+      {
+        "name": "Removes existing item",
+        "check": "assertDeepEqual(toggleFavorite([\"a\", \"b\"], \"a\"), [\"b\"]);"
+      }
+    ]
+  },
+  {
+    "id": "nr-ch-03",
+    "lessonId": "nr-03-file-routing",
+    "title": "Catch-All Slug Parser",
+    "prompt": "<p>Write <code>parseCatchAllSegments(pathname, prefix)</code> returning an array of non-empty URL segments after <code>prefix</code> (or <code>[]</code> if pathname does not start with prefix).</p>",
+    "starterCode": "function parseCatchAllSegments(pathname, prefix = \"/blog/\") {\n  \n}\n",
+    "solution": "function parseCatchAllSegments(pathname, prefix = \"/blog/\") {\n  if (!pathname.startsWith(prefix)) return [];\n  return pathname.slice(prefix.length).split(\"/\").map((s) => s.trim()).filter(Boolean);\n}\n",
+    "hints": [
+      "Slice after prefix.length, split by \"/\", and filter(Boolean)."
+    ],
+    "tests": [
+      {
+        "name": "Splits nested catch-all segments",
+        "check": "assertDeepEqual(parseCatchAllSegments(\"/blog/2026/12/intro\", \"/blog/\"), [\"2026\", \"12\", \"intro\"]);"
+      },
+      {
+        "name": "Returns empty array on non-matching prefix",
+        "check": "assertDeepEqual(parseCatchAllSegments(\"/about\", \"/blog/\"), []);"
+      }
+    ]
+  },
+  {
+    "id": "nr-ch-04",
+    "lessonId": "nr-04-project-routing",
+    "title": "Events Year/Month Slug Filter",
+    "prompt": "<p>Write <code>filterEventsByYearMonth(events, yearStr, monthStr)</code> validating integer year & month <code>1..12</code> and returning <code>{ valid, items }</code> matching <code>YYYY-MM-DD</code> dates.</p>",
+    "starterCode": "function filterEventsByYearMonth(events, yearStr, monthStr) {\n  \n}\n",
+    "solution": "function filterEventsByYearMonth(events, yearStr, monthStr) {\n  const year = Number(yearStr);\n  const month = Number(monthStr);\n  if (!Number.isInteger(year) || !Number.isInteger(month) || month < 1 || month > 12) {\n    return { valid: false, items: [] };\n  }\n  const items = events.filter((ev) => {\n    const [y, m] = ev.date.split(\"-\").map(Number);\n    return y === year && m === month;\n  });\n  return { valid: true, items };\n}\n",
+    "hints": [
+      "Validate month >= 1 && month <= 12 before splitting ev.date on \"-\"."
+    ],
+    "tests": [
+      {
+        "name": "Filters matching year and month",
+        "check": "const evs = [{ id: 1, date: \"2026-05-10\" }, { id: 2, date: \"2026-06-01\" }]; const res = filterEventsByYearMonth(evs, \"2026\", \"5\"); assertEqual(res.valid, true); assertEqual(res.items.length, 1); assertEqual(res.items[0].id, 1);"
+      },
+      {
+        "name": "Rejects invalid month 13",
+        "check": "const res = filterEventsByYearMonth([], \"2026\", \"13\"); assertEqual(res.valid, false); assertDeepEqual(res.items, []);"
+      }
+    ]
+  },
+  {
+    "id": "nr-ch-05",
+    "lessonId": "nr-05-prerendering-data",
+    "title": "Build getStaticPaths Payload",
+    "prompt": "<p>Write <code>buildStaticPaths(ids, paramName)</code> returning <code>{ paths: [...], fallback: \"blocking\" }</code> where each path is <code>{ params: { [paramName]: String(id) } }</code>.</p>",
+    "starterCode": "function buildStaticPaths(ids, paramName = \"id\") {\n  \n}\n",
+    "solution": "function buildStaticPaths(ids, paramName = \"id\") {\n  return {\n    paths: ids.map((id) => ({ params: { [paramName]: String(id) } })),\n    fallback: \"blocking\",\n  };\n}\n",
+    "hints": [
+      "Use computed property name [paramName]: String(id)."
+    ],
+    "tests": [
+      {
+        "name": "Generates Next.js paths array with string params",
+        "check": "const out = buildStaticPaths([1, 2], \"eventId\"); assertEqual(out.fallback, \"blocking\"); assertDeepEqual(out.paths, [{ params: { eventId: \"1\" } }, { params: { eventId: \"2\" } }]);"
+      },
+      {
+        "name": "Handles empty ids array",
+        "check": "assertDeepEqual(buildStaticPaths([], \"slug\"), { paths: [], fallback: \"blocking\" });"
+      }
+    ]
+  },
+  {
+    "id": "nr-ch-06",
+    "lessonId": "nr-06-project-prerendering",
+    "title": "Normalize & Sort Events Object",
+    "prompt": "<p>Write <code>normalizeEventsObject(rawMap)</code> converting <code>{ e1: { date, title } }</code> into an array of <code>{ id, ...data }</code> sorted ascending by <code>date</code>.</p>",
+    "starterCode": "function normalizeEventsObject(rawMap) {\n  \n}\n",
+    "solution": "function normalizeEventsObject(rawMap) {\n  return Object.entries(rawMap || {})\n    .map(([id, data]) => ({ id, ...data }))\n    .sort((a, b) => a.date.localeCompare(b.date));\n}\n",
+    "hints": [
+      "Map Object.entries(rawMap) and sort using localeCompare on date."
+    ],
+    "tests": [
+      {
+        "name": "Converts and sorts events chronologically",
+        "check": "const out = normalizeEventsObject({ b: { date: \"2026-09-01\" }, a: { date: \"2026-03-01\" } }); assertEqual(out[0].id, \"a\"); assertEqual(out[1].id, \"b\");"
+      },
+      {
+        "name": "Handles null/empty map safely",
+        "check": "assertDeepEqual(normalizeEventsObject(null), []);"
+      }
+    ]
+  },
+  {
+    "id": "nr-ch-07",
+    "lessonId": "nr-07-optimizing-nextjs",
+    "title": "SEO Meta Tag Formatter",
+    "prompt": "<p>Write <code>buildSeoMeta(pageTitle, description, siteName)</code> returning <code>{ title, description }</code> with <code>description</code> trimmed and capped at 160 chars.</p>",
+    "starterCode": "function buildSeoMeta(pageTitle, description, siteName = \"Dev Events\") {\n  \n}\n",
+    "solution": "function buildSeoMeta(pageTitle, description, siteName = \"Dev Events\") {\n  const cleanTitle = (pageTitle || \"\").trim();\n  return {\n    title: cleanTitle ? `${cleanTitle} | ${siteName}` : siteName,\n    description: (description || \"\").trim().slice(0, 160),\n  };\n}\n",
+    "hints": [
+      "Use .trim().slice(0, 160) on description."
+    ],
+    "tests": [
+      {
+        "name": "Formats title with siteName suffix",
+        "check": "const m = buildSeoMeta(\"Home\", \"Welcome\", \"Hub\"); assertEqual(m.title, \"Home | Hub\"); assertEqual(m.description, \"Welcome\");"
+      },
+      {
+        "name": "Caps description at 160 chars",
+        "check": "const longStr = \"a\".repeat(220); assertEqual(buildSeoMeta(\"\", longStr, \"Hub\").description.length, 160);"
+      }
+    ]
+  },
+  {
+    "id": "nr-ch-08",
+    "lessonId": "nr-08-api-routes",
+    "title": "API Route Method Dispatcher",
+    "prompt": "<p>Write <code>routeApiHandler(method, body)</code> returning status <code>200</code> for GET, <code>201</code> for POST with valid <code>email</code> containing <code>@</code> (else <code>422</code>), and <code>405</code> for other methods.</p>",
+    "starterCode": "function routeApiHandler(method, body) {\n  \n}\n",
+    "solution": "function routeApiHandler(method, body) {\n  if (method === \"GET\") return { status: 200, json: { ok: true, items: [] } };\n  if (method === \"POST\") {\n    const email = String(body?.email || \"\").trim();\n    if (!email.includes(\"@\")) return { status: 422, json: { message: \"Invalid email\" } };\n    return { status: 201, json: { message: \"Saved\", email } };\n  }\n  return { status: 405, json: { message: \"Method Not Allowed\" } };\n}\n",
+    "hints": [
+      "Handle GET, POST (validate email), and default 405."
+    ],
+    "tests": [
+      {
+        "name": "Handles valid POST and invalid POST",
+        "check": "assertEqual(routeApiHandler(\"POST\", { email: \"a@b.com\" }).status, 201); assertEqual(routeApiHandler(\"POST\", { email: \"bad\" }).status, 422);"
+      },
+      {
+        "name": "Returns 200 on GET and 405 on DELETE",
+        "check": "assertEqual(routeApiHandler(\"GET\").status, 200); assertEqual(routeApiHandler(\"DELETE\").status, 405);"
+      }
+    ]
+  },
+  {
+    "id": "nr-ch-09",
+    "lessonId": "nr-09-project-api-mongodb",
+    "title": "Comment Input Server Validator",
+    "prompt": "<p>Write <code>validateCommentInput({ email, name, text })</code> returning <code>{ ok: true, status: 201, comment }</code> when all trimmed fields are non-empty and email includes <code>@</code>, else <code>{ ok: false, status: 422 }</code>.</p>",
+    "starterCode": "function validateCommentInput(input = {}) {\n  \n}\n",
+    "solution": "function validateCommentInput({ email, name, text } = {}) {\n  const cleanEmail = String(email || \"\").trim();\n  const cleanName = String(name || \"\").trim();\n  const cleanText = String(text || \"\").trim();\n  if (!cleanEmail || !cleanEmail.includes(\"@\") || !cleanName || !cleanText) {\n    return { ok: false, status: 422 };\n  }\n  return { ok: true, status: 201, comment: { email: cleanEmail, name: cleanName, text: cleanText } };\n}\n",
+    "hints": [
+      "Trim all three strings and verify none are empty and email has \"@\"."
+    ],
+    "tests": [
+      {
+        "name": "Accepts valid trimmed comment",
+        "check": "const r = validateCommentInput({ email: \" u@x.io \", name: \" An \", text: \" Nice! \" }); assertEqual(r.ok, true); assertEqual(r.status, 201); assertEqual(r.comment.name, \"An\");"
+      },
+      {
+        "name": "Rejects blank text or bad email",
+        "check": "assertEqual(validateCommentInput({ email: \"no-at\", name: \"An\", text: \"Hi\" }).status, 422); assertEqual(validateCommentInput({ email: \"a@b.c\", name: \"An\", text: \"   \" }).status, 422);"
+      }
+    ]
+  },
+  {
+    "id": "nr-ch-10",
+    "lessonId": "nr-10-react-context",
+    "title": "Notification Context Reducer",
+    "prompt": "<p>Write <code>notificationReducer(state, action)</code> handling <code>type: \"SHOW\"</code> (returning payload object) and <code>type: \"HIDE\"</code> (returning <code>null</code>).</p>",
+    "starterCode": "function notificationReducer(state, action) {\n  \n}\n",
+    "solution": "function notificationReducer(state, action) {\n  if (action.type === \"SHOW\") {\n    return { title: action.payload.title, message: action.payload.message, status: action.payload.status };\n  }\n  if (action.type === \"HIDE\") return null;\n  return state;\n}\n",
+    "hints": [
+      "Switch on action.type for SHOW, HIDE, and default state."
+    ],
+    "tests": [
+      {
+        "name": "SHOW sets active notification",
+        "check": "const s = notificationReducer(null, { type: \"SHOW\", payload: { title: \"OK\", message: \"Done\", status: \"success\" } }); assertEqual(s.status, \"success\");"
+      },
+      {
+        "name": "HIDE clears notification to null",
+        "check": "assertEqual(notificationReducer({ title: \"X\" }, { type: \"HIDE\" }), null);"
+      }
+    ]
+  },
+  {
+    "id": "nr-ch-11",
+    "lessonId": "nr-11-fullstack-blog",
+    "title": "Markdown Frontmatter Parser",
+    "prompt": "<p>Write <code>parseFrontmatter(rawMd)</code> parsing <code>---\\nkey: value\\n---\\nbody</code> into <code>{ data, content }</code> (converting <code>\"true\"</code>/<code>\"false\"</code> to booleans).</p>",
+    "starterCode": "function parseFrontmatter(rawMd) {\n  \n}\n",
+    "solution": "function parseFrontmatter(rawMd) {\n  const match = rawMd.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---\\r?\\n?([\\s\\S]*)$/);\n  if (!match) return { data: {}, content: rawMd.trim() };\n  const data = {};\n  for (const line of match[1].split(/\\r?\\n/)) {\n    const idx = line.indexOf(\":\");\n    if (idx === -1) continue;\n    const key = line.slice(0, idx).trim();\n    const val = line.slice(idx + 1).trim().replace(/^['\"]|['\"]$/g, \"\");\n    data[key] = val === \"true\" ? true : val === \"false\" ? false : val;\n  }\n  return { data, content: match[2].trim() };\n}\n",
+    "hints": [
+      "Match opening and closing --- lines, then split key: value pairs on the first colon."
+    ],
+    "tests": [
+      {
+        "name": "Extracts title, boolean flag, and body",
+        "check": "const r = parseFrontmatter(\"---\\ntitle: Post 1\\nisFeatured: true\\n---\\nHello\"); assertEqual(r.data.title, \"Post 1\"); assertEqual(r.data.isFeatured, true); assertEqual(r.content, \"Hello\");"
+      },
+      {
+        "name": "Handles markdown without frontmatter",
+        "check": "assertDeepEqual(parseFrontmatter(\"# Plain\"), { data: {}, content: \"# Plain\" });"
+      }
+    ]
+  },
+  {
+    "id": "nr-ch-12",
+    "lessonId": "nr-12-deploying-nextjs",
+    "title": "Split Client-Safe vs Server-Only Env Vars",
+    "prompt": "<p>Write <code>splitEnvVars(envObj)</code> returning <code>{ clientSafe, serverOnly }</code> where keys starting with <code>NEXT_PUBLIC_</code> go into <code>clientSafe</code> and all others go into <code>serverOnly</code>.</p>",
+    "starterCode": "function splitEnvVars(envObj) {\n  \n}\n",
+    "solution": "function splitEnvVars(envObj) {\n  const clientSafe = {};\n  const serverOnly = {};\n  for (const [k, v] of Object.entries(envObj || {})) {\n    if (k.startsWith(\"NEXT_PUBLIC_\")) clientSafe[k] = v;\n    else serverOnly[k] = v;\n  }\n  return { clientSafe, serverOnly };\n}\n",
+    "hints": [
+      "Iterate Object.entries(envObj) and check k.startsWith(\"NEXT_PUBLIC_\")."
+    ],
+    "tests": [
+      {
+        "name": "Separates public and secret variables",
+        "check": "const res = splitEnvVars({ NEXT_PUBLIC_URL: \"https://a.io\", DB_SECRET: \"xyz\" }); assertDeepEqual(res.clientSafe, { NEXT_PUBLIC_URL: \"https://a.io\" }); assertDeepEqual(res.serverOnly, { DB_SECRET: \"xyz\" });"
+      },
+      {
+        "name": "Handles empty object",
+        "check": "assertDeepEqual(splitEnvVars({}), { clientSafe: {}, serverOnly: {} });"
+      }
+    ]
+  },
+  {
+    "id": "nr-ch-13",
+    "lessonId": "nr-13-authentication",
+    "title": "Server-Side Route Guard Helper",
+    "prompt": "<p>Write <code>guardProtectedRoute(session, loginPath)</code> returning <code>{ redirect: { destination: loginPath, permanent: false } }</code> when <code>session?.user?.email</code> is missing, or <code>{ props: { userEmail } }</code> when present.</p>",
+    "starterCode": "function guardProtectedRoute(session, loginPath = \"/auth\") {\n  \n}\n",
+    "solution": "function guardProtectedRoute(session, loginPath = \"/auth\") {\n  if (!session || !session.user?.email) {\n    return { redirect: { destination: loginPath, permanent: false } };\n  }\n  return { props: { userEmail: session.user.email } };\n}\n",
+    "hints": [
+      "Check !session?.user?.email first."
+    ],
+    "tests": [
+      {
+        "name": "Redirects unauthenticated requests",
+        "check": "assertDeepEqual(guardProtectedRoute(null, \"/login\"), { redirect: { destination: \"/login\", permanent: false } });"
+      },
+      {
+        "name": "Passes userEmail props when signed in",
+        "check": "assertDeepEqual(guardProtectedRoute({ user: { email: \"me@dev.io\" } }), { props: { userEmail: \"me@dev.io\" } });"
+      }
+    ]
+  },
+  {
+    "id": "nr-ch-14",
+    "lessonId": "nr-14-summary-patterns",
+    "title": "Next.js Rendering Strategy Advisor",
+    "prompt": "<p>Write <code>recommendPageMode({ requiresAuth, livePerRequest, dynamicParams })</code> returning <code>\"SSR\"</code> when auth or per-request data is required, <code>\"SSG_DYNAMIC\"</code> when dynamicParams is true, else <code>\"SSG\"</code>.</p>",
+    "starterCode": "function recommendPageMode({ requiresAuth, livePerRequest, dynamicParams }) {\n  \n}\n",
+    "solution": "function recommendPageMode({ requiresAuth, livePerRequest, dynamicParams }) {\n  if (requiresAuth || livePerRequest) return \"SSR\";\n  if (dynamicParams) return \"SSG_DYNAMIC\";\n  return \"SSG\";\n}\n",
+    "hints": [
+      "Check requiresAuth || livePerRequest first, then dynamicParams."
+    ],
+    "tests": [
+      {
+        "name": "Recommends SSR for auth-protected pages",
+        "check": "assertEqual(recommendPageMode({ requiresAuth: true, livePerRequest: false, dynamicParams: true }), \"SSR\");"
+      },
+      {
+        "name": "Recommends SSG_DYNAMIC and SSG cleanly",
+        "check": "assertEqual(recommendPageMode({ requiresAuth: false, livePerRequest: false, dynamicParams: true }), \"SSG_DYNAMIC\"); assertEqual(recommendPageMode({ requiresAuth: false, livePerRequest: false, dynamicParams: false }), \"SSG\");"
+      }
+    ]
+  }
+]

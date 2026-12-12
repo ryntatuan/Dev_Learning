@@ -3,6 +3,12 @@ import DOMPurify from 'dompurify';
 import Prism from 'prismjs';
 import 'prismjs/components/prism-json';
 import 'prismjs/components/prism-bash';
+import 'prismjs/components/prism-python';
+import 'prismjs/components/prism-jsx';
+import 'prismjs/components/prism-typescript';
+import 'prismjs/components/prism-tsx';
+import 'prismjs/components/prism-sql';
+import 'prismjs/components/prism-go';
 import { courseAssetUrl } from '../config/assetUrl.js';
 
 export function slugify(text) {
@@ -26,7 +32,14 @@ export function buildStableStepId(lessonId, headingTitle, usedStepIds) {
 }
 
 export function highlightCodeHtml(code, lang = 'javascript') {
-  const normalized = lang === 'js' ? 'javascript' : lang;
+  const normalized =
+    lang === 'js'
+      ? 'javascript'
+      : lang === 'py'
+        ? 'python'
+        : lang === 'ts'
+          ? 'typescript'
+          : lang;
   const grammar = Prism.languages[normalized];
   if (grammar) {
     return Prism.highlight(code, grammar, normalized);

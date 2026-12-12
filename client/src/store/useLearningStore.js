@@ -78,8 +78,9 @@ export const useLearningStore = create(
       inventory: [], // ['title_js_ninja']
       achievements: [], // [{ badge_code, unlocked_at, metadata }]
       activityLog: {}, // { '2026-12-12': { xp: 35, actions: 3 } }
-      activeTitle: 'Apprentice',
+      activeTitle: 'apprentice',
       syncStatus: 'idle', // 'idle' | 'syncing' | 'synced' | 'offline'
+      purchaseVersion: 0,
 
       setTheme: (theme) => set({ theme }),
       toggleTheme: () => set((s) => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
@@ -254,12 +255,13 @@ export const useLearningStore = create(
         }),
 
       // Local Guest Gamification (mirrors server RPC semantics when offline/guest)
-      awardLocalEvent: (eventType, refId) => {
+      awardLocalEvent: (eventType, refId, courseId = null) => {
         const reward = REWARD_SCHEDULE[eventType];
         if (!reward) return { awarded: false };
-        const eventKey = `${eventType}::${refId}`;
         const state = get();
-        if (state.awardedRefs.includes(eventKey)) {
+        const cid = courseId || state.activeCourseId || 'js-30-days';
+        const eventKey = `${eventType}::${cid}::${refId}`;
+        if (state.awardedRefs.includes(eventKey) || state.awardedRefs.includes(`${eventType}::${refId}`)) {
           return { awarded: false, stats: state.stats };
         }
 
@@ -334,32 +336,95 @@ export const useLearningStore = create(
         if (q.chest_claimed || q.steps_done < 3 || (q.challenges_done < 1 && q.quizzes_done < 1)) {
           return false;
         }
-        const newXp = state.stats.xp + 60;
+        const chestReward = REWARD_SCHEDULE.daily_chest;
+        const newXp = state.stats.xp + chestReward.xp;
         const prevLog = state.activityLog?.[today] || { xp: 0, actions: 0 };
         set({
           dailyQuests: { ...q, chest_claimed: true },
           stats: {
             ...state.stats,
             xp: newXp,
-            credits: state.stats.credits + 25,
+            credits: state.stats.credits + chestReward.credits,
             level: computeLevelFromXp(newXp),
           },
           activityLog: {
             ...state.activityLog,
-            [today]: { xp: prevLog.xp + 60, actions: prevLog.actions + 1 },
+            [today]: { xp: prevLog.xp + chestReward.xp, actions: prevLog.actions + 1 },
           },
         });
         return true;
       },
 
+      reconcileServerStats: (serverStats, { exactCredits = false, creditsGuard = null } = {}) => {
+        if (!serverStats || typeof serverStats !== 'object') return;
+        set((state) => {
+          const creditsAreFresh =
+            creditsGuard === null || creditsGuard === (state.purchaseVersion || 0);
+          return {
+            stats: {
+              ...state.stats,
+              xp:
+                serverStats.xp !== undefined
+                  ? Math.max(state.stats.xp, serverStats.xp)
+                  : state.stats.xp,
+              credits:
+                serverStats.credits !== undefined && creditsAreFresh
+                  ? exactCredits
+                    ? serverStats.credits
+                    : Math.max(state.stats.credits, serverStats.credits)
+                  : state.stats.credits,
+              level:
+                serverStats.level !== undefined
+                  ? Math.max(state.stats.level, serverStats.level)
+                  : state.stats.level,
+              current_streak: serverStats.current_streak ?? state.stats.current_streak,
+              streak_freezes: serverStats.streak_freezes ?? state.stats.streak_freezes,
+            },
+          };
+        });
+      },
+
+      applyServerPurchase: ({ credits, streak_freezes, item_code }) => {
+        set((state) => ({
+          purchaseVersion: (state.purchaseVersion || 0) + 1,
+          stats: {
+            ...state.stats,
+            credits: credits ?? state.stats.credits,
+            streak_freezes: streak_freezes ?? state.stats.streak_freezes,
+          },
+          inventory:
+            item_code && item_code !== 'streak_freeze' && !state.inventory.includes(item_code)
+              ? [...state.inventory, item_code]
+              : state.inventory,
+        }));
+      },
+
+      markDailyChestClaimedFromServer: (serverStats) => {
+        const today = getTodayVnIso();
+        set((state) => {
+          const q = state.dailyQuests?.quest_date === today ? state.dailyQuests : getDefaultQuests(today);
+          return {
+            dailyQuests: { ...q, chest_claimed: true },
+            stats: serverStats
+              ? {
+                  ...state.stats,
+                  xp: Math.max(state.stats.xp, serverStats.xp ?? state.stats.xp),
+                  credits: Math.max(state.stats.credits, serverStats.credits ?? state.stats.credits),
+                  level: Math.max(state.stats.level, serverStats.level ?? state.stats.level),
+                }
+              : state.stats,
+          };
+        });
+      },
+
       purchaseLocalItem: (itemCode) => {
         const item = SHOP_ITEMS.find((i) => i.code === itemCode);
-        if (!item) return { ok: false, error: 'Vật phẩm không tồn tại.' };
+        if (!item) return { ok: false, error: 'Item not found.' };
         const state = get();
-        if (state.stats.credits < item.price) return { ok: false, error: 'Không đủ Credits.' };
+        if (state.stats.credits < item.price) return { ok: false, error: 'Not enough Credits.' };
 
         if (item.code === 'streak_freeze') {
-          if (state.stats.streak_freezes >= 2) return { ok: false, error: 'Đã đạt giới hạn 2 Streak Freeze.' };
+          if (state.stats.streak_freezes >= 2) return { ok: false, error: 'Max 2 Streak Freezes held.' };
           set({
             stats: {
               ...state.stats,
@@ -370,7 +435,7 @@ export const useLearningStore = create(
           return { ok: true };
         }
 
-        if (state.inventory.includes(item.code)) return { ok: false, error: 'Bạn đã sở hữu danh hiệu này.' };
+        if (state.inventory.includes(item.code)) return { ok: false, error: 'You already own this title.' };
         set({
           stats: { ...state.stats, credits: state.stats.credits - item.price },
           inventory: [...state.inventory, item.code],
@@ -459,20 +524,23 @@ export const useLearningStore = create(
         });
       },
 
-      hydrateFromCloudSnapshot: ({
-        profile,
-        stats,
-        courseRows,
-        dailyQuests,
-        mistakes,
-        inventory,
-        achievements,
-        activityLog,
-      }) =>
+      hydrateFromCloudSnapshot: (snapshot) => {
+        if (!snapshot) return;
+        const {
+          profile,
+          stats,
+          courseRows,
+          dailyQuests,
+          mistakes,
+          inventory,
+          achievements,
+          activityLog,
+        } = snapshot;
         set((state) => {
+          // Merge cloud rows with the current namespace cache so offline progress is not lost.
           const nextCourses = { ...state.courses };
           for (const row of courseRows || []) {
-            nextCourses[row.course_id] = {
+            const cloudBucket = {
               currentLessonId: row.current_lesson_id,
               completedLessons: row.completed_lessons || [],
               stepProgress: row.step_progress || {},
@@ -484,20 +552,25 @@ export const useLearningStore = create(
               savedCode: row.saved_code || {},
               capstoneMilestones: row.capstone_milestones || {},
             };
+            nextCourses[row.course_id] = mergeCourseBuckets(
+              nextCourses[row.course_id],
+              cloudBucket
+            );
           }
           return {
-            activeTitle: profile?.active_title || state.activeTitle,
-            preferredLang: profile?.preferred_lang || state.preferredLang,
+            activeTitle: profile?.active_title ?? state.activeTitle,
+            preferredLang: profile?.preferred_lang ?? state.preferredLang,
             stats: stats ? { ...DEFAULT_STATS, ...stats } : state.stats,
             courses: nextCourses,
-            dailyQuests: dailyQuests || state.dailyQuests,
-            mistakes: mistakes || state.mistakes,
-            inventory: inventory || state.inventory,
-            achievements: achievements || state.achievements,
-            activityLog: activityLog || state.activityLog,
+            dailyQuests: dailyQuests ?? state.dailyQuests,
+            mistakes: mistakes ?? state.mistakes,
+            inventory: inventory ?? state.inventory,
+            achievements: achievements ?? state.achievements,
+            activityLog: activityLog ?? state.activityLog,
             syncStatus: 'synced',
           };
-        }),
+        });
+      },
 
       resetAllLocalProgress: () =>
         set({
@@ -509,29 +582,40 @@ export const useLearningStore = create(
           inventory: [],
           achievements: [],
           activityLog: {},
-          activeTitle: 'Apprentice',
+          activeTitle: 'apprentice',
+          syncStatus: 'idle',
         }),
 
       switchNamespace: (userId, previousUserId = null) => {
         if (previousUserId && previousUserId !== userId) {
           clearUserLocalCache(previousUserId);
         }
-        activeStorageKey = getStorageKeyForUser(userId);
-        if (!userId) {
-          // Reset in-memory state from guest namespace
-          const raw = localStorage.getItem(GUEST_STORAGE_KEY);
-          if (raw) {
-            try {
-              const parsed = JSON.parse(raw);
-              if (parsed?.state) set(parsed.state);
-              return;
-            } catch {}
-          }
-          get().resetAllLocalProgress();
-        }
-      },
+        const nextKey = getStorageKeyForUser(userId);
+        activeStorageKey = nextKey;
 
-      getCourseProgress: (courseId) => getCourseBucket(get().courses, courseId),
+        const raw = localStorage.getItem(nextKey);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed?.state) {
+              set({
+                courses: {},
+                stats: { ...DEFAULT_STATS },
+                dailyQuests: getDefaultQuests(getTodayVnIso()),
+                awardedRefs: [],
+                mistakes: [],
+                inventory: [],
+                achievements: [],
+                activityLog: {},
+                activeTitle: 'apprentice',
+                ...parsed.state,
+              });
+              return;
+            }
+          } catch {}
+        }
+        get().resetAllLocalProgress();
+      },
     }),
     {
       name: GUEST_STORAGE_KEY,

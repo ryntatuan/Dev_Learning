@@ -127,7 +127,7 @@ export function QuizView({
               <div className={`quiz-explanation ${isRight ? 'ok' : 'err'}`}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                   {isRight ? <CheckCircle2 size={15} /> : <XCircle size={15} />}
-                  <strong>{isRight ? 'Correct!' : 'Incorrect — added to Mistake Notebook.'}</strong>
+                  <strong>{isRight ? t('quizAnswerCorrect') : t('quizAnswerIncorrect')}</strong>
                 </div>
                 <div>{showVi && q.explanation_vi ? q.explanation_vi : q.explanation}</div>
               </div>

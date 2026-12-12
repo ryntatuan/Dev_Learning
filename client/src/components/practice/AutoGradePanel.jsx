@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import DOMPurify from 'dompurify';
 import { CheckCircle2, Eye, Lightbulb, Play, XCircle } from 'lucide-react';
 import { SandboxRunner } from '../../engines/sandboxRunner.js';
 import { PyodideRunner } from '../../engines/pyodideRunner.js';
+import { useT } from '../../config/i18n.js';
 
 export function AutoGradePanel({
   challenges,
@@ -12,6 +14,7 @@ export function AutoGradePanel({
   onLoadSolution,
   onChallengePassed,
 }) {
+  const { t } = useT();
   const [idx, setIdx] = useState(0);
   const [revealedHints, setRevealedHints] = useState(0);
   const [testing, setTesting] = useState(false);
@@ -41,6 +44,11 @@ export function AutoGradePanel({
   const ch = challenges[idx] || challenges[0];
   const solvedSet = new Set(completedIds || []);
   const isSolved = solvedSet.has(ch.id);
+
+  const sanitizedPrompt = useMemo(
+    () => DOMPurify.sanitize(ch.prompt || ''),
+    [ch.prompt]
+  );
 
   const switchIdx = (nextIdx) => {
     if (nextIdx < 0 || nextIdx >= challenges.length) return;
@@ -92,7 +100,10 @@ export function AutoGradePanel({
             ))}
           </select>
           <span className="badge-muted">
-            {challenges.filter((c) => solvedSet.has(c.id)).length}/{challenges.length} passed
+            {t('autoGradeSolved', {
+              done: challenges.filter((c) => solvedSet.has(c.id)).length,
+              total: challenges.length,
+            })}
           </span>
         </div>
       </div>
@@ -113,20 +124,20 @@ export function AutoGradePanel({
         <div className="step-heading-row exercise-header-row">
           <div>
             <span className="step-counter-pill">
-              Challenge {idx + 1} / {challenges.length}
+              {t('autoGradeCounter', { index: idx + 1, total: challenges.length })}
             </span>
             <h2 className="step-title">{ch.title}</h2>
           </div>
           <span className={`auto-status-badge${isSolved ? ' passed' : ''}`}>
-            {isSolved ? 'Passed' : 'Pending'}
+            {isSolved ? t('autoGradePassed') : t('autoGradePending')}
           </span>
         </div>
 
-        <div className="markdown-body" dangerouslySetInnerHTML={{ __html: ch.prompt }} />
+        <div className="markdown-body" dangerouslySetInnerHTML={{ __html: sanitizedPrompt }} />
 
         <div className="auto-action-bar">
           <button type="button" className="btn btn-success" disabled={testing} onClick={handleRunTests}>
-            <Play size={14} /> {testing ? 'Running...' : 'Run & Test'}
+            <Play size={14} /> {testing ? t('sandboxRunning') : t('autoGradeRunTests')}
           </button>
           <button
             type="button"
@@ -134,18 +145,22 @@ export function AutoGradePanel({
             disabled={!ch.hints?.length || revealedHints >= ch.hints.length}
             onClick={() => setRevealedHints((n) => Math.min(ch.hints.length, n + 1))}
           >
-            <Lightbulb size={14} /> Hints ({revealedHints}/{ch.hints?.length || 0})
+            <Lightbulb size={14} />{' '}
+            {t('autoGradeHints', {
+              shown: revealedHints,
+              total: ch.hints?.length || 0,
+            })}
           </button>
           <button
             type="button"
             className="btn btn-ghost btn-sm"
             onClick={() => {
-              if (window.confirm('Load reference solution into the editor?')) {
+              if (window.confirm(t('autoGradeConfirmSolution'))) {
                 onLoadSolution?.(ch.solution);
               }
             }}
           >
-            <Eye size={14} /> Show Solution
+            <Eye size={14} /> {t('autoGradeShowSolution')}
           </button>
         </div>
 
@@ -153,7 +168,7 @@ export function AutoGradePanel({
           <div className="hints-box">
             {ch.hints.slice(0, revealedHints).map((h, i) => (
               <div key={i}>
-                <strong>Hint {i + 1}:</strong> {h}
+                <strong>{t('autoGradeHintLabel', { index: i + 1 })}</strong> {h}
               </div>
             ))}
           </div>
@@ -161,7 +176,7 @@ export function AutoGradePanel({
 
         {runtimeError && (
           <div className="test-error" style={{ marginTop: 14 }}>
-            Runtime error: {runtimeError}
+            {t('autoGradeRuntimeError')} {runtimeError}
           </div>
         )}
 
@@ -169,8 +184,8 @@ export function AutoGradePanel({
           <div className="test-results-box">
             <div className={`test-summary ${allOk ? 'all-pass' : 'has-fail'}`}>
               {allOk
-                ? 'All tests passed! Challenge completed.'
-                : `${passedCount}/${results.length} test cases passed`}
+                ? t('autoGradeAllPass')
+                : t('autoGradeSomeFail', { passed: passedCount, total: results.length })}
             </div>
             <div className="test-list">
               {results.map((r, i) => (
@@ -188,7 +203,7 @@ export function AutoGradePanel({
 
         <div className="step-footer-nav">
           <button type="button" className="btn btn-outline" disabled={idx === 0} onClick={() => switchIdx(idx - 1)}>
-            ← Previous
+            {t('autoGradePrevious')}
           </button>
           <button
             type="button"
@@ -196,7 +211,7 @@ export function AutoGradePanel({
             disabled={idx >= challenges.length - 1}
             onClick={() => switchIdx(idx + 1)}
           >
-            Next Challenge →
+            {t('autoGradeNext')}
           </button>
         </div>
       </div>

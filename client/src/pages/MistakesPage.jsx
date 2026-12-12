@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Brain, CheckCircle2, XCircle } from 'lucide-react';
+import { ArrowLeft, Brain, CheckCircle2, RefreshCw, XCircle } from 'lucide-react';
 import { useLearningStore } from '../store/useLearningStore.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { rpcAwardLearningEvent } from '../services/rpcService.js';
@@ -15,18 +15,45 @@ export function MistakesPage() {
   const mistakes = useLearningStore((s) => s.mistakes);
   const reviewMistakeLocal = useLearningStore((s) => s.reviewMistakeLocal);
   const awardLocalEvent = useLearningStore((s) => s.awardLocalEvent);
+  const reconcileServerStats = useLearningStore((s) => s.reconcileServerStats);
 
   const [chosenMap, setChosenMap] = useState({});
   const [checkedMap, setCheckedMap] = useState({});
 
   const today = getTodayVnIso();
-  const dueList = (mistakes || []).filter(
-    (m) => !m.mastered && (!m.next_review_date || m.next_review_date <= today)
+  // Keep snapshot of due IDs for this review session so answered cards stay visible with explanation
+  const [sessionIds, setSessionIds] = useState(() =>
+    (useLearningStore.getState().mistakes || [])
+      .filter((m) => !m.mastered && (!m.next_review_date || m.next_review_date <= today))
+      .map((m) => m.id)
   );
+
+  const dueNowList = useMemo(
+    () =>
+      (mistakes || []).filter(
+        (m) => !m.mastered && (!m.next_review_date || m.next_review_date <= today)
+      ),
+    [mistakes, today]
+  );
+
+  const reviewCards = useMemo(() => {
+    const idSet = new Set(sessionIds);
+    const fromSession = (mistakes || []).filter((m) => idSet.has(m.id));
+    if (fromSession.length > 0) return fromSession;
+    return dueNowList;
+  }, [mistakes, sessionIds, dueNowList]);
+
   const upcomingCount = (mistakes || []).filter((m) => !m.mastered && m.next_review_date > today).length;
   const masteredCount = (mistakes || []).filter((m) => m.mastered).length;
 
+  const handleRefreshSession = () => {
+    setChosenMap({});
+    setCheckedMap({});
+    setSessionIds(dueNowList.map((m) => m.id));
+  };
+
   const handleCheck = async (m) => {
+    if (checkedMap[m.id] !== undefined) return;
     const chosen = chosenMap[m.id];
     if (!chosen) return;
     const isCorrect = chosen === m.correct_option_id;
@@ -35,10 +62,12 @@ export function MistakesPage() {
 
     const updated = useLearningStore.getState().mistakes.find((x) => x.id === m.id);
     if (isCorrect) {
-      awardLocalEvent('mistake_review', `${m.question_id}:${today}`);
+      awardLocalEvent('mistake_review', `${m.question_id}:${today}`, m.course_id);
       if (user) {
         try {
-          await rpcAwardLearningEvent('mistake_review', m.course_id, `${m.question_id}:${today}`);
+          const creditsGuard = useLearningStore.getState().purchaseVersion || 0;
+          const rpcRes = await rpcAwardLearningEvent('mistake_review', m.course_id, `${m.question_id}:${today}`);
+          reconcileServerStats(rpcRes, { creditsGuard });
         } catch {}
       }
     }
@@ -60,17 +89,22 @@ export function MistakesPage() {
             <Brain size={16} /> {t('mistakesTitle')}
           </strong>
         </div>
-        <LanguageSwitcher />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <LanguageSwitcher />
+          <button type="button" className="btn btn-outline btn-sm" onClick={handleRefreshSession}>
+            <RefreshCw size={14} /> {t('refresh')}
+          </button>
+        </div>
       </header>
 
       <main className="hub-main" style={{ maxWidth: 820 }}>
         <div className="hub-kpis">
           <div className="hub-kpi-card">
-            <div className="hub-kpi-label">{t('mistakesFilterDue', { count: dueList.length }).split(' (')[0]}</div>
-            <div className="hub-kpi-value" style={{ color: 'var(--warning)' }}>{dueList.length}</div>
+            <div className="hub-kpi-label">{t('mistakesFilterDue', { count: dueNowList.length }).split(' (')[0]}</div>
+            <div className="hub-kpi-value" style={{ color: 'var(--warning)' }}>{dueNowList.length}</div>
           </div>
           <div className="hub-kpi-card">
-            <div className="hub-kpi-label">Upcoming</div>
+            <div className="hub-kpi-label">{t('mistakesUpcoming')}</div>
             <div className="hub-kpi-value">{upcomingCount}</div>
           </div>
           <div className="hub-kpi-card">
@@ -79,14 +113,14 @@ export function MistakesPage() {
           </div>
         </div>
 
-        {dueList.length === 0 ? (
+        {reviewCards.length === 0 ? (
           <div className="empty-state-card">
             <h3>{t('mistakesEmpty')}</h3>
             <p>{t('mistakesSub')}</p>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {dueList.map((m) => {
+            {reviewCards.map((m) => {
               const snap = m.question_snapshot || {};
               const isChecked = checkedMap[m.id] !== undefined;
               const isRight = checkedMap[m.id] === true;
@@ -97,7 +131,9 @@ export function MistakesPage() {
                 <div key={m.id} className="quiz-question-card">
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
                     <span className="track-pill">{m.course_id} • {m.lesson_id}</span>
-                    <span className="badge-muted">Stage {m.stage}/5 • {m.fail_count}x</span>
+                    <span className="badge-muted">
+                      {t('mistakesStage', { stage: m.stage, fails: m.fail_count })}
+                    </span>
                   </div>
 
                   <div className="quiz-q-title">{qText}</div>

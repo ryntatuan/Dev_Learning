@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Play, RotateCcw, Trash2, X } from 'lucide-react';
 import { SandboxRunner } from '../../engines/sandboxRunner.js';
 import { PyodideRunner } from '../../engines/pyodideRunner.js';
+import { useT } from '../../config/i18n.js';
 
 export function SandboxDrawer({
   visible,
@@ -14,8 +15,9 @@ export function SandboxDrawer({
   onResetCode,
   onClose,
 }) {
+  const { t } = useT();
   const [logs, setLogs] = useState([]);
-  const [status, setStatus] = useState({ label: 'Ready', cls: '' });
+  const [status, setStatus] = useState({ label: t('sandboxStatusReady'), cls: '' });
   const [execTime, setExecTime] = useState('');
   const [drawerWidth, setDrawerWidth] = useState(null);
 
@@ -43,7 +45,7 @@ export function SandboxDrawer({
     if (!runner) return;
 
     setLogs([]);
-    setStatus({ label: 'Running...', cls: 'running' });
+    setStatus({ label: t('sandboxStatusRunning'), cls: 'running' });
     setExecTime('');
 
     let hasOutput = false;
@@ -56,12 +58,12 @@ export function SandboxDrawer({
         if (!hasOutput) {
           setLogs((prev) => [...prev, { level: 'info', text: '✓ Executed cleanly (no console output).' }]);
         }
-        setStatus({ label: 'Done', cls: 'ok' });
+        setStatus({ label: t('sandboxStatusDone'), cls: 'ok' });
         setExecTime(`${ms} ms`);
       },
       onError: (errMsg, ms) => {
         setLogs((prev) => [...prev, { level: 'error', text: errMsg }]);
-        setStatus({ label: 'Error', cls: 'err' });
+        setStatus({ label: t('sandboxStatusError'), cls: 'err' });
         setExecTime(`${ms} ms`);
       },
     });
@@ -96,14 +98,20 @@ export function SandboxDrawer({
     <aside
       className="sandbox-drawer"
       style={drawerWidth ? { width: `${drawerWidth}px` } : undefined}
-      aria-label="Live Code Playground"
+      aria-label={t('sandboxTitle')}
     >
       <div className="sandbox-resizer" onMouseDown={startResize} title="Drag to resize" />
 
       <div className="sandbox-header">
         <div className="sandbox-title-group">
           <span className="sandbox-dot" />
-          <strong>{runnerType === 'pyodide' ? 'Python Playground' : runnerType === 'go-external' ? 'Go Snippet' : 'Live Playground'}</strong>
+          <strong>
+            {runnerType === 'pyodide'
+              ? t('sandboxPythonTitle')
+              : runnerType === 'go-external'
+                ? t('sandboxGoTitle')
+                : t('sandboxTitle')}
+          </strong>
           <span className="sandbox-context-pill">{contextLabel}</span>
           {execTime && <span className="exec-time">{execTime}</span>}
         </div>
@@ -115,7 +123,7 @@ export function SandboxDrawer({
             </button>
           ) : (
             <button type="button" className="btn btn-success btn-sm" onClick={runCode} title="Ctrl + Enter">
-              <Play size={14} /> Run
+              <Play size={14} /> {t('sandboxRun')}
             </button>
           )}
           <button
@@ -126,15 +134,15 @@ export function SandboxDrawer({
               pyRunnerRef.current?.terminate();
               onResetCode?.(starterCode || '');
               setLogs([]);
-              setStatus({ label: 'Reset', cls: '' });
+              setStatus({ label: t('sandboxStatusReset'), cls: '' });
             }}
           >
-            <RotateCcw size={14} /> Reset
+            <RotateCcw size={14} /> {t('sandboxReset')}
           </button>
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setLogs([])}>
             <Trash2 size={14} />
           </button>
-          <button type="button" className="icon-btn" aria-label="Close Playground" onClick={onClose}>
+          <button type="button" className="icon-btn" aria-label={t('closeLabel')} onClick={onClose}>
             <X size={15} />
           </button>
         </div>
@@ -142,8 +150,14 @@ export function SandboxDrawer({
 
       <div className="sandbox-editor-wrap">
         <div className="editor-label">
-          <span>{runnerType === 'pyodide' ? 'Python 3 Editor' : runnerType === 'go-external' ? 'Go Editor' : 'JavaScript Editor'}</span>
-          <span className="shortcut-hint">Ctrl + Enter to run • Tab = 2 spaces</span>
+          <span>
+            {runnerType === 'pyodide'
+              ? t('sandboxPythonEditor')
+              : runnerType === 'go-external'
+                ? t('sandboxGoEditor')
+                : t('sandboxJsEditor')}
+          </span>
+          <span className="shortcut-hint">{t('sandboxShortcutHint')}</span>
         </div>
         <div className="code-editor-shell">
           <pre ref={lineNumbersRef} className="line-numbers" aria-hidden="true">
@@ -182,12 +196,12 @@ export function SandboxDrawer({
 
       <div className="sandbox-console-wrap">
         <div className="console-header">
-          <span>Console Output</span>
+          <span>{t('sandboxConsole')}</span>
           <span className={`console-status ${status.cls}`}>{status.label}</span>
         </div>
         <div className="console-output">
           {logs.length === 0 ? (
-            <div className="console-placeholder">Press Run (Ctrl + Enter) to see output.</div>
+            <div className="console-placeholder">{t('sandboxReady')}</div>
           ) : (
             logs.map((l, i) => (
               <div key={i} className={`console-line ${l.level}`}>

@@ -18,7 +18,7 @@ export function CapstoneTracker({ courseId, milestones = {}, onToggleMilestone }
         </div>
         <div className="capstone-progress-box">
           <div className="capstone-pct">
-            {doneCount}/{allTasks.length} milestones ({pct}%)
+            {t('capstoneProgress', { done: doneCount, total: allTasks.length, pct })}
           </div>
           <div className="progress-bar-track" style={{ width: 180 }}>
             <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
