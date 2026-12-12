@@ -1,47 +1,159 @@
 {
+  "schemaVersion": 1,
   "id": "python-basics",
-  "title": "Python Fundamentals",
-  "subtitle": "3 Core Starter Lessons • Variables, Collections, Functions with In-Browser Pyodide",
+  "title": "Applied Practical Python",
+  "subtitle": "16 Modules • Syntax, Algorithms, OOP, File I/O, SymPy, Matplotlib, PyGame, Scrapy, Flask & Git",
   "format": "markdown",
   "contentLang": "en",
   "runnerType": "pyodide",
+  "hasAutoGrader": true,
   "hasExercises": true,
   "hasQuizzes": true,
   "hasDomStudio": false,
   "hasCapstone": false,
   "hasGlossary": false,
+  "markdownConventions": {
+    "exerciseHeadingPattern": "^#{1,2}\\s*Exercises?\\b.*$"
+  },
   "attribution": {
-    "author": "Dev Learning Hub",
-    "license": "MIT",
-    "sourceUrl": ""
+    "author": "Cuong Trinh / Techmaster Reference Syllabus",
+    "sourceName": "Lập trình Python ứng dụng thực tế",
+    "license": "Educational Reference"
   },
   "tracks": [
-    { "id": "py-foundations", "title": "Python Foundations" }
+    { "id": "py-foundations", "title": "Track 1: Foundations & Collections (01–04)" },
+    { "id": "py-algo-oop", "title": "Track 2: Sorting, Functions & OOP (05–08)" },
+    { "id": "py-science-viz", "title": "Track 3: SymPy, Matplotlib & 2D Games (09–11)" },
+    { "id": "py-backend-web", "title": "Track 4: Networking, Scrapy, DB, Flask & Git (12–16)" }
   ],
   "lessons": [
     {
-      "id": "py-01-variables",
+      "id": "py-01-setup-pip",
       "order": 1,
       "trackId": "py-foundations",
-      "title": "Variables, Types & F-Strings",
-      "sourcePath": "lessons/01_variables.md",
-      "tags": ["variables", "types", "f-strings"]
+      "title": "Python Setup & PIP Packages",
+      "sourcePath": "lessons/01_setup_pip.md",
+      "tags": ["setup", "pip", "virtualenv", "interpreter"]
     },
     {
-      "id": "py-02-lists-dicts",
+      "id": "py-02-syntax-loops",
       "order": 2,
       "trackId": "py-foundations",
-      "title": "Lists, Dictionaries & Comprehensions",
-      "sourcePath": "lessons/02_lists_dicts.md",
-      "tags": ["lists", "dicts", "comprehensions"]
+      "title": "Core Syntax, Conditionals & Loops",
+      "sourcePath": "lessons/02_syntax_loops.md",
+      "tags": ["syntax", "types", "f-strings", "is-vs-eq", "loops"]
     },
     {
-      "id": "py-03-functions",
+      "id": "py-03-builtins",
       "order": 3,
       "trackId": "py-foundations",
-      "title": "Functions, Type Hints & Error Handling",
-      "sourcePath": "lessons/03_functions.md",
-      "tags": ["functions", "typing", "exceptions"]
+      "title": "Built-in Functions, zip, enumerate & random",
+      "sourcePath": "lessons/03_builtins.md",
+      "tags": ["builtins", "zip", "enumerate", "random"]
+    },
+    {
+      "id": "py-04-collections",
+      "order": 4,
+      "trackId": "py-foundations",
+      "title": "Collections: List, Tuple, Set, Dict & Copy",
+      "sourcePath": "lessons/04_collections.md",
+      "tags": ["list", "stack", "tuple", "set", "dict", "deepcopy"]
+    },
+    {
+      "id": "py-05-sorting-bigo",
+      "order": 5,
+      "trackId": "py-algo-oop",
+      "title": "Sorting Algorithms & Complexity",
+      "sourcePath": "lessons/05_sorting_bigo.md",
+      "tags": ["bubble-sort", "selection-sort", "insertion-sort", "big-o", "cython"]
+    },
+    {
+      "id": "py-06-functions-quicksort",
+      "order": 6,
+      "trackId": "py-algo-oop",
+      "title": "Functions, Lambdas, Recursion & QuickSort",
+      "sourcePath": "lessons/06_functions_quicksort.md",
+      "tags": ["functions", "lambda", "recursion", "quicksort", "fibonacci"]
+    },
+    {
+      "id": "py-07-oop-classes",
+      "order": 7,
+      "trackId": "py-algo-oop",
+      "title": "Classes, Inheritance, Polymorphism & Composition",
+      "sourcePath": "lessons/07_oop_classes.md",
+      "tags": ["oop", "class", "multiple-inheritance", "polymorphism", "composition"]
+    },
+    {
+      "id": "py-08-files-exceptions",
+      "order": 8,
+      "trackId": "py-algo-oop",
+      "title": "File I/O, Word Counting & Exceptions",
+      "sourcePath": "lessons/08_files_exceptions.md",
+      "tags": ["file-io", "exceptions", "try-except", "os", "text-processing"]
+    },
+    {
+      "id": "py-09-sympy-math",
+      "order": 9,
+      "trackId": "py-science-viz",
+      "title": "Symbolic Mathematics with SymPy",
+      "sourcePath": "lessons/09_sympy_math.md",
+      "tags": ["sympy", "algebra", "derivatives", "integrals", "matrices"]
+    },
+    {
+      "id": "py-10-matplotlib",
+      "order": 10,
+      "trackId": "py-science-viz",
+      "title": "Data Visualization with Matplotlib",
+      "sourcePath": "lessons/10_matplotlib.md",
+      "tags": ["matplotlib", "charts", "2d", "3d", "animation"]
+    },
+    {
+      "id": "py-11-pygame-2d",
+      "order": 11,
+      "trackId": "py-science-viz",
+      "title": "2D Game Basics with PyGame",
+      "sourcePath": "lessons/11_pygame_2d.md",
+      "tags": ["pygame", "2d", "sprites", "rotation", "animation"]
+    },
+    {
+      "id": "py-12-networking-twisted",
+      "order": 12,
+      "trackId": "py-backend-web",
+      "title": "Networking & Asynchronous Twisted",
+      "sourcePath": "lessons/12_networking_twisted.md",
+      "tags": ["networking", "tcp", "twisted", "echo-server"]
+    },
+    {
+      "id": "py-13-scrapy-crawling",
+      "order": 13,
+      "trackId": "py-backend-web",
+      "title": "Web Scraping with Scrapy",
+      "sourcePath": "lessons/13_scrapy_crawling.md",
+      "tags": ["scrapy", "xpath", "spider", "crawling"]
+    },
+    {
+      "id": "py-14-databases-postgres",
+      "order": 14,
+      "trackId": "py-backend-web",
+      "title": "Relational Databases & PostgreSQL (pgcli)",
+      "sourcePath": "lessons/14_databases_postgres.md",
+      "tags": ["postgresql", "sql", "pgcli", "dvdrental"]
+    },
+    {
+      "id": "py-15-flask-api",
+      "order": 15,
+      "trackId": "py-backend-web",
+      "title": "Web Servers with Flask & SQLAlchemy",
+      "sourcePath": "lessons/15_flask_api.md",
+      "tags": ["flask", "sqlalchemy", "rest-api", "get-post"]
+    },
+    {
+      "id": "py-16-git-workflow",
+      "order": 16,
+      "trackId": "py-backend-web",
+      "title": "Source Control & Git Workflow",
+      "sourcePath": "lessons/16_git_workflow.md",
+      "tags": ["git", "github", "commit", "workflow"]
     }
   ]
 }

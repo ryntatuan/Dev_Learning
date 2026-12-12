@@ -101,7 +101,7 @@ export function processMarkdownLesson(rawMd, { course, lesson }) {
     : '';
 
   const theorySteps = buildTheorySteps(theoryHtml, course, lesson);
-  const exerciseTasks = exercisesHtml ? buildExerciseTasks(exercisesHtml, lesson) : [];
+  const exerciseTasks = exercisesHtml ? buildExerciseTasks(exercisesHtml, lesson, course) : [];
 
   return {
     courseId: course.id,
@@ -366,7 +366,7 @@ function accordionizeH4Sections(container) {
   container.appendChild(accordionWrap);
 }
 
-function buildExerciseTasks(exercisesHtml, lesson) {
+function buildExerciseTasks(exercisesHtml, lesson, course) {
   const parser = new DOMParser();
   const doc = parser.parseFromString(exercisesHtml, 'text/html');
   const children = Array.from(doc.body.children);
@@ -400,7 +400,10 @@ function buildExerciseTasks(exercisesHtml, lesson) {
           title: `Exercise ${taskNum}`,
           promptHtml: li.innerHTML,
           contextHtml,
-          starterCode: snippetInLi || sharedContextCode || `// ${lesson.title} - ${currentLevel} - Exercise ${taskNum}\n`,
+          starterCode:
+            snippetInLi ||
+            sharedContextCode ||
+            `${course?.runnerType === 'pyodide' ? '#' : '//'} ${lesson.title} - ${currentLevel} - Exercise ${taskNum}\n`,
         });
       });
       continue;
@@ -420,7 +423,13 @@ function extractFirstJsSnippet(rootEl) {
   if (!rootEl?.querySelectorAll) return '';
   for (const codeEl of rootEl.querySelectorAll('pre > code')) {
     const cls = (codeEl.className || '').toLowerCase();
-    if (cls.includes('language-js') || cls.includes('language-javascript') || cls === '') {
+    if (
+      cls.includes('language-js') ||
+      cls.includes('language-javascript') ||
+      cls.includes('language-python') ||
+      cls.includes('language-py') ||
+      cls === ''
+    ) {
       return codeEl.textContent.trim();
     }
   }

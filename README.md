@@ -8,8 +8,7 @@ Multi-course interactive developer learning platform built with **React 19, Vite
 | :--- | :--- | :--- | :--- |
 | `js-30-days` | `markdown` | `js-worker` | 30 Days Of JavaScript, 35 auto-graded challenges, 90 quizzes, 10 DOM live projects |
 | `bapm-knowledge` | `structured-json` | `none` | 52 units / 191 bilingual EN/VI lessons (BABOK, PMBOK, Agile, Tech BA), Mermaid diagrams, 984 exam questions, 2,016 glossary terms |
-| `python-basics` | `markdown` | `pyodide` | 3 starter Python lessons, in-browser WebAssembly runner, 3 auto-graded Python checks, 3 quizzes |
-| `golang-basics` | `markdown` | `go-external` | 3 starter Go backend lessons, 3 quizzes, link to official Go Playground |
+| `python-basics` | `markdown` | `pyodide` | 16 practical Python modules (syntax, collections, sorting, OOP, file I/O, SymPy, Matplotlib, PyGame, Scrapy, DB, Flask, Git), 16 auto-graded challenges, 48 quizzes |
 
 ## Local Development
 

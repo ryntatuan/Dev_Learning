@@ -1,44 +1,610 @@
 {
-  "py-01-variables": [
+  "py-01-setup-pip": [
     {
-      "id": "py-q-01",
-      "question": "Which syntax creates an interpolated f-string in Python 3?",
+      "id": "py-q-01-1",
+      "question": "Which command creates an isolated Python virtual environment inside `.venv`?",
       "options": [
-        { "id": "a", "text": "f\"Hello {name}\"" },
-        { "id": "b", "text": "\"Hello ${name}\"" },
-        { "id": "c", "text": "s\"Hello {name}\"" },
-        { "id": "d", "text": "@\"Hello $name\"" }
+        { "id": "a", "text": "pip create .venv" },
+        { "id": "b", "text": "python -m venv .venv" },
+        { "id": "c", "text": "python --env .venv" },
+        { "id": "d", "text": "virtualenv init" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The built-in `venv` module creates an isolated environment using `python -m venv <dir>`."
+    },
+    {
+      "id": "py-q-01-2",
+      "question": "How do you export all installed packages in the current environment into `requirements.txt`?",
+      "options": [
+        { "id": "a", "text": "pip dump requirements.txt" },
+        { "id": "b", "text": "pip freeze > requirements.txt" },
+        { "id": "c", "text": "python --deps > requirements.txt" },
+        { "id": "d", "text": "pip export" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`pip freeze` outputs pinned `package==version` lines suitable for redirecting into `requirements.txt`."
+    },
+    {
+      "id": "py-q-01-3",
+      "question": "Which built-in Python module exposes `sys.version` to inspect the active Python runtime?",
+      "options": [
+        { "id": "a", "text": "env" },
+        { "id": "b", "text": "sys" },
+        { "id": "c", "text": "pip" },
+        { "id": "d", "text": "runtime" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The `sys` module provides interpreter metadata including `sys.version` and `sys.argv`."
+    }
+  ],
+  "py-02-syntax-loops": [
+    {
+      "id": "py-q-02-1",
+      "question": "What is the key difference between `==` and `is` in Python?",
+      "options": [
+        { "id": "a", "text": "`==` compares values; `is` checks whether both names reference the same object in memory" },
+        { "id": "b", "text": "`==` only compares numbers; `is` compares strings" },
+        { "id": "c", "text": "They behave identically for all lists and dictionaries" },
+        { "id": "d", "text": "`is` checks type equality only" }
       ],
       "correctOptionId": "a",
-      "explanation": "Python 3.6+ uses f\"...\" or f'...' with curly braces {expr} for inline formatting."
-    }
-  ],
-  "py-02-lists-dicts": [
+      "explanation": "`a == b` evaluates value equality (`__eq__`), whereas `a is b` tests `id(a) == id(b)`."
+    },
     {
-      "id": "py-q-02",
-      "question": "How do you safely read a key from a dictionary with a fallback default without raising KeyError?",
+      "id": "py-q-02-2",
+      "question": "What does `17 // 5` evaluate to in Python 3?",
       "options": [
-        { "id": "a", "text": "d[key] || default" },
-        { "id": "b", "text": "d.get(key, default)" },
-        { "id": "c", "text": "d.fetch(key)" },
-        { "id": "d", "text": "d.find(key)" }
+        { "id": "a", "text": "3.4" },
+        { "id": "b", "text": "3" },
+        { "id": "c", "text": "2" },
+        { "id": "d", "text": "3.0" }
       ],
       "correctOptionId": "b",
-      "explanation": "dict.get(key, default) returns default (or None if omitted) when the key is missing."
-    }
-  ],
-  "py-03-functions": [
+      "explanation": "`//` is floor (integer) division, whereas `/` performs true floating-point division (`3.4`)."
+    },
     {
-      "id": "py-q-03",
-      "question": "What happens at runtime if a Python function has type hints like `x: int` and receives a string?",
+      "id": "py-q-02-3",
+      "question": "What is the recommended Pythonic way to test whether a variable `x` is `None`?",
       "options": [
-        { "id": "a", "text": "Python immediately raises a TypeError before executing the body" },
-        { "id": "b", "text": "Nothing automatically—type hints are metadata for static checkers like mypy/pyright" },
-        { "id": "c", "text": "The argument is auto-cast to int" },
-        { "id": "d", "text": "It fails to compile bytecode" }
+        { "id": "a", "text": "x == None" },
+        { "id": "b", "text": "x is None" },
+        { "id": "c", "text": "typeof(x) == None" },
+        { "id": "d", "text": "x.equals(None)" }
       ],
       "correctOptionId": "b",
-      "explanation": "Standard Python type annotations are not enforced at runtime; tools like mypy and IDE linters check them statically."
+      "explanation": "PEP 8 specifies `is None` / `is not None` because `None` is a singleton object."
+    }
+  ],
+  "py-03-builtins": [
+    {
+      "id": "py-q-03-1",
+      "question": "What does `enumerate(['a', 'b'], start=2)` yield as its first item?",
+      "options": [
+        { "id": "a", "text": "(0, 'a')" },
+        { "id": "b", "text": "(2, 'a')" },
+        { "id": "c", "text": "('a', 2)" },
+        { "id": "d", "text": "['a', 2]" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`enumerate(iterable, start=2)` pairs each element with an incrementing index starting at `2`."
+    },
+    {
+      "id": "py-q-03-2",
+      "question": "What happens when `zip(a, b)` receives two lists of unequal lengths?",
+      "options": [
+        { "id": "a", "text": "Raises ValueError" },
+        { "id": "b", "text": "Stops when the shortest input iterable is exhausted" },
+        { "id": "c", "text": "Pads missing values with None automatically" },
+        { "id": "d", "text": "Repeats the shorter list" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "By default `zip()` stops at the shortest iterable (`itertools.zip_longest` pads with fillvalue)."
+    },
+    {
+      "id": "py-q-03-3",
+      "question": "Which `random` helper picks `k` unique elements from a population without replacement?",
+      "options": [
+        { "id": "a", "text": "random.choices(pop, k=k)" },
+        { "id": "b", "text": "random.sample(pop, k)" },
+        { "id": "c", "text": "random.randint(pop, k)" },
+        { "id": "d", "text": "random.pick(pop, k)" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`random.sample(pop, k)` selects `k` distinct elements without replacement; `random.choices` allows repeats."
+    }
+  ],
+  "py-04-collections": [
+    {
+      "id": "py-q-04-1",
+      "question": "Which Python data structure preserves insertion order and removes duplicates in $O(1)$ average lookup?",
+      "options": [
+        { "id": "a", "text": "set (unordered) / dict.fromkeys() (ordered unique keys)" },
+        { "id": "b", "text": "tuple" },
+        { "id": "c", "text": "list" },
+        { "id": "d", "text": "stack" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A `set` enforces uniqueness in $O(1)$ lookup, while `list(dict.fromkeys(seq))` also keeps insertion order."
+    },
+    {
+      "id": "py-q-04-2",
+      "question": "What does `skill_a & skill_b` compute for two Python sets?",
+      "options": [
+        { "id": "a", "text": "Union of both sets" },
+        { "id": "b", "text": "Intersection (elements present in both sets)" },
+        { "id": "c", "text": "Difference (in skill_a only)" },
+        { "id": "d", "text": "Symmetric difference" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`&` is set intersection, `|` is union, `-` is difference, and `^` is symmetric difference."
+    },
+    {
+      "id": "py-q-04-3",
+      "question": "When mutating a nested list `a[2][0] = 99`, why is `copy.copy(a)` still affected?",
+      "options": [
+        { "id": "a", "text": "Because `copy.copy` only copies top-level references, sharing nested objects" },
+        { "id": "b", "text": "Because Python lists cannot contain nested lists" },
+        { "id": "c", "text": "Because `copy.copy` is identical to assignment `b = a`" },
+        { "id": "d", "text": "Because tuples are immutable" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A shallow copy duplicates the outer list container but reuses references to nested objects; `copy.deepcopy()` recursively clones nested containers."
+    }
+  ],
+  "py-05-sorting-bigo": [
+    {
+      "id": "py-q-05-1",
+      "question": "What is the worst-case time complexity of Bubble Sort, Selection Sort, and Insertion Sort?",
+      "options": [
+        { "id": "a", "text": "O(n)" },
+        { "id": "b", "text": "O(n log n)" },
+        { "id": "c", "text": "O(n^2)" },
+        { "id": "d", "text": "O(log n)" }
+      ],
+      "correctOptionId": "c",
+      "explanation": "All three elementary sorts use nested loops comparing pairs across `n` passes, giving quadratic $O(n^2)$ worst-case complexity."
+    },
+    {
+      "id": "py-q-05-2",
+      "question": "What algorithm powers Python's built-in `sorted()` and `list.sort()`?",
+      "options": [
+        { "id": "a", "text": "Bubble Sort" },
+        { "id": "b", "text": "Timsort (hybrid Merge + Insertion Sort)" },
+        { "id": "c", "text": "Selection Sort" },
+        { "id": "d", "text": "Radix Sort" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Timsort achieves $O(n \\log n)$ worst-case and $O(n)$ on nearly sorted data."
+    },
+    {
+      "id": "py-q-05-3",
+      "question": "Why does Cython often accelerate tight numeric sorting loops compared to pure CPython?",
+      "options": [
+        { "id": "a", "text": "It compiles static C types (`.pyx` -> C), avoiding Python object boxing overhead" },
+        { "id": "b", "text": "It automatically runs code on a GPU" },
+        { "id": "c", "text": "It changes time complexity from O(n^2) to O(1)" },
+        { "id": "d", "text": "It disables RAM allocation" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Cython translates statically typed Python-like code into C extensions compiled natively."
+    }
+  ],
+  "py-06-functions-quicksort": [
+    {
+      "id": "py-q-06-1",
+      "question": "What does `*rest` do in `def avg(first, *rest):`?",
+      "options": [
+        { "id": "a", "text": "Unpacks keyword arguments into a dict" },
+        { "id": "b", "text": "Collects extra positional arguments into a tuple named `rest`" },
+        { "id": "c", "text": "Multiplies `first` by `rest`" },
+        { "id": "d", "text": "Marks `rest` as optional None" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`*args` captures variable positional arguments into a tuple; `**kwargs` captures keyword arguments into a dict."
+    },
+    {
+      "id": "py-q-06-2",
+      "question": "Every valid recursive function requires at least one ______ to avoid `RecursionError`.",
+      "options": [
+        { "id": "a", "text": "Global variable" },
+        { "id": "b", "text": "Base case that stops further self-calls" },
+        { "id": "c", "text": "Lambda expression" },
+        { "id": "d", "text": "For loop" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Without a reachable base case, infinite recursion exhausts Python's call stack and raises `RecursionError`."
+    },
+    {
+      "id": "py-q-06-3",
+      "question": "What is the average time complexity of QuickSort?",
+      "options": [
+        { "id": "a", "text": "O(n)" },
+        { "id": "b", "text": "O(n log n)" },
+        { "id": "c", "text": "O(n^2)" },
+        { "id": "d", "text": "O(2^n)" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Balanced partitioning yields $O(n \\log n)$ average complexity (though poorly chosen pivots on sorted inputs give $O(n^2)$)."
+    }
+  ],
+  "py-07-oop-classes": [
+    {
+      "id": "py-q-07-1",
+      "question": "What best distinguishes Inheritance (`is-a`) from Composition (`has-a`)?",
+      "options": [
+        { "id": "a", "text": "Inheritance subclasses a parent behavior; Composition embeds component objects as attributes" },
+        { "id": "b", "text": "Composition is only allowed for built-in types" },
+        { "id": "c", "text": "Inheritance cannot override parent methods" },
+        { "id": "d", "text": "Composition prevents creating instances" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A `Playlist` *has* `Song`s (composition), whereas an `Amphibian` *is a* `Car` and *is a* `Canoe` (inheritance)."
+    },
+    {
+      "id": "py-q-07-2",
+      "question": "What OOP principle lets `[Rectangle(4, 5), Circle(3)]` both respond to `.area()` uniformly in a loop?",
+      "options": [
+        { "id": "a", "text": "Encapsulation" },
+        { "id": "b", "text": "Polymorphism" },
+        { "id": "c", "text": "Recursion" },
+        { "id": "d", "text": "Serialization" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Polymorphism allows callers to invoke the same interface method across different object types."
+    },
+    {
+      "id": "py-q-07-3",
+      "question": "What is the first parameter passed to regular instance methods inside a Python class?",
+      "options": [
+        { "id": "a", "text": "this" },
+        { "id": "b", "text": "self" },
+        { "id": "c", "text": "cls" },
+        { "id": "d", "text": "super" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "By convention `self` refers to the instance receiving the method call (`cls` is used for `@classmethod`)."
+    }
+  ],
+  "py-08-files-exceptions": [
+    {
+      "id": "py-q-08-1",
+      "question": "Why should files always be opened using a `with open(...) as f:` context manager?",
+      "options": [
+        { "id": "a", "text": "It automatically closes the file handle even if an exception is raised" },
+        { "id": "b", "text": "It makes read files writable automatically" },
+        { "id": "c", "text": "It compresses the file size" },
+        { "id": "d", "text": "It disables Unicode encoding checks" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Context managers (`with`) guarantee cleanup via `__exit__`, preventing leaked file descriptors."
+    },
+    {
+      "id": "py-q-08-2",
+      "question": "Which `except` block triggers when `int('abc')` fails inside a `try` block?",
+      "options": [
+        { "id": "a", "text": "FileNotFoundError" },
+        { "id": "b", "text": "ValueError" },
+        { "id": "c", "text": "ZeroDivisionError" },
+        { "id": "d", "text": "KeyError" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Passing a non-numeric string to `int()` raises `ValueError`."
+    },
+    {
+      "id": "py-q-08-3",
+      "question": "When does the `finally:` block execute in Python?",
+      "options": [
+        { "id": "a", "text": "Only if an exception occurred" },
+        { "id": "b", "text": "Only if no exception occurred" },
+        { "id": "c", "text": "Always, whether an exception occurred or not" },
+        { "id": "d", "text": "Never if a return statement ran" }
+      ],
+      "correctOptionId": "c",
+      "explanation": "`finally` always runs for guaranteed cleanup regardless of whether `try` succeeded or raised."
+    }
+  ],
+  "py-09-sympy-math": [
+    {
+      "id": "py-q-09-1",
+      "question": "What distinguishes SymPy from standard Python `math` calculations?",
+      "options": [
+        { "id": "a", "text": "SymPy performs exact symbolic algebra, derivatives, and integrals rather than numeric floats" },
+        { "id": "b", "text": "SymPy only supports integers" },
+        { "id": "c", "text": "SymPy renders 3D games" },
+        { "id": "d", "text": "SymPy requires PostgreSQL" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "SymPy manipulates exact algebraic symbols (`sp.Symbol`), avoiding rounding error in symbolic calculus."
+    },
+    {
+      "id": "py-q-09-2",
+      "question": "Which SymPy function computes the derivative of `f` with respect to `x`?",
+      "options": [
+        { "id": "a", "text": "sp.deriv(f, x)" },
+        { "id": "b", "text": "sp.diff(f, x)" },
+        { "id": "c", "text": "sp.slope(f, x)" },
+        { "id": "d", "text": "sp.integrate(f, x)" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`sp.diff(f, x)` differentiates `f` symbolically; `sp.integrate(f, x)` computes integrals."
+    },
+    {
+      "id": "py-q-09-3",
+      "question": "Which SymPy call solves `x**2 - 9 = 0` for `x`?",
+      "options": [
+        { "id": "a", "text": "sp.solve(x**2 - 9, x)" },
+        { "id": "b", "text": "sp.factor(x**2 - 9, x)" },
+        { "id": "c", "text": "sp.eval(x**2 - 9)" },
+        { "id": "d", "text": "sp.root(x**2 - 9)" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "`sp.solve(expr, symbol)` assumes `expr == 0` and returns exact symbolic solutions `[-3, 3]`."
+    }
+  ],
+  "py-10-matplotlib": [
+    {
+      "id": "py-q-10-1",
+      "question": "Which Matplotlib function creates vertical bar charts comparing categories?",
+      "options": [
+        { "id": "a", "text": "plt.line()" },
+        { "id": "b", "text": "plt.bar()" },
+        { "id": "c", "text": "plt.hist2d()" },
+        { "id": "d", "text": "plt.legend()" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`plt.bar(categories, values)` renders discrete bar charts; `plt.pie()` draws pie charts."
+    },
+    {
+      "id": "py-q-10-2",
+      "question": "Why does `plt.plot(x, y, label='sin(x)')` pair with `plt.legend()`?",
+      "options": [
+        { "id": "a", "text": "To render the label legend box onto the chart" },
+        { "id": "b", "text": "To compute derivatives automatically" },
+        { "id": "c", "text": "To export the image as SVG" },
+        { "id": "d", "text": "To enable 3D rotation" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "`plt.legend()` reads series `label=` arguments and displays the chart key."
+    },
+    {
+      "id": "py-q-10-3",
+      "question": "Which NumPy helper generates `100` evenly spaced `x` values between `0` and `2*pi` for smooth curves?",
+      "options": [
+        { "id": "a", "text": "range(0, 2*pi, 100)" },
+        { "id": "b", "text": "np.linspace(0, 2*np.pi, 100)" },
+        { "id": "c", "text": "random.sample(0, 100)" },
+        { "id": "d", "text": "np.zeros(100)" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Python's `range()` only steps by integers; `numpy.linspace(start, stop, num)` produces float arrays."
+    }
+  ],
+  "py-11-pygame-2d": [
+    {
+      "id": "py-q-11-1",
+      "question": "Why do we call `new_img.get_rect(center=(x, y))` after `pygame.transform.rotate(img, angle)`?",
+      "options": [
+        { "id": "a", "text": "To keep the rotated sprite centered at (x, y) even as its bounding box expands" },
+        { "id": "b", "text": "To convert PNG files into MP3" },
+        { "id": "c", "text": "To disable transparency colorkey" },
+        { "id": "d", "text": "To exit the game loop" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Rotating changes image dimensions; pinning `.get_rect(center=(x, y))` stops the sprite from wobbling."
+    },
+    {
+      "id": "py-q-11-2",
+      "question": "What is the role of `clock.tick(60)` inside a PyGame `while True:` loop?",
+      "options": [
+        { "id": "a", "text": "Caps the loop rate to 60 frames per second so movement speed stays consistent" },
+        { "id": "b", "text": "Draws 60 sprites automatically" },
+        { "id": "c", "text": "Stops the program after 60 seconds" },
+        { "id": "d", "text": "Clears keyboard events" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "`pygame.time.Clock.tick(60)` limits frame rate to 60 FPS and avoids burning 100% CPU."
+    },
+    {
+      "id": "py-q-11-3",
+      "question": "In 2D screen coordinates (`(0, 0)` at top-left), increasing `y` moves a sprite in which direction?",
+      "options": [
+        { "id": "a", "text": "Upward" },
+        { "id": "b", "text": "Downward" },
+        { "id": "c", "text": "Left" },
+        { "id": "d", "text": "Depth (Z-axis)" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Most 2D graphics canvas systems (including PyGame and HTML Canvas) place `(0, 0)` at top-left with `+y` pointing down."
+    }
+  ],
+  "py-12-networking-twisted": [
+    {
+      "id": "py-q-12-1",
+      "question": "In Twisted's event-driven architecture, which callback triggers whenever bytes arrive over TCP?",
+      "options": [
+        { "id": "a", "text": "onConnect()" },
+        { "id": "b", "text": "dataReceived(self, data)" },
+        { "id": "c", "text": "pollSocket()" },
+        { "id": "d", "text": "reactor.sleep()" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Twisted `Protocol` subclasses override `dataReceived(self, data)` to react asynchronously to incoming chunks."
+    },
+    {
+      "id": "py-q-12-2",
+      "question": "Why must strings (`str`) be encoded to `bytes` (e.g. `.encode('utf-8')`) before writing to `self.transport.write(...)`?",
+      "options": [
+        { "id": "a", "text": "Network sockets transmit raw bytes, not Unicode text objects" },
+        { "id": "b", "text": "Twisted only supports ASCII uppercase" },
+        { "id": "c", "text": "Python 3 cannot print strings" },
+        { "id": "d", "text": "JSON forbids UTF-8" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "In Python 3, text (`str`) and binary network frames (`bytes`) are distinct types requiring `.encode()`/`.decode()`."
+    },
+    {
+      "id": "py-q-12-3",
+      "question": "What does `reactor.run()` do in a Twisted server script?",
+      "options": [
+        { "id": "a", "text": "Compiles Python into C" },
+        { "id": "b", "text": "Starts the non-blocking event loop dispatching network I/O events" },
+        { "id": "c", "text": "Closes all open TCP connections" },
+        { "id": "d", "text": "Formats SQL queries" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The Reactor monitors sockets and dispatches events without creating one OS thread per connection."
+    }
+  ],
+  "py-13-scrapy-crawling": [
+    {
+      "id": "py-q-13-1",
+      "question": "In Scrapy, which method receives the downloaded HTTP `response` object for `start_urls`?",
+      "options": [
+        { "id": "a", "text": "fetch(self)" },
+        { "id": "b", "text": "parse(self, response)" },
+        { "id": "c", "text": "render(self)" },
+        { "id": "d", "text": "main()" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Scrapy spiders route initial `start_urls` responses to `parse(self, response)`."
+    },
+    {
+      "id": "py-q-13-2",
+      "question": "Which selector expression in Scrapy extracts text using XPath?",
+      "options": [
+        { "id": "a", "text": "response.xpath('//h1/text()').getall()" },
+        { "id": "b", "text": "response.sql('SELECT h1')" },
+        { "id": "c", "text": "response.plot('h1')" },
+        { "id": "d", "text": "response.git('h1')" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Scrapy natively supports both XPath (`response.xpath(...)`) and CSS (`response.css(...)`) selectors."
+    },
+    {
+      "id": "py-q-13-3",
+      "question": "Why should spiders check `robots.txt` and enable `DOWNLOAD_DELAY` / `AutoThrottle`?",
+      "options": [
+        { "id": "a", "text": "To avoid overloading target servers and respect site crawling policies" },
+        { "id": "b", "text": "To bypass HTTPS encryption" },
+        { "id": "c", "text": "To convert HTML into PNG" },
+        { "id": "d", "text": "Because Python forbids loops without delays" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Throttling requests prevents denial-of-service spikes and keeps crawlers compliant."
+    }
+  ],
+  "py-14-databases-postgres": [
+    {
+      "id": "py-q-14-1",
+      "question": "Why should SQL queries always pass user values via `?` or `%s` placeholders instead of f-strings?",
+      "options": [
+        { "id": "a", "text": "To prevent SQL Injection attacks and handle quoting safely" },
+        { "id": "b", "text": "Because PostgreSQL does not understand strings" },
+        { "id": "c", "text": "To automatically skip database indexes" },
+        { "id": "d", "text": "F-strings are invalid syntax inside functions" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Parameterized queries separate SQL structure from untrusted data, neutralizing SQL Injection."
+    },
+    {
+      "id": "py-q-14-2",
+      "question": "Which built-in Python module lets you run relational SQL locally without installing an external server?",
+      "options": [
+        { "id": "a", "text": "pgcli" },
+        { "id": "b", "text": "sqlite3" },
+        { "id": "c", "text": "scrapy" },
+        { "id": "d", "text": "twisted" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`sqlite3` ships in Python's standard library and supports both file-backed and `:memory:` SQL databases."
+    },
+    {
+      "id": "py-q-14-3",
+      "question": "In PostgreSQL CLI tooling, what advantage does `pgcli` add over basic `psql`?",
+      "options": [
+        { "id": "a", "text": "Schema-aware SQL auto-completion and syntax highlighting" },
+        { "id": "b", "text": "2D PyGame rendering" },
+        { "id": "c", "text": "Automated Flask deployment" },
+        { "id": "d", "text": "Git merge conflict resolution" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "`pgcli` inspects Postgres catalog metadata to provide live table/column auto-complete."
+    }
+  ],
+  "py-15-flask-api": [
+    {
+      "id": "py-q-15-1",
+      "question": "Which HTTP status code is most appropriate when a `POST /api/tasks` call creates a new record?",
+      "options": [
+        { "id": "a", "text": "201 Created" },
+        { "id": "b", "text": "404 Not Found" },
+        { "id": "c", "text": "302 Found" },
+        { "id": "d", "text": "500 Internal Server Error" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "`201 Created` signals a resource was created, whereas `400` indicates invalid input and `404` missing resource."
+    },
+    {
+      "id": "py-q-15-2",
+      "question": "What role does **Flask-SQLAlchemy** serve in a Flask web backend?",
+      "options": [
+        { "id": "a", "text": "Maps Python model classes to relational database tables (ORM)" },
+        { "id": "b", "text": "Compiles Python to WebAssembly" },
+        { "id": "c", "text": "Draws 3D plots" },
+        { "id": "d", "text": "Replaces Git version control" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "SQLAlchemy lets Python code define tables as classes and query rows safely as objects."
+    },
+    {
+      "id": "py-q-15-3",
+      "question": "Which Flask decorator binds `/api/tasks` only to `POST` requests?",
+      "options": [
+        { "id": "a", "text": "@app.route('/api/tasks', methods=['POST'])" },
+        { "id": "b", "text": "@app.link('/api/tasks')" },
+        { "id": "c", "text": "@flask.sql('/api/tasks')" },
+        { "id": "d", "text": "@app.loop('POST')" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Passing `methods=['POST']` restricts which HTTP verbs dispatch to the decorated view function."
+    }
+  ],
+  "py-16-git-workflow": [
+    {
+      "id": "py-q-16-1",
+      "question": "Which file prevents `.venv/`, `__pycache__/`, and `.env` secrets from being tracked by Git?",
+      "options": [
+        { "id": "a", "text": "requirements.txt" },
+        { "id": "b", "text": ".gitignore" },
+        { "id": "c", "text": "git.lock" },
+        { "id": "d", "text": "__init__.py" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`.gitignore` specifies filename and folder globs that Git skips when staging."
+    },
+    {
+      "id": "py-q-16-2",
+      "question": "What sequence records staged edits locally and uploads them to the remote repository?",
+      "options": [
+        { "id": "a", "text": "git init -> git pull" },
+        { "id": "b", "text": "git add -> git commit -m '...' -> git push" },
+        { "id": "c", "text": "git commit -> git add" },
+        { "id": "d", "text": "git clone -> git rm" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Changes move from working tree -> staging area (`git add`) -> local commit (`git commit`) -> remote (`git push`)."
+    },
+    {
+      "id": "py-q-16-3",
+      "question": "Which command inspects modified, staged, and untracked files without altering anything?",
+      "options": [
+        { "id": "a", "text": "git status" },
+        { "id": "b", "text": "git reset --hard" },
+        { "id": "c", "text": "git push -f" },
+        { "id": "d", "text": "git checkout -b" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "`git status` safely summarizes the current branch and working tree state."
     }
   ]
 }

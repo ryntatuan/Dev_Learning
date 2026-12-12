@@ -1,38 +1,242 @@
 [
   {
     "id": "py-ch-01",
-    "lessonId": "py-01-variables",
-    "title": "Format Learner Badge",
-    "description": "Write a function format_badge(name, xp) returning '<name>: <xp> XP'.",
-    "starterCode": "def format_badge(name, xp):\n    # Return formatted string using f-string\n    pass\n",
-    "solution": "def format_badge(name, xp):\n    return f\"{name}: {xp} XP\"\n",
+    "lessonId": "py-01-setup-pip",
+    "title": "Environment Greeting Formatter",
+    "prompt": "<p>Write a function <code>describe_env(name, os_name)</code> that returns <code>\"&lt;name&gt; running on &lt;os_name&gt;\"</code> using an f-string.</p>",
+    "starterCode": "def describe_env(name, os_name):\n    pass\n",
+    "solution": "def describe_env(name, os_name):\n    return f\"{name} running on {os_name}\"\n",
+    "hints": [
+      "Use f\"{name} running on {os_name}\""
+    ],
     "tests": [
-      { "name": "Formats standard badge", "check": "assert format_badge('Linh', 120) == 'Linh: 120 XP'" },
-      { "name": "Handles zero XP", "check": "assert format_badge('Guest', 0) == 'Guest: 0 XP'" }
+      { "name": "Formats Linux environment", "check": "assert describe_env('Python 3.12', 'Linux') == 'Python 3.12 running on Linux'" },
+      { "name": "Formats Windows environment", "check": "assert describe_env('DevHub', 'Windows') == 'DevHub running on Windows'" }
     ]
   },
   {
     "id": "py-ch-02",
-    "lessonId": "py-02-lists-dicts",
-    "title": "Even Squares Filter",
-    "description": "Write a function even_squares(nums) returning a list of squares for even integers only.",
-    "starterCode": "def even_squares(nums):\n    # Use list comprehension\n    pass\n",
-    "solution": "def even_squares(nums):\n    return [n * n for n in nums if n % 2 == 0]\n",
+    "lessonId": "py-02-syntax-loops",
+    "title": "FizzBuzz Sum & Identity Check",
+    "prompt": "<p>Write a function <code>sum_multiples_3_or_5(limit)</code> that returns the sum of all positive integers <code>&lt;= limit</code> divisible by <code>3</code> or <code>5</code>.</p>",
+    "starterCode": "def sum_multiples_3_or_5(limit):\n    pass\n",
+    "solution": "def sum_multiples_3_or_5(limit):\n    return sum(n for n in range(1, limit + 1) if n % 3 == 0 or n % 5 == 0)\n",
+    "hints": [
+      "Iterate range(1, limit + 1) and test n % 3 == 0 or n % 5 == 0."
+    ],
     "tests": [
-      { "name": "Filters and squares evens", "check": "assert even_squares([1, 2, 3, 4, 5, 6]) == [4, 16, 36]" },
-      { "name": "Handles empty list", "check": "assert even_squares([]) == []" }
+      { "name": "Computes sum up to 10 (3+5+6+9+10=33)", "check": "assert sum_multiples_3_or_5(10) == 33" },
+      { "name": "Handles limit below 3", "check": "assert sum_multiples_3_or_5(2) == 0" }
     ]
   },
   {
     "id": "py-ch-03",
-    "lessonId": "py-03-functions",
-    "title": "Safe Average Calculator",
-    "description": "Write safe_avg(values) returning the arithmetic mean, or 0 if values is empty.",
-    "starterCode": "def safe_avg(values):\n    pass\n",
-    "solution": "def safe_avg(values):\n    if not values:\n        return 0\n    return sum(values) / len(values)\n",
+    "lessonId": "py-03-builtins",
+    "title": "Pair First List with Reversed Second List",
+    "prompt": "<p>Write a function <code>pair_reversed(l1, l2)</code> returning a list of tuples pairing each item of <code>l1</code> with the reversed order of <code>l2</code> (e.g., <code>[1,2,3]</code> and <code>['a','b','c']</code> -> <code>[(1,'c'), (2,'b'), (3,'a')]</code>).</p>",
+    "starterCode": "def pair_reversed(l1, l2):\n    pass\n",
+    "solution": "def pair_reversed(l1, l2):\n    return list(zip(l1, reversed(l2)))\n",
+    "hints": [
+      "Combine list(zip(l1, reversed(l2)))."
+    ],
     "tests": [
-      { "name": "Computes mean of list", "check": "assert safe_avg([10, 20, 30]) == 20" },
-      { "name": "Returns 0 for empty input", "check": "assert safe_avg([]) == 0" }
+      { "name": "Pairs 5-element lists correctly", "check": "assert pair_reversed([1, 2, 3, 4, 5], ['a', 'b', 'c', 'd', 'e']) == [(1, 'e'), (2, 'd'), (3, 'c'), (4, 'b'), (5, 'a')]" },
+      { "name": "Handles empty lists", "check": "assert pair_reversed([], []) == []" }
+    ]
+  },
+  {
+    "id": "py-ch-04",
+    "lessonId": "py-04-collections",
+    "title": "ROT-13 Cipher Encoder / Decoder",
+    "prompt": "<p>Write <code>rot13(text)</code> shifting ASCII letters <code>a-z</code> and <code>A-Z</code> by 13 positions while keeping spaces and punctuation unchanged.</p>",
+    "starterCode": "def rot13(text):\n    pass\n",
+    "solution": "def rot13(text):\n    out = []\n    for ch in text:\n        if 'a' <= ch <= 'z':\n            out.append(chr((ord(ch) - ord('a') + 13) % 26 + ord('a')))\n        elif 'A' <= ch <= 'Z':\n            out.append(chr((ord(ch) - ord('A') + 13) % 26 + ord('A')))\n        else:\n            out.append(ch)\n    return ''.join(out)\n",
+    "hints": [
+      "Use ord() and chr() modulo 26 separately for uppercase and lowercase letters."
+    ],
+    "tests": [
+      { "name": "Encodes 'I love you' to 'V ybir lbh'", "check": "assert rot13('I love you') == 'V ybir lbh'" },
+      { "name": "Round-trips back to original string", "check": "assert rot13(rot13('Python 3!')) == 'Python 3!'" }
+    ]
+  },
+  {
+    "id": "py-ch-05",
+    "lessonId": "py-05-sorting-bigo",
+    "title": "Selection Sort Descending",
+    "prompt": "<p>Implement <code>selection_sort_desc(nums)</code> returning a <strong>new list</strong> sorted from largest to smallest using Selection Sort logic.</p>",
+    "starterCode": "def selection_sort_desc(nums):\n    pass\n",
+    "solution": "def selection_sort_desc(nums):\n    arr = list(nums)\n    for i in range(len(arr) - 1):\n        max_idx = i\n        for j in range(i + 1, len(arr)):\n            if arr[j] > arr[max_idx]:\n                max_idx = j\n        arr[i], arr[max_idx] = arr[max_idx], arr[i]\n    return arr\n",
+    "hints": [
+      "Clone with list(nums), then pick the index of the maximum element in each pass."
+    ],
+    "tests": [
+      { "name": "Sorts integers descending", "check": "assert selection_sort_desc([3, 1, 9, 4, 2]) == [9, 4, 3, 2, 1]" },
+      { "name": "Does not mutate input list", "check": "src = [2, 5, 1]; res = selection_sort_desc(src); assert res == [5, 2, 1] and src == [2, 5, 1]" }
+    ]
+  },
+  {
+    "id": "py-ch-06",
+    "lessonId": "py-06-functions-quicksort",
+    "title": "Compound Interest & Gain Calculator",
+    "prompt": "<p>Write <code>calculate_interest(amount, rate, months)</code> returning a tuple <code>(final_balance, total_interest)</code> rounded to 2 decimal places when compounding monthly at <code>rate</code>.</p>",
+    "starterCode": "def calculate_interest(amount, rate, months):\n    pass\n",
+    "solution": "def calculate_interest(amount, rate, months):\n    total = amount\n    for _ in range(months):\n        total += total * rate\n    return round(total, 2), round(total - amount, 2)\n",
+    "hints": [
+      "Loop `months` times doing `total += total * rate`, then return `(round(total, 2), round(total - amount, 2))`."
+    ],
+    "tests": [
+      { "name": "Compounds 1000 at 1% over 2 months", "check": "assert calculate_interest(1000, 0.01, 2) == (1020.1, 20.1)" },
+      { "name": "Zero months yields principal and 0 gain", "check": "assert calculate_interest(500, 0.05, 0) == (500, 0)" }
+    ]
+  },
+  {
+    "id": "py-ch-07",
+    "lessonId": "py-07-oop-classes",
+    "title": "Polymorphic Shape Areas",
+    "prompt": "<p>Define classes <code>Rectangle(width, height)</code> and <code>Square(side)</code> (subclassing <code>Shape</code>), each with an <code>area()</code> method.</p>",
+    "starterCode": "class Shape:\n    def area(self):\n        raise NotImplementedError\n\n# Define Rectangle and Square\n",
+    "solution": "class Shape:\n    def area(self):\n        raise NotImplementedError\n\nclass Rectangle(Shape):\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n    def area(self):\n        return self.width * self.height\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n    def area(self):\n        return self.side * self.side\n",
+    "hints": [
+      "Each class stores dimensions in __init__ and returns width * height or side * side in area()."
+    ],
+    "tests": [
+      { "name": "Rectangle computes area", "check": "assert Rectangle(4, 5).area() == 20" },
+      { "name": "Square inherits Shape and computes area", "check": "s = Square(6); assert isinstance(s, Shape) and s.area() == 36" }
+    ]
+  },
+  {
+    "id": "py-ch-08",
+    "lessonId": "py-08-files-exceptions",
+    "title": "Word Frequency Counter",
+    "prompt": "<p>Write <code>word_frequency(text)</code> returning a lowercase word-count dictionary ignoring punctuation (<code>.,!?</code>).</p>",
+    "starterCode": "def word_frequency(text):\n    pass\n",
+    "solution": "def word_frequency(text):\n    cleaned = ''.join(ch.lower() if ch.isalnum() or ch.isspace() else ' ' for ch in text)\n    counts = {}\n    for w in cleaned.split():\n        counts[w] = counts.get(w, 0) + 1\n    return counts\n",
+    "hints": [
+      "Replace non-alphanumeric characters with spaces, lowercase, .split(), and count in a dict."
+    ],
+    "tests": [
+      { "name": "Counts repeated words case-insensitively", "check": "assert word_frequency('Python is fast, python is fun!') == {'python': 2, 'is': 2, 'fast': 1, 'fun': 1}" },
+      { "name": "Empty string gives empty dict", "check": "assert word_frequency('   ') == {}" }
+    ]
+  },
+  {
+    "id": "py-ch-09",
+    "lessonId": "py-09-sympy-math",
+    "title": "Symbolic Polynomial Derivative",
+    "prompt": "<p>Given polynomial coefficients <code>coeffs</code> ordered from degree 0 upward (so <code>[7, -2, 3, 1]</code> means $7 - 2x + 3x^2 + x^3$), write <code>poly_derivative(coeffs)</code> returning derivative coefficients (<code>[-2, 6, 3]</code>).</p>",
+    "starterCode": "def poly_derivative(coeffs):\n    pass\n",
+    "solution": "def poly_derivative(coeffs):\n    if len(coeffs) <= 1:\n        return []\n    return [i * coeffs[i] for i in range(1, len(coeffs))]\n",
+    "hints": [
+      "Multiply each coefficient at index i >= 1 by i."
+    ],
+    "tests": [
+      { "name": "Differentiates cubic polynomial", "check": "assert poly_derivative([7, -2, 3, 1]) == [-2, 6, 3]" },
+      { "name": "Constant polynomial gives empty list", "check": "assert poly_derivative([42]) == []" }
+    ]
+  },
+  {
+    "id": "py-ch-10",
+    "lessonId": "py-10-matplotlib",
+    "title": "Moving Average Smoother",
+    "prompt": "<p>Write <code>moving_average(values, window)</code> returning a list of simple moving averages (rounded to 2 decimals) for each full window slice.</p>",
+    "starterCode": "def moving_average(values, window):\n    pass\n",
+    "solution": "def moving_average(values, window):\n    if window <= 0 or window > len(values):\n        return []\n    return [round(sum(values[i:i + window]) / window, 2) for i in range(len(values) - window + 1)]\n",
+    "hints": [
+      "Slice values[i : i + window] for i in range(len(values) - window + 1)."
+    ],
+    "tests": [
+      { "name": "Window size 3 over 5 points", "check": "assert moving_average([10, 20, 30, 40, 50], 3) == [20.0, 30.0, 40.0]" },
+      { "name": "Window larger than input returns empty", "check": "assert moving_average([1, 2], 4) == []" }
+    ]
+  },
+  {
+    "id": "py-ch-11",
+    "lessonId": "py-11-pygame-2d",
+    "title": "2D AABB Collision Detector",
+    "prompt": "<p>Write <code>rects_overlap(r1, r2)</code> returning <code>True</code> if two rectangles <code>(x, y, w, h)</code> strictly overlap in 2D space.</p>",
+    "starterCode": "def rects_overlap(r1, r2):\n    pass\n",
+    "solution": "def rects_overlap(r1, r2):\n    x1, y1, w1, h1 = r1\n    x2, y2, w2, h2 = r2\n    return x1 < x2 + w2 and x1 + w1 > x2 and y1 < y2 + h2 and y1 + h1 > y2\n",
+    "hints": [
+      "Two rectangles overlap iff their X intervals overlap AND their Y intervals overlap."
+    ],
+    "tests": [
+      { "name": "Detects overlapping sprites", "check": "assert rects_overlap((0, 0, 20, 20), (10, 10, 20, 20)) is True" },
+      { "name": "Detects separated sprites", "check": "assert rects_overlap((0, 0, 10, 10), (20, 0, 10, 10)) is False" }
+    ]
+  },
+  {
+    "id": "py-ch-12",
+    "lessonId": "py-12-networking-twisted",
+    "title": "Echo Protocol Message Router",
+    "prompt": "<p>Write <code>handle_echo_message(msg)</code> returning <code>(False, 'DISCONNECT')</code> when stripped input equals <code>'quit'</code> (case-insensitive), or <code>(True, 'ECHO: &lt;stripped&gt;')</code> otherwise.</p>",
+    "starterCode": "def handle_echo_message(msg):\n    pass\n",
+    "solution": "def handle_echo_message(msg):\n    clean = msg.strip()\n    if clean.lower() == 'quit':\n        return False, 'DISCONNECT'\n    return True, f'ECHO: {clean}'\n",
+    "hints": [
+      "Strip surrounding whitespace first, then check clean.lower() == 'quit'."
+    ],
+    "tests": [
+      { "name": "Echoes normal message", "check": "assert handle_echo_message('  ping  ') == (True, 'ECHO: ping')" },
+      { "name": "Disconnects on quit", "check": "assert handle_echo_message('QUIT') == (False, 'DISCONNECT')" }
+    ]
+  },
+  {
+    "id": "py-ch-13",
+    "lessonId": "py-13-scrapy-crawling",
+    "title": "Deduplicate & Normalize Scraped Items",
+    "prompt": "<p>Write <code>clean_scraped_records(records)</code> removing empty/duplicate URLs while normalizing whitespace in <code>title</code> and trimming <code>url</code>.</p>",
+    "starterCode": "def clean_scraped_records(records):\n    pass\n",
+    "solution": "def clean_scraped_records(records):\n    seen = set()\n    cleaned = []\n    for rec in records:\n        url = (rec.get('url') or '').strip()\n        title = ' '.join((rec.get('title') or '').split())\n        if url and url not in seen:\n            seen.add(url)\n            cleaned.append({'title': title, 'url': url})\n    return cleaned\n",
+    "hints": [
+      "Use a `seen` set of trimmed URLs and `' '.join(title.split())` to collapse spaces."
+    ],
+    "tests": [
+      { "name": "Deduplicates URLs and collapses spaces", "check": "inp = [{'title': ' Rock   Pop ', 'url': ' https://a.com '}, {'title': 'Dup', 'url': 'https://a.com'}]; assert clean_scraped_records(inp) == [{'title': 'Rock Pop', 'url': 'https://a.com'}]" },
+      { "name": "Skips empty URLs", "check": "assert clean_scraped_records([{'title': 'No Link', 'url': '   '}]) == []" }
+    ]
+  },
+  {
+    "id": "py-ch-14",
+    "lessonId": "py-14-databases-postgres",
+    "title": "SQLite Query Builder & Filter",
+    "prompt": "<p>Using Python's built-in <code>sqlite3</code>, write <code>query_high_rated(rows, min_price)</code> that creates an in-memory <code>films(title, price)</code> table, inserts <code>rows</code>, and returns sorted titles with <code>price >= min_price</code>.</p>",
+    "starterCode": "import sqlite3\n\ndef query_high_rated(rows, min_price):\n    pass\n",
+    "solution": "import sqlite3\n\ndef query_high_rated(rows, min_price):\n    conn = sqlite3.connect(':memory:')\n    cur = conn.cursor()\n    cur.execute('CREATE TABLE films (title TEXT, price REAL)')\n    cur.executemany('INSERT INTO films (title, price) VALUES (?, ?)', rows)\n    cur.execute('SELECT title FROM films WHERE price >= ? ORDER BY title ASC', (min_price,))\n    res = [r[0] for r in cur.fetchall()]\n    conn.close()\n    return res\n",
+    "hints": [
+      "Use parameterized `?` placeholders and `ORDER BY title ASC`."
+    ],
+    "tests": [
+      { "name": "Filters and sorts titles via sqlite3", "check": "rows = [('Zoo', 1.5), ('Matrix', 4.9), ('Alien', 3.0)]; assert query_high_rated(rows, 3.0) == ['Alien', 'Matrix']" },
+      { "name": "Returns empty when none match", "check": "assert query_high_rated([('Low', 0.99)], 5.0) == []" }
+    ]
+  },
+  {
+    "id": "py-ch-15",
+    "lessonId": "py-15-flask-api",
+    "title": "Flask POST JSON Validator",
+    "prompt": "<p>Write <code>validate_task_payload(payload)</code> checking that <code>payload</code> is a <code>dict</code> with a trimmed string <code>title</code> of length <code>>= 3</code>, returning <code>(True, trimmed_title)</code> or <code>(False, error_msg)</code>.</p>",
+    "starterCode": "def validate_task_payload(payload):\n    pass\n",
+    "solution": "def validate_task_payload(payload):\n    if not isinstance(payload, dict):\n        return False, 'Payload must be JSON object'\n    title = str(payload.get('title') or '').strip()\n    if len(title) < 3:\n        return False, 'Title must be at least 3 characters'\n    return True, title\n",
+    "hints": [
+      "Validate `isinstance(payload, dict)` first, then trim `payload.get('title')`."
+    ],
+    "tests": [
+      { "name": "Accepts valid payload and trims whitespace", "check": "assert validate_task_payload({'title': '  Build API  '}) == (True, 'Build API')" },
+      { "name": "Rejects short title", "check": "ok, _ = validate_task_payload({'title': 'Hi'}); assert ok is False" }
+    ]
+  },
+  {
+    "id": "py-ch-16",
+    "lessonId": "py-16-git-workflow",
+    "title": "Conventional Commit Formatter",
+    "prompt": "<p>Write <code>format_commit_message(kind, scope, subject)</code> allowing kinds <code>{'feat', 'fix', 'docs', 'test', 'chore'}</code> and returning <code>\"kind(scope): subject\"</code> (or raising <code>ValueError</code> on invalid kind).</p>",
+    "starterCode": "ALLOWED_KINDS = {'feat', 'fix', 'docs', 'test', 'chore'}\n\ndef format_commit_message(kind, scope, subject):\n    pass\n",
+    "solution": "ALLOWED_KINDS = {'feat', 'fix', 'docs', 'test', 'chore'}\n\ndef format_commit_message(kind, scope, subject):\n    if kind not in ALLOWED_KINDS:\n        raise ValueError(f'Unsupported commit kind: {kind}')\n    clean_scope = scope.strip()\n    clean_subj = subject.strip()\n    return f'{kind}({clean_scope}): {clean_subj}' if clean_scope else f'{kind}: {clean_subj}'\n",
+    "hints": [
+      "Validate `kind in ALLOWED_KINDS` and format with an f-string."
+    ],
+    "tests": [
+      { "name": "Formats scoped feature commit", "check": "assert format_commit_message('feat', 'python', 'add sorting tasks') == 'feat(python): add sorting tasks'" },
+      { "name": "Raises ValueError on unknown kind", "check": "raised = False\ntry:\n    format_commit_message('yolo', 'app', 'test')\nexcept ValueError:\n    raised = True\nassert raised" }
     ]
   }
 ]

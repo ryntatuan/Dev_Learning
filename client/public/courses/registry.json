@@ -12,7 +12,8 @@
       "accentColor": "#f7df1e",
       "totalLessons": 30,
       "estimatedHours": 45,
-      "description": "Master modern JavaScript from scratch with interactive worker sandbox, 35 auto-graded challenges, 90 quizzes, and 10 DOM live projects.",
+      "description": "Master modern JavaScript from scratch with an interactive sandbox, 35 auto-graded challenges, 90 quizzes, and 10 DOM live projects.",
+      "descriptionVi": "Làm chủ JavaScript hiện đại từ cơ bản với sandbox tương tác, 35 thử thách tự chấm, 90 câu hỏi quiz và 10 dự án DOM trực tiếp.",
       "attribution": {
         "author": "Asabeneh Yetayeh",
         "sourceName": "30-Days-Of-JavaScript",
@@ -31,33 +32,22 @@
       "accentColor": "#3b82f6",
       "totalLessons": 191,
       "estimatedHours": 60,
-      "description": "52 structured units across BABOK v3, PMBOK 6/7, Agile/Scrum, Technical BA & Interview Prep with 2,249 EN/VI cards, Mermaid diagrams, and 984 exam questions."
+      "description": "52 structured units across BABOK v3, PMBOK 6/7, Agile/Scrum, Technical BA & Interview Prep with 2,249 EN/VI cards, Mermaid diagrams, and 984 exam questions.",
+      "descriptionVi": "52 chuyên đề chuẩn BABOK v3, PMBOK 6/7, Agile/Scrum, Technical BA & Phỏng vấn với 2.249 thẻ song ngữ EN/VI, sơ đồ Mermaid và 984 câu hỏi ôn thi."
     },
     {
       "id": "python-basics",
       "status": "published",
-      "title": "Python Fundamentals",
+      "title": "Applied Practical Python",
       "shortTitle": "Python",
       "category": "Programming",
       "contentLang": "en",
       "runnerType": "pyodide",
       "accentColor": "#22c55e",
-      "totalLessons": 3,
-      "estimatedHours": 6,
-      "description": "Learn Python syntax, lists & dicts, and functions directly in your browser via WebAssembly (Pyodide) with auto-graded checks."
-    },
-    {
-      "id": "golang-basics",
-      "status": "published",
-      "title": "Go Lang Essentials",
-      "shortTitle": "Go Lang",
-      "category": "Programming",
-      "contentLang": "en",
-      "runnerType": "go-external",
-      "accentColor": "#06b6d4",
-      "totalLessons": 3,
-      "estimatedHours": 6,
-      "description": "Packages, zero values, implicit interfaces, and goroutines & channels for backend engineering."
+      "totalLessons": 16,
+      "estimatedHours": 36,
+      "description": "16 practical modules from core syntax, collections, sorting algorithms & OOP to File I/O, SymPy, Matplotlib, PyGame, Scrapy, PostgreSQL, Flask & Git.",
+      "descriptionVi": "16 chuyên đề Python ứng dụng thực tế từ cú pháp, tập hợp, thuật toán sắp xếp & OOP đến File I/O, SymPy, Matplotlib, PyGame, Scrapy, CSDL, Flask & Git."
     }
   ]
 }
