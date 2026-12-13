@@ -7,10 +7,8 @@ import {
   Clock,
   Layers,
   LogIn,
-  LogOut,
   Moon,
   Sun,
-  Trophy,
   User,
 } from 'lucide-react';
 import { fetchRegistry } from '../services/courseService.js';
@@ -36,14 +34,12 @@ export function HubHomePage() {
   const [chestOpen, setChestOpen] = useState(false);
 
   const user = useAuthStore((s) => s.user);
-  const signOut = useAuthStore((s) => s.signOut);
 
   const coursesMap = useLearningStore((s) => s.courses);
   const stats = useLearningStore((s) => s.stats);
   const dailyQuests = useLearningStore((s) => s.dailyQuests);
   const mistakes = useLearningStore((s) => s.mistakes);
   const activityLog = useLearningStore((s) => s.activityLog);
-  const syncStatus = useLearningStore((s) => s.syncStatus);
   const claimLocalDailyChest = useLearningStore((s) => s.claimLocalDailyChest);
   const markDailyChestClaimedFromServer = useLearningStore((s) => s.markDailyChestClaimedFromServer);
   const theme = useLearningStore((s) => s.theme);
@@ -99,44 +95,37 @@ export function HubHomePage() {
         </div>
 
         <div className="hub-nav-actions">
-          <XpLevelPill stats={stats} />
-          <Link to="/leaderboard" className="btn btn-outline btn-sm">
-            <Trophy size={14} /> <span>{t('navLeaderboard')}</span>
-          </Link>
+          <XpLevelPill stats={stats} hideLevel />
           <Link to="/review" className="btn btn-outline btn-sm">
             <Brain size={14} /> <span>{t('navMistakes')} ({dueMistakes})</span>
-          </Link>
-          <Link to="/profile" className="btn btn-outline btn-sm">
-            <User size={14} /> <span>{t('navProfile')}</span>
           </Link>
 
           <LanguageSwitcher />
 
-          {user && (
-            <span className="track-pill" title="Cloud Sync Status">
-              {syncStatus === 'syncing'
-                ? t('syncingLabel')
-                : syncStatus === 'offline'
-                  ? t('syncOffline')
-                  : syncStatus === 'synced'
-                    ? t('cloudSyncLabel')
-                    : t('syncingLabel')}
-            </span>
-          )}
+          <button type="button" className="icon-btn" aria-label={t('toggleThemeAria')} onClick={toggleTheme}>
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
 
           {user ? (
-            <button type="button" className="btn btn-ghost btn-sm" onClick={signOut}>
-              <LogOut size={14} /> <span>{t('authSignOut')}</span>
-            </button>
+            <Link
+              to="/profile"
+              className="avatar-btn signed-in"
+              aria-label={t('navProfile')}
+              title={user?.email ? `${t('navProfile')} (${user.email})` : t('navProfile')}
+            >
+              {user?.user_metadata?.avatar_url ? (
+                <img src={user.user_metadata.avatar_url} alt={t('navProfile')} className="avatar-img" />
+              ) : user?.email ? (
+                <span className="avatar-initials">{user.email.slice(0, 2).toUpperCase()}</span>
+              ) : (
+                <User size={16} />
+              )}
+            </Link>
           ) : (
             <button type="button" className="btn btn-primary btn-sm" onClick={() => setAuthOpen(true)}>
               <LogIn size={14} /> <span>{t('signIn')}</span>
             </button>
           )}
-
-          <button type="button" className="icon-btn" aria-label={t('toggleThemeAria')} onClick={toggleTheme}>
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
         </div>
       </header>
 

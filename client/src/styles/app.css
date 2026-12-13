@@ -401,6 +401,40 @@
 }
 .icon-btn:hover { background: var(--bg-hover); }
 
+.avatar-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color var(--transition), background var(--transition);
+}
+.avatar-btn:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+}
+.avatar-btn.signed-in {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.avatar-initials {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .track-pill {
   font-size: 0.74rem;
   font-weight: 650;

@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Award, Coins, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, Award, Coins, LogIn, LogOut, ShoppingBag, Sparkles } from 'lucide-react';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { BADGE_CATALOG, getTitleDisplayName, SHOP_ITEMS } from '../config/gamificationRules.js';
+import { BADGE_CATALOG, getTitleDisplayName, SHOP_ITEMS, xpForLevel } from '../config/gamificationRules.js';
 import { fetchRegistry } from '../services/courseService.js';
 import { rpcPurchaseShopItem, updateProfileDisplay } from '../services/rpcService.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { useLearningStore } from '../store/useLearningStore.js';
 import { ActivityHeatmap } from '../components/gamification/ActivityHeatmap.jsx';
 import { LanguageSwitcher } from '../components/common/LanguageSwitcher.jsx';
+import { AuthModal } from '../components/modals/AuthModal.jsx';
 import { useT } from '../config/i18n.js';
 
 export function ShopProfilePage() {
   const { uiLang, t } = useT();
   const user = useAuthStore((s) => s.user);
+  const signOut = useAuthStore((s) => s.signOut);
   const stats = useLearningStore((s) => s.stats);
   const inventory = useLearningStore((s) => s.inventory);
   const achievements = useLearningStore((s) => s.achievements);
@@ -26,6 +28,13 @@ export function ShopProfilePage() {
 
   const [registry, setRegistry] = useState([]);
   const [shopMsg, setShopMsg] = useState('');
+  const [authOpen, setAuthOpen] = useState(false);
+
+  const level = stats?.level || 1;
+  const xp = stats?.xp || 0;
+  const curBase = xpForLevel(level);
+  const nextBase = xpForLevel(level + 1);
+  const levelPct = nextBase > curBase ? Math.min(100, Math.round(((xp - curBase) / (nextBase - curBase)) * 100)) : 0;
 
   useEffect(() => {
     fetchRegistry().then(setRegistry).catch(() => {});
@@ -77,21 +86,41 @@ export function ShopProfilePage() {
           <Link to="/" className="btn btn-outline btn-sm">
             <ArrowLeft size={14} /> {t('backToHub')}
           </Link>
-          <strong>{t('shopTitle')}</strong>
+          <strong>{t('navProfile')}</strong>
+          {user?.email && <span className="badge-muted">({user.email})</span>}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <LanguageSwitcher />
           <span className="gamify-pill credits">
             <Coins size={14} /> {stats?.credits || 0} {t('shopCreditsUnit')}
           </span>
+          {user ? (
+            <button type="button" className="btn btn-outline btn-sm" onClick={signOut}>
+              <LogOut size={14} /> <span>{t('authSignOut')}</span>
+            </button>
+          ) : (
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => setAuthOpen(true)}>
+              <LogIn size={14} /> <span>{t('signIn')}</span>
+            </button>
+          )}
         </div>
       </header>
 
       <main className="hub-main">
         <div className="hub-kpis">
           <div className="hub-kpi-card">
-            <div className="hub-kpi-label">{t('profileStatsTitle')}</div>
-            <div className="hub-kpi-value">Lv.{stats?.level || 1} ({stats?.xp || 0} XP)</div>
+            <div className="hub-kpi-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <Sparkles size={13} /> {t('profileStatsTitle')}
+            </div>
+            <div className="hub-kpi-value">Lv.{level} ({xp} XP)</div>
+            <div style={{ marginTop: 10 }}>
+              <div className="progress-bar-track" style={{ width: '100%', height: 6 }}>
+                <div className="progress-bar-fill" style={{ width: `${levelPct}%` }} />
+              </div>
+              <div className="badge-muted" style={{ marginTop: 4, fontSize: '0.74rem' }}>
+                {levelPct}% → Lv.{level + 1} ({nextBase} XP)
+              </div>
+            </div>
           </div>
           <div className="hub-kpi-card">
             <div className="hub-kpi-label">{t('shopEquipped')}</div>
@@ -188,6 +217,7 @@ export function ShopProfilePage() {
           )}
         </section>
       </main>
+      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
     </div>
   );
 }

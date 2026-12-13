@@ -12,9 +12,6 @@ import { useT } from './config/i18n.js';
 const CourseCapstonePage = lazy(() =>
   import('./pages/CourseCapstonePage.jsx').then((m) => ({ default: m.CourseCapstonePage }))
 );
-const LeaderboardPage = lazy(() =>
-  import('./pages/LeaderboardPage.jsx').then((m) => ({ default: m.LeaderboardPage }))
-);
 const MistakesPage = lazy(() =>
   import('./pages/MistakesPage.jsx').then((m) => ({ default: m.MistakesPage }))
 );
@@ -39,7 +36,6 @@ function RoutedContent() {
           <Route path="/courses/:courseId" element={<CourseLearnPage />} />
           <Route path="/courses/:courseId/lessons/:lessonId" element={<CourseLearnPage />} />
           <Route path="/courses/:courseId/capstone" element={<CourseCapstonePage />} />
-          <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/review" element={<MistakesPage />} />
           <Route path="/profile" element={<ShopProfilePage />} />
           <Route path="*" element={<NotFoundPage />} />

@@ -1,4 +1,3 @@
-import { Languages } from 'lucide-react';
 import { useLearningStore } from '../../store/useLearningStore.js';
 import { tr } from '../../config/i18n.js';
 
@@ -25,7 +24,6 @@ export function LanguageSwitcher({ allowBilingual = false }) {
       aria-label={tr(uiLang, 'switchLangAria')}
       title={tr(uiLang, 'switchLangAria')}
     >
-      <Languages size={14} className="lang-switcher-icon" />
       <button
         type="button"
         className={`lang-btn${activeMode === 'en' ? ' active' : ''}`}
