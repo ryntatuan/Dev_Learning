@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sd-facebook-messenger-title sd-facebook-messenger-desc" id="sd-facebook-messenger-root">
+        <title id="sd-facebook-messenger-title">Real-Time Chat (Messenger) WebSocket Architecture</title>
+        <desc id="sd-facebook-messenger-desc">Stateful Chat Gateways hold persistent WebSockets mapped in Redis presence tables, persisting ordered messages in HBase and dispatching offline push alerts.</desc>
+        <defs>
+      <style>#sd-facebook-messenger-root { --color-paper: #111114;
+      --color-ink: #f4f4f5;
+      --color-muted: #a1a1aa;
+      --color-accent: #60a5fa;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace; }
+      #sd-facebook-messenger-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #sd-facebook-messenger-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#sd-facebook-messenger-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="sd-facebook-messenger-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a1a1aa"/></marker>
+          <marker id="sd-facebook-messenger-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#60a5fa"/></marker>
+          <marker id="sd-facebook-messenger-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#38bdf8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#111114"/>
+        
+        <line x1="176" y1="116" x2="268" y2="116" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#sd-facebook-messenger-arrow-link)"/>
+        <line x1="452" y1="116" x2="564" y2="116" stroke="#a1a1aa" stroke-width="1.2" marker-end="url(#sd-facebook-messenger-arrow)"/>
+        <line x1="360" y1="152" x2="360" y2="268" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#sd-facebook-messenger-arrow-accent)"/>
+        <line x1="268" y1="304" x2="176" y2="304" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#sd-facebook-messenger-arrow-accent)"/>
+        <line x1="452" y1="304" x2="564" y2="304" stroke="#a1a1aa" stroke-width="1.2" marker-end="url(#sd-facebook-messenger-arrow)"/>
+        <line x1="740" y1="304" x2="784" y2="304" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#sd-facebook-messenger-arrow)"/>
+        <rect x="196" y="96" width="56" height="12" rx="2" fill="#111114"/><text x="224" y="105" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SEND MSG</text>
+        <rect x="480" y="96" width="56" height="12" rx="2" fill="#111114"/><text x="508" y="105" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LOOKUP B</text>
+        <rect x="368" y="208" width="64" height="12" rx="2" fill="#111114"/><text x="400" y="217" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ROUTE MSG</text>
+        <rect x="200" y="284" width="52" height="12" rx="2" fill="#111114"/><text x="226" y="293" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DELIVER</text>
+        <rect x="484" y="284" width="52" height="12" rx="2" fill="#111114"/><text x="510" y="293" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PERSIST</text>
+        
+      <rect x="28" y="80" width="148" height="72" rx="6" fill="#111114"/>
+      <rect x="28" y="80" width="148" height="72" rx="6" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" fill-opacity="0.10"/>
+      <rect x="36" y="88" width="56" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="64" y="97" fill="#94a3b8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CLIENT A</text>
+      <text x="102" y="122" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Sender App</text>
+      <text x="102" y="136" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">WebSocket</text>
+
+      <rect x="28" y="268" width="148" height="72" rx="6" fill="#111114"/>
+      <rect x="28" y="268" width="148" height="72" rx="6" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" fill-opacity="0.10"/>
+      <rect x="36" y="276" width="56" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="64" y="285" fill="#94a3b8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CLIENT B</text>
+      <text x="102" y="310" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Receiver App</text>
+      <text x="102" y="324" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">WebSocket / Push</text>
+
+      <rect x="268" y="80" width="184" height="72" rx="6" fill="#111114"/>
+      <rect x="268" y="80" width="184" height="72" rx="6" fill="#60a5fa" stroke="#60a5fa" stroke-width="1" fill-opacity="0.12"/>
+      <rect x="276" y="88" width="48" height="12" rx="2" fill="none" stroke="#60a5fa" stroke-width="0.8" stroke-opacity="0.55"/>
+      <text x="300" y="97" fill="#60a5fa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GATEWAY</text>
+      <text x="360" y="122" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Chat Server 1</text>
+      <text x="360" y="136" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">stateful socket</text>
+
+      <rect x="268" y="268" width="184" height="72" rx="6" fill="#111114"/>
+      <rect x="268" y="268" width="184" height="72" rx="6" fill="#60a5fa" stroke="#60a5fa" stroke-width="1" fill-opacity="0.12"/>
+      <rect x="276" y="276" width="48" height="12" rx="2" fill="none" stroke="#60a5fa" stroke-width="0.8" stroke-opacity="0.55"/>
+      <text x="300" y="285" fill="#60a5fa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GATEWAY</text>
+      <text x="360" y="310" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Chat Server 2</text>
+      <text x="360" y="324" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">stateful socket</text>
+
+      <rect x="564" y="80" width="176" height="72" rx="6" fill="#111114"/>
+      <rect x="564" y="80" width="176" height="72" rx="6" fill="#18181b" stroke="#f4f4f5" stroke-width="1" stroke-opacity="0.45"/>
+      <rect x="572" y="88" width="40" height="12" rx="2" fill="none" stroke="#f4f4f5" stroke-width="0.8" stroke-opacity="0.35"/>
+      <text x="592" y="97" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">REDIS</text>
+      <text x="652" y="122" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Presence Cache</text>
+      <text x="652" y="136" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">uid -&gt; gateway</text>
+
+      <rect x="564" y="268" width="176" height="72" rx="6" fill="#111114"/>
+      <rect x="564" y="268" width="176" height="72" rx="6" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1" fill-opacity="0.05"/>
+      <rect x="572" y="276" width="56" height="12" rx="2" fill="none" stroke="#a1a1aa" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="600" y="285" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">WIDE-COL</text>
+      <text x="652" y="310" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">HBase Store</text>
+      <text x="652" y="324" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">channel + seq</text>
+
+      <rect x="784" y="268" width="144" height="72" rx="6" fill="#111114"/>
+      <rect x="784" y="268" width="144" height="72" rx="6" fill="#38bdf8" stroke="#38bdf8" stroke-width="1" fill-opacity="0.06" stroke-opacity="0.55"/>
+      <rect x="792" y="276" width="48" height="12" rx="2" fill="none" stroke="#38bdf8" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="816" y="285" fill="#38bdf8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OFFLINE</text>
+      <text x="856" y="310" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">APNs / FCM</text>
+      <text x="856" y="324" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">push alert</text>
+        <line x1="28" y1="408" x2="932" y2="408" stroke="#f4f4f5" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="28" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="112" y="422" width="16" height="12" rx="3" fill="#60a5fa" stroke="#60a5fa" stroke-width="1" fill-opacity="0.12"/><text x="136" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">FOCAL SERVICE</text>
+<rect x="308" y="422" width="16" height="12" rx="3" fill="#18181b" stroke="#f4f4f5" stroke-width="1" stroke-opacity="0.45"/><text x="332" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">BACKEND / WORKER</text>
+<rect x="504" y="422" width="16" height="12" rx="3" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1" fill-opacity="0.05"/><text x="528" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">DATA STORE</text>
+<line x1="700" y1="428" x2="724" y2="428" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="4,3"/><text x="732" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">ASYNC / CACHE</text>
+      </svg>

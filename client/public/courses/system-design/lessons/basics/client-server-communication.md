@@ -1,42 +1,32 @@
-# Client-Server Communication
-## Standard HTTP Web Request
-1. Client opens a connection and requests data from server.
-2. Server calculates the response.
-3. Server sends the response back to the client on the opened request.
+# Client-Server Communication Patterns
 
-## Ajax Polling
-The client repeatedly polls (or requests) a server for data, and waits for the server to respond with data. If no data is available, an empty response is returned.
+Standard HTTP is strictly client-initiated request/response—the browser asks, the server answers, and the exchange ends. Real-time features like chat, live stock tickers, collaborative editors, and Uber GPS tracking require choosing the right transport pattern for latency, directionality, and connection overhead.
 
-1. Client opens a connection and requests data from the server using regular HTTP.
-2. The requested webpage sends requests to the server at regular intervals (e.g., 0.5 seconds).
-3. The server calculates the response and sends it back, like regular HTTP traffic.
-4. Client repeats the above three steps periodically to get updates from the server.
+![Real-Time Client-Server Communication Protocols](images/sd-client-server-comm.svg)
 
-Problems
-- Client has to keep asking the server for any new data.
-- A lot of responses are empty, creating HTTP overhead.
+## 1. Side-by-Side Protocol Comparison
 
-## HTTP Long-Polling
-The client requests information from the server exactly as in normal polling, but with the expectation that the server may not respond immediately.
+| Pattern | Direction | Underlying Protocol | Latency | Server Resource Cost | Best Use Cases |
+|---|---|---|---|---|---|
+| **Short Polling** | Client → Server (interval) | Standard HTTP GET | High (avg `interval / 2`) | High wasted QPS on empty responses | Simple background status checks, low-frequency dashboards |
+| **Long Polling** | Client → Server (held open) | Standard HTTP GET | Low (instant when event fires) | Moderate (held HTTP threads + reconnect storms) | Legacy browsers, firewall-restricted corporate environments |
+| **Server-Sent Events (SSE)** | **Server → Client** (1-way stream) | Single persistent HTTP/1.1 or HTTP/2 stream | Ultra-low | Low (native browser reconnect + `Last-Event-ID`) | LLM token streaming, live news/sports feeds, stock tickers, notifications |
+| **WebSockets** | **Bi-directional (Full-Duplex)** | Upgraded TCP (`ws://` / `wss://`) | Ultra-low (`2-byte` frame header) | High (stateful memory per socket + custom heartbeat/reconnect) | Chat apps (Messenger/Slack), multiplayer games, live collaborative docs |
+| **WebRTC** | **Peer-to-Peer (P2P)** | UDP / SRTP / ICE | Lowest possible | Minimal media relay (TURN fallback only) | Video/audio calls, screen sharing, low-latency game state |
 
-1. The client makes an initial request using regular HTTP and then waits for a response.
-2. The server delays its response until an update is available, or until a timeout has occurred.
-3. When an update is available, the server sends a full response to the client.
-4. The client typically sends a new long-poll request, either immediately upon receiving a response or after a pause to allow an acceptable latency period.
+## 2. Deep Dive: Choosing Between SSE and WebSockets
 
-Each Long-Poll request has a timeout. The client has to reconnect periodically after the connection is closed, due to timeouts.
+Many engineers reach for WebSockets by default when **SSE is dramatically simpler**:
 
-## WebSockets
-- A persistent full duplex communication channels over a single TCP connection. Both server and client can send data at any time.
-- A connection is established through WebSocket handshake.
-- Low communication overhead.
-- Real-time data transfer.
+- **Pick SSE when** the client only occasionally sends commands (standard `POST /api/...`) while receiving a continuous stream of server updates (AI chat completions, live dashboards, order tracking). SSE works over standard HTTP/2 multiplexing, passes corporate proxies cleanly, and auto-reconnects out of the box via `EventSource`.
+- **Pick WebSockets when** *both* client and server emit high-frequency messages continuously (typing indicators, cursor positions, real-time multiplayer inputs, bidirectional voice/chat streams).
 
-## Server-Sent Event (SSE)
-1. Client requests data from a server using regular HTTP.
-2. The requested webpage opens a connection to the server.
-3. Server sends the data to the client whenever there’s new information available.
+> **Interview Trap:** Remember that WebSocket servers are **stateful**! A user connected to `Chat Server 1` cannot receive messages directly from `Chat Server 2` unless you add a shared **Pub/Sub Event Bus** (Redis Pub/Sub or Kafka) + a presence map (`user_id → gateway_server_id`).
 
-- Use case:
-  - When real-time traffic from server to client is needed.
-  - When server generates data in a loop and sends multiple events to client.
+## 3. Scaling Millions of Persistent Connections
+
+When holding 1M+ concurrent SSE or WebSocket connections:
+
+1. **Event-Driven I/O (epoll / kqueue):** Use non-blocking runtimes (Go goroutines, Node.js, Netty, Elixir/Erlang) rather than thread-per-connection servers.
+2. **OS & File Descriptor Limits:** Raise Linux `ulimit -n` (`fs.file-max`), tune TCP keep-alive timers, and allocate sufficient ephemeral ports if proxying behind L7 load balancers.
+3. **Heartbeats & Graceful Draining:** Send periodic ping/pong frames (e.g., every 30s) to detect half-open mobile sockets, and drain connections gradually with jitter during deployments to prevent thundering-herd reconnect storms.

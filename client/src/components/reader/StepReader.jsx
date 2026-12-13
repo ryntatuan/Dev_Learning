@@ -67,6 +67,49 @@ export function useRichContentEnhancer(containerRef, htmlKey, { runnable = false
       card.appendChild(pre);
     });
 
+    root.querySelectorAll('img').forEach((img) => {
+      const src = img.getAttribute('src') || '';
+      if (!/\.svg(\?|$)/i.test(src)) return;
+      if (img.closest('.diagram-figure')) return;
+
+      const figure = document.createElement('figure');
+      figure.className = 'diagram-figure';
+
+      const scroller = document.createElement('div');
+      scroller.className = 'diagram-scroll';
+
+      const altText = (img.getAttribute('alt') || '').trim();
+      const parent = img.parentElement;
+      const isSoleInParagraph =
+        parent &&
+        parent.tagName === 'P' &&
+        parent.childNodes.length === 1;
+
+      if (isSoleInParagraph) {
+        parent.parentNode.insertBefore(figure, parent);
+        scroller.appendChild(img);
+        figure.appendChild(scroller);
+        parent.remove();
+      } else {
+        img.parentNode.insertBefore(figure, img);
+        scroller.appendChild(img);
+        figure.appendChild(scroller);
+      }
+
+      if (altText) {
+        const caption = document.createElement('figcaption');
+        caption.className = 'diagram-caption';
+        const label = document.createElement('span');
+        label.textContent = altText;
+        const badge = document.createElement('span');
+        badge.className = 'diagram-badge';
+        badge.textContent = 'SVG DIAGRAM';
+        caption.appendChild(label);
+        caption.appendChild(badge);
+        figure.appendChild(caption);
+      }
+    });
+
     root.querySelectorAll('.substep-accordion').forEach((acc) => {
       const btn = acc.querySelector('.accordion-toggle-all');
       const items = Array.from(acc.querySelectorAll('details.substep-item'));

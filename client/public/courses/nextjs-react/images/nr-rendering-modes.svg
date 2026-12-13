@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nr-rendering-modes-title nr-rendering-modes-desc" id="nr-rendering-modes-root">
+        <title id="nr-rendering-modes-title">Next.js Rendering Modes: SSG, ISR, SSR &amp; CSR</title>
+        <desc id="nr-rendering-modes-desc">Compares how browser requests resolve through static CDN pre-rendering, per-request server rendering, and client-side data fetching against shared data sources.</desc>
+        <defs>
+      <style>#nr-rendering-modes-root { --color-paper: #111114;
+      --color-ink: #f4f4f5;
+      --color-muted: #a1a1aa;
+      --color-accent: #60a5fa;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace; }
+      #nr-rendering-modes-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #nr-rendering-modes-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#nr-rendering-modes-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="nr-rendering-modes-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a1a1aa"/></marker>
+          <marker id="nr-rendering-modes-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#60a5fa"/></marker>
+          <marker id="nr-rendering-modes-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#38bdf8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#111114"/>
+        
+      <rect x="256" y="36" width="468" height="332" rx="8" fill="#f4f4f5" stroke="#f4f4f5" stroke-width="0.8" fill-opacity="0.025" stroke-opacity="0.12"/>
+      <rect x="268" y="40" width="136" height="12" rx="2" fill="#111114"/>
+      <text x="336" y="49" fill="#94a3b8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">RENDERING STRATEGIES</text>
+        <path d="M 180,192 H 216 Q 224,192 224,184 V 108 Q 224,100 232,100 H 280" fill="none" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#nr-rendering-modes-arrow-accent)"/>
+        <path d="M 180,212 H 216 Q 224,212 224,204 V 216 Q 224,208 232,208 H 280" fill="none" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#nr-rendering-modes-arrow-link)"/>
+        <path d="M 180,228 H 216 Q 224,228 224,236 V 308 Q 224,316 232,316 H 280" fill="none" stroke="#a1a1aa" stroke-width="1.2" marker-end="url(#nr-rendering-modes-arrow)"/>
+        <line x1="464" y1="100" x2="536" y2="100" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#nr-rendering-modes-arrow-accent)"/>
+        <line x1="464" y1="208" x2="536" y2="208" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#nr-rendering-modes-arrow-link)"/>
+        <line x1="464" y1="316" x2="536" y2="316" stroke="#a1a1aa" stroke-width="1.2" marker-end="url(#nr-rendering-modes-arrow)"/>
+        <path d="M 700,100 H 728 Q 736,100 736,108 V 184 Q 736,192 744,192 H 772" fill="none" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#nr-rendering-modes-arrow)"/>
+        <path d="M 700,208 H 728 Q 736,208 736,216 V 204 Q 736,212 744,212 H 772" fill="none" stroke="#a1a1aa" stroke-width="1.2" marker-end="url(#nr-rendering-modes-arrow)"/>
+        <path d="M 700,316 H 728 Q 736,316 736,308 V 236 Q 736,228 744,228 H 772" fill="none" stroke="#a1a1aa" stroke-width="1.2" marker-end="url(#nr-rendering-modes-arrow)"/>
+        
+        
+      <rect x="28" y="172" width="152" height="76" rx="6" fill="#111114"/>
+      <rect x="28" y="172" width="152" height="76" rx="6" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" fill-opacity="0.10"/>
+      <rect x="36" y="180" width="48" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="60" y="189" fill="#94a3b8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BROWSER</text>
+      <text x="104" y="216" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Client Request</text>
+      <text x="104" y="230" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">HTTPS GET /page</text>
+
+      <rect x="280" y="64" width="184" height="72" rx="6" fill="#111114"/>
+      <rect x="280" y="64" width="184" height="72" rx="6" fill="#60a5fa" stroke="#60a5fa" stroke-width="1" fill-opacity="0.12"/>
+      <rect x="288" y="72" width="60" height="12" rx="2" fill="none" stroke="#60a5fa" stroke-width="0.8" stroke-opacity="0.55"/>
+      <text x="318" y="81" fill="#60a5fa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SSG / ISR</text>
+      <text x="372" y="106" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">getStaticProps</text>
+      <text x="372" y="120" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">build + revalidate</text>
+
+      <rect x="280" y="172" width="184" height="72" rx="6" fill="#111114"/>
+      <rect x="280" y="172" width="184" height="72" rx="6" fill="#60a5fa" stroke="#60a5fa" stroke-width="1" fill-opacity="0.12"/>
+      <rect x="288" y="180" width="32" height="12" rx="2" fill="none" stroke="#60a5fa" stroke-width="0.8" stroke-opacity="0.55"/>
+      <text x="304" y="189" fill="#60a5fa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SSR</text>
+      <text x="372" y="214" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">getServerSideProps</text>
+      <text x="372" y="228" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">render every req</text>
+
+      <rect x="280" y="280" width="184" height="72" rx="6" fill="#111114"/>
+      <rect x="280" y="280" width="184" height="72" rx="6" fill="#18181b" stroke="#f4f4f5" stroke-width="1" stroke-opacity="0.45"/>
+      <rect x="288" y="288" width="32" height="12" rx="2" fill="none" stroke="#f4f4f5" stroke-width="0.8" stroke-opacity="0.35"/>
+      <text x="304" y="297" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CSR</text>
+      <text x="372" y="322" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">useEffect / SWR</text>
+      <text x="372" y="336" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">browser fetch</text>
+
+      <rect x="536" y="64" width="164" height="72" rx="6" fill="#111114"/>
+      <rect x="536" y="64" width="164" height="72" rx="6" fill="#38bdf8" stroke="#38bdf8" stroke-width="1" fill-opacity="0.06" stroke-opacity="0.55"/>
+      <rect x="544" y="72" width="32" height="12" rx="2" fill="none" stroke="#38bdf8" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="560" y="81" fill="#38bdf8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EDGE</text>
+      <text x="618" y="106" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Global CDN</text>
+      <text x="618" y="120" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">instant HTML cache</text>
+
+      <rect x="536" y="172" width="164" height="72" rx="6" fill="#111114"/>
+      <rect x="536" y="172" width="164" height="72" rx="6" fill="#18181b" stroke="#f4f4f5" stroke-width="1" stroke-opacity="0.45"/>
+      <rect x="544" y="180" width="44" height="12" rx="2" fill="none" stroke="#f4f4f5" stroke-width="0.8" stroke-opacity="0.35"/>
+      <text x="566" y="189" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SERVER</text>
+      <text x="618" y="214" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Node Runtime</text>
+      <text x="618" y="228" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">fresh HTML + auth</text>
+
+      <rect x="536" y="280" width="164" height="72" rx="6" fill="#111114"/>
+      <rect x="536" y="280" width="164" height="72" rx="6" fill="#18181b" stroke="#f4f4f5" stroke-width="1" stroke-opacity="0.45"/>
+      <rect x="544" y="288" width="32" height="12" rx="2" fill="none" stroke="#f4f4f5" stroke-width="0.8" stroke-opacity="0.35"/>
+      <text x="560" y="297" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+      <text x="618" y="322" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">JSON Endpoint</text>
+      <text x="618" y="336" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">live dashboard data</text>
+
+      <rect x="772" y="172" width="156" height="76" rx="6" fill="#111114"/>
+      <rect x="772" y="172" width="156" height="76" rx="6" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1" fill-opacity="0.05"/>
+      <rect x="780" y="180" width="32" height="12" rx="2" fill="none" stroke="#a1a1aa" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="796" y="189" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
+      <text x="850" y="216" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Database / CMS</text>
+      <text x="850" y="230" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">source of truth</text>
+        <line x1="28" y1="408" x2="932" y2="408" stroke="#f4f4f5" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="28" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="112" y="422" width="16" height="12" rx="3" fill="#60a5fa" stroke="#60a5fa" stroke-width="1" fill-opacity="0.12"/><text x="136" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">FOCAL SERVICE</text>
+<rect x="308" y="422" width="16" height="12" rx="3" fill="#18181b" stroke="#f4f4f5" stroke-width="1" stroke-opacity="0.45"/><text x="332" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">BACKEND / WORKER</text>
+<rect x="504" y="422" width="16" height="12" rx="3" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1" fill-opacity="0.05"/><text x="528" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">DATA STORE</text>
+<line x1="700" y1="428" x2="724" y2="428" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="4,3"/><text x="732" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">ASYNC / CACHE</text>
+      </svg>

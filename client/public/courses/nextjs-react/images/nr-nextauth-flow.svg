@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nr-nextauth-flow-title nr-nextauth-flow-desc" id="nr-nextauth-flow-root">
+        <title id="nr-nextauth-flow-title">NextAuth.js Credentials, JWT Cookie &amp; Route Guards</title>
+        <desc id="nr-nextauth-flow-desc">Verifies credentials against bcrypt hashes in the NextAuth authorize callback, issues an HTTP-only signed JWT cookie, and enforces access control in SSR and API routes.</desc>
+        <defs>
+      <style>#nr-nextauth-flow-root { --color-paper: #111114;
+      --color-ink: #f4f4f5;
+      --color-muted: #a1a1aa;
+      --color-accent: #60a5fa;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace; }
+      #nr-nextauth-flow-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #nr-nextauth-flow-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#nr-nextauth-flow-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="nr-nextauth-flow-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a1a1aa"/></marker>
+          <marker id="nr-nextauth-flow-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#60a5fa"/></marker>
+          <marker id="nr-nextauth-flow-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#38bdf8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#111114"/>
+        
+        <line x1="192" y1="116" x2="288" y2="116" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#nr-nextauth-flow-arrow-link)"/>
+        <line x1="472" y1="116" x2="568" y2="116" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#nr-nextauth-flow-arrow-accent)"/>
+        <line x1="732" y1="116" x2="784" y2="116" stroke="#a1a1aa" stroke-width="1.2" marker-end="url(#nr-nextauth-flow-arrow)"/>
+        <line x1="380" y1="152" x2="380" y2="268" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#nr-nextauth-flow-arrow-accent)"/>
+        <line x1="472" y1="308" x2="568" y2="308" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#nr-nextauth-flow-arrow-link)"/>
+        <line x1="732" y1="308" x2="784" y2="308" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#nr-nextauth-flow-arrow-accent)"/>
+        <rect x="208" y="96" width="68" height="12" rx="2" fill="#111114"/><text x="242" y="105" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">POST CREDS</text>
+        <rect x="496" y="96" width="48" height="12" rx="2" fill="#111114"/><text x="520" y="105" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VERIFY</text>
+        <rect x="388" y="208" width="52" height="12" rx="2" fill="#111114"/><text x="414" y="217" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SET JWT</text>
+        <rect x="496" y="288" width="48" height="12" rx="2" fill="#111114"/><text x="520" y="297" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ATTACH</text>
+        
+      <rect x="28" y="76" width="164" height="76" rx="6" fill="#111114"/>
+      <rect x="28" y="76" width="164" height="76" rx="6" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" fill-opacity="0.10"/>
+      <rect x="36" y="84" width="44" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="58" y="93" fill="#94a3b8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CLIENT</text>
+      <text x="110" y="120" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Sign-In Form</text>
+      <text x="110" y="134" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">signIn(&quot;creds&quot;)</text>
+
+      <rect x="288" y="76" width="184" height="76" rx="6" fill="#111114"/>
+      <rect x="288" y="76" width="184" height="76" rx="6" fill="#60a5fa" stroke="#60a5fa" stroke-width="1" fill-opacity="0.12"/>
+      <rect x="296" y="84" width="56" height="12" rx="2" fill="none" stroke="#60a5fa" stroke-width="0.8" stroke-opacity="0.55"/>
+      <text x="324" y="93" fill="#60a5fa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NEXTAUTH</text>
+      <text x="380" y="120" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">[...nextauth].js</text>
+      <text x="380" y="134" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">authorize() hook</text>
+
+      <rect x="568" y="76" width="164" height="76" rx="6" fill="#111114"/>
+      <rect x="568" y="76" width="164" height="76" rx="6" fill="#18181b" stroke="#f4f4f5" stroke-width="1" stroke-opacity="0.45"/>
+      <rect x="576" y="84" width="44" height="12" rx="2" fill="none" stroke="#f4f4f5" stroke-width="0.8" stroke-opacity="0.35"/>
+      <text x="598" y="93" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CRYPTO</text>
+      <text x="650" y="120" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">bcrypt Verify</text>
+      <text x="650" y="134" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">compare hash</text>
+
+      <rect x="784" y="76" width="144" height="76" rx="6" fill="#111114"/>
+      <rect x="784" y="76" width="144" height="76" rx="6" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1" fill-opacity="0.05"/>
+      <rect x="792" y="84" width="40" height="12" rx="2" fill="none" stroke="#a1a1aa" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="812" y="93" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">USERS</text>
+      <text x="856" y="120" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Users Store</text>
+      <text x="856" y="134" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">email + salt</text>
+
+      <rect x="288" y="268" width="184" height="76" rx="6" fill="#111114"/>
+      <rect x="288" y="268" width="184" height="76" rx="6" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" fill-opacity="0.10"/>
+      <rect x="296" y="276" width="44" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="318" y="285" fill="#94a3b8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">COOKIE</text>
+      <text x="380" y="312" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">HTTP-Only JWT</text>
+      <text x="380" y="326" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">signed session</text>
+
+      <rect x="568" y="268" width="164" height="76" rx="6" fill="#111114"/>
+      <rect x="568" y="268" width="164" height="76" rx="6" fill="#60a5fa" stroke="#60a5fa" stroke-width="1" fill-opacity="0.12"/>
+      <rect x="576" y="276" width="40" height="12" rx="2" fill="none" stroke="#60a5fa" stroke-width="0.8" stroke-opacity="0.55"/>
+      <text x="596" y="285" fill="#60a5fa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GUARD</text>
+      <text x="650" y="312" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SSR / API Guard</text>
+      <text x="650" y="326" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">getSession(req)</text>
+
+      <rect x="784" y="268" width="144" height="76" rx="6" fill="#111114"/>
+      <rect x="784" y="268" width="144" height="76" rx="6" fill="#38bdf8" stroke="#38bdf8" stroke-width="1" fill-opacity="0.06" stroke-opacity="0.55"/>
+      <rect x="792" y="276" width="44" height="12" rx="2" fill="none" stroke="#38bdf8" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="814" y="285" fill="#38bdf8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">200 OK</text>
+      <text x="856" y="312" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Protected Area</text>
+      <text x="856" y="326" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/profile + API</text>
+        <line x1="28" y1="408" x2="932" y2="408" stroke="#f4f4f5" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="28" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="112" y="422" width="16" height="12" rx="3" fill="#60a5fa" stroke="#60a5fa" stroke-width="1" fill-opacity="0.12"/><text x="136" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">FOCAL SERVICE</text>
+<rect x="308" y="422" width="16" height="12" rx="3" fill="#18181b" stroke="#f4f4f5" stroke-width="1" stroke-opacity="0.45"/><text x="332" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">BACKEND / WORKER</text>
+<rect x="504" y="422" width="16" height="12" rx="3" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1" fill-opacity="0.05"/><text x="528" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">DATA STORE</text>
+<line x1="700" y1="428" x2="724" y2="428" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="4,3"/><text x="732" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">ASYNC / CACHE</text>
+      </svg>

@@ -1,71 +1,45 @@
-# Caching
-- Take advantage of the locality of reference principle: recently requested data is likely to be requested again.
-- Exist at all levels in architecture, but often found at the level nearest to the front end.
+# Caching & CDN Strategies
 
-## Application server cache
-- Cache placed on a request layer node.
-- When a request layer node is expanded to many nodes
-  - Load balancer randomly distributes requests across the nodes.
-  - The same request can go to different nodes.
-  - Increase cache misses.
-  - Solutions:
-    - Global caches
-    - Distributed caches
+Caching exploits **locality of reference**—recently or frequently requested data is likely to be requested again soon. Serving hot data from memory (`< 1 ms`) or a nearby CDN edge PoP (`~10 ms`) instead of disk or origin databases cuts latency by 10x–100x and absorbs massive read spikes.
 
-## Distributed cache
-- Each request layer node owns part of the cached data.
-- Entire cache is divided up using a consistent hashing function.
-- Pro
-  - Cache space can be increased easily by adding more nodes to the request pool.
-- Con
-  - A missing node leads to cache lost.
+![Multi-Layer Caching & CDN Architecture](images/sd-caching-patterns.svg)
 
-## Global cache
-- A server or file store that is faster than original store, and accessible by all request layer nodes.
-- Two common forms
-  - Cache server handles cache miss.
-    - Used by most applications.
-  - Request nodes handle cache miss.
-    - Have a large percentage of the hot data set in the cache.
-    - An architecture where the files stored in the cache are static and shouldn’t be evicted.
-    - The application logic understands the eviction strategy or hot spots better than the cache
+## 1. Multi-Layer Caching Hierarchy
 
-## Content distributed network (CDN)
-- For sites serving large amounts of static media.
-- Process
-  - A request first asks the CDN for a piece of static media.
-  - CDN serves that content if it has it locally available.
-  - If content isn’t available, CDN will query back-end servers for the file, cache it locally and serve it to the requesting user.
-- If the system is not large enough for CDN, it can be built like this:
-  - Serving static media off a separate subdomain using lightweight HTTP server (e.g. Nginx).
-  - Cutover the DNS from this subdomain to a CDN later.
+| Layer | Examples | Typical Latency | Best Suited For |
+|---|---|---|---|
+| **Browser / Client Cache** | `Cache-Control`, ETag, Service Worker | `0 ms` (local) | Immutable JS/CSS bundles, user avatars |
+| **Edge CDN (PoP)** | Cloudflare, CloudFront, Fastly | `10 – 30 ms` | Images, HLS video segments, SSG/ISR HTML |
+| **Distributed App Cache** | Redis Cluster, Memcached | `0.5 – 2 ms` | User profiles, session state, ranked feeds, hot DB rows |
+| **Database Buffer Pool** | Postgres shared buffers, InnoDB pool | `1 – 5 ms` | Hot B-Tree index pages & recently read disk blocks |
 
-## Cache invalidation
-- Keep cache coherent with the source of truth. Invalidate cache when source of truth has changed.
-- Write-through cache
-  - Data is written into the cache and permanent storage at the same time.
-  - Pro
-    - Fast retrieval, complete data consistency, robust to system disruptions.
-  - Con
-    - Higher latency for write operations.
-- Write-around cache
-  - Data is written to permanent storage, not cache.
-  - Pro
-    - Reduce the cache that is no used.
-  - Con
-    - Query for recently written data creates a cache miss and higher latency.
-- Write-back cache
-  - Data is only written to cache.
-  - Write to the permanent storage is done later on.
-  - Pro
-    - Low latency, high throughput for write-intensive applications.
-  - Con
-    - Risk of data loss in case of system disruptions.
+## 2. Cache Read & Write Patterns
 
-## Cache eviction policies
-- FIFO: first in first out
-- LIFO: last in first out
-- LRU: least recently used
-- MRU: most recently used
-- LFU: least frequently used
-- RR: random replacement
+Choosing the right cache topology depends on your read/write ratio and tolerance for stale data.
+
+| Pattern | How It Works | Pros | Cons |
+|---|---|---|---|
+| **Cache-Aside (Lazy Loading)** | App checks Redis first; on miss, reads DB and populates Redis | Only caches actually requested data; Redis outage degrades gracefully | First read suffers cache miss penalty; risk of stale data until TTL expires |
+| **Write-Through** | App writes to cache, which synchronously writes to DB before returning | Cache and DB stay strongly consistent | Higher write latency (2 sequential writes); caches rarely read rows |
+| **Write-Back (Write-Behind)** | App writes to cache and returns immediately; cache flushes to DB asynchronously | Ultra-fast write throughput; coalesces multiple writes to same key | **Data loss risk** if cache node crashes before flushing to disk |
+| **Write-Around** | Writes bypass cache directly to DB; cache fills lazily on read | Prevents write-heavy logs from flooding cache RAM | Recently written items incur a cache miss on their first read |
+
+> **Default Interview Choice:** Start with **Cache-Aside + explicit invalidation on write + short TTL** (e.g., 5–15 minutes). It works cleanly for 90% of read-heavy web services.
+
+## 3. Eviction Policies
+
+Because RAM is finite and expensive, caches must evict entries when full:
+
+- **LRU (Least Recently Used):** Evicts the item untouched for the longest time. Best general-purpose default for timelines, short URLs, and profiles.
+- **LFU (Least Frequently Used):** Tracks access frequency and keeps consistently popular items even if momentarily idle.
+- **FIFO (First In, First Out):** Simple ring queue; ignores popularity.
+- **TTL (Time-To-Live):** Automatically expires entries after a fixed duration so stale data self-heals.
+
+## 4. Three Classic Production Cache Failures
+
+1. **Thundering Herd (Cache Stampede):** A single ultra-hot key expires and 10,000 concurrent requests miss simultaneously, hammering the primary DB.
+   - *Fixes:* Request coalescing (single-flight lock), probabilistic early refresh, or staggered TTL jitter (`ttl + random(0, 60s)`).
+2. **Cache Penetration:** Attackers query non-existent IDs (`user_id = -999`), bypassing the cache every time and hitting the DB.
+   - *Fixes:* Cache negative results (`NULL` with a short 30s TTL) or place a **Bloom Filter** in front of the DB.
+3. **Cache Avalanche:** Thousands of keys expire at the exact same second (or a Redis cluster restarts), triggering a massive DB spike.
+   - *Fixes:* Add random jitter to every TTL, use Redis Sentinel/Cluster replicas, and enforce circuit breakers.

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sd-sharding-hashing-title sd-sharding-hashing-desc" id="sd-sharding-hashing-root">
+        <title id="sd-sharding-hashing-title">Consistent Hashing &amp; Database Sharding</title>
+        <desc id="sd-sharding-hashing-desc">A partition router hashes shard keys onto virtual nodes on a hash ring to balance writes across independent database shards without global reshuffling.</desc>
+        <defs>
+      <style>#sd-sharding-hashing-root { --color-paper: #111114;
+      --color-ink: #f4f4f5;
+      --color-muted: #a1a1aa;
+      --color-accent: #60a5fa;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace; }
+      #sd-sharding-hashing-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #sd-sharding-hashing-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#sd-sharding-hashing-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="sd-sharding-hashing-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a1a1aa"/></marker>
+          <marker id="sd-sharding-hashing-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#60a5fa"/></marker>
+          <marker id="sd-sharding-hashing-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#38bdf8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#111114"/>
+        
+      <rect x="540" y="40" width="388" height="332" rx="8" fill="#f4f4f5" stroke="#f4f4f5" stroke-width="0.8" fill-opacity="0.025" stroke-opacity="0.12"/>
+      <rect x="552" y="44" width="120" height="12" rx="2" fill="#111114"/>
+      <text x="612" y="53" fill="#94a3b8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">HORIZONTAL SHARDS</text>
+        <line x1="196" y1="208" x2="268" y2="208" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#sd-sharding-hashing-arrow-link)"/>
+        <path d="M 464,188 H 500 Q 508,188 508,180 V 120 Q 508,112 516,112 H 568" fill="none" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#sd-sharding-hashing-arrow-accent)"/>
+        <line x1="464" y1="208" x2="568" y2="208" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#sd-sharding-hashing-arrow-accent)"/>
+        <path d="M 464,224 H 500 Q 508,224 508,232 V 296 Q 508,304 516,304 H 568" fill="none" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#sd-sharding-hashing-arrow-accent)"/>
+        <line x1="724" y1="208" x2="768" y2="208" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#sd-sharding-hashing-arrow)"/>
+        <rect x="200" y="188" width="64" height="12" rx="2" fill="#111114"/><text x="232" y="197" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HASH(KEY)</text>
+        
+      <rect x="32" y="168" width="164" height="76" rx="6" fill="#111114"/>
+      <rect x="32" y="168" width="164" height="76" rx="6" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" fill-opacity="0.10"/>
+      <rect x="40" y="176" width="32" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="56" y="185" fill="#94a3b8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">APP</text>
+      <text x="114" y="212" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Service Tier</text>
+      <text x="114" y="226" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">shard_key = uid</text>
+
+      <rect x="268" y="168" width="196" height="76" rx="6" fill="#111114"/>
+      <rect x="268" y="168" width="196" height="76" rx="6" fill="#60a5fa" stroke="#60a5fa" stroke-width="1" fill-opacity="0.12"/>
+      <rect x="276" y="176" width="60" height="12" rx="2" fill="none" stroke="#60a5fa" stroke-width="0.8" stroke-opacity="0.55"/>
+      <text x="306" y="185" fill="#60a5fa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">HASH RING</text>
+      <text x="366" y="212" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Shard Router</text>
+      <text x="366" y="226" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">virtual nodes (vnodes)</text>
+
+      <rect x="568" y="76" width="156" height="72" rx="6" fill="#111114"/>
+      <rect x="568" y="76" width="156" height="72" rx="6" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1" fill-opacity="0.05"/>
+      <rect x="576" y="84" width="48" height="12" rx="2" fill="none" stroke="#a1a1aa" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="600" y="93" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SHARD 1</text>
+      <text x="646" y="118" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Partition A</text>
+      <text x="646" y="132" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">tokens 0..120</text>
+
+      <rect x="568" y="172" width="156" height="72" rx="6" fill="#111114"/>
+      <rect x="568" y="172" width="156" height="72" rx="6" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1" fill-opacity="0.05"/>
+      <rect x="576" y="180" width="48" height="12" rx="2" fill="none" stroke="#a1a1aa" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="600" y="189" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SHARD 2</text>
+      <text x="646" y="214" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Partition B</text>
+      <text x="646" y="228" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">tokens 121..240</text>
+
+      <rect x="568" y="268" width="156" height="72" rx="6" fill="#111114"/>
+      <rect x="568" y="268" width="156" height="72" rx="6" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1" fill-opacity="0.05"/>
+      <rect x="576" y="276" width="48" height="12" rx="2" fill="none" stroke="#a1a1aa" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="600" y="285" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SHARD 3</text>
+      <text x="646" y="310" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Partition C</text>
+      <text x="646" y="324" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">tokens 241..360</text>
+
+      <rect x="768" y="172" width="140" height="72" rx="6" fill="#111114"/>
+      <rect x="768" y="172" width="140" height="72" rx="6" fill="#f4f4f5" stroke="#f4f4f5" stroke-width="1" stroke-dasharray="4,3" fill-opacity="0.02" stroke-opacity="0.32"/>
+      <rect x="776" y="180" width="48" height="12" rx="2" fill="none" stroke="#f4f4f5" stroke-width="0.8" stroke-opacity="0.30"/>
+      <text x="800" y="189" fill="#94a3b8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">REPLICA</text>
+      <text x="838" y="214" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Standby Pool</text>
+      <text x="838" y="228" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">async WAL</text>
+        <line x1="28" y1="408" x2="932" y2="408" stroke="#f4f4f5" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="28" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="112" y="422" width="16" height="12" rx="3" fill="#60a5fa" stroke="#60a5fa" stroke-width="1" fill-opacity="0.12"/><text x="136" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">FOCAL SERVICE</text>
+<rect x="308" y="422" width="16" height="12" rx="3" fill="#18181b" stroke="#f4f4f5" stroke-width="1" stroke-opacity="0.45"/><text x="332" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">BACKEND / WORKER</text>
+<rect x="504" y="422" width="16" height="12" rx="3" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1" fill-opacity="0.05"/><text x="528" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">DATA STORE</text>
+<line x1="700" y1="428" x2="724" y2="428" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="4,3"/><text x="732" y="432" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">ASYNC / CACHE</text>
+      </svg>

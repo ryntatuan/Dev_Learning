@@ -426,12 +426,12 @@
 }
 
 .view-panel {
-  max-width: 1020px;
+  max-width: 1060px;
   margin: 0 auto;
 }
 
 .view-panel.centered-knowledge {
-  max-width: 840px;
+  max-width: 960px;
 }
 
 /* Step Reader */

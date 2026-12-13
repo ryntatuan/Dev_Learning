@@ -1,51 +1,36 @@
-# Sharding / Data Partitioning
-## Partitioning methods
-- Horizontal partitioning
-  - Range based sharding.
-  - Put different rows into different tables.
-  - Con
-    - If the value whose range is used for sharding isn’t chosen carefully, the partitioning scheme will lead to unbalanced servers.
-- Vertical partitioning
-  - Divide data for a specific feature to their own server.
-  - Pro
-    - Straightforward to implement.
-    - Low impact on the application.
-  - Con
-    - To support growth of the application, a database may need further partitioning.
-- Directory-based partitioning
-  - A lookup service that knows the partitioning scheme and abstracts it away from the database access code.
-  - Allow addition of db servers or change of partitioning schema without impacting application.
-  - Con
-    - Can be a single point of failure.
+# Sharding & Data Partitioning
 
-## Partitioning criteria
-- Key or hash-based partitioning
-  - Apply a hash function to some key attribute of the entry to get the partition number.
-  - Problem
-    - Adding new servers may require changing the hash function, which would need redistribution of data and downtime for the service.
-    - Workaround: [consistent hashing](https://en.wikipedia.org/wiki/Consistent_hashing).
-- List partitioning
-  - Each partition is assigned a list of values.
-- Round-robin partitioning
-  - With `n` partitions, the `i` tuple is assigned to partition `i % n`.
-- Composite partitioning
-  - Combine any of above partitioning schemes to devise a new scheme.
-  - Consistent hashing is a composite of hash and list partitioning.
-    - Key -> reduced key space through hash -> list -> partition.
+When a single database server runs out of disk, memory, or write IOPS, **sharding** splits a logical dataset into smaller independent partitions (**shards**) distributed across multiple machines so reads and writes scale horizontally.
 
-## Common problems of sharding
-Most of the constraints are due to the fact that operations across multiple tables or multiple rows in the same table will no longer run on the same server.
+![Consistent Hashing & Database Sharding](images/sd-sharding-hashing.svg)
 
-- Joins and denormalization
-  - Joins will not be performance efficient since data has to be compiled from multiple servers.
-  - Workaround: denormalize the database so that queries can be performed from a single table. But this can lead to data inconsistency.
-- Referential integrity
-  - Difficult to enforce data integrity constraints (e.g. foreign keys).
-  - Workaround
-    - Referential integrity is enforced by application code.
-    - Applications can run SQL jobs to clean up dangling references.
-- Rebalancing
-  - Necessity of rebalancing
-    - Data distribution is not uniform.
-    - A lot of load on one shard.
-  - Create more db shards or rebalance existing shards changes partitioning scheme and requires data movement.
+## 1. Partitioning Strategies
+
+| Strategy | How Data Is Split | Strengths | Major Pitfalls |
+|---|---|---|---|
+| **Horizontal Partitioning (Sharding)** | Splits **rows** across shards (e.g., Users A–M on Shard 1, N–Z on Shard 2) | Scales writes & storage linearly; identical schema everywhere | Cross-shard joins, distributed transactions, rebalancing cost |
+| **Vertical Partitioning** | Splits **tables or columns** by domain (Users DB, Photos DB, Billing DB) | Isolates heavy blobs from hot metadata; simple to reason about | Eventually one single hot table (e.g., `messages`) still grows too big |
+| **Directory-Based Partitioning** | A lookup service maps each key to its exact shard ID | Total flexibility to move tenants without changing hash math | Lookup service becomes a latency hop & potential SPOF (must be cached/replicated) |
+
+## 2. Choosing a Sharding Key (Partition Criterion)
+
+Picking the right **shard key** is the single most irreversible database decision in system design.
+
+| Method | Example | Pros | Cons |
+|---|---|---|---|
+| **Range-Based** | `created_at` by month or `zip_code` ranges | Efficient range scans (`WHERE date BETWEEN ...`) | **Hotspot risk:** all current writes hit the latest time shard |
+| **Hash-Based** | `hash(user_id) % N` or Consistent Hashing | Uniform write & storage distribution | Destroys range-scan locality; naive `mod N` forces massive reshuffling when `N` changes |
+| **Composite Key** | `(tenant_id, created_at)` | Keeps one tenant's timeline co-located for fast queries | Very large enterprise tenants ("celebrities") can still skew one shard |
+
+> **Golden Rule for Shard Keys:** Choose a high-cardinality key that appears in 95%+ of your hot queries so requests route to **one single shard** instead of scattering across all shards.
+
+## 3. Hard Challenges Introduced by Sharding
+
+1. **Cross-Shard Joins:** Performing SQL `JOIN`s across physical machines is prohibitively slow.
+   - *Mitigation:* Denormalize read views, store redundant summary fields (e.g., author name + avatar URL on posts), or join in application memory for small batches.
+2. **Referential Integrity & Foreign Keys:** Databases cannot enforce foreign-key constraints across separate shard servers.
+   - *Mitigation:* Enforce integrity in application logic and run async reconciliation jobs.
+3. **Celebrity / Hot-Key Skew:** One viral celebrity account (`user_id = 42`) generates 100x more traffic than average users on the same shard.
+   - *Mitigation:* Add a random suffix (`42_0`..`42_9`) to spread celebrity writes across multiple shards, or serve hot profiles exclusively from replicated Redis caches.
+4. **Rebalancing Shards:** Adding new servers when existing shards reach 80% disk utilization.
+   - *Mitigation:* Use **Consistent Hashing with Virtual Nodes** or pre-allocate logical shards (e.g., 1,024 logical partitions mapped onto 16 physical machines) so moving a logical shard requires zero re-hashing.

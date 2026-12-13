@@ -1,27 +1,56 @@
 # Key Characteristics of Distributed Systems
 
-## Scalability
-- The capability of a system to grow and manage increased demand.
-- A system that can continuously evolve to support growing amount of work is scalable.
-- Horizontal scaling: by adding more servers into the pool of resources.
-- Vertical scaling: by adding more resource (CPU, RAM, storage, etc) to an existing server. This approach comes with downtime and an upper limit.
+Before picking databases or message brokers, every architectural decision optimizes a specific balance of five core properties: **Scalability, Reliability, Availability, Efficiency, and Manageability**.
 
-## Reliability
-- Reliability is the probability that a system will fail in a given period.
-- A distributed system is reliable if it keeps delivering its service even when one or multiple components fail.
-- Reliability is achieved through redundancy of components and data (remove every single point of failure).
+## 1. Scalability: Vertical vs. Horizontal
 
-## Availability
-- Availability is the time a system remains operational to perform its required function in a specific period.
-- Measured by the percentage of time that a system remains operational under normal conditions.
-- A reliable system is available.
-- An available system is not necessarily reliable.
-  - A system with a security hole is available when there is no security attack.
+**Scalability** measures a system's ability to handle growing traffic, data volume, or computational load without degrading latency or error rates.
 
-## Efficiency
-- Latency: response time, the delay to obtain the first piece of data.
-- Bandwidth: throughput, amount of data delivered in a given time.
+| Dimension | Vertical Scaling (Scale Up) | Horizontal Scaling (Scale Out) |
+|---|---|---|
+| **Mechanism** | Add more CPU, RAM, or NVMe to one machine | Add more commodity nodes behind a load balancer |
+| **Complexity** | Low — no code changes, single-node ACID works | Higher — requires stateless apps, sharding, coordination |
+| **Hard Ceiling** | Physical hardware limits & steep cost curve | Virtually unlimited across racks and regions |
+| **Failover** | Single point of failure during upgrades/crashes | High resilience — traffic shifts to healthy peers |
+| **Best Fit** | Early-stage SQL databases, single-node caches | Web tiers, distributed caches, massive storage clusters |
 
-## Serviceability / Manageability
-- Easiness to operate and maintain the system.
-- Simplicity and spend with which a system can be repaired or maintained.
+> **Key Insight:** Make application servers **stateless** (store sessions in Redis/JWT, files in S3) so horizontal auto-scaling takes seconds instead of requiring sticky sessions or data migration.
+
+## 2. Reliability & Availability
+
+Although closely linked, reliability and availability answer different operational questions:
+
+- **Reliability:** The probability that a system executes correctly and preserves data integrity over a given period, even when hardware fails or networks drop packets.
+- **Availability:** The percentage of time a system remains reachable and responsive to user requests.
+
+$$\text{Availability} = \frac{\text{Uptime}}{\text{Uptime} + \text{Downtime}}$$
+
+| Availability SLA | Allowed Downtime / Year | Allowed Downtime / Month | Typical Architecture |
+|---|---|---|---|
+| **99% (Two 9s)** | 3.65 days | 7.3 hours | Single server with manual recovery |
+| **99.9% (Three 9s)** | 8.76 hours | 43.8 minutes | Load-balanced app tier + primary/standby DB |
+| **99.99% (Four 9s)** | 52.6 minutes | 4.38 minutes | Multi-AZ auto-failover, zero-downtime deploys |
+| **99.999% (Five 9s)** | 5.26 minutes | 26 seconds | Multi-region active-active with automated DNS failover |
+
+> **Critical Distinction:** If a system is **reliable**, it is usually **available** — but an **available** system is *not* necessarily reliable (e.g., an API returning `200 OK` quickly while silently dropping writes or serving corrupted records).
+
+## 3. Efficiency: Latency vs. Throughput
+
+Efficiency evaluates how well a system turns hardware resources into useful work:
+
+- **Latency (Response Time):** How long a single request takes from client send to response receipt (measured in `ms`). Always track **tail latency (`p95`, `p99`)**, not just averages—an average of 30ms can hide 1% of users waiting 4 seconds.
+- **Throughput (QPS / Bandwidth):** Total volume of work processed per unit time (requests/sec, MB/sec).
+
+| Scenario | Latency Priority | Throughput Priority |
+|---|---|---|
+| **Real-time search autocomplete** | Critical (`< 50ms p99`) | Moderate |
+| **Nightly analytics / video transcoding** | Relaxed (seconds/minutes) | Critical (maximize MB/s) |
+| **Payment checkout API** | High (`< 300ms p99`) | High + strict ACID durability |
+
+## 4. Serviceability & Manageability
+
+A distributed architecture that takes three days to debug during an outage will fail its SLA regardless of how clever its algorithms are.
+
+- **Observability:** Structured logs, golden-signal metrics (Latency, Traffic, Errors, Saturation), and distributed tracing (`trace_id` across microservices).
+- **Operability:** Automated schema migrations, blue-green or canary deployments, feature flags, and clear runbooks.
+- **Fault Isolation:** Bulkheads, timeouts, bounded retries with exponential backoff + jitter, and circuit breakers so one slow downstream service never cascades into a full outage.

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sd-replication-failover-title sd-replication-failover-desc" id="sd-replication-failover-root">
+        <title id="sd-replication-failover-title">Primary-Replica Replication &amp; Automatic Failover</title>
+        <desc id="sd-replication-failover-desc">Writes hit the primary database and stream to read replicas while a quorum coordinator detects primary outages and promotes a healthy standby automatically.</desc>
+        <defs>
+      <style>#sd-replication-failover-root { --color-paper: #111114;
+      --color-ink: #f4f4f5;
+      --color-muted: #a1a1aa;
+      --color-accent: #60a5fa;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace; }
+      #sd-replication-failover-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #sd-replication-failover-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#sd-replication-failover-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="sd-replication-failover-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a1a1aa"/></marker>
+          <marker id="sd-replication-failover-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#60a5fa"/></marker>
+          <marker id="sd-replication-failover-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#38bdf8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#111114"/>
+        
+        <path d="M 188,184 H 228 Q 236,184 236,176 V 124 Q 236,116 244,116 H 296" fill="none" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#sd-replication-failover-arrow-accent)"/>
+        <path d="M 188,212 H 228 Q 236,212 236,220 V 280 Q 236,288 244,288 H 296" fill="none" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#sd-replication-failover-arrow-link)"/>
+        <line x1="392" y1="152" x2="392" y2="248" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#sd-replication-failover-arrow)"/>
+        <line x1="488" y1="116" x2="588" y2="116" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#sd-replication-failover-arrow)"/>
+        <line x1="684" y1="152" x2="684" y2="248" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#sd-replication-failover-arrow-accent)"/>
+        <line x1="488" y1="288" x2="588" y2="288" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#sd-replication-failover-arrow)"/>
+        <rect x="244" y="148" width="48" height="12" rx="2" fill="#111114"/><text x="268" y="157" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WRITES</text>
+        <rect x="244" y="248" width="40" height="12" rx="2" fill="#111114"/><text x="264" y="257" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">READS</text>
+        <rect x="400" y="196" width="68" height="12" rx="2" fill="#111114"/><text x="434" y="205" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WAL STREAM</text>
+        <rect x="508" y="96" width="64" height="12" rx="2" fill="#111114"/><text x="540" y="105" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HEARTBEAT</text>
+        <rect x="692" y="196" width="52" height="12" rx="2" fill="#111114"/><text x="718" y="205" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PROMOTE</text>
+        <rect x="524" y="268" width="36" height="12" rx="2" fill="#111114"/><text x="542" y="277" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SYNC</text>
+        
+      <rect x="32" y="160" width="156" height="76" rx="6" fill="#111114"/>
+      <rect x="32" y="160" width="156" height="76" rx="6" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" fill-opacity="0.10"/>
+      <rect x="40" y="168" width="32" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="56" y="177" fill="#94a3b8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">APP</text>
+      <text x="110" y="204" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">App Cluster</text>
+      <text x="110" y="218" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">read/write split</text>
+
+      <rect x="296" y="76" width="192" height="76" rx="6" fill="#111114"/>
+      <rect x="296" y="76" width="192" height="76" rx="6" fill="#60a5fa" stroke="#60a5fa" stroke-width="1" fill-opacity="0.12"/>
+      <rect x="304" y="84" width="48" height="12" rx="2" fill="none" stroke="#60a5fa" stroke-width="0.8" stroke-opacity="0.55"/>
+      <text x="328" y="93" fill="#60a5fa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PRIMARY</text>
+      <text x="392" y="120" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Primary DB Node</text>
+      <text x="392" y="134" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">all writes (R/W)</text>
+
+      <rect x="296" y="248" width="192" height="76" rx="6" fill="#111114"/>
+      <rect x="296" y="248" width="192" height="76" rx="6" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1" fill-opacity="0.05"/>
+      <rect x="304" y="256" width="48" height="12" rx="2" fill="none" stroke="#a1a1aa" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="328" y="265" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">REPLICA</text>
+      <text x="392" y="292" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Read Replica 1</text>
+      <text x="392" y="306" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">read traffic</text>
+
+      <rect x="588" y="248" width="192" height="76" rx="6" fill="#111114"/>
+      <rect x="588" y="248" width="192" height="76" rx="6" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1" fill-opacity="0.05"/>
+      <rect x="596" y="256" width="48" height="12" rx="2" fill="none" stroke="#a1a1aa" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="620" y="265" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STANDBY</text>
+      <text x="684" y="292" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Hot Standby Node</text>
+      <text x="684" y="306" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">failover target</text>
+
+      <rect x="588" y="76" width="192" height="76" rx="6" fill="#111114"/>
+      <rect x="588" y="76" width="192" height="76" rx="6" fill="#38bdf8" stroke="#38bdf8" stroke-width="1" fill-opacity="0.06" stroke-opacity="0.55"/>
+      <rect x="596" y="84" width="60" height="12" rx="2" fill="none" stroke="#38bdf8" stroke-width="0.8" stroke-opacity="0.45"/>
+      <text x="626" y="93" fill="#38bdf8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CONSENSUS</text>
+      <text x="684" y="120" fill="#f4f4f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Failover Monitor</text>
+      <text x="684" y="134" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ZooKeeper / Raft</text>
+        <line x1="28" y1="388" x2="932" y2="388" stroke="#f4f4f5" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="28" y="412" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="112" y="402" width="16" height="12" rx="3" fill="#60a5fa" stroke="#60a5fa" stroke-width="1" fill-opacity="0.12"/><text x="136" y="412" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">FOCAL SERVICE</text>
+<rect x="308" y="402" width="16" height="12" rx="3" fill="#18181b" stroke="#f4f4f5" stroke-width="1" stroke-opacity="0.45"/><text x="332" y="412" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">BACKEND / WORKER</text>
+<rect x="504" y="402" width="16" height="12" rx="3" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1" fill-opacity="0.05"/><text x="528" y="412" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">DATA STORE</text>
+<line x1="700" y1="408" x2="724" y2="408" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="4,3"/><text x="732" y="412" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">ASYNC / CACHE</text>
+      </svg>
