@@ -4,11 +4,17 @@ import {
   ArrowRight,
   BookOpen,
   Brain,
+  Briefcase,
   Clock,
+  Code2,
+  Cpu,
+  Globe,
   Layers,
   LogIn,
   Moon,
+  Network,
   Sun,
+  Terminal,
   User,
 } from 'lucide-react';
 import { fetchRegistry } from '../services/courseService.js';
@@ -187,48 +193,83 @@ export function HubHomePage() {
                     : item.runnerType === 'go-external'
                       ? t('runnerGo')
                       : t('runnerNone');
+              const accent = item.accentColor || '#3b82f6';
+              const CourseIcon =
+                item.id === 'js-30-days'
+                  ? Code2
+                  : item.id === 'python-basics'
+                    ? Terminal
+                    : item.id === 'system-design'
+                      ? Network
+                      : item.id === 'nextjs-react'
+                        ? Globe
+                        : item.id === 'bapm-knowledge'
+                          ? Briefcase
+                          : Cpu;
 
               return (
-                <article key={item.id} className={`course-card${isPlanned ? ' planned' : ''}`}>
+                <article
+                  key={item.id}
+                  className={`course-card${isPlanned ? ' planned' : ''}${doneCount > 0 ? ' in-progress' : ''}`}
+                  style={{ '--course-accent': accent }}
+                >
                   <div className="course-card-top">
-                    <span className="track-pill">{item.category}</span>
-                    <span className="badge-muted">
-                      {isPlanned ? t('comingSoon') : `${doneCount}/${total} (${pct}%)`}
+                    <div className="course-card-ident">
+                      <span className="course-icon-badge" aria-hidden="true">
+                        <CourseIcon size={18} />
+                      </span>
+                      <span className="course-cat-pill">{item.category}</span>
+                    </div>
+                    <span className={`course-progress-pill${doneCount > 0 ? ' active' : ''}`}>
+                      {isPlanned ? t('comingSoon') : `${doneCount}/${total} · ${pct}%`}
                     </span>
                   </div>
 
-                  <h2>{item.title}</h2>
-                  <p className="course-card-desc">
-                    {uiLang === 'vi' && item.descriptionVi ? item.descriptionVi : item.description}
-                  </p>
+                  <div className="course-card-body">
+                    <h2 className="course-card-title">{item.title}</h2>
+                    <p className="course-card-desc">
+                      {uiLang === 'vi' && item.descriptionVi ? item.descriptionVi : item.description}
+                    </p>
+                  </div>
+
+                  <div className="course-card-meta" aria-label="Course metadata">
+                    <span className="course-meta-chip">
+                      <BookOpen size={13} aria-hidden="true" />
+                      <span>{total} {t('lessonsUnit')}</span>
+                    </span>
+                    <span className="course-meta-chip">
+                      <Clock size={13} aria-hidden="true" />
+                      <span>{item.estimatedHours || 0}{t('hoursUnit')}</span>
+                    </span>
+                    <span className="course-meta-chip">
+                      <Layers size={13} aria-hidden="true" />
+                      <span>{runnerLabel}</span>
+                    </span>
+                  </div>
 
                   {!isPlanned && total > 0 && (
-                    <div className="progress-bar-track" style={{ width: '100%' }}>
-                      <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
+                    <div className="course-progress-wrap" aria-label={`${pct}% completed`}>
+                      <div className="progress-bar-track" style={{ width: '100%', height: 6 }}>
+                        <div
+                          className="progress-bar-fill"
+                          style={{ width: `${pct}%`, background: accent }}
+                        />
+                      </div>
                     </div>
                   )}
 
                   <div className="course-card-foot">
-                    <span className="badge-muted" style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                        <BookOpen size={13} /> {total} {t('lessonsUnit')}
-                      </span>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                        <Clock size={13} /> {item.estimatedHours || 0}{t('hoursUnit')}
-                      </span>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                        <Layers size={13} /> {runnerLabel}
-                      </span>
-                    </span>
-
                     {isPlanned ? (
-                      <button type="button" className="btn btn-outline btn-sm" disabled>
+                      <button type="button" className="btn btn-outline course-cta-btn" disabled>
                         {t('comingSoon')}
                       </button>
                     ) : (
-                      <Link to={targetUrl} className="btn btn-primary btn-sm">
+                      <Link
+                        to={targetUrl}
+                        className={`btn course-cta-btn ${doneCount > 0 ? 'btn-primary' : 'btn-course-start'}`}
+                      >
                         <span>{doneCount > 0 ? t('continueLearning') : t('startCourse')}</span>
-                        <ArrowRight size={14} />
+                        <ArrowRight size={15} />
                       </Link>
                     )}
                   </div>
