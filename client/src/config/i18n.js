@@ -3,7 +3,7 @@ import { useLearningStore } from '../store/useLearningStore.js';
 export const STRINGS = {
   en: {
     // Brand & Navigation
-    brandName: 'Dev Learning Hub',
+    brandName: 'Learning Lab',
     brandTagline: 'Multi-Course Platform',
     navCatalog: 'Courses',
     navLeaderboard: 'Leagues',
@@ -271,7 +271,7 @@ export const STRINGS = {
   },
   vi: {
     // Brand & Navigation
-    brandName: 'Dev Learning Hub',
+    brandName: 'Learning Lab',
     brandTagline: 'Nền tảng học đa khóa',
     navCatalog: 'Khóa học',
     navLeaderboard: 'Bảng xếp hạng',

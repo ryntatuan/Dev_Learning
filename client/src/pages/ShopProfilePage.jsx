@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, Award, Coins, LogIn, LogOut, ShoppingBag, Sparkles } from 'lucide-react';
+import { Award, Coins, LogIn, LogOut, ShoppingBag, Sparkles } from 'lucide-react';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { BADGE_CATALOG, getTitleDisplayName, SHOP_ITEMS, xpForLevel } from '../config/gamificationRules.js';
 import { fetchRegistry } from '../services/courseService.js';
@@ -9,6 +8,7 @@ import { useAuthStore } from '../store/useAuthStore.js';
 import { useLearningStore } from '../store/useLearningStore.js';
 import { ActivityHeatmap } from '../components/gamification/ActivityHeatmap.jsx';
 import { LanguageSwitcher } from '../components/common/LanguageSwitcher.jsx';
+import { BrandLogo } from '../components/common/BrandLogo.jsx';
 import { AuthModal } from '../components/modals/AuthModal.jsx';
 import { useT } from '../config/i18n.js';
 
@@ -83,9 +83,8 @@ export function ShopProfilePage() {
     <div className="hub-page">
       <header className="hub-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <Link to="/" className="btn btn-outline btn-sm">
-            <ArrowLeft size={14} /> {t('backToHub')}
-          </Link>
+          <BrandLogo compact />
+          <span className="brand-divider" aria-hidden="true">/</span>
           <strong>{t('navProfile')}</strong>
           {user?.email && <span className="badge-muted">({user.email})</span>}
         </div>
@@ -202,7 +201,7 @@ export function ShopProfilePage() {
               {achievements.map((a) => {
                 const info = BADGE_CATALOG[a.badge_code] || {
                   name: a.badge_code,
-                  description: 'Earned inside Dev Learning Hub.',
+                  description: 'Earned inside Learning Lab.',
                 };
                 return (
                   <div key={a.badge_code} className="course-card">

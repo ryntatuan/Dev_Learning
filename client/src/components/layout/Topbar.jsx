@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { XpLevelPill } from '../gamification/XpLevelPill.jsx';
 import { LanguageSwitcher } from '../common/LanguageSwitcher.jsx';
+import { BrandLogo } from '../common/BrandLogo.jsx';
 import { useT } from '../../config/i18n.js';
 
 export function Topbar({
@@ -50,6 +51,8 @@ export function Topbar({
         >
           <PanelLeft size={16} />
         </button>
+        <BrandLogo compact />
+        <span className="brand-divider" aria-hidden="true">/</span>
         {track && <span className="track-pill">{track.title.split(':')[0]}</span>}
         <h1 className="topbar-title">
           {lesson ? `${String(lesson.order).padStart(2, '0')}. ${lessonTitle}` : course?.title}

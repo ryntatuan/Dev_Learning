@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, Brain, CheckCircle2, RefreshCw, XCircle } from 'lucide-react';
+import { Brain, CheckCircle2, RefreshCw, XCircle } from 'lucide-react';
 import { useLearningStore } from '../store/useLearningStore.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { rpcAwardLearningEvent } from '../services/rpcService.js';
@@ -8,6 +7,7 @@ import { syncMistakeReviewToCloud } from '../services/syncService.js';
 import { getTodayVnIso } from '../utils/backupBridge.js';
 import { useT } from '../config/i18n.js';
 import { LanguageSwitcher } from '../components/common/LanguageSwitcher.jsx';
+import { BrandLogo } from '../components/common/BrandLogo.jsx';
 
 export function MistakesPage() {
   const { uiLang, t } = useT();
@@ -82,9 +82,8 @@ export function MistakesPage() {
     <div className="hub-page">
       <header className="hub-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <Link to="/" className="btn btn-outline btn-sm">
-            <ArrowLeft size={14} /> {t('backToHub')}
-          </Link>
+          <BrandLogo compact />
+          <span className="brand-divider" aria-hidden="true">/</span>
           <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <Brain size={16} /> {t('mistakesTitle')}
           </strong>

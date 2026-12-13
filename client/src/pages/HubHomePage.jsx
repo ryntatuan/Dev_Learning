@@ -18,6 +18,7 @@ import { useLearningStore } from '../store/useLearningStore.js';
 import { getTodayVnIso } from '../utils/backupBridge.js';
 import { useT } from '../config/i18n.js';
 import { LanguageSwitcher } from '../components/common/LanguageSwitcher.jsx';
+import { BrandLogo } from '../components/common/BrandLogo.jsx';
 import { XpLevelPill } from '../components/gamification/XpLevelPill.jsx';
 import { DailyQuestsCard } from '../components/gamification/DailyQuestsPopover.jsx';
 import { ChestRewardModal } from '../components/gamification/ChestRewardModal.jsx';
@@ -86,13 +87,7 @@ export function HubHomePage() {
   return (
     <div className="hub-page">
       <header className="hub-header">
-        <div className="brand-link">
-          <span className="brand-badge">DH</span>
-          <div>
-            <div className="brand-title">{t('brandName')}</div>
-            <div className="brand-sub">{t('brandTagline')}</div>
-          </div>
-        </div>
+        <BrandLogo showTagline />
 
         <div className="hub-nav-actions">
           <XpLevelPill stats={stats} hideLevel />

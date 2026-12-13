@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { CapstoneTracker } from '../components/practice/CapstoneTracker.jsx';
 import { LanguageSwitcher } from '../components/common/LanguageSwitcher.jsx';
+import { BrandLogo } from '../components/common/BrandLogo.jsx';
 import { useLearningStore } from '../store/useLearningStore.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { fetchCourse } from '../services/courseService.js';
@@ -56,7 +57,9 @@ export function CourseCapstonePage() {
   return (
     <div className="hub-page">
       <header className="hub-header">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <BrandLogo compact />
+          <span className="brand-divider" aria-hidden="true">/</span>
           <Link to={`/courses/${courseId}`} className="btn btn-outline btn-sm">
             <ArrowLeft size={14} /> {t('backToCourse')}
           </Link>

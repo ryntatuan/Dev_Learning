@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Award, Check, ChevronDown, ChevronRight, Home, X } from 'lucide-react';
+import { Award, Check, ChevronDown, ChevronRight, X } from 'lucide-react';
 import { useT } from '../../config/i18n.js';
+import { BrandLogo } from '../common/BrandLogo.jsx';
 
 export function Sidebar({
   registry,
@@ -34,13 +35,7 @@ export function Sidebar({
       {mobileOpen && <div className="sidebar-backdrop" onClick={onCloseMobile} />}
       <aside className={`sidebar${mobileOpen ? ' open' : ''}`} aria-label={t('navCatalog')}>
         <div className="sidebar-header">
-          <Link to="/" className="brand-link" onClick={onCloseMobile}>
-            <span className="brand-badge">DH</span>
-            <div>
-              <div className="brand-title">{t('brandName')}</div>
-              <div className="brand-sub">{t('brandTagline')}</div>
-            </div>
-          </Link>
+          <BrandLogo showTagline onClick={onCloseMobile} />
           <button type="button" className="icon-btn mobile-only" aria-label={t('toggleSidebarAria')} onClick={onCloseMobile}>
             <X size={16} />
           </button>
@@ -65,16 +60,13 @@ export function Sidebar({
               </option>
             ))}
           </select>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-            <Link to="/" className="hub-home-btn" onClick={onCloseMobile}>
-              <Home size={14} /> <span>{t('backToHub')}</span>
-            </Link>
-            {course?.hasCapstone && (
+          {course?.hasCapstone && (
+            <div style={{ display: 'flex', justifyContent: 'flex-start', gap: 6 }}>
               <Link to={`/courses/${course.id}/capstone`} className="hub-home-btn" onClick={onCloseMobile}>
                 <Award size={14} /> <span>{t('capstoneButton')}</span>
               </Link>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         <div className="sidebar-search">
